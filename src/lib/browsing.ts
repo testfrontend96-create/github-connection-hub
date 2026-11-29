@@ -1,3 +1,4 @@
+import { APPLE_SHOW_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
 type Content = Record<string, any>
 
 export const normalizeSearch = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -27,11 +28,19 @@ export function filterEpisodes(items: Content[], query: string, topic: string) {
 export const episodeLabel = (item: Content) =>
   item.season ? `Season ${item.season} · Episode ${item.number}` : `Episode ${item.number}`
 
-export function listenLinks(title: string): [string, string][] {
-  const q = encodeURIComponent(`Biohackers World ${title}`)
+// A saved Apple link wins only when it points at an episode; a saved show page
+// must not hide the exact episode found in Apple's catalog.
+function appleEpisodeLink(saved?: string, found?: string): string {
+  const savedUrl = saved ? canonicalAppleUrl(saved) : ''
+  if (savedUrl.includes('?i=')) return savedUrl
+  return found || savedUrl || APPLE_SHOW_URL
+}
+
+export function listenLinks(item: Content): [string, string][] {
+  const found = platformLinksFor(item.title)
   return [
-    ['YouTube', `https://www.youtube.com/results?search_query=${q}`],
-    ['Apple Podcasts', `https://podcasts.apple.com/search?term=${q}`],
-    ['Spotify', `https://open.spotify.com/search/${q}/episodes`],
+    ['YouTube', item.youtubeUrl || found.youtubeUrl || YOUTUBE_CHANNEL_URL],
+    ['Apple Podcasts', appleEpisodeLink(item.appleUrl, found.appleUrl)],
+    ['Spotify', item.spotifyUrl || found.spotifyUrl || SPOTIFY_SHOW_URL],
   ]
 }

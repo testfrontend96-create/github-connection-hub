@@ -34,3 +34,4 @@
 - Knowledge Base rail pictures resolve from `src/assets/knowledge/<slug>.asset.json` unless the entry sets its own `image`, so new entries can add art without code changes.
 - FAQ items are a Knowledge Base entry type (`faq`) built in KnowledgeBase.tsx; `/faq` and the Hub nav FAQ link open `/knowledge-base?type=faq`, so questions live in one directory.
 - Topics are a Knowledge Base entry type (`topic`) listed in KnowledgeBase.tsx and linking to /topics/:slug; the directory has no topic filter chips since each Topic page acts as the filter.
+- Resolve exact YouTube/Apple/Spotify episode links through the cached `platform-links` function (browser Apple lookup as backup) matched by normalized title; unmatched episodes fall back to the show page, never a guessed episode.
