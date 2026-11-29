@@ -1,6 +1,7 @@
 import { PageHead } from '../components/chrome'
 import { NetIcon, NET_COLOR, SocLogo } from '../components/social'
 import { social, instagramTop } from '../lib/data'
+import { Img } from '../components/Img'
 
 const PlayGlyph = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" /></svg>
 
@@ -11,7 +12,7 @@ function NetArt({ name }: { name: string }) {
         {instagramTop(3).map((p, i) => (
           <span key={i} className="net-tile">
             {p.media_type === 'REELS' && <i className="net-reel" aria-hidden="true" />}
-            <img src={'/' + p.image} alt="" loading="lazy" width={320} height={320} />
+            <Img src={'/' + p.image} alt="" loading="lazy" width={320} height={320} />
             {p.media_type === 'REELS' && <i className="net-play" aria-hidden="true"><PlayGlyph /></i>}
           </span>
         ))}
@@ -21,7 +22,7 @@ function NetArt({ name }: { name: string }) {
   }
   return (
     <span className="net-art net-art--mark">
-      <img className="net-logo" src="/assets/logo.svg" alt="" width={104} height={70} loading="lazy" />
+      <Img className="net-logo" src="/assets/logo.svg" alt="" width={104} height={70} loading="lazy" />
       <span className={`net-watermark net-watermark--${name.toLowerCase()}`} aria-hidden="true"><NetIcon name={name} /></span>
     </span>
   )

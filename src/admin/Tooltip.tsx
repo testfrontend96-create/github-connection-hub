@@ -1,5 +1,6 @@
 // One shared hover tooltip for every icon-only admin button (reads data-tip, falls back to aria-label).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Img } from '../components/Img'
 
 const SEL = '.adm [data-who-name], .adm [data-tip], .adm .adm-icon-btn[aria-label], .adm .adm-block-plus[aria-label]'
 
@@ -45,7 +46,7 @@ export function Tooltips() {
   if (!tip) return null
   if (tip.who) return (
     <div ref={ref} className="adm-tip adm-tip--who" role="tooltip" style={{ left: tip.x, top: tip.y, transform: `translate(-50%, ${tip.below ? '0' : '-100%'})` }}>
-      {tip.who.img ? <img src={tip.who.img} alt="" /> : <span className="adm-tip-ph" />}
+      {tip.who.img ? <Img src={tip.who.img} alt="" /> : <span className="adm-tip-ph" />}
       <span><b>{tip.who.name}</b><small>{tip.who.mail}</small></span>
     </div>
   )

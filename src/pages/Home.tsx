@@ -14,6 +14,7 @@ import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
 import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
 import blogTileMobile from '../assets/home/blog-tile-mobile.png.asset.json'
 import podcastTileMobile from '../assets/home/podcast-tile-mobile.png.asset.json'
+import { Img } from '../components/Img'
 import {
   feed, problems, FRONT_PILLARS, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip, pretty,
@@ -47,8 +48,8 @@ function Tile({ item, cls }: { item: any; cls: string }) {
           run image-over-copy, so the wide art is shown whole across the top */}
       {photo && (
         <span className="tile-photo">
-          <img className="tile-photo-desk" src={item.img} alt="" loading="lazy" decoding="async" />
-          {item.imgMobile && <img className="tile-photo-mob" src={item.imgMobile} alt="" loading="lazy" decoding="async" />}
+          <Img className="tile-photo-desk" src={item.img} alt="" loading="lazy" decoding="async" />
+          {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} alt="" loading="lazy" decoding="async" />}
         </span>
       )}
       {item.kick && <div className="tile-kick"><span className="kick" data-k={item.k}>{item.kick}</span></div>}
@@ -131,7 +132,7 @@ export default function Home() {
         </div>
         <div className="bento">
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
-            {lead.img && <span className="tile-photo"><img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
+            {lead.img && <span className="tile-photo"><Img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
             <span className="kick" data-k={lead.k}>{lead.kick}</span>
             <h2>{lead.t}</h2><p>{clip(lead.d, 180)}</p>
             <div className="meta"><b>{lead.meta}</b></div>
@@ -190,7 +191,7 @@ export default function Home() {
         <div className="igrid">
           {instagramTop(4).map((p, i) => (
             <a key={i} className="ig" href={p.permalink} rel="noopener">
-              <span className="ig-media"><img src={'/' + p.image} alt="" loading="lazy" decoding="async" /></span>
+              <span className="ig-media"><Img src={'/' + p.image} alt="" loading="lazy" decoding="async" /></span>
               <span className="ig-body"><span className="ig-kind">{p.media_type === 'REELS' ? 'Reel' : p.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : 'Post'}</span><span className="ig-date">{pretty(p.timestamp.slice(0, 10))}</span></span>
             </a>
           ))}

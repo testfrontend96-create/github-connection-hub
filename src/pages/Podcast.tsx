@@ -6,6 +6,7 @@ import { Button, SearchField } from '../components/controls'
 import { episodes, T } from '../lib/data'
 import { filterEpisodes } from '../lib/browsing'
 import podLogo from '../assets/biohack-your-world-logo-white.svg.asset.json'
+import { Img } from '../components/Img'
 
 export default function Podcast() {
   const [params] = useSearchParams()
@@ -18,7 +19,7 @@ export default function Podcast() {
     <>
       <PageHead compact accent="#5757D7" title="Podcast"
         lede="Conversations with researchers, physicians and practitioners on the science of biohacking.">
-        <span className="pod-logo"><img src={podLogo.url} alt="Biohack Your World podcast" /></span>
+        <span className="pod-logo"><Img src={podLogo.url} alt="Biohack Your World podcast" /></span>
       </PageHead>
       <section className="section blog-listing"><div className="wrap">
         <div className="content-filter-bar">

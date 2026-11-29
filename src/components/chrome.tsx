@@ -8,6 +8,7 @@ import { Crumbs, recordTrail } from './ui'
 import { searchRoute } from '../lib/searchRoute'
 import { HubSearch } from './HubSearch'
 import navLogo from '../assets/sales-nav-logo.png.asset.json'
+import { Img } from './Img'
 
 const isInternal = (href: string) => href.startsWith('/')
 const NavLink = ({ href, label, active }: { href: string; label: string; active?: boolean }) =>
@@ -100,7 +101,7 @@ export function TopNav() {
       <header className="hub-nav" ref={headerRef} onMouseEnter={() => { if (closeTimer.current) clearTimeout(closeTimer.current) }} onMouseLeave={() => { if (isTablet()) { closeTimer.current = setTimeout(() => { setOpen(false); setSubOpen(false) }, 350) } }}>
         <div className="hub-nav-bar">
           <Link className="hub-nav-brand" to="/" aria-label="Biohacking Hub home">
-            <img src={`https://id-preview--${navLogo.project_id}.lovable.app${navLogo.url}`} alt="Biohackers World" />
+            <Img src={`https://id-preview--${navLogo.project_id}.lovable.app${navLogo.url}`} alt="Biohackers World" />
           </Link>
           <nav className="hub-nav-links hub-nav-primary" aria-label="Biohackers World">
             {PRODUCT_NAV.map(([label, href]) => <NavLink key={href} href={href} label={label} active={href === '/'} />)}
@@ -181,7 +182,7 @@ export function Footer() {
         <div className="foot-grid">
           <div>
             <Link className="brand" to="/" style={{ marginBottom: 16 }}>
-              <img className="brand-logo" src="/assets/logo.svg" alt="Biohackers World" />
+              <Img className="brand-logo" src="/assets/logo.svg" alt="Biohackers World" />
               <span className="brand-name">Biohacking Hub</span>
             </Link>
             <p style={{ fontSize: '.88rem', lineHeight: 1.6, maxWidth: '34ch', margin: 0 }}>

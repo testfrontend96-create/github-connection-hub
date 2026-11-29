@@ -97,6 +97,7 @@ function RequestAccess() {
 }
 
 import { Tooltips } from './Tooltip'
+import { Img } from '../components/Img'
 export default function Admin() {
   const a = useAccess()
   useEffect(() => {
@@ -207,7 +208,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
     <div className="adm-body">
       <header className="adm-head">
         <div className="adm-me">
-          {avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-avatar">{name[0]?.toUpperCase()}</span>}
+          {avatar ? <Img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-avatar">{name[0]?.toUpperCase()}</span>}
           <div>
             <span className="adm-kicker">Site administration</span>
             <h1>Biohacking Hub</h1>
@@ -320,7 +321,7 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
     <span className="adm-meta">
       {upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
       {pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
-      {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
+      {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
       {views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
       {isArticle && mins > 0 && <span className="adm-mpill" data-tip="Reading time">{mins} min</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
@@ -352,7 +353,7 @@ function EditorFilter({ value, onChange }: { value: string | null; onChange: (v:
     document.addEventListener('mousedown', off); return () => document.removeEventListener('mousedown', off)
   }, [open])
   const cur = admins.find((a) => a.email.toLowerCase() === value)
-  const face = (a: any) => a.avatar ? <img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : <i className="adm-mpill-ph">{I.user}</i>
+  const face = (a: any) => a.avatar ? <Img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : <i className="adm-mpill-ph">{I.user}</i>
   return (
     <span className="adm-star-wrap adm-ed" ref={ref}>
       <button type="button" className={'adm-pill' + (cur ? ' is-on' : '')} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -522,7 +523,7 @@ function ContentManager({ def }: { def: KindDef }) {
             const img = def.image?.(x)
             return (
               <li key={x._slug} className={'adm-row' + (x._visible ? '' : ' is-hidden')}>
-                {def.image && <span className="adm-thumb">{img ? <img src={img} alt="" loading="lazy" /> : I.image}</span>}
+                {def.image && <span className="adm-thumb">{img ? <Img src={img} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   <b>{def.title(x) || <em>Untitled</em>}</b>
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={views ? views[x._slug] || 0 : undefined} />
@@ -707,7 +708,7 @@ function HomepageManager() {
     </div>
     <input className="adm-field adm-search" aria-label="Search content to feature" placeholder="Search all content…" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
     <ul className="adm-list">{lists[chooseKind].filter(x => [x.title, x.guest, x.date].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(x => <li className="adm-row" key={x._slug}>
-      <span className="adm-thumb">{x.image ? <img src={x.image} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
+      <span className="adm-thumb">{x.image ? <Img src={x.image} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
       <button type="button" className="adm-pill" onClick={() => { set(chooser, { mode: 'pinned', item_kind: chooseKind, item_slug: x._slug }); setChooser(null) }}>Select</button>
     </li>)}</ul>
   </section>
@@ -725,7 +726,7 @@ function HomepageManager() {
             return (
               <div className="adm-slot" key={slot}>
                 <span className="adm-kicker">{SLOT_LABEL[slot]}</span>
-                <div className="adm-slot-art">{it?.image ? <img src={it.image} alt="" /> : I.image}</div>
+                <div className="adm-slot-art">{it?.image ? <Img src={it.image} alt="" /> : I.image}</div>
                 <b className="adm-slot-title">{it?.title || '—'}</b>
                 <span className="adm-hint adm-slot-date">{it?.date || ''}</span>
                 <div className="adm-seg adm-seg--sm adm-seg--fill">
@@ -761,7 +762,7 @@ function HomepageManager() {
               <span className="adm-kicker">{k === 'article' ? 'Blog posts' : 'Podcast episodes'}</span>
               {(pop[k] || []).length ? <ol className="adm-pop-list">{pop[k].slice(0, popAll ? 10 : 5).map((p, i) => {
                 const x: any = lists[k].find((y: any) => y._slug === p.slug)
-                return <li key={p.slug}><span className="adm-pop-n">{i + 1}</span><span className="adm-thumb">{x?.image ? <img src={x.image} alt="" loading="lazy" /> : I.image}</span>
+                return <li key={p.slug}><span className="adm-pop-n">{i + 1}</span><span className="adm-thumb">{x?.image ? <Img src={x.image} alt="" loading="lazy" /> : I.image}</span>
                   <span className="adm-pop-title" data-tip={x?.title || p.slug}>{x?.title || p.slug}</span>
                   <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{Number(p.views).toLocaleString('en-US')}</span></li>
               })}</ol> : <p className="adm-hint">No views yet.</p>}
@@ -904,7 +905,7 @@ function AdminsManager({ email }: { email: string }) {
               const locked = a.role === 'owner' || a.email === me
               return (
                 <li key={a.email} className={'adm-row' + (a.role === 'revoked' ? ' is-hidden' : '')}>
-                  <span className="adm-thumb adm-thumb--round">{a.avatar ? <img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : (a.name || a.email)[0].toUpperCase()}</span>
+                  <span className="adm-thumb adm-thumb--round">{a.avatar ? <Img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : (a.name || a.email)[0].toUpperCase()}</span>
                   <div className="adm-row-main adm-row-static">
                     <b>{a.name || a.email}{a.email === me ? ' (you)' : ''}</b>
                     <span>{a.email} · {a.last_sign_in_at ? `last signed in ${new Date(a.last_sign_in_at).toLocaleDateString()}` : 'has not signed in yet'}</span>

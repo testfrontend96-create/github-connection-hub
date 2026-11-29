@@ -5,6 +5,7 @@ import type { Field, Opt } from './schemas'
 import { uploadImage } from './media'
 import { I } from './icons'
 import { DateField } from './DateField'
+import { Img } from '../components/Img'
 
 export function Modal({ title, onClose, children, wide, footer, className = '' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; footer?: ReactNode; className?: string }) {
   return (
@@ -42,7 +43,7 @@ function ImageField({ value, onChange, folder }: { value: string; onChange: (v: 
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files?.[0]) }}
       >
-        {value ? <img src={value} alt="" /> : <span className="adm-drop-empty">{I.image}</span>}
+        {value ? <Img src={value} alt="" /> : <span className="adm-drop-empty">{I.image}</span>}
         <div className="adm-drop-copy">
           <b>{busy ? 'Uploading…' : value ? 'Replace image' : 'Drop an image here'}</b>
           <span>or</span>

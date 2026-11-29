@@ -3,6 +3,7 @@
 // pill when not hovered and expands on hover/focus, with sessionStorage resume.
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react'
 import { PlayIcons } from './icons'
+import { Img } from './Img'
 
 export type Track = { src: string; title: string; img?: string; url?: string }
 type Ctx = { current: Track | null; playing: boolean; play: (t: Track) => void }
@@ -108,7 +109,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       {children}
       <div className={'dock' + (playing ? '' : ' is-paused') + (open ? ' is-open' : '')} hidden={!current} style={{ ['--p' as any]: pct + '%' }}>
         <div className="dock-in">
-          {current?.img ? <img className="dock-art" alt="" width={56} height={56} src={current.img} /> : <span className="dock-art" />}
+          {current?.img ? <Img className="dock-art" alt="" width={56} height={56} src={current.img} /> : <span className="dock-art" />}
           <div className="dock-meta">
             <a className="dock-title" href={current?.url || '#'} target="_blank" rel="noopener">{current?.title || 'Episode'}</a>
             <div className="dock-time">

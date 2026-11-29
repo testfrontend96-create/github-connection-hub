@@ -12,6 +12,8 @@ import { submitEntry, trackView } from '../lib/remote'
 import { useEffect } from 'react'
 import { builtInDetail } from '../lib/articleDetails'
 import NotFound from './NotFound'
+import { Img } from '../components/Img'
+import { webpUrl } from '../lib/images'
 
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
@@ -126,8 +128,8 @@ function Events() {
       </div>
       <div className="art-events-track" ref={track}>
         {events.map((ev: any) => (
-          <a key={ev.url} className={`art-event art-event--${EV_TONE[ev.city] || 'miami'}`} href={ev.url} target="_blank" rel="noopener" style={{ ['--ev-img' as any]: `url("${ev.bg}")` }}>
-            <img className="art-event-logo" src={ev.logo} alt={`${ev.name} event logo`} loading="lazy" />
+          <a key={ev.url} className={`art-event art-event--${EV_TONE[ev.city] || 'miami'}`} href={ev.url} target="_blank" rel="noopener" style={{ ['--ev-img' as any]: `url("${webpUrl(ev.bg)}")` }}>
+            <Img className="art-event-logo" src={ev.logo} alt={`${ev.name} event logo`} loading="lazy" />
             <span className="art-event-strip"><b>{ev.city}</b><b>{ev.dates}</b></span>
             <span className="art-event-cta">Buy tickets</span>
           </a>
@@ -148,7 +150,7 @@ function Academy() {
         <a className="art-academy-cta" href={ACADEMY_URL} target="_blank" rel="noopener">Enroll now <span aria-hidden="true">→</span></a>
       </div>
       <a className="art-academy-lead" href={ACADEMY_URL} target="_blank" rel="noopener">
-        <img src="https://www.biohackers.world/wp-content/uploads/2026/10/Dr.-Mark-Atkinson-Lead-Instructor-optimized.png" alt="Dr. Mark Atkinson" loading="lazy" />
+        <Img src="https://www.biohackers.world/wp-content/uploads/2026/10/Dr.-Mark-Atkinson-Lead-Instructor-optimized.png" alt="Dr. Mark Atkinson" loading="lazy" />
         <span className="art-academy-lead-copy"><small className="art-academy-ledby">Led by</small><b>Dr. Mark Atkinson</b><small>MBBS · FRSPH · Chief Instructor</small></span>
       </a>
     </section>
@@ -166,7 +168,7 @@ function Block({ b, start }: { b: any; start?: number }) {
     case 'ul': return <ul>{b.items.map((x: string, i: number) => <li key={i}><Inline text={x} /></li>)}</ul>
     case 'ol': return <ol start={start}>{b.items.map((x: string, i: number) => <li key={i}><Inline text={x} /></li>)}</ol>
     case 'note': return <blockquote className="art-note"><Inline text={b.text} /></blockquote>
-    case 'img': return <img className="art-img" src={b.src} alt={b.alt || ''} loading="lazy" />
+    case 'img': return <Img className="art-img" src={b.src} alt={b.alt || ''} loading="lazy" />
     case 'h4': return <h3>{b.text}</h3>
     case 'table': return <div className="art-table"><table><tbody>{b.rows.map((r: string[], i: number) => <tr key={i}>{r.map((c, j) => i === 0 ? <th key={j}>{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>
     case 'video': return <div className="art-video"><iframe src={`https://www.youtube-nocookie.com/embed/${b.id}`} title="Video" loading="lazy" allowFullScreen /></div>
@@ -244,11 +246,11 @@ export default function Article() {
       <section className="section art-top" ref={topRef}><div className="wrap">
         <div className="art-hero">
           <div className="art-hero-title"><h1 className="display">{a.title}</h1><Share title={a.title} url={url} /></div>
-          {a.image && <img className="art-hero-img" src={a.image} alt="" />}
+          {a.image && <Img className="art-hero-img" src={a.image} alt="" />}
         </div>
         <div className="art-meta">
           <div className="art-meta-author">
-            {author.image ? <img src={author.image} alt="" /> : <span className="art-meta-avatar" aria-hidden="true">{author.name[0]}</span>}
+            {author.image ? <Img src={author.image} alt="" /> : <span className="art-meta-avatar" aria-hidden="true">{author.name[0]}</span>}
             <div><b>{author.name}</b><span>{author.role}</span></div>
           </div>
           <div><b>{articleTopic(a, T)}</b><span>Topic</span></div>

@@ -2,9 +2,10 @@ import { supabase } from '../integrations/supabase/client'
 
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10
 
-/** Converts large photos to WebP in the browser; keeps SVG/GIF and failures as-is. */
+/** Converts photos to WebP in the browser; keeps SVG/GIF and failures as-is. */
 async function toWebp(file: File): Promise<File> {
-  if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) return file
+  if (file.type === 'image/webp') return file
+  if (!/^image\/(png|jpe?g)$/.test(file.type)) return file
   try {
     const bmp = await createImageBitmap(file)
     const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height))
@@ -13,7 +14,7 @@ async function toWebp(file: File): Promise<File> {
     c.height = Math.round(bmp.height * scale)
     c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height)
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/webp', 0.86))
-    if (!blob || blob.size >= file.size) return file
+    if (!blob) return file
     return new File([blob], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' })
   } catch {
     return file

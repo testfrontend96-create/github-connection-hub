@@ -1,0 +1,30 @@
+const OPTIMIZER = 'https://images.weserv.nl/'
+const PUBLIC_ORIGIN = 'https://biohacking-hub.lovable.app'
+
+/**
+ * Serve raster artwork as WebP without changing its dimensions or crop.
+ * Vector artwork, existing WebP files, local bundles and private signed upload
+ * links stay direct. The optimizer only receives public, unsigned image URLs.
+ */
+export function webpUrl(source?: string): string {
+  if (!source || /^(?:data|blob):/i.test(source)) return source || ''
+  if (/^https:\/\/images\.weserv\.nl\//i.test(source)) return source
+
+  let url: URL
+  try {
+    if (source.startsWith('/__l5e/')) url = new URL(source, PUBLIC_ORIGIN)
+    else url = new URL(source)
+  } catch {
+    return source
+  }
+  if (!/^https?:$/.test(url.protocol)) return source
+  if (url.protocol === 'http:') url.protocol = 'https:'
+  if (/\.(?:svg|webp|avif)$/i.test(url.pathname)) return source
+  // Never send signed upload credentials to a third-party image service.
+  if (url.searchParams.has('token') || [...url.searchParams.keys()].some(k => /signature|credential/i.test(k))) return source
+
+  // wsrv expects the source without a scheme; output=webp is explicit so the
+  // response is WebP even when the visitor's browser sends broad Accept headers.
+  url.protocol = 'https:'
+  return `${OPTIMIZER}?url=${encodeURIComponent(url.host + url.pathname + url.search)}&output=webp`
+}

@@ -10,8 +10,8 @@ import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
 import { guideUrl } from './browsing'
 import { sentenceCase } from './sentenceCase'
-import articlePlaceholder from '../assets/placeholder-article.jpg'
-import episodePlaceholder from '../assets/placeholder-episode.jpg'
+import articlePlaceholder from '../assets/placeholder-article.webp'
+import episodePlaceholder from '../assets/placeholder-episode.webp'
 
 export type Any = Record<string, any>
 

@@ -1,5 +1,6 @@
-import articlePlaceholder from '../assets/placeholder-article.jpg'
-import episodePlaceholder from '../assets/placeholder-episode.jpg'
+import articlePlaceholder from '../assets/placeholder-article.webp'
+import episodePlaceholder from '../assets/placeholder-episode.webp'
+import { Img } from './Img'
 // Shared presentational primitives, ported from build.py render helpers so the
 // existing hub.css classes style them unchanged.
 import { useState } from 'react'
@@ -12,7 +13,7 @@ const AU = AUTHORS as Record<string, { name?: string; image?: string }>
 export const AuthorHover = ({ slug }: { slug: string }) => {
   const au = A[slug]?.detail?.author?.name ? A[slug].detail.author : AU[slug]
   if (!au?.name) return null
-  return <span className="card-author"><span className="card-author-who">{au.image && <img src={au.image} alt="" loading="lazy" />}<span><small>Written by</small><b>{au.name}</b></span></span><span className="pcard-cta">View full article<IconArrow /></span></span>
+  return <span className="card-author"><span className="card-author-who">{au.image && <Img src={au.image} alt="" loading="lazy" />}<span><small>Written by</small><b>{au.name}</b></span></span><span className="pcard-cta">View full article<IconArrow /></span></span>
 }
 import { PlayButton } from './Player'
 import { articleTopic } from '../lib/browsing'
@@ -37,7 +38,7 @@ export const Mention = ({ slug }: { slug: string }) => {
 export const CardThumb = ({ img, k = 'entity', track, children }: { img?: string; k?: string; track?: any; children?: any }) =>
   img ? (
     <span className="card-thumb" data-k={k}>
-      <img src={img} alt="" loading="lazy" decoding="async" onError={e => { const el = e.currentTarget; const fb = k === 'episode' ? episodePlaceholder : articlePlaceholder; if (!el.src.endsWith(fb)) el.src = fb }} />
+      <Img src={img} alt="" loading="lazy" decoding="async" onError={e => { const el = e.currentTarget; const fb = k === 'episode' ? episodePlaceholder : articlePlaceholder; if (!el.src.endsWith(fb)) el.src = fb }} />
       {children}
       {track && <PlayButton track={track} />}
     </span>
@@ -59,7 +60,7 @@ export const Art = ({ item, extra = '' }: { item: Any; extra?: string }) => {
   const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
   return (
     <div className={`art ${extra}${item.img ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
-      {item.img && <img src={item.img} alt="" loading="lazy" decoding="async" />}
+      {item.img && <Img src={item.img} alt="" loading="lazy" decoding="async" />}
       {item.audio && <PlayButton track={{ src: item.audio, title: item.t, img: item.img, url: item.listen }} />}
     </div>
   )
@@ -119,7 +120,7 @@ export function EntityCard({ slug, dark = false }: { slug: string; dark?: boolea
 
 export function PersonPhoto({ b, cls, eager = false }: { b: Any; cls: string; eager?: boolean }) {
   const [broken, setBroken] = useState(false)
-  if (b.image && !broken) return <span className={cls}><img src={b.image} alt="" {...(eager ? {} : { loading: 'lazy' as const })} decoding="async" onError={() => setBroken(true)} /></span>
+  if (b.image && !broken) return <span className={cls}><Img src={b.image} alt="" {...(eager ? {} : { loading: 'lazy' as const })} decoding="async" onError={() => setBroken(true)} /></span>
   return <span className={`${cls} ${cls}--none`} aria-hidden="true"><b>{initials(b.name)}</b></span>
 }
 

@@ -6,6 +6,7 @@ import { articles, episodes, hackers, entities, howtos, clip } from '../lib/data
 import { guideUrl } from '../lib/browsing'
 import { searchRoute } from '../lib/searchRoute'
 import { IconSearch, IconClose } from './icons'
+import { Img } from './Img'
 
 type Area = 'all' | 'blog' | 'podcast' | 'biohackers' | 'knowledge'
 type Hit = { area: Exclude<Area, 'all'>; kind: string; title: string; text: string; to: string; img?: string; meta?: string }
@@ -102,7 +103,7 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
               <div className="hs-list">
                 {g.items.slice(0, area === 'all' ? 4 : 40).map(h => (
                   <Link key={h.to} to={h.to} className={`hs-item hs-item--${g.a}`} onClick={onClose}>
-                    {h.img ? <img src={h.img} alt="" loading="lazy" className={g.a === 'biohackers' ? 'is-round' : 'is-thumb'} /> : <span className="hs-item-mark">{h.title[0]}</span>}
+                    {h.img ? <Img src={h.img} alt="" loading="lazy" className={g.a === 'biohackers' ? 'is-round' : 'is-thumb'} /> : <span className="hs-item-mark">{h.title[0]}</span>}
                     <span className="hs-item-body">
                       <span className="hs-item-kind">{label(h.kind)}{h.meta && g.a !== 'biohackers' && h.kind !== 'Article' ? ` · ${h.meta}` : ''}</span>
                       <b>{h.title}</b>
