@@ -14,6 +14,8 @@ import faqRaw from '../data/faq.json'
 import socialRaw from '../data/social.json'
 import eventsRaw from '../data/events.json'
 import { keyOf } from './overrides'
+import { feedEpisodes } from './remote'
+import { mergeEpisodeFeed } from './podcastFeed'
 
 type Any = Record<string, any>
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
@@ -27,7 +29,7 @@ const hackerBase = (() => {
 
 export const KINDS = {
   article: { base: () => clone(articlesRaw as Any[]), key: (x: Any) => x.slug },
-  episode: { base: () => clone(episodesRaw as Any[]), key: (x: Any) => x.slug },
+  episode: { base: () => mergeEpisodeFeed(clone(episodesRaw as Any[]), feedEpisodes()), key: (x: Any) => x.slug },
   entity: { base: () => [...clone(molecules as Any[]), ...clone(biomarkers as Any[]), ...clone(protocols as Any[])], key: (x: Any) => x.slug },
   howto: { base: () => clone(howtosRaw as Any[]), key: (x: Any) => x.slug },
   biohacker: { base: () => clone(hackerBase), key: (x: Any) => x.slug },

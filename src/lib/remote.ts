@@ -18,25 +18,27 @@ type Remote = {
   features: HomeFeature[]
   settings: Record<string, any>
   popular: Record<string, string[]>
+  feedEpisodes: Record<string, any>[]
 }
 
-const EMPTY: Remote = { rows: [], features: [], settings: {}, popular: {} }
+const EMPTY: Remote = { rows: [], features: [], settings: {}, popular: {}, feedEpisodes: [] }
 let remote: Remote = EMPTY
 
 const withTimeout = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
   Promise.race([Promise.resolve(p), new Promise<null>((r) => setTimeout(() => r(null), ms))])
 
-/** Fetches all admin edits; resolves within ~3s even when offline (falls back to built-in content). */
+/** Loads admin edits and the live podcast feed, with saved content as the offline fallback. */
 export async function loadRemote(): Promise<void> {
   try {
     const all: ContentRow[] = []
     const page = async (from: number) => supabase.from('content_items').select('kind,slug,data,visible,deleted,sort,updated_at').range(from, from + 999)
-    const [first, feats, sets, popA, popE] = await Promise.all([
+    const [first, feats, sets, popA, popE, feed] = await Promise.all([
       withTimeout(page(0), 3000),
       withTimeout(supabase.from('home_features').select('slot,mode,item_kind,item_slug'), 3000),
       withTimeout(supabase.from('site_settings').select('key,value'), 3000),
       withTimeout(supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), 3000),
       withTimeout(supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 }), 3000),
+      withTimeout(supabase.functions.invoke('podcast-feed', { method: 'GET' }), 9000),
     ])
     if (first?.data) {
       all.push(...(first.data as ContentRow[]))
@@ -56,6 +58,7 @@ export async function loadRemote(): Promise<void> {
         article: ((popA?.data as any[]) ?? []).map((r) => r.slug),
         episode: ((popE?.data as any[]) ?? []).map((r) => r.slug),
       },
+      feedEpisodes: Array.isArray((feed?.data as any)?.episodes) ? (feed!.data as any).episodes : [],
     }
   } catch {
     remote = EMPTY
@@ -63,6 +66,7 @@ export async function loadRemote(): Promise<void> {
 }
 
 export const remoteRows = (kind: string) => remote.rows.filter((r) => r.kind === kind)
+export const feedEpisodes = () => remote.feedEpisodes
 export const homeFeature = (slot: string) => remote.features.find((f) => f.slot === slot)
 export const siteSetting = <T = any,>(key: string): T | undefined => remote.settings[key]
 export const popular = (kind: 'article' | 'episode') => remote.popular[kind] ?? []

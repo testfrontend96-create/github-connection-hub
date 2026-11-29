@@ -1,3 +1,8 @@
+# Live podcast feed
+- [x] Read every episode and its artwork from Simplecast through a cached public feed function.
+- [x] Preserve curated episode details and stable URLs, with saved content as an offline fallback.
+- [x] Verify the latest feed episode and artwork render on the Podcast page.
+
 # Admin refinements
 - [x] Prefill Start here and edit its problem chips.
 - [x] Add searchable hero content selection and return to Homepage.
