@@ -68,13 +68,14 @@ export const Art = ({ item, extra = '' }: { item: Any; extra?: string }) => {
 
 export function Story({ item, size = 'sm', withArt = true, dek = true }: { item: Any; size?: string; withArt?: boolean; dek?: boolean }) {
   const H = size === 'lead' ? 'h2' : 'h3'
+  const isEpisode = item.k === 'episode'
   const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} /> : null
   const body = (
     <>
-      {item.kick && <span className="kick" data-k={item.k}>{item.kick}</span>}
+      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick" data-k={item.k}>{item.kick}</span>}
       <H>{item.t}</H>
       {dek && <p>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
-      <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>
+      {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b><span className="story-episode-duration">{item.duration}</span></div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
     </>
   )
   if (size === 'sm' && withArt)

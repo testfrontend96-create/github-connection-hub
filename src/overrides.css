@@ -412,6 +412,10 @@ h3.display { font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; }
 .balanced-story-grid .story--sm > .story-copy { display: flex; flex-direction: column; min-height: var(--story-copy-height, 0px); }
 .balanced-story-grid .story-copy > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: max(1, var(--story-description-lines, 20)); max-height: calc(var(--story-description-lines, 20) * 1lh); overflow: hidden; }
 .balanced-story-grid .story-copy > .meta { margin-top: auto; padding-top: 8px; }
+.story-episode-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
+.story-episode-date { flex: none; color: var(--muted); font-size: .72rem; text-align: right; white-space: nowrap; }
+.story .story-episode-meta { justify-content: space-between; }
+.story-episode-duration { flex: none; margin-left: auto; text-align: right; white-space: nowrap; }
 .home .sec-grid .story--md .art,
 .home .card-thumb,
 .home .person .av { margin-bottom: var(--space-thumbnail-text); }
