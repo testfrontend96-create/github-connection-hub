@@ -1,4 +1,5 @@
 # Live podcast feed
+- [x] Podcast directory: halve header-to-search spacing, put episode count beside search, and align card dates with full season/episode labels; verified desktop and phone.
 - [x] Read every episode and its artwork from Simplecast through a cached public feed function.
 - [x] Preserve curated episode details and stable URLs, with saved content as an offline fallback.
 - [x] Verify the latest feed episode and artwork render on the Podcast page.

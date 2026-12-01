@@ -21,15 +21,17 @@ export default function Podcast() {
         lede="Conversations with researchers, physicians and practitioners on the science of biohacking.">
         <span className="pod-logo"><Img src={podLogo.url} alt="Biohack Your World podcast" /></span>
       </PageHead>
-      <section className="section blog-listing"><div className="wrap">
+      <section className="section blog-listing podcast-listing"><div className="wrap">
         <div className="content-filter-bar">
-          <SearchField label="Search podcast episodes" placeholder="Search episodes or guests…" value={query} onChange={setQuery} />
+          <div className="podcast-search-row">
+            <SearchField label="Search podcast episodes" placeholder="Search episodes or guests…" value={query} onChange={setQuery} />
+            <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'episode' : 'episodes'}</p>
+          </div>
           <div className="chip-row" aria-label="Episode topics">
             <Button className={`chip${topic === 'all' ? ' is-active' : ''}`} aria-pressed={topic === 'all'} onClick={() => setTopic('all')}>All topics</Button>
             {topicList.map(s => <Button key={s} className={`chip${topic === s ? ' is-active' : ''}`} aria-pressed={topic === s} onClick={() => setTopic(s)}>{T[s].name}</Button>)}
           </div>
         </div>
-        <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'episode' : 'episodes'}</p>
         <div className="grid g3">
           {hits.map((p) => <EpisodeCard key={p.slug} slug={p.slug} />)}
         </div>
