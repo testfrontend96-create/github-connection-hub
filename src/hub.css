@@ -1131,6 +1131,7 @@ a:hover .art img{transform:scale(1.03)}
   --void:#0A0818;
   --deep:#2E2E88;
   --pulse:#6B6CFF;
+  --label-on-dark:#A9AAFF;
   --bone:#F5F5F7;
 
   --ink:var(--void);
@@ -1159,7 +1160,7 @@ a:hover .art img{transform:scale(1.03)}
 .kick::before,.kick[data-k="episode"]::before,.kick[data-k="report"]::before,
 .kick[data-k="howto"]::before,.kick[data-k="entity"]::before{background:var(--pulse)}
 .on-dark .kick,.on-dark .kick[data-k="article"],.on-dark .kick[data-k="episode"],
-.on-dark .kick[data-k="report"],.on-dark .kick[data-k="howto"],.on-dark .kick[data-k="entity"]{color:#A9AAFF}
+.on-dark .kick[data-k="report"],.on-dark .kick[data-k="howto"],.on-dark .kick[data-k="entity"]{color:var(--label-on-dark)}
 .on-dark .kick::before{background:var(--pulse)}
 
 .tag--molecule,.tag--biomarker,.tag--protocol,.tag--concept,
