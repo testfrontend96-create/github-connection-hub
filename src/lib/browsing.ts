@@ -1,5 +1,6 @@
 import { APPLE_SHOW_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
 type Content = Record<string, any>
+export const BLOG_INITIAL_ARTICLE_COUNT = 5 * 3
 
 export const normalizeSearch = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 export const matchesSearch = (values: string[], query: string) => normalizeSearch(values.join(' ')).includes(normalizeSearch(query.trim()))

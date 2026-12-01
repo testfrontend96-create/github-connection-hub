@@ -4,7 +4,7 @@ import { PageHead } from '../components/chrome'
 import { ArticleCard, AuthorHover } from '../components/ui'
 import { articles, T, clip, pretty } from '../lib/data'
 import { Button, SearchField } from '../components/controls'
-import { articleTopic, filterArticles } from '../lib/browsing'
+import { articleTopic, BLOG_INITIAL_ARTICLE_COUNT, filterArticles } from '../lib/browsing'
 import { Img } from '../components/Img'
 
 export default function Blog() {
@@ -17,8 +17,8 @@ export default function Blog() {
   const sorted = useMemo(() => [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)), [])
   const categories = useMemo(() => [...new Set(articles.flatMap(a => a.categories || []))].filter(value => value !== 'Blog').sort() as string[], [])
   const hits = (category.startsWith('topic:') ? filterArticles(sorted, query, 'all').filter(a => (a.topics || []).includes(category.slice(6))) : filterArticles(sorted, query, category)).filter(a => !query.trim() || a.title.toLowerCase().includes(query.trim().toLowerCase()))
-  const [shown, setShown] = useState(9)
-  useEffect(() => setShown(9), [query, category])
+  const [shown, setShown] = useState(BLOG_INITIAL_ARTICLE_COUNT)
+  useEffect(() => setShown(BLOG_INITIAL_ARTICLE_COUNT), [query, category])
   const [lead, ...rest] = hits.slice(0, shown)
   return (
     <>
