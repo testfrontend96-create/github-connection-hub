@@ -56,12 +56,13 @@ export const Motif = ({ kind }: { kind: string }) => {
   return <div className="motif dots">{Array.from({ length: 32 }).map((_, i) => <i key={i} />)}</div>
 }
 
-export const Art = ({ item, extra = '' }: { item: Any; extra?: string }) => {
+export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string; duration?: string }) => {
   const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
   return (
     <div className={`art ${extra}${item.img ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
       {item.img && <Img src={item.img} alt="" loading="lazy" decoding="async" />}
       {item.audio && <PlayButton track={{ src: item.audio, title: item.t, img: item.img, url: item.listen }} />}
+      {duration && <span className="story-episode-duration">{duration}</span>}
     </div>
   )
 }
@@ -69,13 +70,13 @@ export const Art = ({ item, extra = '' }: { item: Any; extra?: string }) => {
 export function Story({ item, size = 'sm', withArt = true, dek = true }: { item: Any; size?: string; withArt?: boolean; dek?: boolean }) {
   const H = size === 'lead' ? 'h2' : 'h3'
   const isEpisode = item.k === 'episode'
-  const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} /> : null
+  const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} duration={isEpisode ? item.duration : undefined} /> : null
   const body = (
     <>
       {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick" data-k={item.k}>{item.kick}</span>}
       <H>{item.t}</H>
       {dek && <p>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
-      {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b><span className="story-episode-duration">{item.duration}</span></div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
+      {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
     </>
   )
   if (size === 'sm' && withArt)
