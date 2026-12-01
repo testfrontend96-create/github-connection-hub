@@ -25,14 +25,16 @@ export default function Blog() {
       <PageHead compact title="Blog" lede="Biohacking insights: the source to unleash your potential." />
       <section className="section blog-listing"><div className="wrap">
         <div className="content-filter-bar">
-          <SearchField label="Search blog articles" placeholder="Search articles…" value={query} onChange={setQuery} />
+          <div className="blog-search-row">
+            <SearchField label="Search blog articles" placeholder="Search articles…" value={query} onChange={setQuery} />
+            <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'article' : 'articles'}</p>
+          </div>
           <div className="chip-row" aria-label="Article categories">
             <Button className={`chip${category === 'all' ? ' is-active' : ''}`} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All categories</Button>
             {topicChip && <Button className={`chip${category === `topic:${topicChip}` ? ' is-active' : ''}`} aria-pressed={category === `topic:${topicChip}`} onClick={() => setCategory(`topic:${topicChip}`)}>{T[topicChip].name}</Button>}
             {categories.map(value => <Button key={value} className={`chip${category === value ? ' is-active' : ''}`} aria-pressed={category === value} onClick={() => setCategory(value)}>{value}</Button>)}
           </div>
         </div>
-        <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'article' : 'articles'}</p>
         <div className="grid g3">
           {lead && <Link className="card card--lead card--author" to={`/articles/${lead.slug}`}>
             {lead.image && <span className="card-thumb" data-k="article"><Img src={lead.image} alt="" loading="lazy" /><AuthorHover slug={lead.slug} /></span>}

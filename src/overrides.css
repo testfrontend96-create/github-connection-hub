@@ -147,6 +147,10 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .blog-listing { padding-top: 28px; }
 #main:has(.blog-listing) > .blog-listing { padding-top: 20px; }
 .blog-listing .content-filter-bar .content-search { max-width: none; }
+.blog-search-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.blog-listing .blog-search-row .content-search { flex: 1 1 0; min-width: 0; }
+.blog-search-row .content-result-count { flex: none; margin: 0; white-space: nowrap; text-align: right; }
+.blog-listing .content-filter-bar { margin-bottom: 22px; }
 .content-filter-bar { display: flex; flex-direction: column; gap: 18px; }
 .content-filter-bar .content-search { max-width: 520px; flex: none; }
 .content-result-count { color: var(--muted); font-size: .8rem; margin: 18px 0 22px; }
