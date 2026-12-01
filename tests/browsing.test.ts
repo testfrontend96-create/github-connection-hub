@@ -20,6 +20,14 @@ describe('content browsing', () => {
 })
 import { filterEpisodes, episodeLabel, listenLinks } from '../src/lib/browsing'
 describe('podcast browsing', () => {
+  it('opens the DNA story episode video instead of the YouTube channel', () => {
+    const links = listenLinks({
+      slug: 'episode-16-rewriting-your-dna-story-genetic-keys-to-healing-energy-and-longevity',
+      title: 'Episode 16: Rewriting Your DNA Story: Genetic Keys to Healing, Energy, and Longevity',
+      youtubeUrl: 'https://www.youtube.com/@BiohackYourWorld',
+    })
+    expect(links.find(([label]) => label === 'YouTube')?.[1]).toBe('https://www.youtube.com/watch?v=6mS9BXcyxFs')
+  })
   it('opens the genetics episode video instead of its saved playlist', () => {
     const links = listenLinks({
       slug: 'biohacking-your-genetics-kashif-khan-sheanah-rivers',

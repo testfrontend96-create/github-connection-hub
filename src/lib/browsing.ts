@@ -37,12 +37,15 @@ function appleEpisodeLink(saved?: string, found?: string): string {
   return found || savedUrl || APPLE_SHOW_URL
 }
 
+// Verified corrections for feed entries whose saved or discovered links are not videos.
+const VERIFIED_YOUTUBE_LINKS: Record<string, string> = {
+  'biohacking-your-genetics-kashif-khan-sheanah-rivers': 'https://www.youtube.com/watch?v=mZi-IZTl5Rg',
+  'episode-16-rewriting-your-dna-story-genetic-keys-to-healing-energy-and-longevity': 'https://www.youtube.com/watch?v=6mS9BXcyxFs',
+}
+
 export function listenLinks(item: Content): [string, string][] {
   const found = platformLinksFor(item.title)
-  // This feed entry carries a playlist URL; use its verified episode video instead.
-  const youtubeUrl = item.slug === 'biohacking-your-genetics-kashif-khan-sheanah-rivers'
-    ? 'https://www.youtube.com/watch?v=mZi-IZTl5Rg'
-    : item.youtubeUrl || found.youtubeUrl || YOUTUBE_CHANNEL_URL
+  const youtubeUrl = VERIFIED_YOUTUBE_LINKS[item.slug] || item.youtubeUrl || found.youtubeUrl || YOUTUBE_CHANNEL_URL
   return [
     ['YouTube', youtubeUrl],
     ['Apple Podcasts', appleEpisodeLink(item.appleUrl, found.appleUrl)],
