@@ -792,14 +792,14 @@ a:hover .art[data-k="episode"] img,
    thumbnail, stacked image-over-copy at 16:9 so nothing is cropped oddly. */
 .bento .tile--a .meta { flex-direction: row; align-items: center; white-space: nowrap; }
 @media (max-width: 1199px) {
-  /* The picture band is a full 16:9 frame; only its last 5% dissolves into the
+  /* The picture band is a full 16:9 frame; only its last 10% dissolves into the
      card, and the copy starts just below it. Blog and Podcast tiles match. */
   .bento .tile--a, .bento .tile--b { padding-top: calc(56.25% + 4px); }
   .bento .tile--a .tile-photo, .bento .tile--b .tile-photo {
     left: 0; right: 0; top: 0; bottom: auto; width: auto; height: auto;
     aspect-ratio: 16 / 9; overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, var(--white) 95%, transparent 100%);
-    mask-image: linear-gradient(180deg, var(--white) 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, var(--white) 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, var(--white) 90%, transparent 100%);
   }
   .bento .tile--a .tile-photo img, .bento .tile--b .tile-photo img {
     width: 100%; height: 100%; object-fit: cover; object-position: center;
@@ -1582,7 +1582,7 @@ a:hover .art[data-k="episode"] img,
   .bento .tile--a, .bento .tile--b { padding-top: calc(56.25% + 4px); justify-content: flex-start; }
   .bento .tile--a .tile-photo, .bento .tile--b .tile-photo {
     inset: 0 0 auto 0 !important; width: 100% !important; height: auto !important;
-    aspect-ratio: 16 / 9 !important; -webkit-mask-image: linear-gradient(180deg, var(--white) 95%, transparent 100%) !important; mask-image: linear-gradient(180deg, var(--white) 95%, transparent 100%) !important;
+    aspect-ratio: 16 / 9 !important; -webkit-mask-image: linear-gradient(180deg, var(--white) 90%, transparent 100%) !important; mask-image: linear-gradient(180deg, var(--white) 90%, transparent 100%) !important;
   }
   .bento .tile--a .tile-photo img, .bento .tile--b .tile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .bento .tile--a .tile-photo-desk, .bento .tile--b .tile-photo-desk { display: none; }
