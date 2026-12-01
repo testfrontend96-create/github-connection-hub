@@ -1,5 +1,6 @@
-import { APPLE_SHOW_URL, SPOTIFY_SHOW_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
+import { APPLE_SHOW_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
 import { savedYouTubeEpisode } from '../../supabase/functions/_shared/youtube'
+import { findSpotifyEpisode } from '../../supabase/functions/_shared/spotify'
 type Content = Record<string, any>
 export const BLOG_INITIAL_ARTICLE_COUNT = 5 * 3
 
@@ -47,10 +48,11 @@ const VERIFIED_YOUTUBE_LINKS: Record<string, string> = {
 export function listenLinks(item: Content): [string, string][] {
   const found = platformLinksFor(item.title)
   const youtubeUrl = VERIFIED_YOUTUBE_LINKS[item.slug] || found.youtubeUrl || savedYouTubeEpisode(item.title, item.youtubeUrl)
+  const spotifyUrl = findSpotifyEpisode(item.title, found.spotifyUrl, item.spotifyUrl)
   return [
     ...(youtubeUrl ? [['YouTube', youtubeUrl] as [string, string]] : []),
     ['Apple Podcasts', appleEpisodeLink(item.appleUrl, found.appleUrl)],
-    ['Spotify', item.spotifyUrl || found.spotifyUrl || SPOTIFY_SHOW_URL],
+    ...(spotifyUrl ? [['Spotify', spotifyUrl] as [string, string]] : []),
   ]
 }
 

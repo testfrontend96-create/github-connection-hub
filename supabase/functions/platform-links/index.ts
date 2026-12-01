@@ -1,5 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { loadYouTubeVideos, savedYouTubeCatalog, youtubeCatalog } from '../_shared/youtube.ts'
+import { parseSpotifyLinkCatalog, savedSpotifyCatalog } from '../_shared/spotify.ts'
 // Resolves exact episode URLs on YouTube, Apple Podcasts and Spotify from public catalogs (no API keys).
 export type PlatformLinkSet = {
   youtubeUrl?: string
@@ -57,35 +58,6 @@ const FETCH_TIMEOUT = 4_500
 
 let cache: { at: number; links: PlatformCatalog } | null = null
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
-
-function addLink(target: PlatformCatalog, title: string, platform: keyof PlatformLinkSet, url: string) {
-  const key = episodeTitleKey(title)
-  if (!key || !url) return
-  target[key] = { ...(target[key] ?? {}), [platform]: url }
-}
-
-function parseSpotifyLinkCatalog(html: string): PlatformCatalog {
-  const catalog: PlatformCatalog = {}
-  const match = html.match(/<script[^>]*id="initialState"[^>]*>([^<]+)<\/script>/)
-  if (!match?.[1]) return catalog
-  const bytes = Uint8Array.from(atob(match[1].trim()), (char) => char.charCodeAt(0))
-  const data = JSON.parse(new TextDecoder().decode(bytes)) as unknown
-  if (!isRecord(data) || !isRecord(data['entities']) || !isRecord(data['entities']['items'])) return catalog
-  const show = data['entities']['items'][`spotify:show:${SPOTIFY_SHOW_ID}`]
-  if (!isRecord(show) || !isRecord(show['pages']) || !Array.isArray(show['pages']['items'])) return catalog
-  for (const item of show['pages']['items']) {
-    if (!isRecord(item) || !isRecord(item['entity']) || !isRecord(item['entity']['data'])) continue
-    const episode = item['entity']['data']
-    const title = typeof episode['name'] === 'string' ? episode['name'] : ''
-    const uri = typeof episode['uri'] === 'string' ? episode['uri'] : ''
-    const id = uri.match(/^spotify:episode:([A-Za-z0-9]{22})$/)?.[1]
-    if (id) addLink(catalog, title, 'spotifyUrl', `https://open.spotify.com/episode/${id}`)
-  }
-  return catalog
-}
-
 async function fetchText(url: string): Promise<string> {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT)
@@ -106,6 +78,7 @@ function mergePlatform(target: PlatformCatalog, source: PlatformCatalog) {
 }
 
 const savedLinks: PlatformCatalog = Object.fromEntries(Object.entries(savedYouTubeCatalog).map(([key, youtubeUrl]) => [key, { youtubeUrl }]))
+mergePlatform(savedLinks, Object.fromEntries(Object.entries(savedSpotifyCatalog).map(([key, spotifyUrl]) => [key, { spotifyUrl }])))
 let youtubeRefresh: Promise<void> | null = null
 
 function refreshYouTube() {

@@ -1,4 +1,6 @@
 # Live podcast feed
+- [x] Correct the supplied Spotify episode link and prevent show-page destinations across episodes; verified the button opens the exact genetics episode.
+- [x] Audit all 134 Spotify episodes across 23 public list pages; all 134 RSS titles match confirmed episode URLs, with cached live updates for new entries.
 - [x] Audit all 134 episodes against all 181 public YouTube videos; save 124 confirmed links and list ten unconfirmed episodes in the audit review.
 - [x] Follow every YouTube catalog page; verify all 134 episode buttons, player destinations, restored tracks and phone links.
 - [ ] Confirm ten unresolved YouTube matches — blocked by unavailable video details or missing catalog matches; exact links are needed (see .lovable/reviews/youtube-audit.md).

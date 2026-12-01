@@ -1,0 +1,2 @@
+# Platform catalogs
+- Share Spotify URL validation and the fully audited title-to-episode snapshot between the website and the catalog function; merge current public Spotify entries over the snapshot so new episodes appear without losing older matches, and omit unresolved Spotify buttons rather than linking to the show.
