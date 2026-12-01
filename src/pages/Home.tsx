@@ -10,6 +10,7 @@ import { FaqList } from '../components/FaqList'
 import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
 import { resolveHero, startHereValue } from '../lib/homeSelection'
+import { selectHomePeople } from '../lib/homePeople'
 import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
 import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
 import blogTileMobile from '../assets/home/blog-tile-mobile.png.asset.json'
@@ -119,11 +120,7 @@ export default function Home() {
     )
   })
 
-  const frontPeople = (() => {
-    const famous = hackers.filter((b) => !b.speaker && b.image).slice(0, 3)
-    const miami = hackers.filter((b) => (b.events || []).includes('miami-2027'))
-    return [...famous, ...miami].slice(0, 4)
-  })()
+  const [frontPeople] = useState(() => selectHomePeople(hackers))
 
   return (
     <div className="home">
