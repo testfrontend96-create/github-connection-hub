@@ -20,8 +20,6 @@ import {
   hackers, instagram, instagramTop, clip, pretty,
 } from '../lib/data'
 
-const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-const BUILT = new Date()
 
 // the blog's own category taxonomy (name + link on the live blog)
 const BLOG_CATEGORIES: [string, string][] = [
@@ -96,7 +94,6 @@ export default function Home() {
   const startHere = startHereValue(siteSetting('start_here'), problems.map(p => p.slug))
   const brief = take((i) => i.k !== 'entity', 5)
   const latest = [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((a) => !used.has(`/articles/${a.slug}`)).slice(0, 2)
-  const weekday = WEEKDAYS[(BUILT.getDay() + 6) % 7]
   const instagramPost = instagramTop(1)[0]
 
   // explainers: Term of the month (peptides) + three
@@ -155,7 +152,6 @@ export default function Home() {
             <div className="prob-chips">{startHere.chips.map(slug => problems.find(p => p.slug === slug)).filter(Boolean).map((p) => <Link key={p.slug} to={`/problems/${p.slug}`}>{p.name}</Link>)}</div>
           </div>
           <div className="tile tile--brief">
-            <div className="tile-kick"><span className="kick" data-k="article">New</span><span style={{ fontSize: '.72rem', color: 'rgba(255,255,255,.5)' }}>{weekday}, {pretty(BUILT.toISOString().slice(0, 10))}</span></div>
             <h3 style={{ fontSize: '1.1rem' }}>Five things to know</h3>
             <ol className="brief">{brief.map((i) => <li key={i.u}><Link to={i.u}>{i.t}</Link><small>{i.kick ? `${i.kick} · ` : ''}{pretty(i.date)}</small></li>)}</ol>
           </div>
