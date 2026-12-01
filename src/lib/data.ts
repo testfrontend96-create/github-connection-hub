@@ -5,6 +5,7 @@
 // generator did.
 import reportsRaw from '../data/reports.json'
 import instagramRaw from '../data/instagram.json'
+import instagramPeptides from '../assets/instagram/peptides.webp.asset.json'
 import { KINDS, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
@@ -50,6 +51,9 @@ export const faqs: Any[] = live('faq')
 export const social: Any[] = live('social')
 export const events: Any[] = live('event')
 export const instagram: Any = clone(instagramRaw)
+for (const post of instagram.posts) {
+  post.image = post.image === 'peptides' ? instagramPeptides.url : '/' + post.image
+}
 
 // biohackers: speaker roster + famous figures (famous only when slug is new)
 export const hackers: Any[] = live('biohacker')

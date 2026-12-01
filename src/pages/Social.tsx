@@ -12,7 +12,7 @@ function NetArt({ name }: { name: string }) {
         {instagramTop(3).map((p, i) => (
           <span key={i} className="net-tile">
             {p.media_type === 'REELS' && <i className="net-reel" aria-hidden="true" />}
-            <Img src={'/' + p.image} alt="" loading="lazy" width={320} height={320} />
+            <Img src={p.image} alt={p.alt || ''} loading="lazy" width={320} height={320} />
             {p.media_type === 'REELS' && <i className="net-play" aria-hidden="true"><PlayGlyph /></i>}
           </span>
         ))}
