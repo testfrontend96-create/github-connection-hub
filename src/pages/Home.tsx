@@ -48,12 +48,12 @@ function Tile({ item, cls }: { item: any; cls: string }) {
         <span className="tile-photo">
           <Img className="tile-photo-desk" src={item.img} alt="" loading="lazy" decoding="async" />
           {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} alt="" loading="lazy" decoding="async" />}
-          {item.k === 'episode' && <span className="tag tag--episode podcast-photo-label">Podcast</span>}
         </span>
       )}
       {/* the label shares the headline's line, pushed to the right edge */}
       {item.k === 'episode'
         ? <div className="tile-head tile-head--episode"><h3>{item.t}</h3><span className="episode-numbers">
+            <span className="podcast-label">Podcast</span>
             {item.season && <span>Season {item.season}</span>}
             {item.number && <span>Episode {item.number}</span>}
           </span></div>
