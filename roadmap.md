@@ -14,7 +14,7 @@
 
 # Homepage refinements
 - [x] Scale the Instagram picture inside its square without further cropping; verified desktop and phone.
-- [ ] Recover the original full Instagram artwork — waiting for an uploaded original; Instagram's public preview is already cropped.
+- [x] Recover the original full Instagram artwork from the rendered post and replace the cropped preview; full image and text fit in the square on desktop and phone.
 - [x] Shrink Blog/Podcast pictures and fit a square Instagram post beside them; verified desktop, tablet and phone layouts.
 - [x] Replace the September Instagram tile with the supplied post https://www.instagram.com/p/Dfr3KnxCMRz/ and its square WebP picture; verified desktop/phone and exact post link.
 - [x] Give the Top terms "Knowledge base" link the topic outline CTA, lowercase "base".

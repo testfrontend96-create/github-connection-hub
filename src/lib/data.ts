@@ -5,7 +5,7 @@
 // generator did.
 import reportsRaw from '../data/reports.json'
 import instagramRaw from '../data/instagram.json'
-import instagramPeptides from '../assets/instagram/peptides.webp.asset.json'
+import instagramPeptides from '../assets/instagram/peptides-full.webp.asset.json'
 import { KINDS, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
