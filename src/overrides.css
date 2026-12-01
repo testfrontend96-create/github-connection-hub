@@ -150,7 +150,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .content-result-count { color: var(--muted); font-size: .8rem; margin: 18px 0 22px; }
 #main:has(.podcast-listing) > .podcast-listing { padding-top: 20px; }
 .podcast-search-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.content-filter-bar .podcast-search-row .content-search { flex: 1 1 0; min-width: 0; }
+.content-filter-bar .podcast-search-row .content-search { flex: 1 1 0; min-width: 0; max-width: none; }
 .podcast-search-row .content-result-count { flex: none; margin: 0; white-space: nowrap; }
 .podcast-listing .content-filter-bar { margin-bottom: 22px; }
 .episode-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
