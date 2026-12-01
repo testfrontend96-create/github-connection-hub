@@ -415,7 +415,7 @@ h3.display { font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; }
 .story-episode-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; margin-bottom: 4px; }
 .story-episode-date { flex: none; color: var(--muted); font-size: .72rem; text-align: right; white-space: nowrap; }
 .story .story-episode-meta { justify-content: space-between; }
-.story-episode-duration { position: absolute; left: 8px; bottom: 8px; z-index: 2; padding: 4px 8px; border-radius: 6px; background: var(--ink); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0; white-space: nowrap; pointer-events: none; }
+.story-episode-duration { position: absolute; left: 8px; bottom: 8px; z-index: 2; padding: 4px 8px; border: 1px solid var(--content-glass-border); border-radius: 6px; background: var(--content-glass-overlay); color: var(--label-on-dark); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0; white-space: nowrap; pointer-events: none; }
 .home .sec-grid .story--md .art,
 .home .card-thumb,
 .home .person .av { margin-bottom: var(--space-thumbnail-text); }
@@ -444,6 +444,7 @@ a:hover .art[data-k="episode"] img,
   --content-glass-fill: rgb(255 255 255 / .06);
   --content-glass-hover: rgb(255 255 255 / .08);
   --content-glass-border: rgb(255 255 255 / .08);
+  --content-glass-overlay: color-mix(in srgb, var(--ink) 80%, transparent);
   --content-glass-shadow: 0 20px 60px -20px rgba(0, 0, 0, .8);
   --content-glass-light: color-mix(in srgb, var(--white), transparent 20%);
   --content-glass-light-hover: color-mix(in srgb, var(--white), transparent 8%);
