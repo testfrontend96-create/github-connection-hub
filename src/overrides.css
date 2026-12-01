@@ -1721,7 +1721,7 @@ a:hover .art[data-k="episode"] img,
 .hub-masthead .content-search, .hub-masthead .content-search input, .hub-masthead form input { border-radius: 999px !important; }
 .home .sec-head h2, .home .rail-head { font-size: 24px; }
 @media (min-width: 768px) { .home .sec-head h2, .home .rail-head { font-size: 28px; } }
-.home .pillar-cats--global { margin: 59px 0 6px; padding: 22px 24px; border: 0; }
+.home .pillar-cats--global { margin: 59px 0 6px; padding: 22px 0; border: 0; }
 .home .pillar-cats--global .rail-head { margin-bottom: 14px; }
 .home .pillar-cats--global .chip.topic-chip { font-size: 17px; padding: 11px 20px; }
 /* All Topics reads as the head of the topic sections: drop the divider under it
