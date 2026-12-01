@@ -7,6 +7,7 @@ import { guideUrl } from '../lib/browsing'
 import { Story, Motif, ArticleCard, Tag, PersonPhoto } from '../components/ui'
 import { SocLogo } from '../components/social'
 import { FaqList } from '../components/FaqList'
+import { BalancedStoryGrid } from '../components/BalancedStoryGrid'
 import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
 import { resolveHero, startHereValue } from '../lib/homeSelection'
@@ -115,7 +116,7 @@ export default function Home() {
       <section key={slug} className={'pillar' + (n % 2 ? ' pillar--flip' : '')} style={{ ['--sc' as any]: t.color }}>
         <div className="sec-head"><h3>{t.question}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
         <div className="spine"><span>{label}</span></div>
-        <div className="sec-grid"><Story item={leadI} size="md" />{rest.map((i) => <Story key={i.u} item={i} size="sm" />)}</div>
+        <BalancedStoryGrid><Story item={leadI} size="md" />{rest.map((i) => <Story key={i.u} item={i} size="sm" />)}</BalancedStoryGrid>
       </section>
     )
   })

@@ -78,7 +78,7 @@ export function Story({ item, size = 'sm', withArt = true, dek = true }: { item:
     </>
   )
   if (size === 'sm' && withArt)
-    return <Link className="story story--sm" to={item.u}><div>{body}</div>{art}</Link>
+    return <Link className="story story--sm" to={item.u}><div className="story-copy">{body}</div>{art}</Link>
   return <Link className={`story story--${size}`} to={item.u}>{art}{body}</Link>
 }
 
