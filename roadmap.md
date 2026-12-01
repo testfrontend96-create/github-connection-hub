@@ -13,6 +13,8 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Shrink Blog/Podcast pictures and fit a square Instagram post beside them; verified desktop, tablet and phone layouts.
+- [ ] Show the actual latest Instagram post — waiting for the latest-post link and picture or authorized Instagram account access; the current tile shows a dated September snapshot.
 - [x] Give the Top terms "Knowledge base" link the topic outline CTA, lowercase "base".
 - [x] Halve the gap between the hero and Latest articles.
 - [x] Pull All Topics tight against the topic sections below it.

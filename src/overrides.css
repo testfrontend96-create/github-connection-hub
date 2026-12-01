@@ -1593,6 +1593,43 @@ a:hover .art[data-k="episode"] img,
   .bento .tile--b .meta { flex-direction: row; align-items: center; gap: 8px; }
 }
 
+/* A shared lower row leaves room for a full square Instagram post while
+   reducing both editorial pictures by a third, retaining their 16:9 frames. */
+@media (min-width: 768px) {
+  .home .bento--social .tile--a { grid-column: 1 / 5; }
+  .home .bento--social .tile--b { grid-column: 5 / 9; }
+  .home .bento--social .tile--instagram { grid-column: 9 / 13; }
+  .home .bento--social .tile--a,
+  .home .bento--social .tile--b,
+  .home .bento--social .tile--instagram { grid-row: 3; min-width: 0; }
+}
+.home .bento--social .tile--instagram {
+  padding: 0;
+  justify-content: flex-start;
+  background: var(--content-glass-fill);
+  border-color: var(--content-glass-border);
+}
+.instagram-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; min-width: 0; }
+.instagram-name { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+.instagram-name .soc-logo { display: inline-flex; width: 16px; height: 16px; }
+.instagram-name svg { width: 16px; height: 16px; }
+.instagram-date { font-size: 12px; color: var(--muted-dark); white-space: nowrap; }
+.instagram-photo { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.instagram-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home .bento--social .tile--instagram:hover { border-color: var(--card-hover-dark); background: var(--content-glass-hover); }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home .bento--social .tile-head { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }
+  .home .bento--social .tile-head .kick { white-space: normal; }
+}
+@media (min-width: 641px) and (max-width: 767px) {
+  .home .bento--social .tile--instagram { grid-column: 1 / 13; width: 100%; max-width: 360px; justify-self: center; }
+}
+@media (max-width: 640px) {
+  .home .bento--social .tile--instagram { order: 4; }
+  .home .bento--social .tile--problems { order: 5; }
+  .home .bento--social .tile--brief { order: 6; }
+}
+
 /* Breadcrumbs: the / separator had no room on its left (the label and the
    slash were glued together). Every breadcrumb item now spaces its label and
    its separator by the same 8px the items already use between each other. */

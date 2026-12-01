@@ -91,6 +91,7 @@ export default function Home() {
   const brief = take((i) => i.k !== 'entity', 5)
   const latest = [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((a) => !used.has(`/articles/${a.slug}`)).slice(0, 2)
   const weekday = WEEKDAYS[(BUILT.getDay() + 6) % 7]
+  const instagramPost = instagramTop(1)[0]
 
   // explainers: Term of the month (peptides) + three
   const feat = E['peptides']
@@ -133,7 +134,7 @@ export default function Home() {
           </form>
           {hubOpen && <HubSearch initial={query} onClose={() => { setHubOpen(false); setQuery('') }} />}
         </div>
-        <div className="bento">
+        <div className="bento bento--social">
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
             {lead.img && <span className="tile-photo"><Img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
             <span className="kick" data-k={lead.k}>{lead.kick}</span>
@@ -154,6 +155,12 @@ export default function Home() {
           </div>
           <Tile item={{ ...tileA, img: blogTilePhoto.url, imgMobile: tileA.img || blogTileMobile.url }} cls="tile--a" />
           <Tile item={{ ...tileB, img: podcastTilePhoto.url, imgMobile: tileB.img || podcastTileMobile.url }} cls="tile--b" />
+          {instagramPost && (
+            <a className="tile tile--instagram" href={instagramPost.permalink} target="_blank" rel="noopener noreferrer" aria-label="View this post on Instagram">
+              <span className="instagram-head"><span className="instagram-name"><SocLogo name="Instagram" />Instagram</span><span className="instagram-date">{pretty(instagramPost.timestamp.slice(0, 10))}</span></span>
+              <span className="instagram-photo"><Img src={'/' + instagramPost.image} alt={instagramPost.alt || 'Post from @biohackers.world'} decoding="async" width={600} height={600} /></span>
+            </a>
+          )}
         </div>
       </div></section>
 
