@@ -106,7 +106,7 @@ export function EpisodeCard({ slug, dark = false }: { slug: string; dark?: boole
           <span className="episode-card-date">{pretty(p.date)}</span>
         </div>
         <h3>{p.title}</h3><p>{clip(p.description, 110)}</p>
-        <div className="card-meta"><span>{p.guest}</span><span>{p.duration}</span></div>
+        <div className="card-meta"><span className="font-bold">{p.guest}</span><span>{p.duration}</span></div>
       </Link>
     </div>
   )
