@@ -18,8 +18,16 @@ describe('content browsing', () => {
     expect(guideUrl('how-to-find-your-zone-2')).toBe('/knowledge-base?type=howto#how-to-find-your-zone-2')
   })
 })
-import { filterEpisodes, episodeLabel } from '../src/lib/browsing'
+import { filterEpisodes, episodeLabel, listenLinks } from '../src/lib/browsing'
 describe('podcast browsing', () => {
+  it('opens the genetics episode video instead of its saved playlist', () => {
+    const links = listenLinks({
+      slug: 'biohacking-your-genetics-kashif-khan-sheanah-rivers',
+      title: 'Biohacking Your Genetics',
+      youtubeUrl: 'https://www.youtube.com/playlist?list=PLw3yOvd3EeZgtmG921AmlQ7gQz2fM9o0-',
+    })
+    expect(links.find(([label]) => label === 'YouTube')?.[1]).toBe('https://www.youtube.com/watch?v=mZi-IZTl5Rg')
+  })
   it('combines topic and search filters', () => {
     const items = [{title: 'Sleep talk', description: '', topics: ['sleep']}, {title: 'Sleep and food', description: '', topics: ['nutrition']}]
     expect(filterEpisodes(items, 'sleep', 'sleep')).toEqual([items[0]])
