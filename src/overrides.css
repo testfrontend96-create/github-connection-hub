@@ -444,7 +444,7 @@ a:hover .art[data-k="episode"] img,
   --content-glass-fill: rgb(255 255 255 / .06);
   --content-glass-hover: rgb(255 255 255 / .08);
   --content-glass-border: rgb(255 255 255 / .08);
-  --content-glass-overlay: color-mix(in srgb, var(--ink) 80%, transparent);
+  --content-glass-overlay: color-mix(in srgb, var(--ink) 50%, transparent);
   --content-glass-shadow: 0 20px 60px -20px rgba(0, 0, 0, .8);
   --content-glass-light: color-mix(in srgb, var(--white), transparent 20%);
   --content-glass-light-hover: color-mix(in srgb, var(--white), transparent 8%);
