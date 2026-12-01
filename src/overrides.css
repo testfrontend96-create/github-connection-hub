@@ -818,7 +818,7 @@ a:hover .art[data-k="episode"] img,
 .bento .tile--lead { --lead-preview-text: rgba(255, 255, 255, .58); }
 .bento .tile--lead p, .bento .tile--lead .lead-head .meta b { color: var(--lead-preview-text); }
 .bento .tile--lead .lead-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-.bento .tile--lead .lead-head h2 { flex: 1 1 auto; min-width: 0; }
+.bento .tile--lead .lead-head h2 { flex: 1 1 auto; min-width: 0; max-width: none; }
 .bento .tile--lead .lead-head .meta { flex: none; margin: 8px 0 0; padding: 0; border-top: 0; white-space: nowrap; }
 
 /* Episode label ("Podcast · S2 · Ep. 3") sits on the headline's own line,
