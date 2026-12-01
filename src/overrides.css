@@ -156,6 +156,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .episode-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
 .episode-card-heading .tag { min-width: 0; }
 .episode-card-date { flex: none; color: var(--muted); font-size: .7rem; text-align: right; white-space: nowrap; }
+.card .card-meta .font-bold { font-weight: 700; }
 .content-empty { padding: 24px 0; color: var(--muted); }
 .knowledge-guide { padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 140px; }
 .knowledge-guide h3 { margin: 0 0 8px; color: var(--ink); font-size: 1.2rem; }
