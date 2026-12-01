@@ -50,16 +50,22 @@ function Tile({ item, cls }: { item: any; cls: string }) {
         <span className="tile-photo">
           <Img className="tile-photo-desk" src={item.img} alt="" loading="lazy" decoding="async" />
           {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} alt="" loading="lazy" decoding="async" />}
+          {item.k === 'episode' && <span className="podcast-photo-label">Podcast</span>}
         </span>
       )}
       {/* the label shares the headline's line, pushed to the right edge */}
-      {item.kick
+      {item.k === 'episode'
+        ? <div className="tile-head tile-head--episode"><h3>{item.t}</h3><span className="episode-numbers">
+            {item.season && <span>Season {item.season}</span>}
+            {item.number && <span>Episode {item.number}</span>}
+          </span></div>
+        : item.kick
         ? <div className="tile-head"><h3>{item.t}</h3><span className="kick" data-k={item.k}>{item.kick}</span></div>
         : <h3>{item.t}</h3>}
       <p>{clip(item.d, 400)}</p>
       {item.k === 'article'
         ? <div className="meta"><span>{item.meta}</span></div>
-        : <div className="meta"><b>{item.guest || item.meta}</b><span>{item.duration || ''}</span></div>}
+        : <div className="meta"><b>{item.guest || item.meta}</b><span className="episode-duration">{item.duration || ''}</span></div>}
       <Motif kind={item.k} />
     </Link>
   )

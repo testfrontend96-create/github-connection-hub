@@ -1617,6 +1617,15 @@ a:hover .art[data-k="episode"] img,
 .instagram-photo { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
 .instagram-slides { position: absolute; inset: 0; display: flex; align-items: flex-start; gap: var(--space-inline); }
 .instagram-photo img { display: block; flex: none; width: auto; max-width: none; height: 100%; min-height: 0; object-fit: contain; }
+.home .bento--social .tile-head--episode { flex-direction: row; align-items: flex-start; gap: var(--space-inline); }
+.episode-numbers { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 8px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.podcast-photo-label { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 8px; border-radius: var(--radius-sm); background: var(--ink); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.home .bento--social .tile--b .meta { width: 100%; }
+.home .bento--social .episode-duration { margin-left: auto; text-align: right; }
+@media (max-width: 640px) {
+  .podcast-photo-label { top: 6px; right: 6px; padding: 2px 6px; font-size: 11px; }
+  .episode-numbers { padding-top: 0; font-size: 11px; }
+}
 .home .bento--social .tile--instagram:hover { border-color: var(--card-hover-dark); background: var(--content-glass-hover); }
 @media (min-width: 768px) and (max-width: 1100px) {
   .home .bento--social .tile-head { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }

@@ -13,6 +13,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Podcast card: duration right aligned; Podcast over photo at top right; Season and Episode stacked beside title; verified desktop and phone.
 - [x] Show the full first Instagram slide aligned left and a full-height portion of slide two in the remaining square; verified desktop and phone using hosted WebP images (local asset serving returns HTML).
 - [x] Scale the Instagram picture inside its square without further cropping; verified desktop and phone.
 - [x] Recover the original full Instagram artwork from the rendered post and replace the cropped preview; full image and text fit in the square on desktop and phone.
