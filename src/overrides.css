@@ -1508,6 +1508,7 @@ a:hover .art[data-k="episode"] img,
   .page-head .wrap:has(> .kb-head-icon) > .lede, .page-head .wrap:has(> .kb-head-icon) > h1 { padding-right: 88px; }
 }
 .page-head .wrap:has(> .pod-logo) > .lede, .page-head .wrap:has(> .pod-logo) > h1 { padding-right: 186px; }
+#main:has(.podcast-listing) .page-head .lede { max-width: none; }
 @media (max-width: 767px) { .page-head .wrap:has(> .pod-logo) > .lede, .page-head .wrap:has(> .pod-logo) > h1 { padding-right: 116px; } }
 
 /* Frosted search panel: keep it readable as an overlay, not a page */
