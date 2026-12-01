@@ -747,7 +747,7 @@ function HomepageManager() {
         <div className="adm-card-head"><div><h2>“Start here” card</h2><p>The card in the hero that lists the problem pages.</p></div></div>
         <div className="adm-form">
           <label className="adm-wide"><span className="adm-label">Heading</span><input className="adm-field" value={start.title || ''} placeholder="What are you interested in?" onChange={(e) => setStart({ ...start, title: e.target.value })} /></label>
-          <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Pick the symptom. Each page routes you to what to measure and what to consider." onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>
+          <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Optional short line under the heading" onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>
         </div>
         <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
       </section>

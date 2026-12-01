@@ -813,6 +813,12 @@ a:hover .art[data-k="episode"] img,
   .bento .tile--a::after, .bento .tile--b::after { background: none; }
 }
 
+/* Lead story: the read time sits on the headline's row, top aligned and
+   pushed to the right edge, instead of on its own ruled line at the bottom. */
+.bento .tile--lead .lead-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.bento .tile--lead .lead-head h2 { flex: 1 1 auto; min-width: 0; }
+.bento .tile--lead .lead-head .meta { flex: none; margin: 8px 0 0; padding: 0; border-top: 0; white-space: nowrap; }
+
 /* Episode label ("Podcast · S2 · Ep. 3") sits on the headline's own line,
    right aligned; the headline keeps the rest of the row. */
 .bento .tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }

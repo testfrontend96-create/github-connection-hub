@@ -1,6 +1,6 @@
 export const START_HERE_DEFAULTS = {
   title: 'What are you interested in?',
-  body: 'Pick the symptom. Each page routes you to what to measure and what to consider.',
+  body: '',
 }
 export type StartHere = { title: string; body: string; chips: string[] }
 export function startHereValue(value: Partial<StartHere> | undefined, problemSlugs: string[]): StartHere {

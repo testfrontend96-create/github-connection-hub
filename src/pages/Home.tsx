@@ -137,13 +137,14 @@ export default function Home() {
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
             {lead.img && <span className="tile-photo"><Img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
             <span className="kick" data-k={lead.k}>{lead.kick}</span>
-            <h2>{lead.t}</h2><p>{clip(lead.d, 180)}</p>
-            <div className="meta"><b>{lead.meta}</b></div>
+            {/* read time shares the headline's row: top of the row, right edge */}
+            <div className="lead-head"><h2>{lead.t}</h2><div className="meta"><b>{lead.meta}</b></div></div>
+            <p>{clip(lead.d, 180)}</p>
           </Link>
           <div className="tile tile--problems" id="problems">
             <div className="tile-kick"><span className="kick" data-k="event">Start here</span></div>
             <h3 style={{ fontSize: '1.1rem' }}>{startHere.title}</h3>
-            <p>{startHere.body}</p>
+            {startHere.body?.trim() && <p>{startHere.body}</p>}
             <div className="prob-chips">{startHere.chips.map(slug => problems.find(p => p.slug === slug)).filter(Boolean).map((p) => <Link key={p.slug} to={`/problems/${p.slug}`}>{p.name}</Link>)}</div>
           </div>
           <div className="tile tile--brief">
