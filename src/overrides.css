@@ -145,6 +145,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .page-head--compact h1.display { font-size: 2.5rem; line-height: 1.1; letter-spacing: 0; }
 .page-head--compact .lede { margin: 8px 0 0; font-size: 1rem; }
 .blog-listing { padding-top: 28px; }
+#main:has(.blog-listing) > .blog-listing { padding-top: 20px; }
+.blog-listing .content-filter-bar .content-search { max-width: none; }
 .content-filter-bar { display: flex; flex-direction: column; gap: 18px; }
 .content-filter-bar .content-search { max-width: 520px; flex: none; }
 .content-result-count { color: var(--muted); font-size: .8rem; margin: 18px 0 22px; }
