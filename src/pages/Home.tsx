@@ -52,8 +52,11 @@ function Tile({ item, cls }: { item: any; cls: string }) {
           {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} alt="" loading="lazy" decoding="async" />}
         </span>
       )}
-      {item.kick && <div className="tile-kick"><span className="kick" data-k={item.k}>{item.kick}</span></div>}
-      <h3>{item.t}</h3><p>{clip(item.d, 400)}</p>
+      {/* the label shares the headline's line, pushed to the right edge */}
+      {item.kick
+        ? <div className="tile-head"><h3>{item.t}</h3><span className="kick" data-k={item.k}>{item.kick}</span></div>
+        : <h3>{item.t}</h3>}
+      <p>{clip(item.d, 400)}</p>
       {item.k === 'article'
         ? <div className="meta"><span>{item.meta}</span></div>
         : <div className="meta"><b>{item.guest || item.meta}</b><span>{item.duration || ''}</span></div>}
