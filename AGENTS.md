@@ -37,3 +37,4 @@
 - Resolve exact YouTube/Apple/Spotify episode links through the cached `platform-links` function (browser Apple lookup as backup) matched by normalized title; unmatched episodes fall back to the show page, never a guessed episode.
 - Scope the homepage's three-column editorial/Instagram row to `bento--social`, keeping Blog/Podcast pictures at 16:9 and Instagram at 1:1; date saved Instagram posts rather than claiming that an offline snapshot is live.
 - Download Instagram artwork from the rendered post's full media image, not its square Open Graph preview, so original text and framing survive contain-fit rendering.
+- Resolve Instagram carousel slide assets in the shared data layer; the homepage square shows full-height slides left-to-right with overflow clipped only after the first slide, preserving its complete artwork.

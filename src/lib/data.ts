@@ -6,6 +6,7 @@
 import reportsRaw from '../data/reports.json'
 import instagramRaw from '../data/instagram.json'
 import instagramPeptides from '../assets/instagram/peptides-full.webp.asset.json'
+import instagramPeptidesSlideTwo from '../assets/instagram/peptides-slide-two.webp.asset.json'
 import { KINDS, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
@@ -53,6 +54,7 @@ export const events: Any[] = live('event')
 export const instagram: Any = clone(instagramRaw)
 for (const post of instagram.posts) {
   post.image = post.image === 'peptides' ? instagramPeptides.url : '/' + post.image
+  if (post.second_image === 'peptides-slide-two') post.second_image = instagramPeptidesSlideTwo.url
 }
 
 // biohackers: speaker roster + famous figures (famous only when slug is new)
