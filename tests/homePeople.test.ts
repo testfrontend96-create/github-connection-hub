@@ -18,4 +18,10 @@ describe('homepage biohackers', () => {
     expect(selectHomePeople(people, () => 0).map(person => person.slug))
       .not.toEqual(selectHomePeople(people, () => 0.999).map(person => person.slug))
   })
+  it('chooses a different group from the previous load even if randomness repeats', () => {
+    const previous = selectHomePeople(people, () => 0.999).map(person => person.slug)
+    const next = selectHomePeople(people, () => 0.999, previous).map(person => person.slug)
+    expect(next).toHaveLength(4)
+    expect([...next].sort()).not.toEqual([...previous].sort())
+  })
 })

@@ -120,7 +120,16 @@ export default function Home() {
     )
   })
 
-  const [frontPeople] = useState(() => selectHomePeople(hackers))
+  const [frontPeople] = useState(() => {
+    let previous: string[] = []
+    try {
+      const saved: unknown = JSON.parse(sessionStorage.getItem('hub:home-people') || '[]')
+      if (Array.isArray(saved)) previous = saved.filter((value): value is string => typeof value === 'string')
+    } catch { /* Selection still works when browser storage is unavailable. */ }
+    const selected = selectHomePeople(hackers, Math.random, previous)
+    try { sessionStorage.setItem('hub:home-people', JSON.stringify(selected.map(person => person.slug))) } catch { /* Storage is optional. */ }
+    return selected
+  })
 
   return (
     <div className="home">
