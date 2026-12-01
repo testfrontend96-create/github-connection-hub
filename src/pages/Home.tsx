@@ -197,7 +197,7 @@ export default function Home() {
         </div>
         <div id="topics">
           <div className="pillar-cats pillar-cats--global">
-            <span className="pillar-cats-label">All Topics</span>
+            <div className="rail-head">Topics</div>
             <div className="chip-row">{PILLARS.map(([slug, label]) => <Link key={slug} className="chip cat-chip topic-chip" to={`/topics/${slug}`}>{label}</Link>)}</div>
           </div>
           {pillarSections}
