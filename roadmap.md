@@ -1,4 +1,7 @@
 # Live podcast feed
+- [x] Audit all 134 episodes against all 181 public YouTube videos; save 124 confirmed links and list ten unconfirmed episodes in the audit review.
+- [x] Follow every YouTube catalog page; verify all 134 episode buttons, player destinations, restored tracks and phone links.
+- [ ] Confirm ten unresolved YouTube matches — blocked by unavailable video details or missing catalog matches; exact links are needed (see .lovable/reviews/youtube-audit.md).
 - [x] Podcast directory: halve header-to-search spacing, put episode count beside search, and align card dates with full season/episode labels; verified desktop and phone.
 - [x] Read every episode and its artwork from Simplecast through a cached public feed function.
 - [x] Preserve curated episode details and stable URLs, with saved content as an offline fallback.

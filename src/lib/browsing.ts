@@ -1,4 +1,5 @@
-import { APPLE_SHOW_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
+import { APPLE_SHOW_URL, SPOTIFY_SHOW_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
+import { savedYouTubeEpisode } from '../../supabase/functions/_shared/youtube'
 type Content = Record<string, any>
 export const BLOG_INITIAL_ARTICLE_COUNT = 5 * 3
 
@@ -45,10 +46,21 @@ const VERIFIED_YOUTUBE_LINKS: Record<string, string> = {
 
 export function listenLinks(item: Content): [string, string][] {
   const found = platformLinksFor(item.title)
-  const youtubeUrl = VERIFIED_YOUTUBE_LINKS[item.slug] || item.youtubeUrl || found.youtubeUrl || YOUTUBE_CHANNEL_URL
+  const youtubeUrl = VERIFIED_YOUTUBE_LINKS[item.slug] || found.youtubeUrl || savedYouTubeEpisode(item.title, item.youtubeUrl)
   return [
-    ['YouTube', youtubeUrl],
+    ...(youtubeUrl ? [['YouTube', youtubeUrl] as [string, string]] : []),
     ['Apple Podcasts', appleEpisodeLink(item.appleUrl, found.appleUrl)],
     ['Spotify', item.spotifyUrl || found.spotifyUrl || SPOTIFY_SHOW_URL],
   ]
+}
+
+export function episodePlaybackUrl(title: string, url?: string): string | undefined {
+  if (!url) return undefined
+  try {
+    const host = new URL(url).hostname
+    if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host)) {
+      return listenLinks({ title, youtubeUrl: url }).find(([label]) => label === 'YouTube')?.[1]
+    }
+  } catch { return undefined }
+  return url
 }

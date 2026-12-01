@@ -1,3 +1,5 @@
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { loadYouTubeVideos, savedYouTubeCatalog, youtubeCatalog } from '../_shared/youtube.ts'
 // Resolves exact episode URLs on YouTube, Apple Podcasts and Spotify from public catalogs (no API keys).
 export type PlatformLinkSet = {
   youtubeUrl?: string
@@ -64,43 +66,6 @@ function addLink(target: PlatformCatalog, title: string, platform: keyof Platfor
   target[key] = { ...(target[key] ?? {}), [platform]: url }
 }
 
-function parseYouTubeLinkCatalog(html: string): PlatformCatalog {
-  const catalog: PlatformCatalog = {}
-  const match = html.match(/(?:var\s+)?ytInitialData\s*=\s*(\{[\s\S]*?\});<\/script>/)
-  if (!match?.[1]) return catalog
-  const data = JSON.parse(match[1]) as unknown
-  const pending: unknown[] = [data]
-  while (pending.length) {
-    const node = pending.pop()
-    if (Array.isArray(node)) {
-      pending.push(...node)
-      continue
-    }
-    if (!isRecord(node)) continue
-
-    const lockup = isRecord(node['lockupViewModel']) ? node['lockupViewModel'] : null
-    if (lockup && typeof lockup['contentId'] === 'string' && /^[\w-]{11}$/.test(lockup['contentId'])) {
-      const metadata = isRecord(lockup['metadata']) && isRecord(lockup['metadata']['lockupMetadataViewModel'])
-        ? lockup['metadata']['lockupMetadataViewModel'] : null
-      const titleNode = metadata && isRecord(metadata['title']) ? metadata['title'] : null
-      const title = titleNode && typeof titleNode['content'] === 'string' ? titleNode['content'] : ''
-      addLink(catalog, title, 'youtubeUrl', `https://www.youtube.com/watch?v=${lockup['contentId']}`)
-    }
-
-    // Support YouTube's previous public catalog format as well.
-    const video = isRecord(node['videoRenderer']) ? node['videoRenderer'] : null
-    if (video && typeof video['videoId'] === 'string' && /^[\w-]{11}$/.test(video['videoId'])) {
-      const titleNode = isRecord(video['title']) ? video['title'] : null
-      const runs = titleNode && Array.isArray(titleNode['runs']) ? titleNode['runs'] : []
-      const runTitle = runs.map((run) => isRecord(run) && typeof run['text'] === 'string' ? run['text'] : '').join('')
-      const title = runTitle || (titleNode && typeof titleNode['simpleText'] === 'string' ? titleNode['simpleText'] : '')
-      addLink(catalog, title, 'youtubeUrl', `https://www.youtube.com/watch?v=${video['videoId']}`)
-    }
-    pending.push(...Object.values(node))
-  }
-  return catalog
-}
-
 function parseSpotifyLinkCatalog(html: string): PlatformCatalog {
   const catalog: PlatformCatalog = {}
   const match = html.match(/<script[^>]*id="initialState"[^>]*>([^<]+)<\/script>/)
@@ -140,27 +105,34 @@ function mergePlatform(target: PlatformCatalog, source: PlatformCatalog) {
   for (const [key, links] of Object.entries(source)) target[key] = { ...(target[key] ?? {}), ...links }
 }
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+const savedLinks: PlatformCatalog = Object.fromEntries(Object.entries(savedYouTubeCatalog).map(([key, youtubeUrl]) => [key, { youtubeUrl }]))
+let youtubeRefresh: Promise<void> | null = null
+
+function refreshYouTube() {
+  if (youtubeRefresh) return
+  youtubeRefresh = loadYouTubeVideos().then((videos) => {
+    const links: PlatformCatalog = Object.fromEntries(Object.entries(youtubeCatalog(videos)).map(([key, youtubeUrl]) => [key, { youtubeUrl }]))
+    if (cache) mergePlatform(cache.links, links)
+  }).catch((error) => console.warn('YouTube refresh unavailable; using saved catalog:', error.message))
+    .finally(() => { youtubeRefresh = null })
+  // Return the saved catalog immediately instead of delaying every page load.
+  EdgeRuntime.waitUntil(youtubeRefresh)
 }
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: corsHeaders })
   if (!cache || Date.now() - cache.at >= TTL) {
-    const [apple, youtube, spotify] = await Promise.all([
+    const [apple, spotify] = await Promise.all([
       fetchText(APPLE_LOOKUP_URL).then(parseAppleLinkCatalog).catch(() => null),
-      fetchText(`${YOUTUBE_CHANNEL_URL}/videos`).then(parseYouTubeLinkCatalog).catch(() => null),
       fetchText(SPOTIFY_SHOW_URL).then(parseSpotifyLinkCatalog).catch(() => null),
     ])
     // Keep the last good links if one platform is temporarily unavailable.
-    const links: PlatformCatalog = { ...(cache?.links ?? {}) }
+    const links: PlatformCatalog = { ...savedLinks, ...(cache?.links ?? {}) }
     if (apple) mergePlatform(links, apple)
-    if (youtube) mergePlatform(links, youtube)
     if (spotify) mergePlatform(links, spotify)
     cache = { at: Date.now(), links }
+    refreshYouTube()
   }
   return new Response(JSON.stringify({ links: cache.links }), {
     headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=900' },

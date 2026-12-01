@@ -1,5 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { XMLParser } from 'npm:fast-xml-parser@4.5.3'
+import { findYouTubeEpisode, savedYouTubeEpisode } from '../_shared/youtube.ts'
 
 const FEED_URL = 'https://feeds.simplecast.com/xqbknZ2i'
 const CACHE_MS = 5 * 60 * 1000
@@ -113,7 +114,7 @@ function parseFeed(xml: string): FeedEpisode[] {
       image: thumbnail || cover,
       audio,
       listenUrl: link,
-      youtubeUrl: /(?:youtube\.com|youtu\.be)\//.test(link) ? link : undefined,
+      youtubeUrl: findYouTubeEpisode(title) || savedYouTubeEpisode(title, link),
       answers: 'What does this episode cover?',
       description,
       topics: [],

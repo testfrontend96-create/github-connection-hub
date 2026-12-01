@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react'
 import { PlayIcons } from './icons'
 import { Img } from './Img'
+import { episodePlaybackUrl } from '../lib/browsing'
 
 export type Track = { src: string; title: string; img?: string; url?: string }
 type Ctx = { current: Track | null; playing: boolean; play: (t: Track) => void }
@@ -103,6 +104,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const cycleRate = () => { const n = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length]; audio.playbackRate = n; setRate(n); save() }
 
   const pct = dur ? (time / dur) * 100 : 0
+  const currentUrl = current ? episodePlaybackUrl(current.title, current.url) : undefined
 
   return (
     <PlayerCtx.Provider value={{ current, playing, play }}>
@@ -111,7 +113,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         <div className="dock-in">
           {current?.img ? <Img className="dock-art" alt="" width={56} height={56} src={current.img} /> : <span className="dock-art" />}
           <div className="dock-meta">
-            <a className="dock-title" href={current?.url || '#'} target="_blank" rel="noopener">{current?.title || 'Episode'}</a>
+            {currentUrl ? <a className="dock-title" href={currentUrl} target="_blank" rel="noopener">{current?.title || 'Episode'}</a>
+              : <span className="dock-title">{current?.title || 'Episode'}</span>}
             <div className="dock-time">
               <span>{fmt(time || resumeAt.current)}</span>
               <input className="scrub" type="range" min={0} max={1000} value={Math.round(pct * 10)} aria-label="Seek"

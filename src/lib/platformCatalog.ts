@@ -1,3 +1,4 @@
+import { findYouTubeEpisode, youtubeTitleKey } from '../../supabase/functions/_shared/youtube'
 // Exact episode links discovered from the public platform catalogs.
 export type PlatformLinkSet = {
   youtubeUrl?: string
@@ -78,5 +79,8 @@ export function setPlatformLinkCatalog(next: PlatformCatalog) {
 }
 
 export function platformLinksFor(title: string): PlatformLinkSet {
-  return catalog[episodeTitleKey(title)] ?? {}
+  const links = catalog[episodeTitleKey(title)] ?? {}
+  const live = catalog[youtubeTitleKey(title)]?.youtubeUrl || links.youtubeUrl
+  const youtubeUrl = findYouTubeEpisode(title, live ? { [youtubeTitleKey(title)]: live } : {})
+  return { ...links, youtubeUrl }
 }
