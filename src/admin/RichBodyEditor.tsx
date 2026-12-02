@@ -12,6 +12,15 @@ import { uploadImage } from './media'
 import { canEdit } from './role'
 import { I } from './icons'
 
+const TOOL_ICONS: Record<string, ReactNode> = {
+  Text: I.text, Heading: I.heading, 'Sub-heading': I.subheading, Bold: I.bold,
+  Link: I.link, Bullets: I.bullets, Numbers: I.numbers, Quote: I.quote,
+  Image: I.image, Table: I.table, More: I.more, Undo: I.undo,
+  'Add row': I.rowAdd, 'Add column': I.columnAdd,
+  'Remove row': I.rowRemove, 'Remove column': I.columnRemove,
+  'Remove table': I.trash, 'Remove image': I.trash, Apply: I.check, Cancel: I.x,
+}
+
 const EMBED_LABEL: Record<string, string> = { events: 'Upcoming events promo appears here', academy: 'Longevity Science Academy promo appears here' }
 const embedLabel = (kind: string, data: string) => {
   if (kind === 'video') { try { return `YouTube video · ${JSON.parse(data).id || 'no link yet'}` } catch { return 'YouTube video' } }
@@ -92,7 +101,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
 
   const on = (name: string, attrs?: any) => editor.isActive(name, attrs)
   const Btn = ({ label, tip, active, run, children }: { label: string; tip: string; active?: boolean; run: () => void; children?: ReactNode }) => (
-    <button type="button" className={'adm-rich-btn' + (active ? ' is-on' : '')} aria-label={label} aria-pressed={active} data-tip={tip} onMouseDown={(e) => e.preventDefault()} onClick={run}>{children ?? label}</button>
+    <button type="button" className={'adm-rich-btn' + (active ? ' is-on' : '')} aria-label={label} aria-pressed={active} data-tip={tip} onMouseDown={(e) => e.preventDefault()} onClick={run}>{TOOL_ICONS[label]}{children ?? label}</button>
   )
   const c = () => editor.chain().focus()
   const place = (b: any) => { c().insertContent({ type: 'embed', attrs: { kind: b.t, data: JSON.stringify(b) } }).run(); setMore(false) }
@@ -112,25 +121,25 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
         <Btn label="Heading" tip="Section heading — also listed in the article's contents" active={on('heading', { level: 2 })} run={() => c().toggleHeading({ level: 2 }).run()} />
         <Btn label="Sub-heading" tip="Smaller heading inside a section" active={on('heading', { level: 3 })} run={() => c().toggleHeading({ level: 3 }).run()} />
         <i />
-        <Btn label="Bold" tip="Bold" active={on('bold')} run={() => c().toggleBold().run()}><b>B</b></Btn>
+        <Btn label="Bold" tip="Bold" active={on('bold')} run={() => c().toggleBold().run()}><span className="sr-only">Bold</span></Btn>
         <Btn label="Link" tip="Add or change a link" active={on('link')} run={() => setAsk({ kind: 'link', text: editor.getAttributes('link').href || '' })} />
         <i />
         <Btn label="Bullets" tip="Bullet list" active={on('bulletList')} run={() => c().toggleBulletList().run()} />
         <Btn label="Numbers" tip="Numbered list" active={on('orderedList')} run={() => c().toggleOrderedList().run()} />
-        <Btn label="Excerpt / quote" tip="Place this paragraph or selected paragraphs in a grey quote box; click again to remove" active={on('blockquote')} run={() => c().toggleBlockquote().run()} />
+        <Btn label="Quote" tip="Place this paragraph or selected paragraphs in a grey quote box; click again to remove" active={on('blockquote')} run={() => c().toggleBlockquote().run()} />
         <i />
-        <Btn label="Image" tip="Upload a picture — you can also paste or drop one" run={() => file.current?.click()}>{I.image}Image</Btn>
+        <Btn label="Image" tip="Upload a picture — you can also paste or drop one" run={() => file.current?.click()} />
         <Btn label="Table" tip="Insert a table" run={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
         <span className="adm-rich-more">
           <Btn label="More" tip="Video and promos" active={more} run={() => setMore(!more)}>More…</Btn>
           {more && <div className="adm-menu">
-            <button type="button" onClick={() => { setMore(false); setAsk({ kind: 'video', text: '' }) }}>YouTube video</button>
-            <button type="button" onClick={() => place({ t: 'events' })}>Upcoming events promo</button>
-            <button type="button" onClick={() => place({ t: 'academy' })}>Academy promo</button>
+            <button type="button" onClick={() => { setMore(false); setAsk({ kind: 'video', text: '' }) }}>{I.video}YouTube video</button>
+            <button type="button" onClick={() => place({ t: 'events' })}>{I.calendar}Upcoming events promo</button>
+            <button type="button" onClick={() => place({ t: 'academy' })}>{I.academy}Academy promo</button>
           </div>}
         </span>
         <span className="adm-grow" />
-        <Btn label="Undo" tip="Undo" run={() => c().undo().run()}>{I.undo}</Btn>
+        <Btn label="Undo" tip="Undo" run={() => c().undo().run()}><span className="sr-only">Undo</span></Btn>
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { takeFiles(e.target.files); e.target.value = '' }} />
       </div>
       {on('table') && (

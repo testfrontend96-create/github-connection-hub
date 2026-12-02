@@ -3,6 +3,22 @@ const s = (d: React.ReactNode, fill = 'none') => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 )
 export const I = {
+  text: s(<path d="M4 5h16M12 5v14M8 19h8" />),
+  heading: s(<path d="M4 4v16M14 4v16M4 12h10M18 13l2-1v8" />),
+  subheading: s(<path d="M3 4v16M13 4v16M3 12h10M17 14a2 2 0 0 1 4 0c0 2-4 3-4 6h4" />),
+  bold: s(<path d="M6 4h7a4 4 0 0 1 0 8H6V4Zm0 8h8a4 4 0 0 1 0 8H6v-8Z" />),
+  link: s(<path d="m10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" />),
+  bullets: s(<><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="3" cy="6" r="1" /><circle cx="3" cy="12" r="1" /><circle cx="3" cy="18" r="1" /></>),
+  numbers: s(<path d="M10 6h11M10 12h11M10 18h11M3 3h1v6M3 9h3M2 14a2 2 0 0 1 4 0c0 2-4 3-4 6h4" />),
+  quote: s(<path d="M3 5h7v7H6c0 3-1 5-3 7v-7Zm11 0h7v7h-4c0 3-1 5-3 7v-7Z" />),
+  table: s(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" /></>),
+  more: s(<><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>),
+  video: s(<><rect x="2" y="5" width="20" height="14" rx="3" /><path d="m10 9 5 3-5 3Z" /></>),
+  academy: s(<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v8" />),
+  rowAdd: s(<><rect x="3" y="3" width="18" height="10" rx="1" /><path d="M3 8h18M12 16v6M9 19h6" /></>),
+  columnAdd: s(<><rect x="3" y="3" width="10" height="18" rx="1" /><path d="M8 3v18M16 12h6M19 9v6" /></>),
+  rowRemove: s(<><rect x="3" y="3" width="18" height="10" rx="1" /><path d="M3 8h18M9 19h6" /></>),
+  columnRemove: s(<><rect x="3" y="3" width="10" height="18" rx="1" /><path d="M8 3v18M16 12h6" /></>),
   x: s(<path d="M18 6 6 18M6 6l12 12" />),
   globe: s(<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>),
   user: s(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>),
