@@ -184,10 +184,10 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { margin: 0; min-width: 0; text-align: center; max-width: none; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { grid-column: 1 / -1; border-bottom: 0; }
 #main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head .lede { text-align: right; }
-/* No mark on the right here, so the first row keeps the Podcast row height and the description its two even lines. */
+/* No mark on the right here, so the first row keeps the Podcast row height and the short description stays on one line. */
 @media (min-width: 1101px) {
   #main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head > .wrap { grid-template-rows: minmax(88px, auto) auto; }
-  #main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head .lede { justify-self: end; max-width: 400px; text-wrap: balance; }
+  #main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head .lede { justify-self: end; max-width: none; white-space: nowrap; }
 }
 @media (max-width: 600px) {
   #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }

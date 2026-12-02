@@ -22,7 +22,7 @@ export default function Blog() {
   const [lead, ...rest] = hits.slice(0, shown)
   return (
     <>
-      <PageHead compact title="Blog" lede="Biohacking insights: the source to unleash your potential.">
+      <PageHead compact title="Blog" lede="Insights: the source to unleash your potential">
         <HubSectionNav activeHref="/blog" />
       </PageHead>
       <section className="section blog-listing"><div className="wrap">
