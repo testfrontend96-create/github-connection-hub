@@ -1,5 +1,231 @@
 [
  {
+  "slug": "brain-health-and-dementia-prevention",
+  "title": "Brain Health and Dementia Prevention: Evidence-Based Habits to Start Now",
+  "excerpt": "Learn how to support brain health and reduce dementia risk through evidence-based habits involving exercise, nutrition, sleep, mental activity, and more.",
+  "date": "2026-12-01",
+  "readTime": 12,
+  "categories": [
+   "Blog",
+   "Health & Wellness"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-3-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/brain-health-and-dementia-prevention",
+  "topics": [
+   "cognition",
+   "nutrition",
+   "sleep"
+  ],
+  "entities": [],
+  "answers": "Brain Health and Dementia Prevention: Evidence-Based Habits to Start Now",
+  "body": [
+   "Learn how to support brain health and reduce dementia risk through evidence-based habits involving exercise, nutrition, sleep, mental activity, and more."
+  ]
+ },
+ {
+  "slug": "ai-health-tracking",
+  "title": "AI Health Tracking: Are Wearables and AI Health Coaches Worth It?",
+  "excerpt": "Discover how AI health tracking works, compare top wearables and AI health coaches, explore accuracy, benefits, risks, and whether these smart tools are worth your investment.",
+  "date": "2026-11-26",
+  "readTime": 6,
+  "categories": [
+   "Blog",
+   "Health & Wellness",
+   "Sleep",
+   "Devices"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-2-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/ai-health-tracking",
+  "topics": [
+   "sleep",
+   "metabolic-health"
+  ],
+  "entities": [
+   "hrv"
+  ],
+  "answers": "AI Health Tracking: Are Wearables and AI Health Coaches Worth It?",
+  "body": [
+   "Discover how AI health tracking works, compare top wearables and AI health coaches, explore accuracy, benefits, risks, and whether these smart tools are worth your investment."
+  ]
+ },
+ {
+  "slug": "biological-age-tests",
+  "title": "Biological Age Tests: Biomarkers That Reveal How Fast You’re Aging",
+  "excerpt": "Discover how biological age tests measure aging through epigenetic clocks, DNA methylation, VO2 max, and biomarkers. Learn what accelerates aging and how to slow it down.",
+  "date": "2026-11-24",
+  "readTime": 8,
+  "categories": [
+   "Blog",
+   "Longevity & Anti-Aging"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Human-Cells-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/biological-age-tests",
+  "topics": [
+   "longevity",
+   "cognition",
+   "metabolic-health"
+  ],
+  "entities": [
+   "biological-age",
+   "vo2-max"
+  ],
+  "answers": "Biological Age Tests: Biomarkers That Reveal How Fast You’re Aging",
+  "body": [
+   "Discover how biological age tests measure aging through epigenetic clocks, DNA methylation, VO2 max, and biomarkers. Learn what accelerates aging and how to slow it down."
+  ]
+ },
+ {
+  "slug": "nootropics-for-longevity-reviews",
+  "title": "Nootropics for Longevity: Reviews, Evidence and Cognitive Benefits",
+  "excerpt": "Explore nootropics for longevity, including research on memory, focus, brain health, cognitive benefits, and potential supplement risks.",
+  "date": "2026-11-19",
+  "readTime": 14,
+  "categories": [
+   "Blog",
+   "Health & Wellness"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-1-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/nootropics-for-longevity-reviews",
+  "topics": [
+   "cognition",
+   "nutrition",
+   "longevity"
+  ],
+  "entities": [
+   "creatine"
+  ],
+  "answers": "Nootropics for Longevity: Reviews, Evidence and Cognitive Benefits",
+  "body": [
+   "Explore nootropics for longevity, including research on memory, focus, brain health, cognitive benefits, and potential supplement risks."
+  ]
+ },
+ {
+  "slug": "collagen-peptides",
+  "title": "Collagen Peptides: Benefits, Types and What the Research Says",
+  "excerpt": "Discover collagen peptides benefits, types, and research on skin, joints, bones, and muscle recovery, plus safety and supplement selection tips.",
+  "date": "2026-11-17",
+  "readTime": 11,
+  "categories": [
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Skin & Body Care"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/collagen-peptides",
+  "topics": [
+   "skincare",
+   "nutrition",
+   "longevity"
+  ],
+  "entities": [
+   "peptides"
+  ],
+  "answers": "Collagen Peptides: Benefits, Types and What the Research Says",
+  "body": [
+   "Discover collagen peptides benefits, types, and research on skin, joints, bones, and muscle recovery, plus safety and supplement selection tips."
+  ]
+ },
+ {
+  "slug": "12-foods-for-health-energy-longevity",
+  "title": "12 Foods to Eat Every Day for Health, Energy and Longevity",
+  "excerpt": "Discover 12 nutrient-rich foods that support healthy aging, sustained energy, heart health, and longevity. Learn how to add them to your daily diet.",
+  "date": "2026-11-12",
+  "readTime": 17,
+  "categories": [
+   "Blog",
+   "Nutrition"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-—-12-Foods-for-Longevity-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/12-foods-for-health-energy-longevity",
+  "topics": [
+   "nutrition",
+   "metabolic-health",
+   "longevity"
+  ],
+  "entities": [
+   "omega-3"
+  ],
+  "answers": "12 Foods to Eat Every Day for Health, Energy and Longevity",
+  "body": [
+   "Discover 12 nutrient-rich foods that support healthy aging, sustained energy, heart health, and longevity. Learn how to add them to your daily diet."
+  ]
+ },
+ {
+  "slug": "fish-oil-myths-heart-health-longevity",
+  "title": "Fish Oil Supplements: Myths About Heart Health, Inflammation and Longevity",
+  "excerpt": "Is fish oil worse than seed oils? Explore the science behind omega-3s, omega-6s, inflammation, oxidation, and heart health.",
+  "date": "2026-11-10",
+  "readTime": 8,
+  "categories": [
+   "Blog",
+   "Nutrition"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-—-Fish-Oil-Supplements-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/fish-oil-myths-heart-health-longevity",
+  "topics": [
+   "nutrition",
+   "metabolic-health",
+   "longevity"
+  ],
+  "entities": [
+   "omega-3"
+  ],
+  "answers": "Fish Oil Supplements: Myths About Heart Health, Inflammation and Longevity",
+  "body": [
+   "Is fish oil worse than seed oils? Explore the science behind omega-3s, omega-6s, inflammation, oxidation, and heart health."
+  ]
+ },
+ {
+  "slug": "longevity-hype-vs-science",
+  "title": "Longevity Hype vs Science: How to Spot Legit Health Claims",
+  "excerpt": "Cut through longevity myths and learn what science really says about aging. Discover the roles of inflammation, sleep, nutrition, exercise, and anti-aging therapies in supporting a longer, healthier life.",
+  "date": "2026-11-05",
+  "readTime": 8,
+  "categories": [
+   "Blog",
+   "Longevity & Anti-Aging"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-—-Longevity-Hype-vs-Science-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/longevity-hype-vs-science",
+  "topics": [
+   "longevity",
+   "sleep",
+   "nutrition"
+  ],
+  "entities": [
+   "peptides"
+  ],
+  "answers": "Longevity Hype vs Science: How to Spot Legit Health Claims",
+  "body": [
+   "Cut through longevity myths and learn what science really says about aging. Discover the roles of inflammation, sleep, nutrition, exercise, and anti-aging therapies in supporting a longer, healthier life."
+  ]
+ },
+ {
+  "slug": "biohacking-vs-wellness-events",
+  "title": "Biohacking vs. Wellness Events: Which One Is Worth Attending?",
+  "excerpt": "Compare biohacking events and wellness events, explore their benefits, and discover why Biohackers World may be worth attending.",
+  "date": "2026-11-03",
+  "readTime": 13,
+  "categories": [
+   "Event Releases",
+   "Blog"
+  ],
+  "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Biohacking-vs.-Wellness-Events_-Which-One-Is-Worth-Attending_-optimized.webp",
+  "sourceUrl": "https://www.biohackers.world/blog/biohacking-vs-wellness-events",
+  "topics": [
+   "longevity",
+   "cognition",
+   "nutrition"
+  ],
+  "entities": [
+   "biological-age"
+  ],
+  "answers": "Biohacking vs. Wellness Events: Which One Is Worth Attending?",
+  "body": [
+   "Compare biohacking events and wellness events, explore their benefits, and discover why Biohackers World may be worth attending."
+  ]
+ },
+ {
   "slug": "25-wellness-activities-improve-your-health",
   "title": "25 Wellness Activities That Actually Improve Your Health and Well-Being",
   "excerpt": "Discover 25 wellness activities to support physical health, mental well-being, sleep, stress management, and healthy daily habits.",
