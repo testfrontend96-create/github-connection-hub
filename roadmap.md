@@ -23,6 +23,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Add 8px above both toolbars and align the Blog description right beside its heading.
 - [x] Reduce both right-column headings' top spacing by 2px and widen the active main-navigation pill; verified desktop and phone.
 - [x] Switch Instagram to @biohackers.world.media and its Follow destination; refresh the four latest publicly visible posts with full WebP artwork.
 - [x] Right-align the Blog card reading time; verified desktop and phone.
