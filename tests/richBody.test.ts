@@ -24,4 +24,13 @@ describe('rich article body', () => {
     doc.content.push({ type: 'paragraph' })
     expect(docToBlocks(doc)).toEqual(blocks)
   })
+  it('saves excerpt paragraphs as notes and restores their quote formatting', () => {
+    const doc = { type: 'doc', content: [{ type: 'blockquote', content: [
+      { type: 'paragraph', content: inlineToNodes('A **quoted** passage.') },
+      { type: 'paragraph', content: inlineToNodes('Another excerpt.') },
+    ] }] }
+    const blocks = docToBlocks(doc)
+    expect(blocks).toEqual([{ t: 'note', text: 'A **quoted** passage.' }, { t: 'note', text: 'Another excerpt.' }])
+    expect(blocksToDoc(blocks).content.map((node: any) => node.type)).toEqual(['blockquote', 'blockquote'])
+  })
 })

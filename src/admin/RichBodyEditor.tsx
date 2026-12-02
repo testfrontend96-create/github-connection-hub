@@ -117,7 +117,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
         <i />
         <Btn label="Bullets" tip="Bullet list" active={on('bulletList')} run={() => c().toggleBulletList().run()} />
         <Btn label="Numbers" tip="Numbered list" active={on('orderedList')} run={() => c().toggleOrderedList().run()} />
-        <Btn label="Tip box" tip="Highlighted note" active={on('blockquote')} run={() => c().toggleBlockquote().run()} />
+        <Btn label="Excerpt / quote" tip="Place this paragraph or selected paragraphs in a grey quote box; click again to remove" active={on('blockquote')} run={() => c().toggleBlockquote().run()} />
         <i />
         <Btn label="Image" tip="Upload a picture — you can also paste or drop one" run={() => file.current?.click()}>{I.image}Image</Btn>
         <Btn label="Table" tip="Insert a table" run={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
