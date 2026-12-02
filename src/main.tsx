@@ -2,6 +2,8 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { loadRemote } from './lib/remote'
+import { supabase } from './integrations/supabase/client'
+import { ADMIN_RETURN_KEY, hubBase, hubPath } from './lib/hubAddress'
 import './hub.css'
 import './overrides.css'
 
@@ -21,6 +23,14 @@ window.addEventListener('vite:preloadError', (e) => {
 })
 
 loadRemote().then(async () => {
+  // OAuth returns to the public Hub root; restore the editor only after auth hydrates.
+  if (sessionStorage.getItem(ADMIN_RETURN_KEY) === hubPath('/admin')) {
+    const { data } = await supabase.auth.getSession()
+    if (data.session) {
+      sessionStorage.removeItem(ADMIN_RETURN_KEY)
+      window.history.replaceState(null, '', hubPath('/admin'))
+    }
+  }
   let App: React.ComponentType
   try {
     App = (await import('./App')).default
@@ -29,9 +39,11 @@ loadRemote().then(async () => {
     throw err
   }
   window.setTimeout(() => sessionStorage.removeItem(RELOAD_KEY), 10000)
-  createRoot(document.getElementById('root')!).render(
+  const root = document.getElementById('root')
+  if (!root) return
+  createRoot(root).render(
     <React.StrictMode>
-      <BrowserRouter>
+      <BrowserRouter basename={hubBase() || '/'}>
         <App />
       </BrowserRouter>
     </React.StrictMode>,

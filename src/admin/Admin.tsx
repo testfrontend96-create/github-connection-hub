@@ -18,6 +18,7 @@ import { History, changeTypes } from './History'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, startHereValue, type StartHere } from '../lib/homeSelection'
 import { setAdminRole, adminRole, type AdminRole } from './role'
+import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import './admin.css'
 
 const OWNER = 'mykyta.b@biohackers.world'
@@ -55,8 +56,14 @@ function GoogleButton() {
   const [err, setErr] = useState('')
   const go = async () => {
     setErr('')
-    const r = await lovable.auth.signInWithOAuth('google', { redirect_uri: window.location.origin + '/admin' })
-    if (r.error) setErr(r.error.message || 'Sign-in failed')
+    sessionStorage.setItem(ADMIN_RETURN_KEY, hubPath('/admin'))
+    const r = await lovable.auth.signInWithOAuth('google', { redirect_uri: window.location.origin + hubPath('/') })
+    if (r.error) {
+      sessionStorage.removeItem(ADMIN_RETURN_KEY)
+      setErr(r.error.message || 'Sign-in failed')
+    } else if (!('redirected' in r && r.redirected)) {
+      sessionStorage.removeItem(ADMIN_RETURN_KEY)
+    }
   }
   return (
     <>
@@ -136,7 +143,7 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab }: { vie
         {items.map(([k, l, ic]) => <button key={k} type="button" className={view === k ? 'is-on' : ''} onClick={() => setView(k)}>{ic}<span>{l}</span></button>)}
       </div>
       {view === 'split' && <button type="button" className="adm-pill" onClick={() => setSwapped(!swapped)}>{I.swap} Swap sides</button>}
-      <a className="adm-pill" href="/" target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a>
+      <a className="adm-pill" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a>
       <button type="button" className={tab === 'history' ? 'adm-pill adm-switch-end is-on' : 'adm-pill adm-switch-end'} onClick={() => { setTab('history'); if (view === 'live') setView('panel') }}>{I.history} History</button>
     </div>
   )
@@ -155,10 +162,10 @@ function LivePane() {
         <span>{I.monitor} Live site</span>
         <span className="adm-live-tools">
           <button type="button" className="adm-link" onClick={() => setN(n + 1)}>{I.refresh} Refresh</button>
-          <a className="adm-link" href="/" target="_blank" rel="noreferrer">{I.ext} Open</a>
+          <a className="adm-link" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Open</a>
         </span>
       </div>
-      <iframe key={n} src="/" title="Live site" />
+      <iframe key={n} src={hubPath('/')} title="Live site" />
     </div>
   )
 }
@@ -552,7 +559,7 @@ function ContentManager({ def }: { def: KindDef }) {
                       )}
                     </span>
                   )}
-                  {def.url && x._visible && <a className="adm-icon-btn" href={def.url(x._slug)} target="_blank" rel="noreferrer" data-tip="Open this page on the site" aria-label="View on site">{I.ext}</a>}
+                  {def.url && x._visible && <a className="adm-icon-btn" href={hubPath(def.url(x._slug))} target="_blank" rel="noreferrer" data-tip="Open this page on the site" aria-label="View on site">{I.ext}</a>}
                   <button type="button" className="adm-icon-btn" onClick={() => toggleVisible(x)} data-tip={x._visible ? 'Shown on the site. Click to hide it' : 'Hidden from the site. Click to show it'} aria-label="Toggle visibility">{x._visible ? I.eye : I.eyeOff}</button>
                   <button type="button" className="adm-icon-btn" onClick={() => open(x)} aria-label="Edit" data-tip="Edit this item">{I.pencil}</button>
                   <button type="button" className="adm-icon-btn adm-danger" onClick={() => remove(x)} aria-label="Delete" data-tip="Delete this item">{I.trash}</button>
@@ -660,7 +667,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
       </div>
       {example && createPortal(
         <div className="adm adm-example" role="dialog" aria-label={`Example ${def.singular}`}>
-          <iframe src={`${EX_PAGE[def.kind]}?example=${example}`} title={`Example ${def.singular}`} />
+          <iframe src={hubPath(`${EX_PAGE[def.kind]}?example=${example}`)} title={`Example ${def.singular}`} />
           <button type="button" className="adm-icon-btn adm-example-x" data-tip="Close example" aria-label="Close example" onClick={() => setExample(null)}>{I.x}</button>
         </div>, document.body)}
     </Modal>

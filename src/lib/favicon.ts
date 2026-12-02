@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { hubPath } from './hubAddress'
 
 export const BRAND_FAVICON = '/favicon.webp'
 export const PODCAST_FAVICON = '/favicon-podcast.webp'
@@ -15,7 +16,7 @@ export function faviconFor(pathname: string): string {
 export function useFavicon() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const href = faviconFor(pathname)
+    const href = hubPath(faviconFor(pathname))
     let link = document.querySelector<HTMLLinkElement>("link[rel='icon']")
     if (!link) {
       link = document.createElement('link')
