@@ -465,8 +465,6 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm .adm-rich-btn:hover{background:rgba(255,255,255,.10);color:#fff}
 .adm .adm-rich-btn.is-on{background:#fff;color:#000}
 .adm-rich-btn svg{width:15px;height:15px}
-.adm-rich-more{position:relative}
-.adm-rich-more .adm-menu{left:0;right:auto;top:36px}
 .adm-rich-scroll{max-height:min(68vh,760px);overflow:auto}
 .adm-rich-page{min-height:320px;padding:22px 26px 40px;outline:none;font-size:16px;line-height:1.65;color:rgba(255,255,255,.88)}
 .adm-rich-page>*{margin:0 0 14px}

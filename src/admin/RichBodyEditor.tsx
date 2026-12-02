@@ -15,8 +15,9 @@ import { A, articles } from '../lib/data'
 
 const TOOL_ICONS: Record<string, ReactNode> = {
   Text: I.text, Heading: I.heading, 'Sub-heading': I.subheading, Bold: I.bold,
-  Link: I.link, Bullets: I.bullets, Numbers: I.numbers, Quote: I.quote, 'How to start': I.howto,
-  Image: I.image, Table: I.table, More: I.more, Undo: I.undo,
+  Link: I.link, Bullets: I.bullets, Numbers: I.numbers, Quote: I.quote,
+  Image: I.image, Table: I.table, Video: I.video, 'Article card': I.card, 'Subscribe box': I.mail,
+  'Events promo': I.calendar, 'Academy promo': I.academy, Undo: I.undo,
   'Add row': I.rowAdd, 'Add column': I.columnAdd,
   'Remove row': I.rowRemove, 'Remove column': I.columnRemove,
   'Remove table': I.trash, 'Remove image': I.trash, Apply: I.check, Cancel: I.x,
@@ -91,7 +92,6 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
   const [ask, setAsk] = useState<null | { kind: 'link' | 'video' | 'article'; text: string }>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
-  const [more, setMore] = useState(false)
 
   const editor = useEditor({
     editable: canEdit(),
@@ -127,7 +127,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
     <button type="button" className={'adm-rich-btn' + (active ? ' is-on' : '')} aria-label={label} aria-pressed={active} data-tip={tip} onMouseDown={(e) => e.preventDefault()} onClick={run}>{TOOL_ICONS[label]}{children ?? label}</button>
   )
   const c = () => editor.chain().focus()
-  const place = (b: any) => { c().insertContent({ type: 'embed', attrs: { kind: b.t, data: JSON.stringify(b) } }).run(); setMore(false) }
+  const place = (b: any) => { c().insertContent({ type: 'embed', attrs: { kind: b.t, data: JSON.stringify(b) } }).run() }
   const apply = () => {
     if (!ask) return
     const text = ask.text.trim()
@@ -156,20 +156,15 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
         <Btn label="Bullets" tip="Bullet list" active={on('bulletList')} run={() => c().toggleBulletList().run()} />
         <Btn label="Numbers" tip="Numbered list" active={on('orderedList')} run={() => c().toggleOrderedList().run()} />
         <Btn label="Quote" tip="Place this paragraph or selected paragraphs in a grey quote box; click again to remove" active={on('blockquote')} run={() => c().toggleBlockquote().run()} />
-        <Btn label="How to start" tip="Turn this paragraph into the grey “How to start” box; click again to remove" active={on('howto')} run={() => c().toggleNode('howto', 'paragraph').run()} />
         <i />
         <Btn label="Image" tip="Upload a picture — you can also paste or drop one" run={() => file.current?.click()} />
         <Btn label="Table" tip="Insert a table" run={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
-        <span className="adm-rich-more">
-          <Btn label="More" tip="Video, article cards, subscribe box and promos" active={more} run={() => setMore(!more)}>More…</Btn>
-          {more && <div className="adm-menu">
-            <button type="button" onClick={() => { setMore(false); setAsk({ kind: 'video', text: '' }) }}>{I.video}YouTube video</button>
-            <button type="button" onClick={() => { setMore(false); setAsk({ kind: 'article', text: '' }) }}>{I.card}Article card</button>
-            <button type="button" onClick={() => place({ t: 'newsletter' })}>{I.mail}Subscribe box</button>
-            <button type="button" onClick={() => place({ t: 'events' })}>{I.calendar}Upcoming events promo</button>
-            <button type="button" onClick={() => place({ t: 'academy' })}>{I.academy}Academy promo</button>
-          </div>}
-        </span>
+        <i />
+        <Btn label="Video" tip="Place a YouTube video" run={() => setAsk({ kind: 'video', text: '' })} />
+        <Btn label="Article card" tip="Feature another article with its picture, title and summary" run={() => setAsk({ kind: 'article', text: '' })} />
+        <Btn label="Subscribe box" tip="Place the subscribe box here instead of under the opening paragraph" run={() => place({ t: 'newsletter' })} />
+        <Btn label="Events promo" tip="Place the Upcoming events promo" run={() => place({ t: 'events' })} />
+        <Btn label="Academy promo" tip="Place the Longevity Science Academy promo" run={() => place({ t: 'academy' })} />
         <span className="adm-grow" />
         <Btn label="Undo" tip="Undo" run={() => c().undo().run()}><span className="sr-only">Undo</span></Btn>
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { takeFiles(e.target.files); e.target.value = '' }} />
