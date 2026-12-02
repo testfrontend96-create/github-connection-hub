@@ -1641,8 +1641,7 @@ a:hover .art[data-k="episode"] img,
 .instagram-name .soc-logo { display: inline-flex; width: 16px; height: 16px; }
 .instagram-name svg { width: 16px; height: 16px; }
 .instagram-photo { position: relative; display: block; flex: 1; width: 100%; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
-.instagram-slides { position: absolute; inset: -12.5% 0; display: flex; align-items: flex-start; gap: var(--space-inline); }
-.instagram-photo img { display: block; flex: none; width: auto; max-width: none; height: 100%; min-height: 0; object-fit: contain; }
+.instagram-photo img { position: absolute; top: 50%; left: 0; display: block; width: 100%; max-width: none; height: auto; transform: translateY(-50%); }
 .home .bento--social .tile-head--episode { flex-direction: row; align-items: flex-start; gap: var(--space-inline); }
 .episode-numbers { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 8px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .podcast-label { color: var(--label-on-dark); font-weight: 600; font-size: 1.1em; }

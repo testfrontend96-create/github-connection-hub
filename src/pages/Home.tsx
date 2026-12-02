@@ -166,10 +166,10 @@ export default function Home() {
           <Tile item={{ ...tileB, img: podcastTilePhoto.url, imgMobile: tileB.img || podcastTileMobile.url }} cls="tile--b" />
           {instagramPost && (
             <a className="tile tile--instagram" href={instagramPost.permalink} target="_blank" rel="noopener noreferrer" aria-label="View this post on Instagram">
-              <span className="instagram-photo"><span className="instagram-slides">
+              <span className="instagram-photo">
                 <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram.account.handle}`} decoding="async" width={1638} height={2047} />
-                {instagramPost.second_image && <Img src={instagramPost.second_image} alt={instagramPost.second_alt || 'Second slide of the Instagram post'} decoding="async" width={1080} height={1350} />}
-              </span><span className="instagram-name"><SocLogo name="Instagram" />Instagram</span></span>
+                <span className="instagram-name"><SocLogo name="Instagram" />Instagram</span>
+              </span>
             </a>
           )}
         </div>
