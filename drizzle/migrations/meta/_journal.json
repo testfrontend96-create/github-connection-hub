@@ -43,6 +43,13 @@
       "when": 1796216014341,
       "tag": "0005_remove_owner_role",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796216341737,
+      "tag": "0006_allow_self_role_change",
+      "breakpoints": true
     }
   ]
 }

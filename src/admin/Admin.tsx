@@ -868,9 +868,11 @@ function AdminsManager({ email }: { email: string }) {
     setErr('')
     const { error } = await supabase.rpc('set_team_role', { target_email: target, new_role: role })
     if (error) setErr(error.message)
+    else if (target.toLowerCase() === email.toLowerCase() && role !== 'editor') { location.reload(); return }
     reload()
   }
   const me = email.toLowerCase()
+  const sure = (a: any, what: string) => a.email !== me || confirm(`This changes your own access: ${what}. Continue?`)
   const counts = (team || []).reduce((m: Record<string, number>, t) => ({ ...m, [t.role]: (m[t.role] || 0) + 1 }), {})
   return (
     <>
@@ -908,7 +910,6 @@ function AdminsManager({ email }: { email: string }) {
         {!team ? <p className="adm-hint">Loading…</p> : (
           <ul className="adm-list">
             {team.map((a) => {
-              const locked = a.email === me
               return (
                 <li key={a.email} className="adm-row">
                   <span className="adm-thumb adm-thumb--round">{a.avatar ? <Img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : (a.name || a.email)[0].toUpperCase()}</span>
@@ -917,16 +918,16 @@ function AdminsManager({ email }: { email: string }) {
                     <span>{a.email} · {a.last_sign_in_at ? `last signed in ${new Date(a.last_sign_in_at).toLocaleDateString()}` : 'has not signed in yet'}</span>
                   </div>
                   <span className="adm-row-tools">
-                    {locked ? <span className="adm-tag adm-tag--muted">{ROLE_INFO[a.role]?.[0]}</span> : (
+                    {(
                       <>
                         <div className="adm-seg adm-seg--sm" role="group" aria-label={`Role for ${a.email}`}>
                           {(['viewer', 'editor'] as const).map((k) => (
                             <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k][1]}
-                              onClick={() => a.role !== k && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
+                              onClick={() => a.role !== k && (k === 'editor' || sure(a, 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
                           ))}
                         </div>
-                        <button type="button" className="adm-pill adm-danger" aria-label={`Remove ${a.email}`}
-                          onClick={() => confirm(`Remove ${a.email} from the admin panel?`) && setRole(a.email, 'revoked')}>Remove</button>
+                        <button type="button" className="adm-pill adm-danger adm-remove" aria-label={`Remove ${a.email}`}
+                          onClick={() => confirm(a.email === me ? 'Remove yourself from the admin panel? You will lose access.' : `Remove ${a.email} from the admin panel?`) && setRole(a.email, 'revoked')}>Remove</button>
                       </>
                     )}
                   </span>

@@ -26,7 +26,7 @@
 - Keep full blog article bodies as block lists in `src/data/article-details/<slug>.json` (with `events`/`academy` placeholder blocks); `Article.tsx` falls back to the short `articles.json` body when no detail file exists, so every article page uses one layout.
 - Measure article hero and events dimensions with a shared ResizeObserver in the article renderer and expose scoped CSS sizing variables, so image caps and promotion heights follow the actual layout at every viewport.
 - Admin edits live in Cloud `content_items` rows merged over the built-in JSON at startup (`src/lib/remote.ts`, `overrides.ts`, `contentKinds.ts`); keeps the shipped content as the fallback and avoids seeding it into the database.
-- `/admin` access: verified company-domain Google accounts default to editor; an `admin_emails` row overrides (revocation wins). Only Editor/Viewer exist; editors manage the team, never their own access, via `is_admin()`.
+- `/admin` access: verified company-domain Google accounts default to editor; an `admin_emails` row overrides (revocation wins). Only Editor/Viewer exist; editors manage the team via `is_admin()`; the last editor can't be demoted.
 - Stage public-site admin edits in the shared DraftProvider and publish atomically through publish_admin_changes; database audit triggers record authenticated editor attribution so changes and history cannot diverge.
 - Share hero resolution and Start here defaults between the admin and homepage so saved selections render identically.
 - Admin form islands come from each field's `group` in `src/admin/schemas.ts`; a group's `ex` key links its expand button to `ExampleHighlight` frames on that kind's sample page (`EX_PAGE` in Admin.tsx), so every form shares one section and example system.
