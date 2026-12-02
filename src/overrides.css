@@ -642,7 +642,7 @@ a:hover .art[data-k="episode"] img,
    body 17, body-sm 15, caption 13, overline 13/500).
    Kicks keep title case per the Hub's no-all-caps rule.
    =========================================================== */
-.home .hub-masthead h1 { font-size: 40px; line-height: 1.05; font-weight: 300; letter-spacing: 0; }
+.home .hub-masthead h1 { font-size: 44px; line-height: 1.05; font-weight: 200; letter-spacing: 0; text-transform: uppercase; }
 .home .kick, .home .tile-kick > span, .home .pillar-cats-label, .home .ig-kind, .home .pcard-title, .home .spine span { font-size: 13px !important; line-height: 1.4; font-weight: 500; }
 .home .spine span { font-weight: 700; letter-spacing: 0; }
 .home .meta, .home .meta b, .home .meta span, .home .card-meta, .home .ig-date, .home .howto .meta, .home .brief small, .home .fp-footer-note { font-size: 13px; line-height: 1.4; }
