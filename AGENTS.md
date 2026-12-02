@@ -35,10 +35,10 @@
 - FAQ items are a Knowledge Base entry type (`faq`) built in KnowledgeBase.tsx; `/faq` and the Hub nav FAQ link open `/knowledge-base?type=faq`, so questions live in one directory.
 - Topics are a Knowledge Base entry type (`topic`) listed in KnowledgeBase.tsx and linking to /topics/:slug; the directory has no topic filter chips since each Topic page acts as the filter.
 - Resolve exact YouTube/Apple/Spotify episode links through the cached `platform-links` function (browser Apple lookup as backup) matched by normalized title; unmatched episodes fall back to the show page, never a guessed episode.
-- Scope the homepage's three-column editorial/Instagram row to `bento--social`, keeping Blog/Podcast pictures at 16:9 and Instagram at 1:1; date saved Instagram posts rather than claiming that an offline snapshot is live.
+- Scope the homepage editorial/Instagram row to `bento--social` (Blog/Podcast 16:9, Instagram 1:1); date saved Instagram posts, never present a snapshot as live.
 - Download Instagram artwork from the rendered post's full media image, not its square Open Graph preview, so original text and framing survive contain-fit rendering.
 - Resolve Instagram artwork in the shared data layer; the homepage tile shows only the first picture at full width, vertically centered with top/bottom overflow clipped.
 - Initialize homepage profile picks once per mount using a tested helper and session-stored previous slugs, so groups change on reload but remain stable during interactions.
 - Balance small editorial copy through BalancedStoryGrid's width-aware measurements, so preview clamping preserves full titles and metadata across mixed-content rows.
 - Share YouTube validation, saved catalog and pagination in `_shared/youtube.ts` so feed and site agree; unconfirmed YouTube buttons are omitted.
-- Keep the main toolbar's size, logo and link positions identical at every scroll position (only its fill may change), so the header never resizes between pages.
+- Main toolbar keeps one size at every scroll position (only its fill changes), so it never resizes between pages.
