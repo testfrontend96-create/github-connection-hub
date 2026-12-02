@@ -1570,6 +1570,17 @@ a:hover .art[data-k="episode"] img,
 .page-head .wrap:has(> .pod-logo) > .lede, .page-head .wrap:has(> .pod-logo) > h1 { padding-right: 186px; }
 #main:has(.podcast-listing) .page-head .lede { max-width: none; }
 @media (max-width: 767px) { .page-head .wrap:has(> .pod-logo) > .lede, .page-head .wrap:has(> .pod-logo) > h1 { padding-right: 116px; } }
+/* Reserve the logo space once for the row, not inside each text item. */
+#main:has(.podcast-listing) > .page-head > .wrap { padding-right: 168px; }
+#main:has(.podcast-listing) > .page-head h1 { flex: none; padding-right: 0; white-space: nowrap; }
+#main:has(.podcast-listing) > .page-head .lede { flex: 1; min-width: 0; padding-right: 0; }
+@media (max-width: 1100px) {
+  #main:has(.podcast-listing) > .page-head > .wrap { flex-wrap: wrap; gap: 8px; }
+  #main:has(.podcast-listing) > .page-head .lede { flex-basis: 100%; }
+}
+@media (max-width: 767px) {
+  #main:has(.podcast-listing) > .page-head > .wrap { padding-right: 116px; }
+}
 
 /* Frosted search panel: keep it readable as an overlay, not a page */
 .hs-panel .hs-bar, .hs-panel .hs-results, .hs-panel .hs-foot { background: transparent !important; }
