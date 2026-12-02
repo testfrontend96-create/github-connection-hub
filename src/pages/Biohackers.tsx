@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PageHead } from '../components/chrome'
+import { HubSectionNav, PageHead } from '../components/chrome'
 import { PersonPhoto, Mention } from '../components/ui'
 import { IconArrow } from '../components/icons'
 import { UpdateList } from '../components/UpdateList'
@@ -24,7 +24,9 @@ export default function Biohackers() {
 
   return (
     <>
-      <PageHead compact accent="#5757D7" title="Top Biohackers" lede="The best-known names in biohacking and longevity." />
+      <PageHead compact accent="#5757D7" title="Top Biohackers" lede="The best-known names in biohacking and longevity.">
+        <HubSectionNav activeHref="/biohackers" />
+      </PageHead>
       <section className="section dir" data-noun="biohackers"><div className="wrap dir-wrap">
         <div className="dir-bar">
           <SearchField label="Search biohackers by name" placeholder="Search by name" value={q} onChange={setQ} onClear={() => setQ('')} />

@@ -178,16 +178,16 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .page-head--compact { padding: 24px 0 26px; }
 .page-head--compact h1.display { font-size: 2.5rem; line-height: 1.1; letter-spacing: 0; }
 .page-head--compact .lede { margin: 8px 0 0; font-size: 1rem; }
-#main:has(.blog-listing) > .page-head.page-head--compact { padding-top: 106px; padding-bottom: 8px; }
-#main:has(.blog-listing) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 24px; }
-#main:has(.blog-listing) > .page-head .display { margin: 0; white-space: nowrap; }
-#main:has(.blog-listing) > .page-head .lede { margin: 0; min-width: 0; text-align: center; max-width: none; }
-#main:has(.blog-listing) > .page-head .hub-section-nav { grid-column: 1 / -1; border-bottom: 0; }
-#main:has(.blog-listing:not(.podcast-listing)) > .page-head .lede { text-align: right; }
-#main:has(.blog-listing:not(.podcast-listing)) > .page-head .hub-section-nav { margin-block: 5px; }
+#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head.page-head--compact { padding-top: 106px; padding-bottom: 8px; }
+#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 24px; }
+#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .display { margin: 0; white-space: nowrap; }
+#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { margin: 0; min-width: 0; text-align: center; max-width: none; }
+#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { grid-column: 1 / -1; border-bottom: 0; }
+#main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head .lede { text-align: right; }
+#main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { margin-block: 5px; }
 @media (max-width: 600px) {
-  #main:has(.blog-listing) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  #main:has(.blog-listing) > .page-head .lede { width: 100%; }
+  #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { width: 100%; }
 }
 .blog-listing { padding-top: 28px; }
 #main:has(.blog-listing) > .blog-listing { padding-top: 20px; }
