@@ -1637,12 +1637,10 @@ a:hover .art[data-k="episode"] img,
   background: var(--content-glass-fill);
   border-color: var(--content-glass-border);
 }
-.instagram-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; min-width: 0; margin-top: auto; }
-.instagram-name { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+.instagram-name { position: absolute; top: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; border: 1px solid var(--content-glass-border); border-radius: 6px; background: var(--content-glass-overlay); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; }
 .instagram-name .soc-logo { display: inline-flex; width: 16px; height: 16px; }
 .instagram-name svg { width: 16px; height: 16px; }
-.instagram-date { font-size: 12px; color: var(--muted-dark); white-space: nowrap; }
-.instagram-photo { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
+.instagram-photo { position: relative; display: block; flex: 1; width: 100%; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
 .instagram-slides { position: absolute; inset: 0; display: flex; align-items: flex-start; gap: var(--space-inline); }
 .instagram-photo img { display: block; flex: none; width: auto; max-width: none; height: 100%; min-height: 0; object-fit: contain; }
 .home .bento--social .tile-head--episode { flex-direction: row; align-items: flex-start; gap: var(--space-inline); }

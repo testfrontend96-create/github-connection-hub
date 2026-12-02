@@ -169,8 +169,7 @@ export default function Home() {
               <span className="instagram-photo"><span className="instagram-slides">
                 <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram.account.handle}`} decoding="async" width={1638} height={2047} />
                 {instagramPost.second_image && <Img src={instagramPost.second_image} alt={instagramPost.second_alt || 'Second slide of the Instagram post'} decoding="async" width={1080} height={1350} />}
-              </span></span>
-              <span className="instagram-head"><span className="instagram-name"><SocLogo name="Instagram" />Instagram</span><span className="instagram-date">{pretty(instagramPost.timestamp.slice(0, 10))}</span></span>
+              </span><span className="instagram-name"><SocLogo name="Instagram" />Instagram</span></span>
             </a>
           )}
         </div>
