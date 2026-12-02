@@ -52,7 +52,7 @@ export default function KnowledgeBase() {
 
   return (    <>
       <PageHead compact accent="#4243B0" title="Knowledge Base"
-        lede="Topics, molecules, biomarkers, protocols, concepts, How To guides and FAQ — connected to the topics, articles and episodes that reference them.">
+        lede="Decode the science of your potential">
         <svg className="kb-head-icon" viewBox="0 0 824 824" fill="none" aria-hidden="true">
           <path fill="currentColor" d="M370.8 710.357C359.127 699.828 352.146 686.667 349.857 670.873H474.143C471.855 686.667 464.873 699.828 453.2 710.357C441.527 720.885 427.793 726.15 412 726.15C396.207 726.15 382.473 720.885 370.8 710.357ZM311.833 640.103V605.77H512.167V640.103H311.833Z" />
           <path fill="currentColor" d="M216.987 433.973C235.756 466.704 269.391 493.713 301.893 515H530.107V480.667H311.85C285.986 462.127 258.072 439.467 244.11 412.687C230.148 385.907 223.167 357.067 223.167 326.167C223.167 273.522 241.478 228.889 278.1 192.267C314.722 155.644 359.356 137 412 137L420 103C343.5 103 296.983 124.63 253.723 167.89C210.463 211.15 188.833 263.909 188.833 326.167C188.833 365.307 198.218 401.242 216.987 433.973Z" />
