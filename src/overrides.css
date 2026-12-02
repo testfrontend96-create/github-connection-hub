@@ -35,8 +35,8 @@
 .hub-nav-links a { position: relative; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 16px; white-space: nowrap; color: var(--nav-muted); text-decoration: none; transition: color .3s ease, background .3s ease; }
 .hub-nav-links a:hover { color: var(--nav-text); }
 .hub-nav-links a[aria-current] { color: var(--nav-text); background: var(--nav-highlight); box-shadow: var(--nav-inset); }
-.hub-nav-sub { position: relative; max-width: 960px; margin: 8px auto 0; transition: max-width .4s ease; }
-.hub-nav.is-condensed .hub-nav-sub { max-width: 960px; }
+.hub-nav-sub { position: relative; max-width: calc(var(--maxw) - 48px); margin: 16px auto 0; transition: max-width .4s ease; }
+.hub-nav.is-condensed .hub-nav-sub { max-width: calc(var(--maxw) - 48px); }
 .hub-nav-secondary { padding: 6px 16px; border: 1px solid var(--nav-border); border-radius: 999px; background: var(--nav-glass); backdrop-filter: blur(26px) saturate(170%); box-shadow: var(--nav-shadow); }
 .hub-nav-sub-toggle { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 36px; max-width: 100%; padding: 0 14px; border: 1px solid var(--nav-border); border-radius: 999px; background: var(--nav-glass-condensed); backdrop-filter: blur(26px) saturate(170%); box-shadow: var(--nav-shadow), var(--nav-inset); color: var(--nav-text); font: 500 13px/16px var(--nav-font); cursor: pointer; }
 .hub-nav-sub-toggle > svg:not(.hub-nav-ring) { width: 16px; height: 16px; flex-shrink: 0; transition: transform .25s ease; }
@@ -163,7 +163,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .hub-section-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0 8px .5em; border-bottom: 2px solid transparent; color: var(--hub-section-text); font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: 0; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
 .hub-section-nav a:hover, .hub-section-nav a[aria-current="page"] { color: var(--hub-section-active); border-bottom-color: var(--hub-section-accent); }
 .hub-section-nav a:focus-visible { color: var(--hub-section-active); outline: 2px solid var(--nav-focus); outline-offset: 3px; }
-.hub-nav-sub-row > .hub-section-nav { flex: 0 1 auto; padding: 0 12px; background: var(--nav-glass-condensed); }
+.hub-nav-sub-row > .hub-section-nav { flex: 0 1 auto; padding: 0; background: var(--nav-glass-condensed); }
 .hub-nav.is-over-band .hub-section-nav { background: transparent; }
 @media (max-width: 900px) { .hub-nav-sub .hub-section-nav { display: none; } }
 .home .hub-masthead { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 8px 20px; padding-top: 1px; padding-bottom: 20px; }
@@ -1059,7 +1059,7 @@ a:hover .art[data-k="episode"] img,
 
 /* Hub sub-navigation: hugs its links; on scroll the dropdown + search dock beside the main bar */
 @media (min-width: 901px) {
-  .hub-nav-sub:not(.is-collapsed) { width: fit-content; max-width: 960px; }
+  .hub-nav-sub:not(.is-collapsed) { width: calc(100% - 8px); max-width: calc(var(--maxw) - 48px); }
   .hub-nav-sub:not(.is-collapsed) .hub-nav-secondary { padding: 4px 6px; }
 }
 /* On scroll the dropdown + search stay below the main bar, pinned to its left edge */
@@ -1577,7 +1577,7 @@ a:hover .art[data-k="episode"] img,
 /* Hub header: brand bar slides up behind the Hub row on scroll down, returns on scroll up */
 .hub-nav { transition: transform .35s ease; }
 .hub-nav.is-top-hidden { transform: translateY(calc(-1 * var(--top-shift, 72px))); }
-.hub-nav-sub-row { justify-content: center; }
+.hub-nav-sub-row { justify-content: flex-start; }
 .hub-nav-sub-row .hub-nav-secondary { flex: 0 1 auto; }
 
 /* Homepage "All Topics" chips: brand blue/violet, slightly larger */
