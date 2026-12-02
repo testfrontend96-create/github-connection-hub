@@ -479,8 +479,8 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm .adm-rich-page a{color:#9aa0ff;text-decoration:underline;cursor:text}
 .adm-rich-page strong{color:#fff;font-weight:700}
 .adm-rich-page blockquote{border-left:3px solid var(--a-accent);background:var(--a-fill);border-radius:0 12px 12px 0;padding:20px 24px;font-size:15px}
-.adm-rich-howto{border-left:3px solid var(--a-accent);background:var(--a-fill);border-radius:0 12px 12px 0;padding:16px 24px;font-size:15px}
-.adm-rich-howto::before{content:'How to start';display:block;font-size:12px;font-weight:600;color:var(--a-muted);margin-bottom:6px}
+.adm-rich-label{font-size:12px;font-weight:600;color:var(--a-muted);margin:0 0 6px}
+.adm-rich-label:has(>br:only-child)::before{content:'Label (optional)';float:left;height:0;opacity:.55;pointer-events:none}
 .adm-rich-fig{margin:0 0 14px}
 .adm-rich-fig figcaption{margin-top:6px;font-size:13px;color:var(--a-muted);text-align:center}
 .adm-rich-fig figcaption:empty{display:none}

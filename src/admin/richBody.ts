@@ -7,8 +7,11 @@ export const RICH_BODY_SLUGS = new Set(['25-wellness-activities-improve-your-hea
 
 type J = any
 const headingId = (s: string) => s.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 80)
-/** A paragraph that opens with this is shown as the "How to start" box. */
+/** Older articles save the "How to start" label as this opening of the paragraph itself. */
 export const HOW_TO = /^(\s*how to start\s*:\s*)/i
+const HOW_LABEL = 'How to start'
+/** A grey quote box: its small label line (kept even when empty, so it can be typed in) and its text. */
+const quote = (label: string, text: string, t = 'p') => ({ type: 'blockquote', content: [{ type: 'quoteLabel', attrs: { t }, ...(label ? { content: textNode(label) } : {}) }, para(text)] })
 const INLINE = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g
 
 /** Saved inline text ([text](url), **bold**) → editor text pieces. */
@@ -73,8 +76,8 @@ export function blocksToDoc(blocks: J[] = []): J {
       case 'h3': case 'h4': return { type: 'heading', attrs: { level: 3 }, content: textNode(b.text || '') }
       case 'p': case 'note': {
         const how = (b.text || '').match(HOW_TO)
-        if (how) { const c = inlineToNodes(b.text.slice(how[1].length)); return { type: 'howto', attrs: { t: b.t, prefix: how[1] }, ...(c.length ? { content: c } : {}) } }
-        return b.t === 'p' ? para(b.text || '') : { type: 'blockquote', content: [para(b.text || '')] }
+        if (how) return quote(HOW_LABEL, b.text.slice(how[1].length), b.t)
+        return b.t === 'p' ? para(b.text || '') : quote(b.label || '', b.text || '')
       }
       case 'ul': case 'ol': {
         const items = (b.items || []).map((x: string) => ({ type: 'listItem', content: [para(x)] }))
@@ -111,12 +114,25 @@ export function docToBlocks(doc: J): J[] {
           if (text) out.push({ t: quoted ? 'note' : 'p', text })
           break
         }
-        case 'howto': {
-          const text = nodesToInline(node.content).trim()
-          if (text) out.push({ t: node.attrs?.t === 'note' ? 'note' : 'p', text: (node.attrs?.prefix || 'How to start: ') + text })
+        case 'quoteLabel': {
+          const text = plain(node).trim()
+          if (text) out.push({ t: 'p', text })
           break
         }
-        case 'blockquote': walk(node.content, true); break
+        case 'blockquote': {
+          // The label belongs to the first paragraph of the box; "How to start" keeps the older saved form.
+          let label = '', kind = 'p'
+          for (const child of node.content || []) {
+            if (child.type === 'quoteLabel') { label = plain(child).trim(); kind = child.attrs?.t === 'note' ? 'note' : 'p'; continue }
+            if (child.type !== 'paragraph') { walk([child], true); continue }
+            const text = nodesToInline(child.content).trim()
+            if (!text) continue
+            if (label.toLowerCase() === HOW_LABEL.toLowerCase()) out.push({ t: kind, text: `${HOW_LABEL}: ${text}` })
+            else out.push(label ? { t: 'note', label, text } : { t: 'note', text })
+            label = ''
+          }
+          break
+        }
         case 'bulletList': case 'orderedList': {
           const items = listItems(node)
           if (items.length) out.push({ t: node.type === 'bulletList' ? 'ul' : 'ol', items })

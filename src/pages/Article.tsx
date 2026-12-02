@@ -178,6 +178,7 @@ function Block({ b, start }: { b: any; start?: number }) {
   if (typeof b.text === 'string' && /^\s*how to start\s*:/i.test(b.text)) {
     return <div className="answer-box art-highlights art-howto"><p className="eyebrow">How to start</p><p><Inline text={b.text.replace(/^\s*how to start\s*:\s*/i, '').replace(/^./, (c: string) => c.toUpperCase())} /></p></div>
   }
+  if (b.t === 'note' && b.label) return <div className="answer-box art-highlights art-howto"><p className="eyebrow">{b.label}</p><p><Inline text={b.text} /></p></div>
   switch (b.t) {
     case 'h2': return <h2 id={b.id}>{sentenceCase(b.text)}</h2>
     case 'h3': return <h3>{b.text}</h3>

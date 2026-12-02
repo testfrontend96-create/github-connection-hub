@@ -33,15 +33,20 @@ describe('rich article body', () => {
     expect(blocks).toEqual([{ t: 'note', text: 'A **quoted** passage.' }, { t: 'note', text: 'Another excerpt.' }])
     expect(blocksToDoc(blocks).content.map((node: any) => node.type)).toEqual(['blockquote', 'blockquote'])
   })
-  it('opens "How to start" paragraphs as the box and saves them back unchanged', () => {
-    const blocks = [{ t: 'p', text: 'How to start: walk **ten** minutes.' }, { t: 'note', text: 'how to start:stretch daily.' }]
+  it('opens "How to start" paragraphs as quotes with that label and saves them back unchanged', () => {
+    const blocks = [{ t: 'p', text: 'How to start: walk **ten** minutes.' }]
     const doc = blocksToDoc(blocks)
-    expect(doc.content.map((n: any) => n.type)).toEqual(['howto', 'howto'])
+    expect(doc.content[0].type).toBe('blockquote')
+    expect(doc.content[0].content[0]).toEqual({ type: 'quoteLabel', attrs: { t: 'p' }, content: [{ type: 'text', text: 'How to start' }] })
     expect(docToBlocks(doc)).toEqual(blocks)
   })
-  it('saves a new "How to start" box as a paragraph the article page recognises', () => {
-    const doc = { type: 'doc', content: [{ type: 'howto', content: inlineToNodes('Begin with one glass of water.') }] }
-    expect(docToBlocks(doc)).toEqual([{ t: 'p', text: 'How to start: Begin with one glass of water.' }])
+  it('saves an edited quote label with the quote, and no label when it is cleared', () => {
+    const doc = blocksToDoc([{ t: 'p', text: 'How to start: Begin with one glass of water.' }])
+    doc.content[0].content[0].content[0].text = 'Pro tip'
+    expect(docToBlocks(doc)).toEqual([{ t: 'note', label: 'Pro tip', text: 'Begin with one glass of water.' }])
+    expect(docToBlocks(blocksToDoc(docToBlocks(doc)))).toEqual([{ t: 'note', label: 'Pro tip', text: 'Begin with one glass of water.' }])
+    delete doc.content[0].content[0].content
+    expect(docToBlocks(doc)).toEqual([{ t: 'note', text: 'Begin with one glass of water.' }])
   })
   it('keeps picture captions and leaves pictures without one unchanged', () => {
     const blocks = [{ t: 'img', src: 'a.webp', alt: 'A', caption: 'Morning walk' }, { t: 'img', src: 'b.webp', alt: '' }]

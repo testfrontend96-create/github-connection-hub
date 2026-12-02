@@ -43,12 +43,24 @@ const Embed = Node.create({
   renderHTML({ HTMLAttributes, node }) { return ['div', mergeAttributes(HTMLAttributes, { class: 'adm-rich-embed', 'data-label': embedLabel(node.attrs.kind, node.attrs.data) })] },
 })
 
-/** The grey "How to start" box; saved as a paragraph that opens with "How to start:". */
-const HowTo = Node.create({
-  name: 'howto', group: 'block', content: 'inline*', defining: true,
-  addAttributes() { return { t: { default: 'p', rendered: false }, prefix: { default: 'How to start: ', rendered: false } } },
-  parseHTML() { return [{ tag: 'div[data-howto]' }] },
-  renderHTML({ HTMLAttributes }) { return ['div', mergeAttributes(HTMLAttributes, { 'data-howto': '', class: 'adm-rich-howto' }), 0] },
+/** The small label line at the top of a quote box ("How to start", or anything typed). */
+const QuoteLabel = Node.create({
+  name: 'quoteLabel', group: 'block', content: 'text*', marks: '', defining: true,
+  addAttributes() { return { t: { default: 'p', rendered: false } } },
+  parseHTML() { return [{ tag: 'div[data-quote-label]' }] },
+  renderHTML({ HTMLAttributes }) { return ['div', mergeAttributes(HTMLAttributes, { 'data-quote-label': '', class: 'adm-rich-label' }), 0] },
+  addKeyboardShortcuts() {
+    return {
+      // Enter leaves the label for the quote text instead of making a second label.
+      Enter: ({ editor }) => {
+        const { $from } = editor.state.selection
+        if ($from.parent.type.name !== 'quoteLabel') return false
+        const after = $from.after()
+        if (after >= editor.state.doc.content.size || !editor.state.doc.nodeAt(after)?.isTextblock) return true
+        return editor.commands.setTextSelection(after + 1)
+      },
+    }
+  },
 })
 
 /** Pictures carry an optional caption shown beneath them. */
@@ -98,7 +110,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
     shouldRerenderOnTransaction: true,
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] }, italic: false, strike: false, code: false, codeBlock: false, horizontalRule: false, underline: false, link: { openOnClick: false } }),
-      Picture, TableKit.configure({ table: { resizable: false } }), Embed, HowTo, ListNumbers,
+      Picture, TableKit.configure({ table: { resizable: false } }), Embed, QuoteLabel, ListNumbers,
     ],
     content: blocksToDoc(value),
     editorProps: {
@@ -141,6 +153,26 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
     else { const id = videoId(text); if (!id) return setErr('Paste a YouTube link.'); place({ t: 'video', id }) }
     setErr(''); setAsk(null)
   }
+  /** Quote on: wrap and add the label line. Quote off: drop the label line, then unwrap. */
+  const toggleQuote = () => {
+    const { $from } = editor.state.selection
+    let d = $from.depth
+    while (d > 0 && $from.node(d).type.name !== 'blockquote') d--
+    if (!d) {
+      c().toggleBlockquote().command(({ tr, state }) => {
+        const $f = tr.selection.$from
+        let k = $f.depth
+        while (k > 0 && $f.node(k).type.name !== 'blockquote') k--
+        if (k && $f.node(k).firstChild?.type.name !== 'quoteLabel') tr.insert($f.before(k) + 1, state.schema.nodes.quoteLabel.create())
+        return true
+      }).run()
+      return
+    }
+    const box = $from.node(d), pos = $from.before(d), first = box.firstChild
+    if (first?.type.name !== 'quoteLabel') c().toggleBlockquote().run()
+    else if (box.childCount === 1) c().deleteRange({ from: pos, to: pos + box.nodeSize }).run()
+    else c().deleteRange({ from: pos + 1, to: pos + 1 + first.nodeSize }).toggleBlockquote().run()
+  }
   const image = on('image')
 
   return (
@@ -155,7 +187,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
         <i />
         <Btn label="Bullets" tip="Bullet list" active={on('bulletList')} run={() => c().toggleBulletList().run()} />
         <Btn label="Numbers" tip="Numbered list" active={on('orderedList')} run={() => c().toggleOrderedList().run()} />
-        <Btn label="Quote" tip="Place this paragraph or selected paragraphs in a grey quote box; click again to remove" active={on('blockquote')} run={() => c().toggleBlockquote().run()} />
+        <Btn label="Quote" tip="Place this paragraph or selected paragraphs in a grey quote box with an optional small label on top; click again to remove" active={on('blockquote')} run={toggleQuote} />
         <i />
         <Btn label="Image" tip="Upload a picture — you can also paste or drop one" run={() => file.current?.click()} />
         <Btn label="Table" tip="Insert a table" run={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
