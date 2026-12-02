@@ -16,11 +16,11 @@ const NavLink = ({ href, label, active }: { href: string; label: string; active?
     ? <Link to={href} {...(active ? { 'aria-current': 'page' as const } : {})}>{label}</Link>
     : <a href={href}>{label}</a>
 
-// The homepage's section menu belongs to its masthead, not the brand bar.
-export function HubSectionNav() {
+// Shared chapter links in the homepage masthead and the subpage header.
+export function HubSectionNav({ activeHref }: { activeHref?: string }) {
   return (
     <nav className="hub-section-nav" aria-label="Biohacking Hub sections">
-      {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href}>{label}</Link>)}
+      {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={activeHref === href ? 'page' : undefined}>{label}</Link>)}
     </nav>
   )
 }
@@ -123,11 +123,7 @@ export function TopNav() {
         </div>
         {pathname !== '/' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
-          <nav id="hub-sub-navigation" className="hub-nav-links hub-nav-secondary" aria-label="Biohacking Hub">
-            {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={active?.[0] === href ? 'page' : undefined}>
-              {active?.[0] === href && ring}<span>{label}</span>
-            </Link>)}
-          </nav>
+          <HubSectionNav activeHref={active?.[0]} />
           {condensed && searchHidden && <button type="button" className="hub-nav-search-btn" aria-label="Search the Hub" onClick={() => setSearchOpen(true)}><IconSearch /></button>}
           </div>
         </div>}
