@@ -1594,6 +1594,26 @@ a:hover .art[data-k="episode"] img,
   #main:has(.podcast-listing) > .page-head .pod-logo { margin-block: -8px; }
 }
 
+/* Knowledge Base and FAQ share the Podcast heading layout: title, right-aligned
+   two-line description, mark on the right, chapter links underneath. */
+#main:has(.kb-head-icon) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 13px; }
+#main:has(.kb-head-icon) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) 96px; align-items: center; padding-right: 24px; gap: 4px 24px; }
+#main:has(.kb-head-icon) > .page-head h1 { margin: 0; padding-right: 0; white-space: nowrap; }
+#main:has(.kb-head-icon) > .page-head .lede { margin: 0; min-width: 0; max-width: none; padding-right: 0; text-align: center; }
+#main:has(.kb-head-icon) > .page-head .kb-head-icon { position: relative; top: 10px; right: auto; transform: none; grid-column: 3; grid-row: 1; justify-self: end; margin-block: -4px; }
+#main:has(.kb-head-icon) > .page-head .hub-section-nav { grid-column: 1 / -1; border-bottom: 0; }
+@media (min-width: 1101px) {
+  #main:has(.kb-head-icon) > .page-head .lede { justify-self: end; max-width: 600px; text-align: right; text-wrap: balance; }
+}
+@media (max-width: 1100px) {
+  #main:has(.kb-head-icon) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr) 96px; gap: 8px 24px; }
+  #main:has(.kb-head-icon) > .page-head .lede { grid-column: 1; grid-row: 2; }
+  #main:has(.kb-head-icon) > .page-head .kb-head-icon { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 767px) {
+  #main:has(.kb-head-icon) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr) 56px; }
+}
+
 /* Frosted search panel: keep it readable as an overlay, not a page */
 .hs-panel .hs-bar, .hs-panel .hs-results, .hs-panel .hs-foot { background: transparent !important; }
 .hs-panel .hs-item { background: rgba(255,255,255,.62); }

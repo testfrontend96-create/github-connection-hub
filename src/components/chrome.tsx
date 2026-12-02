@@ -121,7 +121,7 @@ export function TopNav() {
           </button>
           <a className="hub-nav-cta" href={TICKETS_URL}>Buy Tickets<TnArrow /></a>
         </div>
-        {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && <div className="hub-nav-sub">
+        {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
           <HubSectionNav activeHref={active?.[0]} />
           {condensed && searchHidden && <button type="button" className="hub-nav-search-btn" aria-label="Search the Hub" onClick={() => setSearchOpen(true)}><IconSearch /></button>}

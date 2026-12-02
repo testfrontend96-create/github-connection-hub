@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { PageHead } from '../components/chrome'
+import { HubSectionNav, PageHead } from '../components/chrome'
 import { Tag, Mention } from '../components/ui'
 import { SearchField } from '../components/controls'
 import { entities, howtos, faqs, topics, KIND_LABEL, clip, pretty } from '../lib/data'
@@ -62,6 +62,7 @@ export default function KnowledgeBase() {
           <path d="M514.449 385C530.449 388.5 565.3 388.3 548.5 345.5M468 374.5C457 411.5 444 448.5 514.449 439.5M464 267C514.449 260.5 482.5 299 503 310C523.5 321 541.449 274.5 574 292" stroke="currentColor" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
           <path fill="currentColor" d="M311.833 547V581.333H512.167V547H311.833Z" />
         </svg>
+        <HubSectionNav activeHref={kind === 'faq' ? '/knowledge-base?type=faq' : '/knowledge-base'} />
       </PageHead>
 
       <section className="section--tight" style={{ paddingTop: 40 }}><div className="wrap">
