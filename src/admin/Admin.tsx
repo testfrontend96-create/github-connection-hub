@@ -224,16 +224,16 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         </div>
         <div className="adm-head-tools">
           <button type="button" className={tab === 'inbox' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('inbox')}>{I.inbox} Inbox{inbox ? <b className="adm-count">{inbox}</b> : null}</button>
-          {adminRole() === 'owner'
+          {adminRole() === 'editor'
             ? <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('admins')}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>
-            : <span className="adm-role-badge" data-tip={adminRole() === 'viewer' ? 'You can look around but not change anything. Ask the owner to make you an editor.' : 'You can edit and publish. Only the owner manages the team.'}>{adminRole() === 'viewer' ? 'Viewer · Read only' : 'Editor'}</span>}
+            : <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an editor to make you an editor.">Viewer · Read only</span>}
           <button type="button" className="adm-pill" onClick={signOut}>{I.logout} Sign out</button>
         </div>
       </header>
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox /> : tab === 'admins' && adminRole() === 'owner' ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox /> : tab === 'admins' && adminRole() === 'editor' ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
     </div>
   )
 }
@@ -846,10 +846,8 @@ function Inbox() {
 /* ---------------- admins ---------------- */
 
 const ROLE_INFO: Record<string, [string, string]> = {
-  owner: ['Owner', 'Edits, publishes and manages the team'],
-  editor: ['Editor', 'Edits and publishes content'],
+  editor: ['Editor', 'Edits, publishes and manages the team'],
   viewer: ['Viewer', 'Can look around, cannot change anything'],
-  revoked: ['No access', 'Blocked from the admin panel'],
 }
 
 function AdminsManager({ email }: { email: string }) {
@@ -863,7 +861,7 @@ function AdminsManager({ email }: { email: string }) {
       supabase.rpc('list_team'),
       supabase.from('admin_requests').select('*').eq('status', 'pending').order('created_at', { ascending: false }),
     ])
-    setTeam((a.data as any[]) || []); setRequests(r.data || [])
+    setTeam(((a.data as any[]) || []).filter((t) => t.role !== 'revoked')); setRequests(r.data || [])
   }, [])
   useEffect(() => { reload() }, [reload])
   const setRole = async (target: string, role: string) => {
@@ -894,9 +892,9 @@ function AdminsManager({ email }: { email: string }) {
         </section>
       )}
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Anyone with a verified @biohackers.world Google account joins as an editor and can change and publish content straight away. Switch someone to viewer to make them read-only, or remove their access entirely.</p></div></div>
+        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Anyone with a verified @biohackers.world Google account joins as an editor and can change and publish content straight away. Switch someone to viewer to make them read-only, or remove them from the panel. To bring a removed person back, invite them by email again.</p></div></div>
         <div className="adm-role-legend">
-          {(['owner', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k][0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k][1]}</p></div>)}
+          {(['editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k][0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k][1]}</p></div>)}
         </div>
         <form className="adm-toolbar" onSubmit={(e) => { e.preventDefault(); if (add.trim()) { setRole(add.trim(), addRole); setAdd('') } }}>
           <input className="adm-field adm-search" type="email" placeholder="Invite by email: name@example.com" value={add} onChange={(e) => setAdd(e.target.value)} maxLength={255} />
@@ -910,22 +908,26 @@ function AdminsManager({ email }: { email: string }) {
         {!team ? <p className="adm-hint">Loading…</p> : (
           <ul className="adm-list">
             {team.map((a) => {
-              const locked = a.role === 'owner' || a.email === me
+              const locked = a.email === me
               return (
-                <li key={a.email} className={'adm-row' + (a.role === 'revoked' ? ' is-hidden' : '')}>
+                <li key={a.email} className="adm-row">
                   <span className="adm-thumb adm-thumb--round">{a.avatar ? <Img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : (a.name || a.email)[0].toUpperCase()}</span>
                   <div className="adm-row-main adm-row-static">
                     <b>{a.name || a.email}{a.email === me ? ' (you)' : ''}</b>
                     <span>{a.email} · {a.last_sign_in_at ? `last signed in ${new Date(a.last_sign_in_at).toLocaleDateString()}` : 'has not signed in yet'}</span>
                   </div>
                   <span className="adm-row-tools">
-                    {locked ? <span className={'adm-tag adm-tag--' + a.role}>{ROLE_INFO[a.role]?.[0]}</span> : (
-                      <div className="adm-seg adm-seg--sm" role="group" aria-label={`Role for ${a.email}`}>
-                        {(['viewer', 'editor', 'revoked'] as const).map((k) => (
-                          <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k][1]}
-                            onClick={() => a.role !== k && (k !== 'revoked' || confirm(`Remove ${a.email} from the admin panel?`)) && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
-                        ))}
-                      </div>
+                    {locked ? <span className="adm-tag adm-tag--muted">{ROLE_INFO[a.role]?.[0]}</span> : (
+                      <>
+                        <div className="adm-seg adm-seg--sm" role="group" aria-label={`Role for ${a.email}`}>
+                          {(['viewer', 'editor'] as const).map((k) => (
+                            <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k][1]}
+                              onClick={() => a.role !== k && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
+                          ))}
+                        </div>
+                        <button type="button" className="adm-pill adm-danger" aria-label={`Remove ${a.email}`}
+                          onClick={() => confirm(`Remove ${a.email} from the admin panel?`) && setRole(a.email, 'revoked')}>Remove</button>
+                      </>
                     )}
                   </span>
                 </li>

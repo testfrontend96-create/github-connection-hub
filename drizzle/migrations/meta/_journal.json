@@ -36,6 +36,13 @@
       "when": 1796215874483,
       "tag": "0004_domain_users_default_editor",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796216014341,
+      "tag": "0005_remove_owner_role",
+      "breakpoints": true
     }
   ]
 }

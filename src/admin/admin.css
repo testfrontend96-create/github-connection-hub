@@ -448,7 +448,7 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm-viewer .adm-savebar,.adm-viewer .adm .adm-btn,.adm-viewer .adm .adm-danger,.adm-viewer .adm-row-tools .adm-icon-btn{display:none!important}
 .adm-readonly{border:0;margin:0;padding:0;min-width:0}
 .adm-readonly :is(input,textarea,select,button){cursor:not-allowed}
-.adm-role-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.adm-role-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .adm-role-legend>div{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .adm-role-legend b{display:flex;justify-content:space-between;font-size:14px}
 .adm-role-legend b span{opacity:.6;font-weight:500}
