@@ -175,6 +175,12 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm-modal-scrim{position:absolute;inset:0;background:rgba(0,0,0,.7)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);cursor:default!important}
 .adm-modal{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:26px;border:1px solid rgba(255,255,255,.12);background:#0b0b0d}
 .adm-modal--wide{max-width:900px}
+.adm-modal-wrap--full{padding:0}
+.adm-modal--full{max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;background:var(--a-panel)}
+.adm-modal--full .adm-modal-head,.adm-modal--full .adm-modal-foot{flex-shrink:0}
+.adm-modal--full .adm-modal-body{flex:1;min-height:0}
+.adm-modal--full .adm-form{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.adm-modal--full .adm-form{grid-template-columns:minmax(0,1fr)}}
 .adm-modal-head{display:flex;justify-content:space-between;align-items:center;padding:26px 32px 14px}
 .adm-modal-head h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .adm-modal-body{overflow:auto;padding:8px 32px 24px}

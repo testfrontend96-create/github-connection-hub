@@ -8,17 +8,18 @@ import { DateField } from './DateField'
 import { Img } from '../components/Img'
 import { RichBody } from './RichBodyEditor'
 
-export function Modal({ title, onClose, children, wide, footer, className = '' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; footer?: ReactNode; className?: string }) {
+export function Modal({ title, onClose, children, wide, fullScreen, footer, className = '' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; fullScreen?: boolean; footer?: ReactNode; className?: string }) {
   return (
-    <div className="adm-modal-wrap">
-      <button type="button" aria-label="Close" className="adm-modal-scrim" onClick={onClose} />
-      <div className={'adm-modal' + (wide ? ' adm-modal--wide' : '') + (className ? ' ' + className : '')} role="dialog" aria-label={title}>
+    <div className={'adm-modal-wrap' + (fullScreen ? ' adm-modal-wrap--full' : '')}>
+      {!fullScreen && <button type="button" aria-label="Close" className="adm-modal-scrim" onClick={onClose} />}
+      <div className={'adm-modal' + (wide ? ' adm-modal--wide' : '') + (fullScreen ? ' adm-modal--full' : '') + (className ? ' ' + className : '')} role="dialog" aria-label={title}>
         <div className="adm-modal-head">
           <h2>{title}</h2>
-          <button type="button" className="adm-icon-btn" onClick={onClose} aria-label="Close" data-tip="Close without saving">{I.x}</button>
+          {!fullScreen && <button type="button" className="adm-icon-btn" onClick={onClose} aria-label="Close" data-tip="Close without saving">{I.x}</button>}
         </div>
         <div className="adm-modal-body">{canEdit() ? children : <fieldset disabled className="adm-readonly">{children}</fieldset>}</div>
         {footer && canEdit() && <div className="adm-modal-foot">{footer}</div>}
+        {fullScreen && !canEdit() && <div className="adm-modal-foot"><button type="button" className="adm-pill" onClick={onClose}>Cancel</button></div>}
       </div>
     </div>
   )
