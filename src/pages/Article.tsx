@@ -24,14 +24,14 @@ const detailFor = (slug: string) => {
   return edit ? { ...(base || {}), ...edit } : base
 }
 
-// Minimal inline markdown: [text](url) and **bold**.
+// Minimal inline markdown: [text](url) and **bold**, including bold inside a link.
 function Inline({ text }: { text: string }) {
   const out: ReactNode[] = []
   const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g
   let last = 0, m: RegExpExecArray | null, i = 0
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index))
-    if (m[1]) out.push(<a key={i++} href={m[2]} target="_blank" rel="noopener">{m[1]}</a>)
+    if (m[1]) out.push(<a key={i++} href={m[2]} target="_blank" rel="noopener"><Inline text={m[1]} /></a>)
     else out.push(<strong key={i++}>{m[3]}</strong>)
     last = m.index + m[0].length
   }

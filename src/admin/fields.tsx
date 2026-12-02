@@ -6,6 +6,7 @@ import { uploadImage } from './media'
 import { I } from './icons'
 import { DateField } from './DateField'
 import { Img } from '../components/Img'
+import { RichBody } from './RichBodyEditor'
 
 export function Modal({ title, onClose, children, wide, footer, className = '' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; footer?: ReactNode; className?: string }) {
   return (
@@ -189,7 +190,7 @@ function ListField({ value, onChange, min, add, ph, bullet }: { value: string[];
   )
 }
 
-export function FieldInput({ f, value, onChange, folder }: { f: Field; value: any; onChange: (v: any) => void; folder: string }) {
+export function FieldInput({ f, value, onChange, folder, rich }: { f: Field; value: any; onChange: (v: any) => void; folder: string; rich?: boolean }) {
   const ph = f.ph || (f.type === 'lines' ? 'One item per line' : f.type === 'number' ? 'e.g. 1' : f.type === 'url' ? 'https://…' : 'Enter ' + f.label.toLowerCase())
   switch (f.type) {
     case 'textarea': return <textarea className="adm-field" rows={4} value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={ph} />
@@ -216,7 +217,7 @@ export function FieldInput({ f, value, onChange, folder }: { f: Field; value: an
         ))}
       </div>
     )
-    case 'blocks': return <Blocks value={value || []} onChange={onChange} />
+    case 'blocks': return rich ? <RichBody value={value || []} onChange={onChange} /> : <Blocks value={value || []} onChange={onChange} />
     default: return <input className="adm-field" value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={ph} />
   }
 }

@@ -10,6 +10,7 @@ import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from '../lib/articleDetails'
 import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
+import { RICH_BODY_SLUGS } from './richBody'
 import { FieldInput, Modal } from './fields'
 import { I } from './icons'
 import { DraftProvider, useDrafts } from './Drafts'
@@ -643,10 +644,11 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
           </label>
         )}
         {(() => {
+          const richBody = def.kind === 'article' && RICH_BODY_SLUGS.has(_slug)
           const cell = (f: any) => (
             <div key={f.k} className={f.cls ? f.cls : f.wide || ['blocks', 'records', 'chips', 'image'].includes(f.type) ? 'adm-wide' : ''}>
               <span className="adm-label">{f.label}{f.required ? ' *' : ''}</span>
-              <FieldInput f={f} value={getPath(v, f.k)} onChange={(x) => setV((cur: any) => setPath(cur, f.k, x))} folder={def.kind} />
+              <FieldInput f={f} value={getPath(v, f.k)} onChange={(x) => setV((cur: any) => setPath(cur, f.k, x))} folder={def.kind} rich={richBody} />
               {f.help && <small className="adm-help">{f.help}</small>}
             </div>
           )
@@ -656,7 +658,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
             <section key={i} className="adm-sec adm-wide">
               <div className="adm-sec-head"><div>
                 <h3 className="adm-sec-title">{gr.g.title}</h3>
-                <p className="adm-sec-sub">{gr.g.sub}</p>
+                <p className="adm-sec-sub">{richBody && gr.fs.some((f) => f.type === 'blocks') ? 'Write and format the whole article on one page — headings, lists, links, images and more.' : gr.g.sub}</p>
               </div>{EX_PAGE[def.kind] && (gr.g.ex || (def.kind === 'article' && EX_KEY[gr.g.title])) && (
                 <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g!.ex || EX_KEY[gr.g!.title])}>{I.expand}</button>
               )}</div>
