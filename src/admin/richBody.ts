@@ -7,6 +7,8 @@ export const RICH_BODY_SLUGS = new Set(['25-wellness-activities-improve-your-hea
 
 type J = any
 const headingId = (s: string) => s.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 80)
+/** A paragraph that opens with this is shown as the "How to start" box. */
+export const HOW_TO = /^(\s*how to start\s*:\s*)/i
 const INLINE = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g
 
 /** Saved inline text ([text](url), **bold**) → editor text pieces. */
@@ -69,8 +71,11 @@ export function blocksToDoc(blocks: J[] = []): J {
     switch (b.t) {
       case 'h2': n = 0; return { type: 'heading', attrs: { level: 2 }, content: textNode(b.text || '') }
       case 'h3': case 'h4': return { type: 'heading', attrs: { level: 3 }, content: textNode(b.text || '') }
-      case 'p': return para(b.text || '')
-      case 'note': return { type: 'blockquote', content: [para(b.text || '')] }
+      case 'p': case 'note': {
+        const how = (b.text || '').match(HOW_TO)
+        if (how) { const c = inlineToNodes(b.text.slice(how[1].length)); return { type: 'howto', attrs: { t: b.t, prefix: how[1] }, ...(c.length ? { content: c } : {}) } }
+        return b.t === 'p' ? para(b.text || '') : { type: 'blockquote', content: [para(b.text || '')] }
+      }
       case 'ul': case 'ol': {
         const items = (b.items || []).map((x: string) => ({ type: 'listItem', content: [para(x)] }))
         if (!items.length) items.push({ type: 'listItem', content: [{ type: 'paragraph' }] })
@@ -79,7 +84,7 @@ export function blocksToDoc(blocks: J[] = []): J {
         n += items.length
         return { type: 'orderedList', attrs: { start }, content: items }
       }
-      case 'img': return { type: 'image', attrs: { src: b.src || '', alt: b.alt || '' } }
+      case 'img': return { type: 'image', attrs: { src: b.src || '', alt: b.alt || '', caption: b.caption || '' } }
       case 'table': return {
         type: 'table',
         content: (b.rows || []).map((r: string[], i: number) => ({ type: 'tableRow', content: r.map((c) => ({ type: i === 0 ? 'tableHeader' : 'tableCell', content: [c ? { type: 'paragraph', content: textNode(c) } : { type: 'paragraph' }] })) })),
@@ -106,13 +111,18 @@ export function docToBlocks(doc: J): J[] {
           if (text) out.push({ t: quoted ? 'note' : 'p', text })
           break
         }
+        case 'howto': {
+          const text = nodesToInline(node.content).trim()
+          if (text) out.push({ t: node.attrs?.t === 'note' ? 'note' : 'p', text: (node.attrs?.prefix || 'How to start: ') + text })
+          break
+        }
         case 'blockquote': walk(node.content, true); break
         case 'bulletList': case 'orderedList': {
           const items = listItems(node)
           if (items.length) out.push({ t: node.type === 'bulletList' ? 'ul' : 'ol', items })
           break
         }
-        case 'image': if (node.attrs?.src) out.push({ t: 'img', src: node.attrs.src, alt: node.attrs.alt || '' }); break
+        case 'image': if (node.attrs?.src) out.push({ t: 'img', src: node.attrs.src, alt: node.attrs.alt || '', ...(node.attrs.caption?.trim() ? { caption: node.attrs.caption.trim() } : {}) }); break
         case 'table': {
           const rows = (node.content || []).map((r: J) => (r.content || []).map((c: J) => plain(c).trim()))
           if (rows.length) out.push({ t: 'table', rows })

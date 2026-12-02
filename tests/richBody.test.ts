@@ -33,4 +33,22 @@ describe('rich article body', () => {
     expect(blocks).toEqual([{ t: 'note', text: 'A **quoted** passage.' }, { t: 'note', text: 'Another excerpt.' }])
     expect(blocksToDoc(blocks).content.map((node: any) => node.type)).toEqual(['blockquote', 'blockquote'])
   })
+  it('opens "How to start" paragraphs as the box and saves them back unchanged', () => {
+    const blocks = [{ t: 'p', text: 'How to start: walk **ten** minutes.' }, { t: 'note', text: 'how to start:stretch daily.' }]
+    const doc = blocksToDoc(blocks)
+    expect(doc.content.map((n: any) => n.type)).toEqual(['howto', 'howto'])
+    expect(docToBlocks(doc)).toEqual(blocks)
+  })
+  it('saves a new "How to start" box as a paragraph the article page recognises', () => {
+    const doc = { type: 'doc', content: [{ type: 'howto', content: inlineToNodes('Begin with one glass of water.') }] }
+    expect(docToBlocks(doc)).toEqual([{ t: 'p', text: 'How to start: Begin with one glass of water.' }])
+  })
+  it('keeps picture captions and leaves pictures without one unchanged', () => {
+    const blocks = [{ t: 'img', src: 'a.webp', alt: 'A', caption: 'Morning walk' }, { t: 'img', src: 'b.webp', alt: '' }]
+    expect(docToBlocks(blocksToDoc(blocks))).toEqual(blocks)
+  })
+  it('keeps article cards and the subscribe box where they are placed', () => {
+    const blocks = [{ t: 'p', text: 'Before' }, { t: 'article', slug: 'some-article' }, { t: 'newsletter' }, { t: 'p', text: 'After' }]
+    expect(docToBlocks(blocksToDoc(blocks))).toEqual(blocks)
+  })
 })

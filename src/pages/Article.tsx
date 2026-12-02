@@ -1,6 +1,6 @@
 import { useHueTracking } from '../components/chrome'
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { PageHead } from '../components/chrome'
 import { Mention, ArticleCard } from '../components/ui'
 import { SocLogo } from '../components/social'
@@ -157,6 +157,23 @@ function Academy() {
   )
 }
 
+// Another article featured inside the body.
+function ArticleEmbed({ slug }: { slug: string }) {
+  const a = A[slug]
+  if (!a) return null
+  return (
+    <Link className="art-card" to={`/articles/${slug}`}>
+      {a.image && <Img className="art-card-img" src={a.image} alt="" loading="lazy" />}
+      <span className="art-card-copy">
+        <span className="art-card-kicker">{articleTopic(a, T)} · {a.readTime} min read</span>
+        <b className="art-card-title">{a.title}</b>
+        {a.excerpt && <span className="art-card-text">{a.excerpt}</span>}
+        <span className="art-card-cta">Read the full article <span aria-hidden="true">→</span></span>
+      </span>
+    </Link>
+  )
+}
+
 function Block({ b, start }: { b: any; start?: number }) {
   if (typeof b.text === 'string' && /^\s*how to start\s*:/i.test(b.text)) {
     return <div className="answer-box art-highlights art-howto"><p className="eyebrow">How to start</p><p><Inline text={b.text.replace(/^\s*how to start\s*:\s*/i, '').replace(/^./, (c: string) => c.toUpperCase())} /></p></div>
@@ -168,7 +185,12 @@ function Block({ b, start }: { b: any; start?: number }) {
     case 'ul': return <ul>{b.items.map((x: string, i: number) => <li key={i}><Inline text={x} /></li>)}</ul>
     case 'ol': return <ol start={start}>{b.items.map((x: string, i: number) => <li key={i}><Inline text={x} /></li>)}</ol>
     case 'note': return <blockquote className="art-note"><Inline text={b.text} /></blockquote>
-    case 'img': return <Img className="art-img" src={b.src} alt={b.alt || ''} loading="lazy" />
+    case 'img': {
+      const img = <Img className="art-img" src={b.src} alt={b.alt || ''} loading="lazy" />
+      return b.caption ? <figure className="art-figure">{img}<figcaption>{b.caption}</figcaption></figure> : img
+    }
+    case 'newsletter': return <NewsletterTeaser />
+    case 'article': return <ArticleEmbed slug={b.slug} />
     case 'h4': return <h3>{b.text}</h3>
     case 'table': return <div className="art-table"><table><tbody>{b.rows.map((r: string[], i: number) => <tr key={i}>{r.map((c, j) => i === 0 ? <th key={j}>{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>
     case 'video': return <div className="art-video"><iframe src={`https://www.youtube-nocookie.com/embed/${b.id}`} title="Video" loading="lazy" allowFullScreen /></div>
@@ -263,7 +285,7 @@ export default function Article() {
         <div className="entity-layout art-layout">
           <article className="prose">
             {intro && String(intro).split(/\n\n+/).map((t: string, i: number) => <p key={i} className="art-intro"><Inline text={t} /></p>)}
-            <NewsletterTeaser />
+            {!(d?.hideTeaser || d?.blocks?.some((b: any) => b.t === 'newsletter')) && <NewsletterTeaser />}
             {d?.highlights?.length > 0 && (
               <div className="answer-box art-highlights"><p className="eyebrow">Highlights</p>
                 <ul>{d.highlights.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>
