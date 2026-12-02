@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { PageHead } from '../components/chrome'
+import { HubSectionNav, PageHead } from '../components/chrome'
 import { ArticleCard, AuthorHover } from '../components/ui'
 import { articles, T, clip, pretty } from '../lib/data'
 import { Button, SearchField } from '../components/controls'
@@ -22,7 +22,9 @@ export default function Blog() {
   const [lead, ...rest] = hits.slice(0, shown)
   return (
     <>
-      <PageHead compact title="Blog" lede="Biohacking insights: the source to unleash your potential." />
+      <PageHead compact title="Blog" lede="Biohacking insights: the source to unleash your potential.">
+        <HubSectionNav activeHref="/blog" />
+      </PageHead>
       <section className="section blog-listing"><div className="wrap">
         <div className="content-filter-bar">
           <div className="blog-search-row">
