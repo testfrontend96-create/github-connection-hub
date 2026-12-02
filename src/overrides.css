@@ -184,7 +184,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 #main:has(.blog-listing) > .page-head .lede { margin: 0; min-width: 0; text-align: center; max-width: none; }
 #main:has(.blog-listing) > .page-head .hub-section-nav { grid-column: 1 / -1; border-bottom: 0; }
 #main:has(.blog-listing:not(.podcast-listing)) > .page-head .lede { text-align: right; }
-#main:has(.blog-listing:not(.podcast-listing)) > .page-head .hub-section-nav { margin-block: 3px; }
+#main:has(.blog-listing:not(.podcast-listing)) > .page-head .hub-section-nav { margin-block: 5px; }
 @media (max-width: 600px) {
   #main:has(.blog-listing) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   #main:has(.blog-listing) > .page-head .lede { width: 100%; }
