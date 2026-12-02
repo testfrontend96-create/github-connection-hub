@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PageHead } from '../components/chrome'
+import { HubSectionNav, PageHead } from '../components/chrome'
 import { EpisodeCard } from '../components/ui'
 import { Button, SearchField } from '../components/controls'
 import { episodes, T } from '../lib/data'
@@ -20,6 +20,7 @@ export default function Podcast() {
       <PageHead compact accent="#5757D7" title="Podcast"
         lede="Conversations with researchers, physicians and practitioners on the science of biohacking.">
         <span className="pod-logo"><Img src={podLogo.url} alt="Biohack Your World podcast" /></span>
+        <HubSectionNav activeHref="/podcast" />
       </PageHead>
       <section className="section blog-listing podcast-listing"><div className="wrap">
         <div className="content-filter-bar">
