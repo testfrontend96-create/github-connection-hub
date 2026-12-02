@@ -28,7 +28,7 @@
 }
 .hub-nav { position: fixed; inset: 0 0 auto; z-index: 70; padding: 18px 20px 0; font-family: var(--nav-font); color: var(--nav-text); letter-spacing: 0; --nav-progress: .02; }
 .hub-nav-bar { max-width: 1200px; margin: auto; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; min-height: 62px; padding: 12px 10px 12px 16px; border-radius: 999px; border: 1px solid var(--nav-border); background: var(--nav-glass); backdrop-filter: blur(26px) saturate(170%); box-shadow: var(--nav-shadow); transition: max-width .4s ease, background .3s ease, padding .3s ease; }
-.hub-nav.is-condensed .hub-nav-bar { max-width: 1080px; background: var(--nav-glass-condensed); padding-top: 8px; padding-bottom: 8px; min-height: 50px; }
+.hub-nav.is-condensed .hub-nav-bar { background: var(--nav-glass-condensed); }
 .hub-nav-brand { display: flex; gap: 12px; align-items: center; text-decoration: none; }
 .hub-nav-brand img { height: 34px; width: auto; flex-shrink: 0; }
 .hub-nav-links { display: flex; justify-content: center; gap: 8px; min-width: 0; }

@@ -41,3 +41,4 @@
 - Initialize homepage profile picks once per mount using a tested helper and session-stored previous slugs, so groups change on reload but remain stable during interactions.
 - Balance small editorial copy through BalancedStoryGrid's width-aware measurements, so preview clamping preserves full titles and metadata across mixed-content rows.
 - Share YouTube validation, saved catalog and pagination in `_shared/youtube.ts` so feed and site agree; unconfirmed YouTube buttons are omitted.
+- Keep the main toolbar's size, logo and link positions identical at every scroll position (only its fill may change), so the header never resizes between pages.
