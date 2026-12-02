@@ -7,6 +7,9 @@ import reportsRaw from '../data/reports.json'
 import instagramRaw from '../data/instagram.json'
 import instagramPeptides from '../assets/instagram/peptides-full.webp.asset.json'
 import instagramPeptidesSlideTwo from '../assets/instagram/peptides-slide-two.webp.asset.json'
+import instagramNovember11 from '../assets/instagram/Dfnqi_XjTgW.webp.asset.json'
+import instagramNovember10 from '../assets/instagram/DflFz4MjWeH.webp.asset.json'
+import instagramNovember9 from '../assets/instagram/DfihBiqDfu5.webp.asset.json'
 import { KINDS, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
@@ -52,8 +55,14 @@ export const faqs: Any[] = live('faq')
 export const social: Any[] = live('social')
 export const events: Any[] = live('event')
 export const instagram: Any = clone(instagramRaw)
+const instagramArtwork: Record<string, string> = {
+  peptides: instagramPeptides.url,
+  Dfnqi_XjTgW: instagramNovember11.url,
+  DflFz4MjWeH: instagramNovember10.url,
+  DfihBiqDfu5: instagramNovember9.url,
+}
 for (const post of instagram.posts) {
-  post.image = post.image === 'peptides' ? instagramPeptides.url : '/' + post.image
+  post.image = instagramArtwork[post.image] || '/' + post.image
   if (post.second_image === 'peptides-slide-two') post.second_image = instagramPeptidesSlideTwo.url
 }
 

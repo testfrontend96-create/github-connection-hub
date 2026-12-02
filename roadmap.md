@@ -19,6 +19,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Switch Instagram to @biohackers.world.media and its Follow destination; refresh the four latest publicly visible posts with full WebP artwork.
 - [x] Right-align the Blog card reading time; verified desktop and phone.
 - [x] Podcast card: duration right aligned; Podcast over photo at top left matching Start here/New; Season and Episode stacked beside title; verified desktop and phone.
 - [x] Show the full first Instagram slide aligned left and a full-height portion of slide two in the remaining square; verified desktop and phone using hosted WebP images (local asset serving returns HTML).
