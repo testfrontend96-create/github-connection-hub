@@ -1578,7 +1578,7 @@ a:hover .art[data-k="episode"] img,
 #main:has(.blog-listing.podcast-listing) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) 112px; padding-right: 24px; gap: 4px 24px; }
 #main:has(.podcast-listing) > .page-head h1 { flex: none; padding-right: 0; white-space: nowrap; }
 #main:has(.podcast-listing) > .page-head .lede { flex: 1; min-width: 0; padding-right: 0; text-align: center; }
-#main:has(.podcast-listing) > .page-head .pod-logo { position: static; transform: none; grid-column: 3; grid-row: 1; justify-self: end; }
+#main:has(.podcast-listing) > .page-head .pod-logo { position: static; transform: none; grid-column: 3; grid-row: 1; justify-self: end; margin-block: -12px; }
 #main:has(.podcast-listing) > .page-head .hub-section-nav { grid-column: 1 / -1; border-bottom: 0; }
 @media (max-width: 1100px) {
   #main:has(.blog-listing.podcast-listing) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr) 112px; gap: 8px 24px; }
@@ -1587,6 +1587,7 @@ a:hover .art[data-k="episode"] img,
 }
 @media (max-width: 767px) {
   #main:has(.blog-listing.podcast-listing) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr) 76px; }
+  #main:has(.podcast-listing) > .page-head .pod-logo { margin-block: -8px; }
 }
 
 /* Frosted search panel: keep it readable as an overlay, not a page */
