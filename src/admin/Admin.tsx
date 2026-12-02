@@ -10,7 +10,6 @@ import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from '../lib/articleDetails'
 import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
-import { RICH_BODY_SLUGS } from './richBody'
 import { FieldInput, Modal } from './fields'
 import { I } from './icons'
 import { DraftProvider, useDrafts } from './Drafts'
@@ -644,7 +643,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
           </label>
         )}
         {(() => {
-          const richBody = def.kind === 'article' && RICH_BODY_SLUGS.has(_slug)
+          const richBody = def.kind === 'article'
           const cell = (f: any) => (
             <div key={f.k} className={f.cls ? f.cls : f.wide || ['blocks', 'records', 'chips', 'image'].includes(f.type) ? 'adm-wide' : ''}>
               <span className="adm-label">{f.label}{f.required ? ' *' : ''}</span>

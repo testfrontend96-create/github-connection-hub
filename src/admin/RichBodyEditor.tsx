@@ -71,6 +71,12 @@ const Picture = Image.extend({
   renderHTML({ HTMLAttributes, node }) { return ['figure', { class: 'adm-rich-fig' }, ['img', mergeAttributes(HTMLAttributes)], ['figcaption', {}, node.attrs.caption || '']] },
 })
 
+/** Section headings remember their saved anchor so links to them keep working. */
+const HeadingAnchor = Extension.create({
+  name: 'headingAnchor',
+  addGlobalAttributes() { return [{ types: ['heading'], attributes: { id: { default: null, rendered: false } } }] },
+})
+
 /** Numbered lists count on through a section and restart after a section heading, as on the article page. */
 const ListNumbers = Extension.create({
   name: 'listNumbers',
@@ -110,7 +116,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
     shouldRerenderOnTransaction: true,
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] }, italic: false, strike: false, code: false, codeBlock: false, horizontalRule: false, underline: false, link: { openOnClick: false } }),
-      Picture, TableKit.configure({ table: { resizable: false } }), Embed, QuoteLabel, ListNumbers,
+      Picture, TableKit.configure({ table: { resizable: false } }), Embed, QuoteLabel, HeadingAnchor, ListNumbers,
     ],
     content: blocksToDoc(value),
     editorProps: {

@@ -51,7 +51,7 @@ export const KIND_DEFS: KindDef[] = [
       { k: 'detail.intro', label: 'Opening paragraph', type: 'textarea', wide: true, ph: 'The first paragraph readers see, right under the subscribe box.' },
       { k: 'detail.hideTeaser', label: 'Hide the subscribe box under the opening paragraph', type: 'bool', wide: true, help: 'Placing a Subscribe box inside the article body moves it there instead.' },
       { k: 'detail.highlights', label: 'Key takeaways', type: 'list', min: 3, add: 'Add highlight', bullet: true, wide: true, ph: 'A key takeaway, in one sentence', group: { title: 'Highlights', sub: 'Short bullet points shown in the Highlights box near the top of the article.' } },
-      { k: 'detail.blocks', label: 'Article body', type: 'blocks', wide: true, group: { title: 'Article body', sub: 'Build the article section by section: text, headings, images, lists and more.' } },
+      { k: 'detail.blocks', label: 'Article body', type: 'blocks', wide: true, group: { title: 'Article body', sub: 'Write the article as one page: text, headings, images, lists and more.' } },
       { k: 'topics', label: 'Hub topic', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Tags', sub: 'Where the article shows up across the Hub and the Blog filters.' } },
       { k: 'categories', label: 'Blog categories', type: 'chips', options: CATEGORY_OPTS, custom: true, wide: true },
       { k: 'entities', label: 'Knowledge Base mentions', type: 'chips', options: ENTITY_OPTS, wide: true },

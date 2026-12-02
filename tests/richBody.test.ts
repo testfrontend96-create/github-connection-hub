@@ -1,13 +1,20 @@
 import { describe, expect, it } from 'bun:test'
-import { RICH_BODY_SLUGS, blocksToDoc, docToBlocks, inlineToNodes, nodesToInline } from '../src/admin/richBody'
+import { blocksToDoc, docToBlocks, inlineToNodes, nodesToInline } from '../src/admin/richBody'
 
 describe('rich article body', () => {
-  it('keeps every section of the pilot article when it is opened and saved again', async () => {
-    for (const slug of RICH_BODY_SLUGS) {
-      const { blocks } = await Bun.file(`src/data/article-details/${slug}.json`).json()
+  it('keeps every section of every article when it is opened and saved again', async () => {
+    const files = [...new Bun.Glob('*.json').scanSync('src/data/article-details')]
+    expect(files.length).toBeGreaterThan(100)
+    for (const file of files) {
+      const { blocks } = await Bun.file(`src/data/article-details/${file}`).json()
       const normal = blocks.map((b: any) => (b.t === 'img' ? { ...b, alt: b.alt || '' } : b))
       expect(docToBlocks(blocksToDoc(blocks))).toEqual(normal)
     }
+  })
+  it('gives a new or split-off section heading its own anchor', () => {
+    const doc = blocksToDoc([{ t: 'h2', text: 'Sleep', id: 'sleep-basics' }, { t: 'h2', text: 'Light', id: 'sleep-basics' }])
+    doc.content.push({ type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Food' }] })
+    expect(docToBlocks(doc).map((b: any) => b.id)).toEqual(['sleep-basics', 'light', 'food'])
   })
   it('keeps links and bold text, including bold inside a link', () => {
     for (const text of ['Plain', 'A **bold** word', 'See [the guide](https://x.test/a) now', '[**Bold link**](https://x.test) and **more**']) {

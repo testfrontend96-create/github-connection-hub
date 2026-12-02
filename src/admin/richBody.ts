@@ -2,9 +2,6 @@
 // rich-text document the admin edits. The saved format stays the block list,
 // so the public article page renders rich-edited and older articles alike.
 
-/** Articles whose body is edited as one rich-text page (pilot). */
-export const RICH_BODY_SLUGS = new Set(['25-wellness-activities-improve-your-health'])
-
 type J = any
 const headingId = (s: string) => s.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 80)
 /** Older articles save the "How to start" label as this opening of the paragraph itself. */
@@ -72,7 +69,7 @@ export function blocksToDoc(blocks: J[] = []): J {
   let n = 0
   const content = blocks.map((b) => {
     switch (b.t) {
-      case 'h2': n = 0; return { type: 'heading', attrs: { level: 2 }, content: textNode(b.text || '') }
+      case 'h2': n = 0; return { type: 'heading', attrs: { level: 2, id: b.id || null }, content: textNode(b.text || '') }
       case 'h3': case 'h4': return { type: 'heading', attrs: { level: 3 }, content: textNode(b.text || '') }
       case 'p': case 'note': {
         const how = (b.text || '').match(HOW_TO)
@@ -100,13 +97,19 @@ export function blocksToDoc(blocks: J[] = []): J {
 
 export function docToBlocks(doc: J): J[] {
   const out: J[] = []
+  const ids = new Set<string>()
   const walk = (nodes: J[], quoted = false) => {
     for (const node of nodes || []) {
       switch (node.type) {
         case 'heading': {
           const text = plain(node).trim()
           if (!text) break
-          out.push(node.attrs?.level === 2 ? { t: 'h2', text, id: headingId(text) } : { t: 'h3', text })
+          if (node.attrs?.level !== 2) { out.push({ t: 'h3', text }); break }
+          // A heading keeps the anchor it was saved with, so links to it survive; a new or split-off one gets its own.
+          const kept = node.attrs?.id
+          const id = kept && !ids.has(kept) ? kept : headingId(text)
+          ids.add(id)
+          out.push({ t: 'h2', text, id })
           break
         }
         case 'paragraph': {
