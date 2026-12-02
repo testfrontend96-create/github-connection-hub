@@ -156,8 +156,8 @@ for (const pr of problems) {
 
 // ---- navigation -----------------------------------------------------------
 export const PRODUCT_NAV: [string, string][] = [
-  ['Events', BRAND_URL + '/events'], ['Biohack Store', BRAND_URL + '/shop'],
-  ['Academy', ACADEMY_URL], ['Biohacking Hub', '/'],
+  ['Events', BRAND_URL + '/events'], ['Academy', ACADEMY_URL],
+  ['Biohack Store', BRAND_URL + '/shop'], ['Biohacking Hub', '/'],
   ['Community', BRAND_URL + '/community'], ['About Us', BRAND_URL + '/about-us'],
 ]
 export const SUB_CHANNELS: [string, string][] = [
