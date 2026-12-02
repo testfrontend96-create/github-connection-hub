@@ -29,6 +29,13 @@
       "when": 1794915004565,
       "tag": "0003_tighten_public_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796215874483,
+      "tag": "0004_domain_users_default_editor",
+      "breakpoints": true
     }
   ]
 }

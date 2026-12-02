@@ -894,7 +894,7 @@ function AdminsManager({ email }: { email: string }) {
         </section>
       )}
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Anyone with a verified @biohackers.world Google account joins as a viewer. Promote people to editor so they can change and publish content, or remove their access entirely.</p></div></div>
+        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Anyone with a verified @biohackers.world Google account joins as an editor and can change and publish content straight away. Switch someone to viewer to make them read-only, or remove their access entirely.</p></div></div>
         <div className="adm-role-legend">
           {(['owner', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k][0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k][1]}</p></div>)}
         </div>

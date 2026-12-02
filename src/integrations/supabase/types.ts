@@ -26,6 +26,7 @@ export type Database = {
           kind: string | null
           slug: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -58,6 +59,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           email: string
@@ -82,6 +84,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -100,7 +103,7 @@ export type Database = {
       }
       content_items: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           deleted: boolean
           kind: string
           slug: string
@@ -109,8 +112,9 @@ export type Database = {
           updated_by: string | null
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           deleted?: boolean
           kind: string
           slug: string
@@ -120,7 +124,7 @@ export type Database = {
           visible?: boolean
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           deleted?: boolean
           kind?: string
           slug?: string
@@ -139,6 +143,7 @@ export type Database = {
           slot: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           item_kind?: string | null
           item_slug?: string | null
@@ -162,6 +167,7 @@ export type Database = {
           slug: string
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           kind: string
@@ -180,38 +186,40 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
       submissions: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           done: boolean
           id: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           done?: boolean
           id?: string
           kind: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           done?: boolean
           id?: string
           kind?: string
@@ -224,6 +232,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -252,12 +261,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_owner: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner_email: { Args: { _email: string }; Returns: boolean }
-      is_staff: { Args: never; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_admins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar: string
           email: string
@@ -268,7 +277,7 @@ export type Database = {
         }[]
       }
       list_team: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar: string
           email: string
@@ -277,7 +286,7 @@ export type Database = {
           role: string
         }[]
       }
-      my_admin_role: { Args: never; Returns: string }
+      my_admin_role: { Args: Record<PropertyKey, never>; Returns: string }
       popular_items: {
         Args: { _kind: string; _limit?: number }
         Returns: {
@@ -286,7 +295,10 @@ export type Database = {
         }[]
       }
       publish_admin_changes: { Args: { changes: Json }; Returns: undefined }
-      request_admin_access: { Args: never; Returns: undefined }
+      request_admin_access: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       set_admin_email_access: {
         Args: { allow_access: boolean; target_email: string }
         Returns: undefined
