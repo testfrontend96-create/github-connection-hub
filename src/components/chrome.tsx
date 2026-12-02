@@ -16,6 +16,15 @@ const NavLink = ({ href, label, active }: { href: string; label: string; active?
     ? <Link to={href} {...(active ? { 'aria-current': 'page' as const } : {})}>{label}</Link>
     : <a href={href}>{label}</a>
 
+// The homepage's section menu belongs to its masthead, not the brand bar.
+export function HubSectionNav() {
+  return (
+    <nav className="hub-section-nav" aria-label="Biohacking Hub sections">
+      {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href}>{label}</Link>)}
+    </nav>
+  )
+}
+
 export function TopNav() {
   const { pathname } = useLocation()
   useEffect(() => { recordTrail(pathname) }, [pathname])
@@ -112,7 +121,7 @@ export function TopNav() {
           </button>
           <a className="hub-nav-cta" href={TICKETS_URL}>Buy Tickets<TnArrow /></a>
         </div>
-        <div className="hub-nav-sub">
+        {pathname !== '/' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
           <nav id="hub-sub-navigation" className="hub-nav-links hub-nav-secondary" aria-label="Biohacking Hub">
             {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={active?.[0] === href ? 'page' : undefined}>
@@ -121,7 +130,7 @@ export function TopNav() {
           </nav>
           {condensed && searchHidden && <button type="button" className="hub-nav-search-btn" aria-label="Search the Hub" onClick={() => setSearchOpen(true)}><IconSearch /></button>}
           </div>
-        </div>
+        </div>}
         {open && <div id="hub-navigation-menu" className="hub-nav-menu">
           <nav className="hub-nav-menu-group" aria-label="Biohackers World pages">
             {PRODUCT_NAV.map(([label, href]) => <NavLink key={href} href={href} label={label} active={href === '/'} />)}

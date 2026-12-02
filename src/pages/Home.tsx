@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { MoreLink, SearchField } from '../components/controls'
 import { HubSearch } from '../components/HubSearch'
-import { useHueTracking } from '../components/chrome'
+import { HubSectionNav, useHueTracking } from '../components/chrome'
 import { guideUrl } from '../lib/browsing'
 import { Story, Motif, ArticleCard, Tag, PersonPhoto } from '../components/ui'
 import { SocLogo } from '../components/social'
@@ -144,6 +144,7 @@ export default function Home() {
           </form>
           {hubOpen && <HubSearch initial={query} onClose={() => { setHubOpen(false); setQuery('') }} />}
         </div>
+        <HubSectionNav />
         <div className="bento bento--social">
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
             {lead.img && <span className="tile-photo"><Img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
