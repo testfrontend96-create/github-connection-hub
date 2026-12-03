@@ -41,3 +41,6 @@
 - [ ] Backlog: replace the evidence indicator (data kept in entries, hidden on site and admin)
 - [ ] Backlog: Events admin panel — hidden from the admin tab bar (data and panel code kept in place), upcoming events stay as they are on the site
 - [ ] Backlog: homepage hero — no dropdown in the hero cards; the Choose button opens a picker with Blog article / Podcast episode tabs
+
+# Detail page headers
+- [x] Remove the small blue line above the breadcrumbs (Hub / …) on every detail page.
