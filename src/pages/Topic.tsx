@@ -32,7 +32,7 @@ export default function Topic() {
       <section className="section--tight" style={{ paddingTop: 48 }}><div className="wrap">
         <div className="entity-layout">
           <div className="prose">
-            <p>{t.summary}</p>
+            <p className="art-intro">{t.summary}</p>
             <div className="answer-box"><p className="eyebrow">The question people arrive with</p><p>{t.question}</p></div>
             {t.intro.map((p: string, i: number) => <p key={i}>{p}</p>)}
           </div>
