@@ -928,7 +928,7 @@ a:hover .art[data-k="episode"] img,
 }
 
 /* ---- Blog article detail page (Anoda-style head, KB-style body) ---------- */
-#main:has(.art-top) > .page-head.page-head--compact { padding-bottom: 9px; }
+#main:has(.art-top) > .page-head.page-head--compact { padding-bottom: 13px; }
 #main:has(.art-top) > .page-head .crumbs { margin-bottom: 0; }
 .art-top { padding: 56px 0 0; }
 .art-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
@@ -1129,7 +1129,7 @@ a:hover .art[data-k="episode"] img,
   #main > .home > .board { padding-top: 80px; }
   .page-head--compact h1.display { font-size: 26px; }
   .page-head--compact .lede { font-size: 14px; }
-  #main:has(.art-top) > .page-head.page-head--compact { padding-bottom: 12px; }
+  #main:has(.art-top) > .page-head.page-head--compact { padding-bottom: 16px; }
 }
 
 /* Knowledge Base rows: How To guides share the entry row and expand in place */
