@@ -178,8 +178,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .page-head--compact { padding: 24px 0 26px; }
 .page-head--compact h1.display { font-size: 2.5rem; line-height: 1.1; letter-spacing: 0; }
 .page-head--compact .lede { margin: 8px 0 0; font-size: 1rem; }
-#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 13px; }
-#main:has(.blog-listing:not(.podcast-listing)) > .page-head.page-head--compact { padding-bottom: 17px; }
+#main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 17px; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 24px; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .display { margin: 0; white-space: nowrap; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { margin: 0; min-width: 0; text-align: center; max-width: none; }
@@ -1586,7 +1585,7 @@ a:hover .art[data-k="episode"] img,
 #main:has(.podcast-listing) .page-head .lede { max-width: none; }
 @media (max-width: 767px) { .page-head .wrap:has(> .pod-logo) > .lede, .page-head .wrap:has(> .pod-logo) > h1 { padding-right: 116px; } }
 /* Podcast heading row followed by the shared chapter links. */
-#main:has(.blog-listing.podcast-listing) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 13px; }
+#main:has(.blog-listing.podcast-listing) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 17px; }
 #main:has(.blog-listing.podcast-listing) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) 112px; padding-right: 24px; gap: 4px 24px; }
 #main:has(.podcast-listing) > .page-head h1 { flex: none; padding-right: 0; white-space: nowrap; }
 #main:has(.podcast-listing) > .page-head .lede { flex: 1; min-width: 0; padding-right: 0; text-align: center; }
@@ -1608,7 +1607,7 @@ a:hover .art[data-k="episode"] img,
 
 /* Knowledge Base and FAQ share the Podcast heading layout: title, right-aligned
    two-line description, mark on the right, chapter links underneath. */
-#main:has(.kb-head-icon) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 13px; }
+#main:has(.kb-head-icon) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 17px; }
 #main:has(.kb-head-icon) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) 96px; align-items: center; padding-right: 24px; gap: 4px 24px; }
 #main:has(.kb-head-icon) > .page-head h1 { margin: 0; padding-right: 0; white-space: nowrap; }
 #main:has(.kb-head-icon) > .page-head .lede { margin: 0; min-width: 0; max-width: none; padding-right: 0; text-align: center; }
