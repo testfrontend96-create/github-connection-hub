@@ -179,6 +179,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .page-head--compact h1.display { font-size: 2.5rem; line-height: 1.1; letter-spacing: 0; }
 .page-head--compact .lede { margin: 8px 0 0; font-size: 1rem; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head.page-head--compact { padding-top: 101px; padding-bottom: 13px; }
+#main:has(.blog-listing:not(.podcast-listing)) > .page-head.page-head--compact { padding-bottom: 17px; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 24px; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .display { margin: 0; white-space: nowrap; }
 #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { margin: 0; min-width: 0; text-align: center; max-width: none; }
