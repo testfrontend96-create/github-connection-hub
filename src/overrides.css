@@ -1949,3 +1949,6 @@ a:hover .art[data-k="episode"] img,
 .art-card-text { font-size: 15px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .art-card-cta { font-size: 14px; font-weight: 600; color: var(--pulse); }
 @media (max-width: 600px) { .art-layout .prose a.art-card { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+/* Indent every detail-page breadcrumb, including the compact mobile back link. */
+.page-head .crumbs { margin-left: 12px; }
