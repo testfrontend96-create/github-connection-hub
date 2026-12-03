@@ -359,6 +359,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .page-head--compact .display { overflow-wrap: anywhere; }
 .detail-head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--muted-dark); font-size: .84rem; }
 .detail-head-counts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.detail-head-counts:has(.topic-head-tagline) { align-items: center; }
+.detail-head-counts > .topic-head-tagline { margin: 0 0 0 auto; text-align: right; }
 /* Knowledge entry bands are shallower, without changing shared title sizes. */
 #main:has(.knowledge-item-meta) > .page-head.page-head--compact,
 #main:has(.detail-head-counts) > .page-head.page-head--compact { padding-top: 124px; padding-bottom: 18px; }
