@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { PRODUCT_NAV, SUB_CHANNELS, BRAND_URL, ACADEMY_URL, TICKETS_URL, topics } from '../lib/data'
 import { TnArrow, IconClose, IconSearch } from './icons'
-import { Crumbs, recordTrail } from './ui'
+import { recordTrail } from './ui'
 import { searchRoute } from '../lib/searchRoute'
 import { HubSearch } from './HubSearch'
 import navLogo from '../assets/sales-nav-logo.png.asset.json'
@@ -164,14 +164,13 @@ export function useHueTracking() {
   return ref
 }
 
-export function PageHead({ accent, crumbs, title, lede, children, compact = false }: {
+export function PageHead({ accent, title, lede, children, compact = false }: {
   accent?: string; crumbs?: [string, string | null][]; title?: string; lede?: string; children?: ReactNode; compact?: boolean
 }) {
   const ref = useHueTracking()
   return (
     <section className={`page-head hub-hue${compact ? ' page-head--compact' : ''}`} ref={ref} style={accent ? { ['--sc' as any]: accent } : undefined}>
       <div className="wrap">
-        {crumbs && <Crumbs items={crumbs} />}
         {title && <h1 className="display">{title}</h1>}
         {lede && <p className="lede">{lede}</p>}
         {children}
