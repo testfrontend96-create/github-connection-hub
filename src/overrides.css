@@ -364,7 +364,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 #main:has(.detail-head-counts) > .page-head.page-head--compact { padding-top: 124px; padding-bottom: 18px; }
 #main:has(.knowledge-item-meta) > .page-head .crumbs,
 #main:has(.detail-head-counts) > .page-head .crumbs { padding-top: 12px; margin-bottom: 12px; }
-.knowledge-item-meta { margin-bottom: 8px; }
+.page-head > .wrap:has(.knowledge-item-meta) { padding-top: 32px; }
+.knowledge-item-meta { justify-content: flex-end; margin: 8px 0 0; }
 .page-head--compact .prof-hero { grid-template-columns: 148px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 0; }
 .page-head--compact .prof-photo { border-radius: 16px; }
 .page-head--compact .prof-title { margin: 0 0 8px; }
