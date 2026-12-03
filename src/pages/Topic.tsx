@@ -21,7 +21,6 @@ export default function Topic() {
     <>
       <PageHead compact crumbs={[['Hub', '/'], ['Topics', '/#topics'], ['Topic', null]]}>
         <h1 className="display">{t.name}</h1>
-        <p className="lede">{t.summary}</p>
         <div className="detail-head-counts">
           <span className="count-pill">{t._entities.length} knowledge entries</span>
           <span className="count-pill">{t._articles.length} articles</span>
@@ -33,6 +32,7 @@ export default function Topic() {
       <section className="section--tight" style={{ paddingTop: 48 }}><div className="wrap">
         <div className="entity-layout">
           <div className="prose">
+            <p>{t.summary}</p>
             <div className="answer-box"><p className="eyebrow">The question people arrive with</p><p>{t.question}</p></div>
             {t.intro.map((p: string, i: number) => <p key={i}>{p}</p>)}
           </div>
