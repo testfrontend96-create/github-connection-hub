@@ -1882,6 +1882,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .home .hub-masthead .content-search { height: 40px; gap: 9px; padding-left: 16px; }
 .home .hub-masthead .content-search svg { width: 16px; height: 16px; }
 .home .hub-masthead .content-search input { font-size: 14px; }
+@media (max-width: 600px) {
+  .content-search { height: 40px; gap: 9px; padding-left: 16px; }
+  .content-search svg { width: 16px; height: 16px; }
+  .content-search input { font-size: 14px; }
+}
 .home .sec-head h2, .home .rail-head { font-size: 24px; }
 @media (min-width: 768px) { .home .sec-head h2, .home .rail-head { font-size: 28px; } }
 .home .pillar-cats--global { margin: 47px 0 6px; padding: 22px 0; border: 0; }
