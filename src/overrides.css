@@ -162,7 +162,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 }
 .hub-section-nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; border-bottom: 1px solid var(--hub-section-rule); font-family: var(--ds-font); }
 .hub-section-nav a { display: inline-flex; align-items: center; min-height: 44px; margin-left: .5em; padding: 8px 0; border-bottom: 2px solid transparent; color: var(--hub-section-text); font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: 0; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
-.hub-section-nav a:hover, .hub-section-nav a[aria-current="page"] { color: var(--hub-section-active); border-bottom-color: var(--hub-section-accent); }
+.hub-section-nav a:hover, .hub-section-nav a[aria-current="page"] { color: var(--hub-section-active); text-decoration: underline; text-decoration-color: var(--hub-section-accent); text-decoration-thickness: 2px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
 .hub-section-nav a:focus-visible { color: var(--hub-section-active); outline: 2px solid var(--nav-focus); outline-offset: 3px; }
 .hub-nav-sub-row > .hub-section-nav { flex: 0 1 auto; padding: 0; background: var(--nav-glass-condensed); }
 .hub-nav.is-over-band .hub-section-nav { background: transparent; }
