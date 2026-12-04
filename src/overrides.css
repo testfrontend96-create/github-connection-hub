@@ -1172,7 +1172,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .dir[data-noun="biohackers"] .dir-count-context { display: none; }
   #root:has(.topic-head-tagline) .hub-nav-integrated-search { display: none; }
   .topic-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .page-head--compact .topic-title-row h1.display { font-size: 18.2px; margin: 0; min-width: 0; }
+  .page-head--compact .topic-title-row h1.display { font-size: 20.02px; margin: 0; min-width: 0; }
+  #main > .page-head > .wrap:has(.topic-head-tagline) { padding-top: 24px; }
   .topic-title-type { display: flex; flex: none; }
   .detail-head-counts > .topic-head-type { display: none; }
 }
