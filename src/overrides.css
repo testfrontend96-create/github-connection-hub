@@ -1092,6 +1092,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 @media (max-width: 600px) {
   .art-top { padding-top: 32px; }
+  .art-body { padding-top: 24px; }
+  .art-layout > .side { display: none; }
   .art-meta { grid-template-columns: 1fr 1fr; }
   .art-meta > div:first-child { grid-column: 1 / -1; }
   .art-news form { flex-direction: column; }
