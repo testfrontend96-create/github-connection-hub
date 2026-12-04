@@ -1395,6 +1395,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .ep-layout--v3 .ep-head-id h1.display { font-size: 25.6px; }
   .ep-layout--v3 .ep-about { margin-top: 24px; min-width: 0; width: 100%; }
   .ep-layout--v3 .ep-about > .prof-h { display: none; }
+  .ep-rail .ep-side-block:has(> .ep-listen-links) > .art-share-label { display: none; }
   .ep-rail .ep-side-block:last-child { padding-bottom: 0; }
 }
 
