@@ -46,7 +46,6 @@ export function TopNav() {
   useEffect(() => { setOpen(false); setSubOpen(false) }, [pathname])
 
   useEffect(() => {
-    let lastY = window.scrollY
     let fillFrame = 0
     let trackUntil = 0
     const updateFill = () => {
@@ -63,14 +62,7 @@ export function TopNav() {
       const header = headerRef.current
       if (!header) return
       header.classList.toggle('is-condensed', window.scrollY > 40)
-      // scrolling down slides the brand bar up behind the Hub row; scrolling up brings it back
-      const y = window.scrollY, dy = y - lastY
-      if (y <= 40) header.classList.remove('is-top-hidden')
-      else if (dy > 4) header.classList.add('is-top-hidden')
-      else if (dy < -4) header.classList.remove('is-top-hidden')
-      lastY = y
-      const bar = header.querySelector('.hub-nav-bar')
-      if (bar instanceof HTMLElement) header.style.setProperty('--top-shift', `${bar.offsetHeight + 10}px`)
+      // the header never slides with scroll direction: both rows stay pinned in place
       // the bar only needs its own fill once the dark heading band has scrolled
       // out from behind it — over the band it stays transparent so the band reads whole
       const band = document.querySelector('#main > .page-head, #main > .board, #main > .home > .board')

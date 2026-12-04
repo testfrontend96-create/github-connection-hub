@@ -1641,7 +1641,6 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 
 /* Hub header: brand bar slides up behind the Hub row on scroll down, returns on scroll up */
 .hub-nav { transition: transform .35s ease; }
-.hub-nav.is-top-hidden { transform: translateY(calc(-1 * var(--top-shift, 72px))); }
 .hub-nav-sub-row { justify-content: flex-start; }
 .hub-nav-sub-row .hub-nav-secondary { flex: 0 1 auto; }
 
