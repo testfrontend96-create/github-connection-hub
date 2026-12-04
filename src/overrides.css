@@ -1176,7 +1176,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   #root:has(.topic-head-tagline, .knowledge-item-meta) .hub-nav-integrated-search { display: none; }
   .topic-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .page-head--compact .topic-title-row h1.display { font-size: 20.02px; margin: 0; min-width: 0; }
-  #main > .page-head > .wrap:has(.topic-head-tagline, .knowledge-item-meta) { padding-top: 24px; }
+  #main > .page-head > .wrap:has(.topic-head-tagline, .knowledge-item-meta) { padding-top: 40px; }
   #main > .page-head > .wrap:has(.knowledge-item-meta) { display: block; }
   .page-head .knowledge-item-meta { display: none; }
   .topic-title-type { display: flex; flex: none; }
