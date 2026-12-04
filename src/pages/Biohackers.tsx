@@ -37,7 +37,7 @@ export default function Biohackers() {
             </div>
           </div>
         </div>
-        <p className="dir-count">Showing {list.length} {list.length === 1 ? 'biohacker' : 'biohackers'}{q ? ` matching “${q}”` : ''}</p>
+        <p className="dir-count"><span className="dir-count-context">Showing </span>{list.length} {list.length === 1 ? 'biohacker' : 'biohackers'}{q && <span className="dir-count-context">{` matching “${q}”`}</span>}</p>
         <div className="pgrid">
           {list.map((b) => {
             const focus = (b.focus || []).filter((x: string) => x in E)

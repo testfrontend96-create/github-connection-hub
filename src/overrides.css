@@ -1154,6 +1154,12 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .page-head--compact h1.display { font-size: 26px; }
   .page-head--compact .lede { font-size: 14px; }
   #main:has(.art-top) > .page-head.page-head--compact { padding-bottom: 16px; }
+  .dir[data-noun="biohackers"] .dir-bar { flex-wrap: nowrap; gap: 8px; }
+  .dir[data-noun="biohackers"] .dir-search { flex: 1 1 0; min-width: 0; }
+  .dir[data-noun="biohackers"] .dir-controls { flex: none; width: auto; }
+  .dir[data-noun="biohackers"] .dir-bar .seg { height: 40px; }
+  .dir[data-noun="biohackers"] .dir-bar .seg button { padding-inline: 10px; }
+  .dir[data-noun="biohackers"] .dir-count-context { display: none; }
 }
 
 /* Knowledge Base rows: How To guides share the entry row and expand in place */
