@@ -47,6 +47,18 @@ export function TopNav() {
 
   useEffect(() => {
     let lastY = window.scrollY
+    let fillFrame = 0
+    let trackUntil = 0
+    const updateFill = () => {
+      const row = headerRef.current?.querySelector('.hub-nav-sub-row')
+      const band = document.querySelector('#main > .page-head, #main > .board, #main > .home > .board')
+      if (row instanceof HTMLElement) {
+        const rect = row.getBoundingClientRect()
+        const bottom = band instanceof HTMLElement ? band.getBoundingClientRect().bottom : 0
+        row.style.setProperty('--hub-nav-clear-height', `${Math.max(0, Math.min(rect.height, bottom - rect.top))}px`)
+      }
+      fillFrame = performance.now() < trackUntil ? requestAnimationFrame(updateFill) : 0
+    }
     const onScroll = () => {
       const header = headerRef.current
       if (!header) return
@@ -68,11 +80,14 @@ export function TopNav() {
       header.classList.toggle('is-over-band', Math.max(bandBottom, spacerBottom) > header.getBoundingClientRect().bottom + 8)
       const range = document.documentElement.scrollHeight - window.innerHeight
       header.style.setProperty('--nav-progress', String(range > 0 ? Math.max(.02, Math.min(1, window.scrollY / range)) : 1))
+      trackUntil = performance.now() + 400
+      if (!fillFrame) fillFrame = requestAnimationFrame(updateFill)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(fillFrame) }
+  }, [pathname])
 
   useEffect(() => {
     if (!open && !subOpen) return
@@ -120,7 +135,7 @@ export function TopNav() {
         {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
           <HubSectionNav activeHref={active?.[0]} />
-          <Button className="hub-nav-integrated-search" aria-label="Search the Hub" title="Search the Hub" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search the Hub</span></Button>
+          <Button className="hub-nav-integrated-search" aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search</span></Button>
           </div>
         </div>}
         {open && <div id="hub-navigation-menu" className="hub-nav-menu">
