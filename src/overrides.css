@@ -173,7 +173,12 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .home .hub-masthead form { min-width: 0; }
 @media (min-width: 901px) { #main > .home > .board:has(.hub-section-nav) { padding-top: 99px; } }
 @media (max-width: 900px) { .home .hub-masthead { grid-template-columns: minmax(0, 1fr); } .home .hub-masthead form { width: 100%; } }
-@media (max-width: 600px) { .hub-section-nav { gap: 0 20px; } .hub-section-nav a { font-size: 14px; } }
+@media (max-width: 600px) {
+  .hub-section-nav { gap: 0 20px; }
+  .hub-section-nav a { font-size: 14px; }
+  .home .hub-masthead > .hub-section-nav { flex-wrap: nowrap; gap: 0 clamp(6px, 2vw, 8px); }
+  .home .hub-masthead > .hub-section-nav a { flex-shrink: 0; margin-left: 0; font-size: clamp(11px, 3.3vw, 13px); white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) { .hub-section-nav a { transition: none; } }
 .content-search { height: 44px; width: 100%; background: var(--white); border-radius: 8px; }
 .page-head--compact { padding: 24px 0 26px; }
