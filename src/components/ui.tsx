@@ -75,7 +75,7 @@ export function Story({ item, size = 'sm', withArt = true, dek = true }: { item:
     <>
       {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick" data-k={item.k}>{item.kick}</span>}
       <H>{item.t}</H>
-      {dek && <p className={item.k === 'article' ? 'line-clamp-2' : undefined}>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
+      {dek && <p className={item.k === 'article' ? 'line-clamp-2' : isEpisode ? 'episode-preview' : undefined}>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
       {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
     </>
   )
@@ -107,7 +107,7 @@ export function EpisodeCard({ slug, dark = false }: { slug: string; dark?: boole
           <span className="tag tag--episode">{p.number ? (p.season ? `Season ${Number(p.season)} • Episode ${Number(p.number)}` : `Episode ${Number(p.number)}`) : 'Podcast'}</span>
           <span className="episode-card-date">{pretty(p.date)}</span>
         </div>
-        <h3>{p.title}</h3><p>{clip(p.description, 110)}</p>
+        <h3>{p.title}</h3><p className="episode-preview">{clip(p.description, 110)}</p>
         <div className="card-meta"><span className="font-bold">{p.guest}</span><span>{p.duration}</span></div>
       </Link>
     </div>
