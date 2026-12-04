@@ -44,3 +44,6 @@
 
 # Detail page headers
 - [x] Remove the small blue line above the breadcrumbs (Hub / …) on every detail page.
+
+# Blog browsing
+- [x] Load more adds 15 articles; browser Back restores loaded articles, filters and exact scroll position, verified on desktop and phone.

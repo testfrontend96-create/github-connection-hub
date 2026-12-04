@@ -1,5 +1,5 @@
-import { useEffect, lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useLayoutEffect, lazy, Suspense } from 'react'
+import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
 import { PlayerProvider } from './components/Player'
 import { TopNav, Footer } from './components/chrome'
 import { useFavicon } from './lib/favicon'
@@ -19,8 +19,17 @@ import Simple from './pages/Simple'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, key } = useLocation()
+  const navigationType = useNavigationType()
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => { window.history.scrollRestoration = previous }
+  }, [])
+  useLayoutEffect(() => {
+    if (pathname === '/blog' && navigationType === 'POP') return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, key, navigationType])
   return null
 }
 
@@ -32,7 +41,7 @@ function LegacyHowTo() {
 const Admin = lazy(() => import('./admin/Admin'))
 
 export default function App() {
-  const { pathname } = useLocation()
+  const { pathname, key } = useLocation()
   useFavicon()
   if (pathname === '/admin' || pathname.startsWith('/admin/'))
     return <Suspense fallback={null}><Admin /></Suspense>
@@ -46,7 +55,7 @@ export default function App() {
           <Route path="/topics/:slug" element={<Topic />} />
           <Route path="/knowledge-base" element={<KnowledgeBase />} />
           <Route path="/knowledge/:slug" element={<Entity />} />
-          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog" element={<Blog key={key} />} />
           <Route path="/articles/:slug" element={<Article />} />
           <Route path="/podcast" element={<Podcast />} />
           <Route path="/podcast/:slug" element={<Episode />} />

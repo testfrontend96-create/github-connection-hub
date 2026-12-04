@@ -1,0 +1,2 @@
+# Blog browsing
+- Save Blog filters, visible count and scroll position by router history-entry key in session storage; restore only history returns so Back retains the exact visit while new navigation starts fresh.

@@ -1,9 +1,13 @@
 import { describe, it, expect } from 'bun:test'
-import { BLOG_INITIAL_ARTICLE_COUNT, filterArticles, filterKnowledge, guideUrl } from '../src/lib/browsing'
+import { BLOG_INITIAL_ARTICLE_COUNT, moreBlogArticles, filterArticles, filterKnowledge, guideUrl } from '../src/lib/browsing'
 
 describe('content browsing', () => {
   it('initially shows five three-column rows of Blog articles', () => {
     expect(BLOG_INITIAL_ARTICLE_COUNT).toBe(15)
+  })
+  it('loads fifteen additional articles (five three-column rows) per click', () => {
+    expect(moreBlogArticles(15)).toBe(30)
+    expect(moreBlogArticles(30)).toBe(45)
   })
   it('combines Blog category and search filters', () => {
     const items = [{title: 'Sleep study', excerpt: '', categories: ['Sleep']}, {title: 'Sleep and diet', excerpt: '', categories: ['Nutrition']}]
