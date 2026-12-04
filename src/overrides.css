@@ -172,7 +172,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .home .hub-masthead > .hub-section-nav { margin-top: 8px; }
 .home .hub-masthead form { min-width: 0; }
 @media (min-width: 901px) { #main > .home > .board:has(.hub-section-nav) { padding-top: 99px; } }
-@media (max-width: 900px) { .home .hub-masthead { grid-template-columns: minmax(0, 1fr); } .home .hub-masthead form { width: 100%; } }
+@media (max-width: 900px) { .home .hub-masthead { grid-template-columns: minmax(0, 1fr); } .home .hub-masthead form { width: 100%; } .home .hub-masthead > .hub-section-nav { border-bottom: 0; } }
 @media (max-width: 600px) {
   .hub-section-nav { gap: 0 20px; }
   .hub-section-nav a { font-size: 14px; }
