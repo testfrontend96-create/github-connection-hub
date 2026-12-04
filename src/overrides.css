@@ -1268,6 +1268,10 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-counts-head { flex: 0 0 100%; margin-bottom: 14px; }
   .kb-counts--rail .kb-count { flex-direction: row; padding: 8px 12px; }
 }
+@media (max-width: 600px) {
+  .kb-counts-head { display: none; }
+  .kb-search-row { margin-bottom: 16px; }
+}
 
 /* Episode v2: title block rides down beside the cover until the Play row; description lives in the right column with Listen on */
 .ep-layout { grid-template-areas: "head top" ". side"; grid-template-rows: auto auto; }
