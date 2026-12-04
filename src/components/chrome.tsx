@@ -112,7 +112,7 @@ export function TopNav() {
           </nav>
           <a className="hub-nav-cta" href={TICKETS_URL}>Buy Tickets<TnArrow /></a>
           <button ref={toggleRef} className="hub-nav-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="hub-navigation-menu" onMouseEnter={() => { if (isTablet()) setOpen(true) }} onClick={() => setOpen(value => !value)}>
-            <span className="hub-nav-current">{active?.[1] ?? 'Menu'}</span>
+            {active && <span className="hub-nav-current">{active[1]}</span>}
             {open ? <IconClose /> : <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" /></svg>}
           </button>
         </div>
