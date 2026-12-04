@@ -1274,6 +1274,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-search-row { margin-bottom: 16px; }
   .kb-shell .content-result-count { display: none; }
   .kb-shell-side { margin-bottom: 16px; }
+  .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-height: 3lh; overflow: hidden; }
 }
 
 /* Episode v2: title block rides down beside the cover until the Play row; description lives in the right column with Listen on */
