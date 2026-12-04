@@ -1788,9 +1788,9 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .home .bento--social .tile--instagram { grid-column: 1 / 13; width: 100%; max-width: 360px; justify-self: center; }
 }
 @media (max-width: 640px) {
-  .home .bento--social .tile--instagram { order: 4; }
+  .home .bento--social .tile.tile--instagram { order: 4; min-height: calc(140px * 2047 / 1638 * .9 + 2px); }
   .home .bento--social .instagram-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 140px; flex: none; aspect-ratio: auto; transform: none; border-radius: 0; }
-  .home .bento--social .instagram-photo img { top: 0; height: 100%; object-fit: cover; object-position: center; transform: none; }
+  .home .bento--social .instagram-photo img { top: 50%; height: calc(100% / .9); object-fit: cover; object-position: center; transform: translateY(-50%); }
   .home .bento--social .instagram-copy { display: block; min-width: 0; }
   .home .bento--social .instagram-copy .meta { margin-top: 6px; }
   .home .bento--social .instagram-name { bottom: 4px; right: 4px; padding: 3px; }
