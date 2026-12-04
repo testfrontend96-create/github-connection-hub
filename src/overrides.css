@@ -221,6 +221,13 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .episode-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
 .episode-card-heading .tag { min-width: 0; }
 .episode-card-date { flex: none; color: var(--muted); font-size: .7rem; text-align: right; white-space: nowrap; }
+.episode-card-mobile-detail { display: none; }
+@media (max-width: 600px) {
+  .podcast-listing .episode-card-mobile-detail { display: block; }
+  .podcast-listing .episode-card-heading, .podcast-listing .episode-card-duration { display: none; }
+  .podcast-listing .card-thumb { position: relative; }
+  .podcast-listing .card-meta { align-items: baseline; gap: 8px; }
+}
 .card .card-meta .font-bold { font-weight: 700; }
 .content-empty { padding: 24px 0; color: var(--muted); }
 .knowledge-guide { padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 140px; }

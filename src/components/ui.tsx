@@ -102,13 +102,15 @@ export function EpisodeCard({ slug, dark = false }: { slug: string; dark?: boole
   return (
     <div className="card-wrap">
       <Link className={dark ? 'card card--dark' : 'card'} to={`/podcast/${slug}`}>
-        <CardThumb img={p.image} k="episode" track={track} />
+        <CardThumb img={p.image} k="episode" track={track}>
+          <span className="story-episode-duration episode-card-mobile-detail">{p.duration}</span>
+        </CardThumb>
         <div className="episode-card-heading">
           <span className="tag tag--episode">{p.number ? (p.season ? `Season ${Number(p.season)} • Episode ${Number(p.number)}` : `Episode ${Number(p.number)}`) : 'Podcast'}</span>
           <span className="episode-card-date">{pretty(p.date)}</span>
         </div>
         <h3>{p.title}</h3><p className="episode-preview">{clip(p.description, 110)}</p>
-        <div className="card-meta"><span className="font-bold">{p.guest}</span><span>{p.duration}</span></div>
+        <div className="card-meta"><span className="font-bold">{p.guest}</span><span className="episode-card-duration">{p.duration}</span><span className="episode-card-date episode-card-mobile-detail">{pretty(p.date)}</span></div>
       </Link>
     </div>
   )
