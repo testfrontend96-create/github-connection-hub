@@ -1793,6 +1793,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 600px) {
   #main > .art-top:not(.ep-top, .prof-top) { padding-top: 24px !important; }
   #main > .prof-top.prof-body { padding-top: 24px !important; }
+  .prof-top.prof-body .prof-id { margin-bottom: 20px; }
+  .prof-top .prof-id > :last-child { margin-bottom: 0; }
   .art-top:not(.ep-top, .prof-top) .art-hero h1.display { font-size: 27.2px; }
   .art-top:not(.ep-top, .prof-top) .art-hero-img { width: 100%; }
   .art-top:not(.ep-top, .prof-top) .art-hero-title .art-share { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
