@@ -24,7 +24,10 @@ export default function Entity() {
   return (
     <>
       <PageHead compact accent="var(--indigo)" crumbs={[['Hub', '/'], ['Knowledge Base', '/knowledge-base'], [e.type ? e.type[0].toUpperCase() + e.type.slice(1) : 'Entry', null]]}>
-          <h1 className="display">{e.name}</h1>
+          <div className="topic-title-row">
+            <h1 className="display">{e.name}</h1>
+            <span className="topic-title-type"><Tag kind={e.type} /></span>
+          </div>
           {e.aka?.length > 0 && <p className="lede">Also known as: {e.aka.join(', ')}</p>}
           <div className="detail-head-meta knowledge-item-meta">
             <Tag kind={e.type} />
