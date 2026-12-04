@@ -432,6 +432,7 @@ h3.display { font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; }
 .podcast-listing .card h3 { font-size: 16px; width: 100%; max-width: none; text-wrap: wrap; }
 .card p, .erow-sum, .sr-sub { font-size: 15px; line-height: 1.5; }
 .card > p.line-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.story p.line-clamp-2, .balanced-story-grid .story p.line-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: min(2, max(1, var(--story-description-lines, 2))); max-height: calc(min(2, max(1, var(--story-description-lines, 2))) * 1lh); overflow: hidden; }
 .card-meta, .crumbs, .content-result-count, .knowledge-guide-meta { font-size: 13px; line-height: 1.4; }
 .topic-card h3 { font-weight: 600; text-transform: none; letter-spacing: -0.02em; font-size: 22px; }
 .erow-name, .faq-q, .sr-title { font-weight: 600; }

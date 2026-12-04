@@ -75,7 +75,7 @@ export function Story({ item, size = 'sm', withArt = true, dek = true }: { item:
     <>
       {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick" data-k={item.k}>{item.kick}</span>}
       <H>{item.t}</H>
-      {dek && <p>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
+      {dek && <p className={item.k === 'article' ? 'line-clamp-2' : undefined}>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
       {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
     </>
   )
