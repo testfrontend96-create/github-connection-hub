@@ -65,7 +65,7 @@ function NewsletterTeaser() {
   return (
     <div className="art-news art-news--quick" ref={useHueTracking() as any}>
       <div>
-        <p>Latest articles and research to your inbox.</p>
+        <p>Latest articles and research to your inbox</p>
       </div>
       {done ? <p className="art-news-done" role="status">You've successfully subscribed!</p> :
       <form className="art-news-quick" onSubmit={e => { e.preventDefault(); const email = (new FormData(e.currentTarget).get('email') as string || '').trim().slice(0, 255); submitEntry('newsletter', { email, source: location.pathname }).catch(() => {}); setDone(true) }}>
