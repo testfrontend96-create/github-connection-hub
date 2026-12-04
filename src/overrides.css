@@ -1269,8 +1269,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-counts--rail .kb-count { flex-direction: row; padding: 8px 12px; }
 }
 @media (max-width: 600px) {
+  #main:has(.kb-shell) > .section--tight { padding-top: 24px !important; }
   .kb-counts-head { display: none; }
   .kb-search-row { margin-bottom: 16px; }
+  .kb-shell .content-result-count { display: none; }
+  .kb-shell-side { margin-bottom: 16px; }
 }
 
 /* Episode v2: title block rides down beside the cover until the Play row; description lives in the right column with Listen on */
