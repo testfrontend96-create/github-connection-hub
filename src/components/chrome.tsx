@@ -9,6 +9,7 @@ import { searchRoute } from '../lib/searchRoute'
 import { HubSearch } from './HubSearch'
 import navLogo from '../assets/sales-nav-logo.png.asset.json'
 import { Img } from './Img'
+import { Button } from './controls'
 
 const isInternal = (href: string) => href.startsWith('/')
 const NavLink = ({ href, label, active }: { href: string; label: string; active?: boolean }) =>
@@ -29,10 +30,8 @@ export function TopNav() {
   const { pathname } = useLocation()
   useEffect(() => { recordTrail(pathname) }, [pathname])
   const [open, setOpen] = useState(false)
-  const [condensed, setCondensed] = useState(false)
   const [subOpen, setSubOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const [searchHidden, setSearchHidden] = useState(false)
   const [navQuery, setNavQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const navigate = useNavigate()
@@ -52,7 +51,6 @@ export function TopNav() {
       const header = headerRef.current
       if (!header) return
       header.classList.toggle('is-condensed', window.scrollY > 40)
-      setCondensed(window.scrollY > 40)
       // scrolling down slides the brand bar up behind the Hub row; scrolling up brings it back
       const y = window.scrollY, dy = y - lastY
       if (y <= 40) header.classList.remove('is-top-hidden')
@@ -61,8 +59,6 @@ export function TopNav() {
       lastY = y
       const bar = header.querySelector('.hub-nav-bar')
       if (bar instanceof HTMLElement) header.style.setProperty('--top-shift', `${bar.offsetHeight + 10}px`)
-      const pageSearch = document.querySelector('#main .content-search')
-      setSearchHidden(pageSearch instanceof HTMLElement ? pageSearch.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom : true)
       // the bar only needs its own fill once the dark heading band has scrolled
       // out from behind it — over the band it stays transparent so the band reads whole
       const band = document.querySelector('#main > .page-head, #main > .board, #main > .home > .board')
@@ -124,7 +120,7 @@ export function TopNav() {
         {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
           <HubSectionNav activeHref={active?.[0]} />
-          {condensed && searchHidden && <button type="button" className="hub-nav-search-btn" aria-label="Search the Hub" onClick={() => setSearchOpen(true)}><IconSearch /></button>}
+          <Button className="hub-nav-integrated-search" aria-label="Search the Hub" title="Search the Hub" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search the Hub</span></Button>
           </div>
         </div>}
         {open && <div id="hub-navigation-menu" className="hub-nav-menu">
