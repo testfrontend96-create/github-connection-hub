@@ -149,8 +149,8 @@ export default function Home() {
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
             {lead.img && <span className="tile-photo"><Img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
             <span className="kick" data-k={lead.k}>{lead.kick}</span>
-            {/* read time shares the headline's row: top of the row, right edge */}
-            <div className="lead-head"><h2>{lead.t}</h2><div className="meta"><b>{lead.meta}</b></div></div>
+            {/* no read time here: the headline gets the tile's full width */}
+            <div className="lead-head"><h2>{lead.t}</h2></div>
             <p>{clip(lead.d, 180)}</p>
           </Link>
           <div className="tile tile--problems" id="problems">
