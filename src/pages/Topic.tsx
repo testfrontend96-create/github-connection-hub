@@ -20,7 +20,10 @@ export default function Topic() {
   return (
     <>
       <PageHead compact crumbs={[['Hub', '/'], ['Topics', '/#topics'], ['Topic', null]]}>
-        <h1 className="display">{t.name}</h1>
+        <div className="topic-title-row">
+          <h1 className="display">{t.name}</h1>
+          <span className="topic-title-type"><Tag kind="topic" /></span>
+        </div>
         <p className="lede topic-head-tagline">{t.tagline}</p>
         <div className="detail-head-counts">
           <span className="count-pill">{t._entities.length} knowledge entries</span>

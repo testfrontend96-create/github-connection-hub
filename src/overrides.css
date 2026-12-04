@@ -379,6 +379,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .detail-head-counts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .detail-head-counts:has(.topic-head-type) { align-items: center; }
 .detail-head-counts > .topic-head-type { display: flex; margin-left: auto; }
+.topic-title-row { display: contents; }
+.topic-title-type { display: none; }
 .page-head > .wrap:has(.topic-head-tagline) { padding-top: 48px; }
 /* Knowledge entry bands are shallower, without changing shared title sizes. */
 #main:has(.knowledge-item-meta) > .page-head.page-head--compact,
@@ -1168,6 +1170,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .dir[data-noun="biohackers"] .dir-bar .seg { height: 40px; }
   .dir[data-noun="biohackers"] .dir-bar .seg button { padding-inline: 10px; }
   .dir[data-noun="biohackers"] .dir-count-context { display: none; }
+  #root:has(.topic-head-tagline) .hub-nav-integrated-search { display: none; }
+  .topic-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .page-head--compact .topic-title-row h1.display { font-size: 18.2px; margin: 0; min-width: 0; }
+  .topic-title-type { display: flex; flex: none; }
+  .detail-head-counts > .topic-head-type { display: none; }
 }
 
 /* Knowledge Base rows: How To guides share the entry row and expand in place */
