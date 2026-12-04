@@ -52,7 +52,7 @@ function Share({ title, url }: { title: string; url: string }) {
   ]
   return (
     <div className="art-share">
-      <span className="art-share-label">Share article</span>
+      <span className="art-share-label">Share</span>
       <div className="art-share-row">
         {links.map(([n, href, icon]) => <a key={n} href={href} target="_blank" rel="noopener" aria-label={`Share on ${n}`} title={n}>{icon}</a>)}
       </div>

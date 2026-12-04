@@ -1779,6 +1779,13 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 767px) {
   .art-top:not(.ep-top) { padding-top: 48px !important; }
 }
+@media (max-width: 600px) {
+  #main > .art-top:not(.ep-top, .prof-top) { padding-top: 24px !important; }
+  .art-top:not(.ep-top, .prof-top) .art-hero h1.display { font-size: 27.2px; }
+  .art-top:not(.ep-top, .prof-top) .art-hero-img { width: 100%; }
+  .art-top:not(.ep-top, .prof-top) .art-hero-title .art-share { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+  .art-top:not(.ep-top, .prof-top) .art-share > .art-share-label { margin: 0; flex: none; }
+}
 
 /* No "unread"-style dots before kickers/dates: the Hub doesn't track read state */
 .kick::before, .on-dark .kick::before { display: none !important; }
