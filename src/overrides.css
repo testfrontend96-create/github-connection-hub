@@ -1778,6 +1778,10 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .home .bento--social .episode-duration { margin-left: auto; text-align: right; }
 @media (max-width: 640px) {
   .episode-numbers { padding-top: 0; font-size: 11px; }
+  .home .bento--social .tile-head--episode { flex-direction: column; gap: 4px; }
+  .home .bento--social .tile-head--episode h3 { width: 100%; }
+  .home .bento--social .tile-head--episode .episode-numbers { align-items: flex-start; }
+  .home .bento--social .tile-head--episode .episode-numbers > span:not(.podcast-label) { display: none; }
 }
 .home .bento--social .tile--instagram:hover { border-color: var(--card-hover-dark); background: var(--content-glass-hover); }
 @media (min-width: 768px) and (max-width: 1100px) {
