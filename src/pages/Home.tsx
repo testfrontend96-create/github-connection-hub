@@ -65,7 +65,7 @@ function Tile({ item, cls }: { item: any; cls: string }) {
       <p>{clip(item.d, 400)}</p>
       {item.k === 'article'
         ? <div className="meta"><span>{item.meta}</span></div>
-        : <div className="meta"><b>{item.guest || item.meta}</b><span className="episode-duration">{item.duration || ''}</span></div>}
+        : <div className="meta">{item.k === 'episode' && <span className="podcast-label podcast-label--mobile">Podcast</span>}<b>{item.guest || item.meta}</b><span className="episode-duration">{item.duration || ''}</span></div>}
       <Motif kind={item.k} />
     </Link>
   )

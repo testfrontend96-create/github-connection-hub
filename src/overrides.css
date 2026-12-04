@@ -1773,6 +1773,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .home .bento--social .tile-head--episode { flex-direction: row; align-items: flex-start; gap: var(--space-inline); }
 .episode-numbers { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 8px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .podcast-label { color: var(--label-on-dark); font-weight: 600; font-size: 1.1em; }
+.podcast-label--mobile { display: none; }
 .home .bento--social .tile--b .meta { width: 100%; }
 .home .bento--social .tile--a .meta { width: 100%; justify-content: flex-end; text-align: right; }
 .home .bento--social .episode-duration { margin-left: auto; text-align: right; }
@@ -1780,8 +1781,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .episode-numbers { padding-top: 0; font-size: 11px; }
   .home .bento--social .tile-head--episode { flex-direction: column; gap: 4px; }
   .home .bento--social .tile-head--episode h3 { width: 100%; }
-  .home .bento--social .tile-head--episode .episode-numbers { align-items: flex-start; }
-  .home .bento--social .tile-head--episode .episode-numbers > span:not(.podcast-label) { display: none; }
+  .home .bento--social .tile-head--episode .episode-numbers { display: none; }
+  .home .bento--social .tile--b .podcast-label--mobile { display: inline; font-size: 13px; line-height: 1.4; }
 }
 .home .bento--social .tile--instagram:hover { border-color: var(--card-hover-dark); background: var(--content-glass-hover); }
 @media (min-width: 768px) and (max-width: 1100px) {
