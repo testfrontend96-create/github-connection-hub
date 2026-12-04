@@ -31,8 +31,8 @@ export default function Profile() {
       <section className="section art-top prof-top prof-body"><div className="wrap prof-grid">
         <div className="prof-main">
           <div className="prof-id">
-            <p className="lede prof-title">{b.title}</p>
             <h1 className="display">{b.name}</h1>
+            <p className="lede prof-title">{b.title}</p>
             {(miami || (b.speaker && !miami)) && (
               <div className="prof-chips">
                 {(b.events || []).filter((e: string) => EVENT_LABEL[e]).map((e: string) => <span key={e} className="p-chip"><i />{EVENT_LABEL[e]}</span>)}
