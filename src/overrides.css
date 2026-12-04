@@ -177,7 +177,12 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   .hub-section-nav { gap: 0 20px; }
   .hub-section-nav a { font-size: 14px; }
   .home .hub-masthead > .hub-section-nav { flex-wrap: nowrap; gap: 0 clamp(6px, 2vw, 8px); }
-  .home .hub-masthead > .hub-section-nav a { flex-shrink: 0; margin-left: 0; font-size: clamp(11px, 3.3vw, 13px); white-space: nowrap; }
+  .home .hub-masthead > .hub-section-nav { gap: 0; max-width: 400px; }
+  .home .hub-masthead > .hub-section-nav a { position: relative; flex: 1 0 auto; justify-content: center; margin-left: 0; padding-inline: 5px; font-size: clamp(11px, 3.3vw, 13px); white-space: nowrap; }
+  /* phones: links spread across the row with a hairline between them, so five short words don't read as one line of text */
+  .home .hub-masthead > .hub-section-nav a:first-child { flex-grow: .5; justify-content: flex-start; padding-left: 0; }
+  .home .hub-masthead > .hub-section-nav a:last-child { flex-grow: .5; justify-content: flex-end; padding-right: 0; }
+  .home .hub-masthead > .hub-section-nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; background: currentColor; opacity: .4; transform: translateY(-50%); }
 }
 @media (prefers-reduced-motion: reduce) { .hub-section-nav a { transition: none; } }
 .content-search { height: 44px; width: 100%; background: var(--white); border-radius: 8px; }
