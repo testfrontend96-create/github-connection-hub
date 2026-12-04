@@ -1641,6 +1641,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 
 /* Hub header: brand bar slides up behind the Hub row on scroll down, returns on scroll up */
 .hub-nav { transition: transform .35s ease; }
+.hub-nav.is-top-hidden { transform: translateY(calc(-1 * var(--top-shift, 72px))); }
 .hub-nav-sub-row { justify-content: flex-start; }
 .hub-nav-sub-row .hub-nav-secondary { flex: 0 1 auto; }
 
@@ -1976,3 +1977,6 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 
 /* Indent every detail-page breadcrumb, including the compact mobile back link. */
 .page-head .crumbs { margin-left: 12px; }
+
+/* Detail-page Hub row: anchored in the heading band, scrolls away with the page */
+.hub-nav-sub { position: absolute; top: calc(18px + var(--hub-bar-h, 62px)); left: 20px; right: 20px; z-index: 60; font-family: var(--nav-font); color: var(--nav-text); letter-spacing: 0; }

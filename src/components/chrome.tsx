@@ -46,23 +46,19 @@ export function TopNav() {
   useEffect(() => { setOpen(false); setSubOpen(false) }, [pathname])
 
   useEffect(() => {
-    let fillFrame = 0
-    let trackUntil = 0
-    const updateFill = () => {
-      const row = headerRef.current?.querySelector('.hub-nav-sub-row')
-      const band = document.querySelector('#main > .page-head, #main > .board, #main > .home > .board')
-      if (row instanceof HTMLElement) {
-        const rect = row.getBoundingClientRect()
-        const bottom = band instanceof HTMLElement ? band.getBoundingClientRect().bottom : 0
-        row.style.setProperty('--hub-nav-clear-height', `${Math.max(0, Math.min(rect.height, bottom - rect.top))}px`)
-      }
-      fillFrame = performance.now() < trackUntil ? requestAnimationFrame(updateFill) : 0
-    }
+    let lastY = window.scrollY
     const onScroll = () => {
       const header = headerRef.current
       if (!header) return
       header.classList.toggle('is-condensed', window.scrollY > 40)
-      // the header never slides with scroll direction: both rows stay pinned in place
+      // scrolling down slides the brand bar up behind the Hub row; scrolling up brings it back
+      const y = window.scrollY, dy = y - lastY
+      if (y <= 40) header.classList.remove('is-top-hidden')
+      else if (dy > 4) header.classList.add('is-top-hidden')
+      else if (dy < -4) header.classList.remove('is-top-hidden')
+      lastY = y
+      const bar = header.querySelector('.hub-nav-bar')
+      if (bar instanceof HTMLElement) { header.style.setProperty('--top-shift', `${bar.offsetHeight + 10}px`); document.documentElement.style.setProperty('--hub-bar-h', `${bar.offsetHeight}px`) }
       // the bar only needs its own fill once the dark heading band has scrolled
       // out from behind it — over the band it stays transparent so the band reads whole
       const band = document.querySelector('#main > .page-head, #main > .board, #main > .home > .board')
@@ -72,13 +68,11 @@ export function TopNav() {
       header.classList.toggle('is-over-band', Math.max(bandBottom, spacerBottom) > header.getBoundingClientRect().bottom + 8)
       const range = document.documentElement.scrollHeight - window.innerHeight
       header.style.setProperty('--nav-progress', String(range > 0 ? Math.max(.02, Math.min(1, window.scrollY / range)) : 1))
-      trackUntil = performance.now() + 400
-      if (!fillFrame) fillFrame = requestAnimationFrame(updateFill)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(fillFrame) }
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll)}
   }, [pathname])
 
   useEffect(() => {
@@ -124,12 +118,6 @@ export function TopNav() {
           </button>
           <a className="hub-nav-cta" href={TICKETS_URL}>Buy Tickets<TnArrow /></a>
         </div>
-        {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
-          <div className="hub-nav-sub-row">
-          <HubSectionNav activeHref={active?.[0]} />
-          <Button className="hub-nav-integrated-search" aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search</span></Button>
-          </div>
-        </div>}
         {open && <div id="hub-navigation-menu" className="hub-nav-menu">
           <nav className="hub-nav-menu-group" aria-label="Biohackers World pages">
             {PRODUCT_NAV.map(([label, href]) => <NavLink key={href} href={href} label={label} active={href === '/'} />)}
@@ -139,6 +127,13 @@ export function TopNav() {
           </nav>
         </div>}
       </header>
+      {/* anchored to the page, not the fixed header: scrolls away with the heading band */}
+      {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
+          <div className="hub-nav-sub-row">
+          <HubSectionNav activeHref={active?.[0]} />
+          <Button className="hub-nav-integrated-search" aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search</span></Button>
+          </div>
+        </div>}
       <div className="tn-spacer" aria-hidden="true" />
     </>
   )
