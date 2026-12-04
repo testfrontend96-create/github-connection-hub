@@ -1390,7 +1390,13 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .ep-layout--v3 .ep-col { order: 0; }
 }
 @media (max-width: 980px) { .ep-layout--v3 { display: flex; flex-direction: column; } .ep-layout--v3 .ep-col { display: contents; } .ep-layout--v3 .ep-head-id { order: 0; } .ep-layout--v3 .ep-rail { order: 1; margin-top: 28px; } .ep-layout--v3 .ep-about { order: 2; } }
-@media (max-width: 600px) { .ep-facts b { font-size: 18px; } }
+@media (max-width: 600px) {
+  .ep-facts b { font-size: 18px; }
+  .ep-layout--v3 .ep-head-id h1.display { font-size: 25.6px; }
+  .ep-layout--v3 .ep-about { margin-top: 24px; min-width: 0; width: 100%; }
+  .ep-layout--v3 .ep-about > .prof-h { display: none; }
+  .ep-rail .ep-side-block:last-child { padding-bottom: 0; }
+}
 
 /* Top Biohacker v4: name + About on the left; photo heads the side column at the Focus box's width */
 .prof-top.prof-body .prof-id { margin-bottom: var(--space-block); }
