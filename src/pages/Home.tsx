@@ -170,6 +170,10 @@ export default function Home() {
                 <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram.account.handle}`} decoding="async" width={1638} height={2047} />
                 <span className="instagram-name" aria-hidden="true"><SocLogo name="Instagram" /></span>
               </span>
+              <div className="instagram-copy">
+                <h3>{instagramPost.alt || `Post from @${instagram.account.handle}`}</h3>
+                <div className="meta"><span>{pretty(instagramPost.timestamp.slice(0, 10))}</span></div>
+              </div>
             </a>
           )}
         </div>
