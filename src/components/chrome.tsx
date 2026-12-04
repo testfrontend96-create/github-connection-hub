@@ -99,8 +99,6 @@ export function TopNav() {
     }
   }, [open, subOpen])
 
-  const ring = <svg className="hub-nav-ring" aria-hidden="true"><rect x=".5" y=".5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="16" fill="none" pathLength="1" /></svg>
-
   return (
     <>
       {searchOpen && <HubSearch initial={navQuery} onClose={() => { setSearchOpen(false); (document.activeElement as HTMLElement | null)?.blur() }} />}
@@ -112,11 +110,11 @@ export function TopNav() {
           <nav className="hub-nav-links hub-nav-primary" aria-label="Biohackers World">
             {PRODUCT_NAV.map(([label, href]) => <NavLink key={href} href={href} label={label} active={href === '/'} />)}
           </nav>
+          <a className="hub-nav-cta" href={TICKETS_URL}>Buy Tickets<TnArrow /></a>
           <button ref={toggleRef} className="hub-nav-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="hub-navigation-menu" onMouseEnter={() => { if (isTablet()) setOpen(true) }} onClick={() => setOpen(value => !value)}>
-            {ring}<span className="hub-nav-current">{active?.[1] ?? 'Menu'}</span>
+            <span className="hub-nav-current">{active?.[1] ?? 'Menu'}</span>
             {open ? <IconClose /> : <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" /></svg>}
           </button>
-          <a className="hub-nav-cta" href={TICKETS_URL}>Buy Tickets<TnArrow /></a>
         </div>
         {open && <div id="hub-navigation-menu" className="hub-nav-menu">
           <nav className="hub-nav-menu-group" aria-label="Biohackers World pages">
