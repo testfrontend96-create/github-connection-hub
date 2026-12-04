@@ -90,7 +90,7 @@ export function ArticleCard({ slug, dark = false, author = false }: { slug: stri
     <Link className={`${dark ? 'card card--dark' : 'card'}${author ? ' card--author' : ''}`} to={`/articles/${slug}`}>
       <CardThumb img={a.image} k="article">{author && <AuthorHover slug={slug} />}</CardThumb>
       <span className="tag tag--article">{articleTopic(a, T)}</span>
-      <h3>{a.title}</h3><p>{clip(a.excerpt, 118)}</p>
+      <h3>{a.title}</h3><p className="line-clamp-2">{clip(a.excerpt, 118)}</p>
       <div className="card-meta"><span>{pretty(a.date)}</span><span>{a.readTime} min read</span></div>
     </Link>
   )
