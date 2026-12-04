@@ -226,6 +226,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   .podcast-listing .episode-card-mobile-detail { display: block; }
   .podcast-listing .episode-card-heading, .podcast-listing .episode-card-duration { display: none; }
   .podcast-listing .card-thumb { position: relative; }
+  .podcast-listing .card h3 { margin-top: calc(var(--space-h3) * .3); }
   .podcast-listing .card-meta { align-items: baseline; gap: 8px; }
 }
 .card .card-meta .font-bold { font-weight: 700; }
