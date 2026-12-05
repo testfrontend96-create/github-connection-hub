@@ -23,7 +23,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
-- [ ] Automatically refresh Instagram posts on homepage loads and share the latest post with the top tile — blocked by declined Instagram Feed connection; saved posts remain unchanged.
+- [x] Keep saved Instagram posts instead of automatic refresh; manually checked @biohackers.world.media on December 5 and added its latest visible November 17 post to both homepage areas.
 - [x] Add 8px above both toolbars and align the Blog description right beside its heading.
 - [x] Reduce both right-column headings' top spacing by 2px and widen the active main-navigation pill; verified desktop and phone.
 - [x] Switch Instagram to @biohackers.world.media and its Follow destination; refresh the four latest publicly visible posts with full WebP artwork.
