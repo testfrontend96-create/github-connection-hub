@@ -1693,10 +1693,9 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 @media (max-width: 600px) {
   #main:has(.blog-listing.podcast-listing, .kb-head-icon) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  #main:has(.podcast-listing) > .page-head h1 { position: relative; top: -8px; }
+  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head h1 { position: relative; top: -8px; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head h1 { padding-right: 56px; }
-  #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { position: absolute; top: 13.65px; right: 24px; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; margin: 0; }
-  #main:has(.podcast-listing) > .page-head .pod-logo { top: 5.65px; }
+  #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { position: absolute; top: 5.65px; right: 24px; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; margin: 0; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head .hub-section-nav { grid-row: 2; }
 }
 
