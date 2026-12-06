@@ -1301,7 +1301,9 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-search-row { margin-bottom: 16px; }
   .kb-shell .content-result-count { display: none; }
   .kb-shell-side { margin-bottom: 16px; }
-  .kb-counts--rail .kb-count { padding-block: 5.7px; }
+  .kb-counts--rail { gap: 4px; }
+  .kb-counts--rail .kb-count { padding: 5.7px 4px; gap: 3px; font-size: 12px; white-space: nowrap; }
+  .kb-counts--rail .kb-count b { font-size: 14px; }
   .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-height: 3lh; overflow: hidden; }
 }
 
