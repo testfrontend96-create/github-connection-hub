@@ -46,7 +46,7 @@ export default function KnowledgeBase() {
     </button>
     {STAT_ORDER.map((k) => <button key={k} type="button" className={'kb-count' + (kind === k ? ' is-active' : '')} aria-pressed={kind === k}
       onClick={() => setKind(kind === k ? 'all' : k)}>
-      <b>{counts[k]}</b><span>{k === 'howto' ? 'How To guides' : k === 'faq' ? 'FAQ' : `${KIND_LABEL[k]}s`}</span>
+      <b>{counts[k]}</b><span>{k === 'howto' ? 'How To' : k === 'faq' ? 'FAQ' : KIND_LABEL[k]}</span>
     </button>)}
   </div>
 
