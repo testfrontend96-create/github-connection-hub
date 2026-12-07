@@ -303,6 +303,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }
 .ep-head { display: flex; gap: 24px; align-items: center; }
