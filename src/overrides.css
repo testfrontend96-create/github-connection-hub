@@ -295,8 +295,16 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   .podcast-listing .card-thumb[data-k="episode"] {
     position: relative;
     flex: none;
+    height: auto;
     min-height: 0;
-    aspect-ratio: 16 / 9;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  /* Frame height comes from a 56.25% spacer, not aspect-ratio, so every phone browser draws the same 16:9 box. */
+  .podcast-listing .card-thumb[data-k="episode"]::before {
+    content: "";
+    display: block;
+    padding-top: 56.25%;
   }
   .podcast-listing .card-thumb[data-k="episode"] > img {
     position: absolute;
