@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHead } from '../components/chrome'
 import { Mention, ArticleCard, EpisodeCard, EntityCard } from '../components/ui'
-import { reports, howtos, entities, articles, episodes, pretty, clip } from '../lib/data'
+import { reports, howtos, entities, articles, episodes, pretty, clip, KIND_LABEL } from '../lib/data'
 import { SearchField } from '../components/controls'
 import { guideUrl } from '../lib/browsing'
 
@@ -40,7 +40,7 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
             <ul>
               <li><strong>Level 1 — Problems and goals.</strong> Poor sleep, brain fog, chronic stress, low energy, slow recovery, metabolic drift. Where most people actually start.</li>
               <li><strong>Level 2 — Topics.</strong> Sleep, longevity, cognition, metabolic health, skincare, nutrition. The subject areas that hold related knowledge together.</li>
-              <li><strong>Level 3 — Knowledge entities.</strong> Individual molecules, biomarkers, protocols and concepts. Each is a page; each page is a node with edges to everything related.</li>
+              <li><strong>Level 3 — Knowledge entities.</strong> Individual supplements, compounds, biomarkers, protocols and concepts. Each is a page; each page is a node with edges to everything related.</li>
             </ul>
           </div>
         </div></section>
@@ -49,7 +49,7 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
   }
   // search
   const needle = q.trim().toLowerCase()
-  const TYPE_WORDS: Record<string, string> = { molecule: 'molecule', molecules: 'molecule', biomarker: 'biomarker', biomarkers: 'biomarker', protocol: 'protocol', protocols: 'protocol', concept: 'concept', concepts: 'concept', entity: '*', entities: '*' }
+  const TYPE_WORDS: Record<string, string> = { molecule: 'molecule', molecules: 'molecule', supplement: 'molecule', supplements: 'molecule', compound: 'compound', compounds: 'compound', biomarker: 'biomarker', biomarkers: 'biomarker', protocol: 'protocol', protocols: 'protocol', concept: 'concept', concepts: 'concept', entity: '*', entities: '*' }
   const typeHit = TYPE_WORDS[needle]
   const has = (...parts: any[]) => parts.flat().filter(Boolean).join(' ').toLowerCase().includes(needle)
   const hits = needle.length < 2 ? [] : [
@@ -60,12 +60,12 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
   ].slice(0, 60)
   return (
     <>
-      <PageHead compact title="Search" lede="Search across molecules, biomarkers, protocols, articles, episodes and How To guides." />
+      <PageHead compact title="Search" lede="Search across supplements, compounds, biomarkers, protocols, articles, episodes and How To guides." />
       <section className="section blog-listing search-page"><div className="wrap">
         <SearchField label="Search the Hub" placeholder="Try HRV, magnesium, fasting…" value={q} onChange={setQ} />
         <div className="grid g3" style={{ marginTop: 28 }}>
           {hits.map((h, i) => (
-            <Link key={i} className="card" to={h.u}><span className={`tag tag--${h.kind}`}>{h.kind === 'howto' ? 'How To' : h.kind[0].toUpperCase() + h.kind.slice(1)}</span><h3>{h.t}</h3><p>{h.d}</p></Link>
+            <Link key={i} className="card" to={h.u}><span className={`tag tag--${h.kind}`}>{KIND_LABEL[h.kind] || h.kind[0].toUpperCase() + h.kind.slice(1)}</span><h3>{h.t}</h3><p>{h.d}</p></Link>
           ))}
         </div>
         {needle.length >= 2 && hits.length === 0 && <p style={{ color: 'var(--muted)', marginTop: 20 }}>Nothing matches “{q}”.</p>}

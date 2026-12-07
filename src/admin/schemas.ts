@@ -20,7 +20,7 @@ export const CATEGORY_OPTS = (): Opt[] =>
 // Backlog: evidence indicator hidden until a ranking approach is decided.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const _EVIDENCE: Opt[] = [['Strong', 'Strong'], ['Moderate', 'Moderate'], ['Emerging', 'Emerging']]
-const ENTITY_TYPES: Opt[] = [['molecule', 'Molecule'], ['biomarker', 'Biomarker'], ['protocol', 'Protocol'], ['concept', 'Concept']]
+const ENTITY_TYPES: Opt[] = [['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarker'], ['protocol', 'Protocol'], ['concept', 'Concept']]
 const SOCIALS = ['instagram', 'x', 'linkedin', 'youtube', 'tiktok', 'facebook', 'podcast']
 
 export type KindDef = {
@@ -164,7 +164,7 @@ export const KIND_DEFS: KindDef[] = [
       { k: 'topics', label: 'Topics', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Connections', sub: 'Topics and Knowledge Base entries linked from the page.' } },
       { k: 'measure', label: 'What to measure', type: 'chips', options: ENTITY_OPTS, wide: true },
       { k: 'protocols', label: 'Protocols', type: 'chips', options: ENTITY_OPTS, wide: true },
-      { k: 'molecules', label: 'Molecules', type: 'chips', options: ENTITY_OPTS, wide: true },
+      { k: 'molecules', label: 'Supplements', type: 'chips', options: ENTITY_OPTS, wide: true },
       { k: 'concepts', label: 'Concepts', type: 'chips', options: ENTITY_OPTS, wide: true },
       { k: 'firstStep', label: 'First step', type: 'textarea', wide: true, ph: 'One simple thing to try first.', group: { title: 'Next steps', sub: 'What to try first and when to get medical help.' } },
       { k: 'clinical', label: 'When to see a clinician', type: 'textarea', wide: true, ph: 'Signs that mean it is time to see a doctor.' },

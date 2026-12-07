@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'bun:test'
 import { BLOG_INITIAL_ARTICLE_COUNT, moreBlogArticles, filterArticles, filterKnowledge, guideUrl } from '../src/lib/browsing'
+import { KIND_LABEL } from '../src/lib/data'
+import { searchRoute } from '../src/lib/searchRoute'
 
 describe('content browsing', () => {
   it('initially shows five three-column rows of Blog articles', () => {
@@ -20,6 +22,17 @@ describe('content browsing', () => {
   })
   it('routes guide links to Knowledge Base rather than a dedicated page', () => {
     expect(guideUrl('how-to-find-your-zone-2')).toBe('/knowledge-base?type=howto#how-to-find-your-zone-2')
+  })
+  it('renames Molecule to Supplements without changing saved entry types', () => {
+    expect(KIND_LABEL.molecule).toBe('Supplements')
+    expect(searchRoute('supplements')).toBe('/knowledge-base?type=molecule')
+    expect(searchRoute('molecule')).toBe('/knowledge-base?type=molecule')
+  })
+  it('supports Compounds as a separate Knowledge Base category', () => {
+    const items = [{name: 'Example compound', summary: '', type: 'compound', topics: []}, {name: 'Example supplement', summary: '', type: 'molecule', topics: []}]
+    expect(KIND_LABEL.compound).toBe('Compounds')
+    expect(filterKnowledge(items, '', 'compound', 'all')).toEqual([items[0]])
+    expect(searchRoute('compounds')).toBe('/knowledge-base?type=compound')
   })
 })
 import { filterEpisodes, episodeLabel, listenLinks } from '../src/lib/browsing'

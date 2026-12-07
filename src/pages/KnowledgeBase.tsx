@@ -6,8 +6,8 @@ import { SearchField } from '../components/controls'
 import { entities, howtos, faqs, topics, KIND_LABEL, clip, pretty } from '../lib/data'
 import { filterKnowledge } from '../lib/browsing'
 
-const KINDS = ['topic', 'molecule', 'biomarker', 'protocol', 'concept', 'howto', 'faq']
-const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'concept', 'howto', 'faq']
+const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'howto', 'faq']
+const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'concept', 'howto', 'faq']
 
 function faqEntries(): any[] {
   const out: any[] = faqs.map((f: any, i: number) => ({ slug: `faq-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: f.topics || [], entities: f.entities || [] }))
@@ -41,10 +41,10 @@ export default function KnowledgeBase() {
 
   const statList = <div className={'kb-counts kb-counts--' + statsLayout} role="group" aria-label="Entries by type">
     {statsLayout === 'rail' && <span className="kb-counts-head">In the Knowledge Base</span>}
-    <button type="button" className={'kb-count' + (kind === 'all' ? ' is-active' : '')} aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
+    <button type="button" data-kind="all" className={'kb-count' + (kind === 'all' ? ' is-active' : '')} aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
       <b>{sorted.length}</b><span>All</span>
     </button>
-    {STAT_ORDER.map((k) => <button key={k} type="button" className={'kb-count' + (kind === k ? ' is-active' : '')} aria-pressed={kind === k}
+    {STAT_ORDER.map((k) => <button key={k} type="button" data-kind={k} className={'kb-count' + (kind === k ? ' is-active' : '')} aria-pressed={kind === k}
       onClick={() => setKind(kind === k ? 'all' : k)}>
       <b>{counts[k]}</b><span>{k === 'howto' ? 'How To' : k === 'faq' ? 'FAQ' : KIND_LABEL[k]}</span>
     </button>)}

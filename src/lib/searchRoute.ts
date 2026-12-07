@@ -12,7 +12,8 @@ const AREAS: [RegExp, string][] = [
   [/^(home|hub|biohacking hub)$/, '/'],
 ]
 const KINDS: [RegExp, string][] = [
-  [/^molecules?$/, 'molecule'], [/^biomarkers?$/, 'biomarker'], [/^protocols?$/, 'protocol'],
+  [/^(molecules?|supplements?)$/, 'molecule'], [/^compounds?$/, 'compound'],
+  [/^biomarkers?$/, 'biomarker'], [/^protocols?$/, 'protocol'],
   [/^concepts?$/, 'concept'], [/^(how ?tos?|how-tos?|guides?)$/, 'howto'],
 ]
 

@@ -1163,10 +1163,10 @@ a:hover .art img{transform:scale(1.03)}
 .on-dark .kick[data-k="report"],.on-dark .kick[data-k="howto"],.on-dark .kick[data-k="entity"]{color:var(--label-on-dark)}
 .on-dark .kick::before{background:var(--pulse)}
 
-.tag--molecule,.tag--biomarker,.tag--protocol,.tag--concept,
+.tag--molecule,.tag--compound,.tag--biomarker,.tag--protocol,.tag--concept,
 .tag--article,.tag--episode,.tag--topic{background:rgba(107,108,255,.12);color:var(--deep)}
-.on-dark .tag--molecule,.on-dark .tag--biomarker,.on-dark .tag--protocol,.on-dark .tag--concept,
-.slab .tag--molecule,.slab .tag--biomarker,.slab .tag--protocol,.slab .tag--concept,
+.on-dark .tag--molecule,.on-dark .tag--compound,.on-dark .tag--biomarker,.on-dark .tag--protocol,.on-dark .tag--concept,
+.slab .tag--molecule,.slab .tag--compound,.slab .tag--biomarker,.slab .tag--protocol,.slab .tag--concept,
 .page-head .tag,.hero .tag{background:rgba(107,108,255,.22);color:#B9BAFF}
 
 .chip{border-color:rgba(46,46,136,.35);color:var(--deep)}

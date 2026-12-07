@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
-import { articles, episodes, hackers, entities, howtos, clip } from '../lib/data'
+import { articles, episodes, hackers, entities, howtos, clip, KIND_LABEL } from '../lib/data'
 import { guideUrl } from '../lib/browsing'
 import { searchRoute } from '../lib/searchRoute'
 import { IconSearch, IconClose } from './icons'
@@ -12,9 +12,9 @@ type Area = 'all' | 'blog' | 'podcast' | 'biohackers' | 'knowledge'
 type Hit = { area: Exclude<Area, 'all'>; kind: string; title: string; text: string; to: string; img?: string; meta?: string }
 
 const AREAS: [Area, string][] = [['all', 'Everything'], ['blog', 'Blog posts'], ['podcast', 'Podcast'], ['biohackers', 'Top Biohackers'], ['knowledge', 'Knowledge Base']]
-const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Molecules'], ['biomarker', 'Biomarkers'], ['protocol', 'Protocols'], ['concept', 'Concepts'], ['howto', 'How To']]
+const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarkers'], ['protocol', 'Protocols'], ['concept', 'Concepts'], ['howto', 'How To']]
 const SUGGEST = ['HRV', 'Magnesium', 'Sleep', 'Fasting', 'Longevity', 'Red light']
-const label = (k: string) => k === 'howto' ? 'How To' : k[0].toUpperCase() + k.slice(1)
+const label = (k: string) => KIND_LABEL[k] || k[0].toUpperCase() + k.slice(1)
 
 const INDEX: Hit[] = [
   ...articles.map(a => ({ area: 'blog' as const, kind: 'Article', title: a.title, text: a.excerpt || '', to: `/articles/${a.slug}`, img: a.image, meta: a.date })),
@@ -71,7 +71,7 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
       <div className="hs-panel" style={{ backdropFilter: 'blur(40px) saturate(1.8)', WebkitBackdropFilter: 'blur(40px) saturate(1.8)' }}>
         <form className="hs-bar" onSubmit={submit} role="search">
           <IconSearch />
-          <input ref={inputRef} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search articles, episodes, biohackers, molecules, biomarkers…" aria-label="Search the Hub" />
+          <input ref={inputRef} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search articles, episodes, biohackers, supplements, compounds…" aria-label="Search the Hub" />
           <button type="button" className="hs-close" aria-label="Close search" onClick={onClose}><IconClose /></button>
         </form>
 

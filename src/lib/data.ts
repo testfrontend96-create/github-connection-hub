@@ -27,7 +27,7 @@ export const ACADEMY_URL = 'https://academy.biohackers.world/'
 export const TICKETS_URL = 'https://luma.com/event/evt-LApwCxBD0kyGLyd'
 
 export const KIND_LABEL: Record<string, string> = {
-  molecule: 'Molecule', biomarker: 'Biomarker', protocol: 'Protocol', concept: 'Concept',
+  molecule: 'Supplements', compound: 'Compounds', biomarker: 'Biomarker', protocol: 'Protocol', concept: 'Concept',
   howto: 'How To', faq: 'FAQ', topic: 'Topic',
 }
 

@@ -2,12 +2,16 @@ import { useParams, Link } from 'react-router-dom'
 import { Tag, EntityCard, ArticleCard, EpisodeCard } from '../components/ui'
 import { PageHead } from '../components/chrome'
 import { IconArrow } from '../components/icons'
-import { T, E, KIND_LABEL, clip } from '../lib/data'
+import { T, E, clip } from '../lib/data'
 import NotFound from './NotFound'
 
 const HEADS: Record<string, string> = {
-  molecule: 'Molecules & compounds', biomarker: 'What to measure',
+  molecule: 'Supplements', compound: 'Compounds', biomarker: 'What to measure',
   protocol: 'Protocols & practices', concept: 'Core concepts',
+}
+const TITLES: Record<string, string> = {
+  molecule: 'Supplements', compound: 'Compounds', biomarker: 'Biomarkers',
+  protocol: 'Protocols', concept: 'Concepts',
 }
 
 export default function Topic() {
@@ -63,10 +67,10 @@ export default function Topic() {
       </div></section>
 
       <section className="section topic-kinds"><div className="wrap">
-        {['concept', 'biomarker', 'molecule', 'protocol'].filter((k) => byKind[k]).map((kind) => (
+        {['concept', 'biomarker', 'molecule', 'compound', 'protocol'].filter((k) => byKind[k]).map((kind) => (
           <div key={kind} style={{ marginBottom: 48 }}>
             <div className="section-head">
-              <div><p className="eyebrow">{HEADS[kind]}</p><h3 className="display">{KIND_LABEL[kind]}s</h3></div>
+              <div><p className="eyebrow">{HEADS[kind]}</p><h3 className="display">{TITLES[kind]}</h3></div>
               <span className="count-pill" style={{ background: 'rgba(0,0,0,.05)', color: 'var(--muted)' }}>{byKind[kind].length} entries</span>
             </div>
             <div className="grid g3">{[...byKind[kind]].sort((a, b) => E[a].name.localeCompare(E[b].name)).map((s) => <EntityCard key={s} slug={s} />)}
