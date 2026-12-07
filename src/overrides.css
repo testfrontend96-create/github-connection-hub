@@ -291,6 +291,20 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 
 /* Podcast */
 .card-thumb[data-k="episode"] { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) {
+  .podcast-listing .card-thumb[data-k="episode"] {
+    position: relative;
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .podcast-listing .card-thumb[data-k="episode"] > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
 .ep-head { display: flex; gap: 24px; align-items: center; }
 .ep-head-cover { width: 148px; height: 148px; border-radius: 16px; flex: none; object-fit: contain; }
 .ep-head > div { min-width: 0; }
