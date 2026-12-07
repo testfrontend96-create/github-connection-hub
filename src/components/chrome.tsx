@@ -21,7 +21,7 @@ const NavLink = ({ href, label, active }: { href: string; label: string; active?
 export function HubSectionNav({ activeHref }: { activeHref?: string }) {
   return (
     <nav className="hub-section-nav" aria-label="Biohacking Hub sections">
-      {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={activeHref === href ? 'page' : undefined}>{label}</Link>)}
+      {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={activeHref === href ? 'page' : undefined}><span className="hub-section-label">{label}</span></Link>)}
     </nav>
   )
 }
