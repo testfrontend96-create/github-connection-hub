@@ -530,7 +530,7 @@ function ContentManager({ def }: { def: KindDef }) {
             const img = def.image?.(x)
             return (
               <li key={x._slug} className={'adm-row' + (x._visible ? '' : ' is-hidden')}>
-                {def.image && <span className="adm-thumb">{img ? <Img src={img} alt="" loading="lazy" /> : I.image}</span>}
+                {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   <b>{def.title(x) || <em>Untitled</em>}</b>
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={views ? views[x._slug] || 0 : undefined} />
@@ -716,7 +716,7 @@ function HomepageManager() {
     </div>
     <input className="adm-field adm-search" aria-label="Search content to feature" placeholder="Search all content…" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
     <ul className="adm-list">{lists[chooseKind].filter(x => [x.title, x.guest, x.date].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(x => <li className="adm-row" key={x._slug}>
-      <span className="adm-thumb">{x.image ? <Img src={x.image} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
+      <span className="adm-thumb">{x.image ? <Img src={x.image} maxW={240} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
       <button type="button" className="adm-pill" onClick={() => { set(chooser, { mode: 'pinned', item_kind: chooseKind, item_slug: x._slug }); setChooser(null) }}>Select</button>
     </li>)}</ul>
   </section>
@@ -734,7 +734,7 @@ function HomepageManager() {
             return (
               <div className="adm-slot" key={slot}>
                 <span className="adm-kicker">{SLOT_LABEL[slot]}</span>
-                <div className="adm-slot-art">{it?.image ? <Img src={it.image} alt="" /> : I.image}</div>
+                <div className="adm-slot-art">{it?.image ? <Img src={it.image} maxW={800} alt="" /> : I.image}</div>
                 <b className="adm-slot-title">{it?.title || '—'}</b>
                 <span className="adm-hint adm-slot-date">{it?.date || ''}</span>
                 <div className="adm-seg adm-seg--sm adm-seg--fill">
@@ -770,7 +770,7 @@ function HomepageManager() {
               <span className="adm-kicker">{k === 'article' ? 'Blog posts' : 'Podcast episodes'}</span>
               {(pop[k] || []).length ? <ol className="adm-pop-list">{pop[k].slice(0, popAll ? 10 : 5).map((p, i) => {
                 const x: any = lists[k].find((y: any) => y._slug === p.slug)
-                return <li key={p.slug}><span className="adm-pop-n">{i + 1}</span><span className="adm-thumb">{x?.image ? <Img src={x.image} alt="" loading="lazy" /> : I.image}</span>
+                return <li key={p.slug}><span className="adm-pop-n">{i + 1}</span><span className="adm-thumb">{x?.image ? <Img src={x.image} maxW={240} alt="" loading="lazy" /> : I.image}</span>
                   <span className="adm-pop-title" data-tip={x?.title || p.slug}>{x?.title || p.slug}</span>
                   <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{Number(p.views).toLocaleString('en-US')}</span></li>
               })}</ol> : <p className="adm-hint">No views yet.</p>}
