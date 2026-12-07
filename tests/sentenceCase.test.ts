@@ -8,4 +8,11 @@ describe('title sentence case', () => {
     expect(sentenceCase('Why Your Brain Shrinks At Night (And How To Fix It) | Dr. Patrick Porter')).toBe('Why your brain shrinks at night (and how to fix it) | Dr. Patrick Porter')
     expect(sentenceCase('The NAD Crisis: Why Most Biohackers Are Deficient')).toBe('The NAD crisis: Why most biohackers are deficient')
   })
+  it('preserves CEOs in the episode title', () => {
+    expect(sentenceCase('How Top Athletes and CEOs Hack Energy With Mitochondrial Peptides')).toBe('How top athletes and CEOs hack energy with mitochondrial peptides')
+  })
+  it('preserves plural and possessive acronyms without preserving ordinary plurals', () => {
+    expect(sentenceCase("Understanding APIs, IDs and CEO's Decisions")).toBe("Understanding APIs, IDs and CEO's decisions")
+    expect(sentenceCase('Understanding CEO’s Decisions and Athletes')).toBe('Understanding CEO’s decisions and athletes')
+  })
 })
