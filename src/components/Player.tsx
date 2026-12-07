@@ -111,7 +111,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       {children}
       <div className={'dock' + (playing ? '' : ' is-paused') + (open ? ' is-open' : '')} hidden={!current} style={{ ['--p' as any]: pct + '%' }}>
         <div className="dock-in">
-          {current?.img ? <Img className="dock-art" alt="" width={56} height={56} src={current.img} /> : <span className="dock-art" />}
+          {current?.img ? <Img className="dock-art" alt="" width={56} height={56} maxW={240} src={current.img} /> : <span className="dock-art" />}
           <div className="dock-meta">
             {currentUrl ? <a className="dock-title" href={currentUrl} target="_blank" rel="noopener">{current?.title || 'Episode'}</a>
               : <span className="dock-title">{current?.title || 'Episode'}</span>}

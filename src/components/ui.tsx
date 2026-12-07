@@ -38,7 +38,7 @@ export const Mention = ({ slug }: { slug: string }) => {
 export const CardThumb = ({ img, k = 'entity', track, children }: { img?: string; k?: string; track?: any; children?: any }) =>
   img ? (
     <span className="card-thumb" data-k={k}>
-      <Img src={img} alt="" loading="lazy" decoding="async" onError={e => { const el = e.currentTarget; const fb = k === 'episode' ? episodePlaceholder : articlePlaceholder; if (!el.src.endsWith(fb)) el.src = fb }} />
+      <Img src={img} maxW={800} alt="" loading="lazy" decoding="async" onError={e => { const el = e.currentTarget; const fb = k === 'episode' ? episodePlaceholder : articlePlaceholder; if (!el.src.endsWith(fb)) el.src = fb }} />
       {children}
       {track && <PlayButton track={track} />}
     </span>
@@ -60,7 +60,7 @@ export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string;
   const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
   return (
     <div className={`art ${extra}${item.img ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
-      {item.img && <Img src={item.img} alt="" loading="lazy" decoding="async" />}
+      {item.img && <Img src={item.img} maxW={1000} alt="" loading="lazy" decoding="async" />}
       {item.audio && <PlayButton track={{ src: item.audio, title: item.t, img: item.img, url: item.listen }} />}
       {duration && <span className="story-episode-duration">{duration}</span>}
     </div>

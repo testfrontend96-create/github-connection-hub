@@ -2,11 +2,13 @@ const OPTIMIZER = 'https://images.weserv.nl/'
 const PUBLIC_ORIGIN = 'https://biohacking-hub.lovable.app'
 
 /**
- * Serve raster artwork as WebP without changing its dimensions or crop.
+ * Serve raster artwork as WebP without changing its crop or proportions.
+ * Pass `maxWidth` (in device pixels) where the picture is shown small, so the
+ * optimizer scales oversized uploads down (never up) instead of sending them whole.
  * Vector artwork, existing WebP files, local bundles and private signed upload
  * links stay direct. The optimizer only receives public, unsigned image URLs.
  */
-export function webpUrl(source?: string): string {
+export function webpUrl(source?: string, maxWidth?: number): string {
   if (!source || /^(?:data|blob):/i.test(source)) return source || ''
   if (/^https:\/\/images\.weserv\.nl\//i.test(source)) return source
 
@@ -26,5 +28,5 @@ export function webpUrl(source?: string): string {
   // wsrv expects the source without a scheme; output=webp is explicit so the
   // response is WebP even when the visitor's browser sends broad Accept headers.
   url.protocol = 'https:'
-  return `${OPTIMIZER}?url=${encodeURIComponent(url.host + url.pathname + url.search)}&output=webp`
+  return `${OPTIMIZER}?url=${encodeURIComponent(url.host + url.pathname + url.search)}&output=webp${maxWidth ? `&w=${Math.round(maxWidth)}&we` : ''}`
 }

@@ -48,8 +48,8 @@ function Tile({ item, cls }: { item: any; cls: string }) {
           run image-over-copy, so the wide art is shown whole across the top */}
       {photo && (
         <span className="tile-photo">
-          <Img className="tile-photo-desk" src={item.img} alt="" loading="lazy" decoding="async" />
-          {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} alt="" loading="lazy" decoding="async" />}
+          <Img className="tile-photo-desk" src={item.img} maxW={1200} alt="" loading="lazy" decoding="async" />
+          {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} maxW={1000} alt="" loading="lazy" decoding="async" />}
         </span>
       )}
       {/* the label shares the headline's line, pushed to the right edge */}
@@ -147,7 +147,7 @@ export default function Home() {
         </div>
         <div className="bento bento--social">
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
-            {lead.img && <span className="tile-photo"><Img src={lead.img} alt="" loading="lazy" decoding="async" /></span>}
+            {lead.img && <span className="tile-photo"><Img src={lead.img} maxW={1600} alt="" loading="lazy" decoding="async" /></span>}
             <span className="kick" data-k={lead.k}>{lead.kick}</span>
             {/* no read time here: the headline gets the tile's full width */}
             <div className="lead-head"><h2>{lead.t}</h2></div>

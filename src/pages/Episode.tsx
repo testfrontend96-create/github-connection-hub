@@ -55,7 +55,7 @@ export default function Episode() {
             </div>
           </div>
           <aside className="ep-rail"><div className="ep-rail-inner">
-            {p.image && <Img className="ep-hero-cover" src={p.image} alt="" />}
+            {p.image && <Img className="ep-hero-cover" src={p.image} maxW={1400} alt="" />}
             {track && <div className="ep-side-block ep-listen-play"><span className="ep-detail-play"><PlayButton track={track} className="play-btn" /></span><span><b>Play episode</b><i>{p.duration}</i></span><Link to="/podcast" className="ep-play-logo" aria-label="Biohack Your World podcast"><Img src={podLogoB.url} alt="" /></Link></div>}
             <div className="ep-side-block" ref={listenRef}>
               <span className="art-share-label">Listen on</span>
