@@ -35,10 +35,10 @@ export const Mention = ({ slug }: { slug: string }) => {
   return <Link className="mention" data-t={e.type} to={`/knowledge/${slug}`}><i />{e.name}</Link>
 }
 
-export const CardThumb = ({ img, k = 'entity', track, children }: { img?: string; k?: string; track?: any; children?: any }) =>
+export const CardThumb = ({ img, k = 'entity', track, children, priority = false }: { img?: string; k?: string; track?: any; children?: any; priority?: boolean }) =>
   img ? (
     <span className="card-thumb" data-k={k}>
-      <Img src={img} maxW={800} alt="" loading="lazy" decoding="async" onError={e => { const el = e.currentTarget; const fb = k === 'episode' ? episodePlaceholder : articlePlaceholder; if (!el.src.endsWith(fb)) el.src = fb }} />
+      <Img src={img} maxW={800} alt="" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" onError={e => { const el = e.currentTarget; const fb = k === 'episode' ? episodePlaceholder : articlePlaceholder; if (!el.src.endsWith(fb)) el.src = fb }} />
       {children}
       {track && <PlayButton track={track} />}
     </span>
@@ -96,13 +96,13 @@ export function ArticleCard({ slug, dark = false, author = false }: { slug: stri
   )
 }
 
-export function EpisodeCard({ slug, dark = false }: { slug: string; dark?: boolean }) {
+export function EpisodeCard({ slug, dark = false, priority = false }: { slug: string; dark?: boolean; priority?: boolean }) {
   const p = EP[slug]
   const track = p.audio ? { src: p.audio, title: p.title, img: p.image, url: p.listenUrl } : undefined
   return (
     <div className="card-wrap">
       <Link className={dark ? 'card card--dark' : 'card'} to={`/podcast/${slug}`}>
-        <CardThumb img={p.image} k="episode" track={track}>
+        <CardThumb img={p.image} k="episode" track={track} priority={priority}>
           <span className="story-episode-duration episode-card-mobile-detail">{p.duration}</span>
         </CardThumb>
         <div className="episode-card-heading">

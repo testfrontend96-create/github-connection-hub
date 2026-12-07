@@ -13,6 +13,20 @@ describe('WebP artwork', () => {
     expect(result).toContain('output=webp')
   })
 
+  it('reuses the same 800px WebP proxy address for unchanged episode artwork', () => {
+    const source = 'https://image.simplecastcdn.com/episode/cover.jpg'
+    const expected = 'https://images.weserv.nl/?url=image.simplecastcdn.com%2Fepisode%2Fcover.jpg&output=webp&w=800&we'
+    expect(webpUrl(source, 800)).toBe(expected)
+    expect(webpUrl(source, 800)).toBe(expected)
+  })
+
+  it('requests a different cached WebP when the artwork source changes', () => {
+    const before = webpUrl('https://image.simplecastcdn.com/episode/cover.jpg?version=1', 800)
+    const after = webpUrl('https://image.simplecastcdn.com/episode/cover.jpg?version=2', 800)
+    expect(after).not.toBe(before)
+    expect(after).toContain('cover.jpg%3Fversion%3D2&output=webp&w=800&we')
+  })
+
   it('uses the public site origin for uploaded asset pointers', () => {
     const result = webpUrl('/__l5e/assets-v1/abc/cover.png')
     expect(result).toContain('biohacking-hub.lovable.app%2F__l5e%2Fassets-v1%2Fabc%2Fcover.png')

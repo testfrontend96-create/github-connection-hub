@@ -25,6 +25,8 @@ export function webpUrl(source?: string, maxWidth?: number): string {
   // Never send signed upload credentials to a third-party image service.
   if (url.searchParams.has('token') || [...url.searchParams.keys()].some(k => /signature|credential/i.test(k))) return source
 
+  // Keep this deterministic: no timestamps or per-visit cache busters. The same
+  // source and width reuse the proxy's cached variant; a new source URL gets a new one.
   // wsrv expects the source without a scheme; output=webp is explicit so the
   // response is WebP even when the visitor's browser sends broad Accept headers.
   url.protocol = 'https:'

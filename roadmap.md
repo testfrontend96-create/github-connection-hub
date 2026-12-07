@@ -3,6 +3,7 @@
 - [ ] Activate https://www.biohackers.world/biohackinghub — blocked by declined Cloudflare access; the existing main website must remain unchanged.
 
 # Live podcast feed
+- [x] Keep stable WebP proxy variants, prioritize the first six directory images, and replace black thumbnail backgrounds; verified phone/desktop loading, 16:9 frames and unchanged proxy addresses after refresh.
 - [x] Correct the supplied Spotify episode link and prevent show-page destinations across episodes; verified the button opens the exact genetics episode.
 - [x] Audit all 134 Spotify episodes across 23 public list pages; all 134 RSS titles match confirmed episode URLs, with cached live updates for new entries.
 - [x] Audit all 134 episodes against all 181 public YouTube videos; save 124 confirmed links and list ten unconfirmed episodes in the audit review.

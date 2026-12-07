@@ -290,7 +290,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 @media (max-width: 600px) { .hub-masthead { align-items: stretch; flex-direction: column; gap: 12px; } .hub-masthead h1 { font-size: 1.5rem; } .hub-masthead form { width: 100%; } .page-head--compact h1.display { font-size: 2rem; } .knowledge-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .knowledge-stats .stat:last-child { grid-column: 1 / -1; } }
 
 /* Podcast */
-.card-thumb[data-k="episode"] { aspect-ratio: 16 / 9; }
+.card-thumb[data-k="episode"] { aspect-ratio: 16 / 9; background: var(--surface); }
 @media (max-width: 640px) {
   .podcast-listing .card-thumb[data-k="episode"] {
     position: relative;
