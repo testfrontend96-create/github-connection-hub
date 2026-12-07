@@ -5,6 +5,8 @@
 // generator did.
 import reportsRaw from '../data/reports.json'
 import instagramRaw from '../data/instagram.json'
+import instagramDecember7 from '../assets/instagram/DgqFivtCGUM.webp.asset.json'
+import instagramDecember5 from '../assets/instagram/DglCf1tCFBS.webp.asset.json'
 import instagramEarlierBedtime from '../assets/instagram/earlier-bedtime.webp.asset.json'
 import instagramPeptides from '../assets/instagram/peptides-full.webp.asset.json'
 import instagramPeptidesSlideTwo from '../assets/instagram/peptides-slide-two.webp.asset.json'
@@ -57,6 +59,8 @@ export const social: Any[] = live('social')
 export const events: Any[] = live('event')
 export const instagram: Any = clone(instagramRaw)
 const instagramArtwork: Record<string, string> = {
+  DgqFivtCGUM: instagramDecember7.url,
+  DglCf1tCFBS: instagramDecember5.url,
   Df2gaaijdij: instagramEarlierBedtime.url,
   peptides: instagramPeptides.url,
   Dfnqi_XjTgW: instagramNovember11.url,

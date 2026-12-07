@@ -24,6 +24,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Manually rechecked @biohackers.world.media on December 7 and added its two new posts (December 7 and December 5) to the saved homepage posts.
 - [x] Keep saved Instagram posts instead of automatic refresh; manually checked @biohackers.world.media on December 5 and added its latest visible November 17 post to both homepage areas.
 - [x] Add 8px above both toolbars and align the Blog description right beside its heading.
 - [x] Reduce both right-column headings' top spacing by 2px and widen the active main-navigation pill; verified desktop and phone.
