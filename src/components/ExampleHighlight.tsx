@@ -24,7 +24,7 @@ const MAP: Record<string, [string, string][]> = {
   'bh-profile': [['.prof-id', 'Name and role'], ['.prof-aside-photo', 'Photo']],
   'bh-about': [['.prof-bio', 'About']],
   'bh-highlights': [['.prof-main .art-highlights', 'Highlights']],
-  'bh-tags': [['.prof-split', 'Topics and focus']],
+  'bh-tags': [['.prof-box--combined', 'Topics and focus']],
   'bh-pro': [['.prof-pro', 'Professional']],
   'bh-speaker': [['.prof-chips', 'Speaker badge']],
 }
@@ -41,6 +41,7 @@ function union(els: Element[]) {
 
 export default function ExampleHighlight({ example }: { example: string | null }) {
   const [boxes, setBoxes] = useState<Box[]>([])
+  const [measured, setMeasured] = useState(false)
   useEffect(() => {
     const spec = example && MAP[example]
     if (!spec) return
@@ -55,12 +56,18 @@ export default function ExampleHighlight({ example }: { example: string | null }
         if (u) out.push({ ...u, label })
       }
       setBoxes(out)
+      setMeasured(true)
       if (first && out.length) { first = false; scrollTo({ top: Math.max(0, out[0].top - 140) }) }
     }
     const t = setTimeout(measure, 300)
     const ro = new ResizeObserver(measure); ro.observe(document.body)
     return () => { clearTimeout(t); ro.disconnect() }
   }, [example])
+  useEffect(() => {
+    if (measured && window.parent !== window) {
+      window.parent.postMessage({ type: 'hub-example-ready', example, count: boxes.length }, window.location.origin)
+    }
+  }, [boxes.length, example, measured])
   if (!boxes.length) return null
   return <>{boxes.map((b, i) => (
     <div key={i} aria-hidden="true" style={{ position: 'absolute', top: b.top - 8, left: b.left - 8, width: b.width + 16, height: b.height + 16, border: '2px solid #E5484D', borderRadius: 14, pointerEvents: 'none', zIndex: 60, boxShadow: '0 0 0 4px rgba(229,72,77,.12)' }}>

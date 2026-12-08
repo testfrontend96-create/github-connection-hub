@@ -20,6 +20,8 @@ import { resolveHero, startHereValue, type StartHere } from '../lib/homeSelectio
 import { setAdminRole, adminRole, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
+import ExampleDialog from './ExampleDialog'
+import { H } from '../lib/data'
 import './admin.css'
 
 const OWNER = 'mykyta.b@biohackers.world'
@@ -594,7 +596,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
   const [slug, setSlug] = useState<string>(_slug || '')
   const [slugTouched, setSlugTouched] = useState(false)
   const [example, setExample] = useState<string | null>(null)
-  useEffect(() => { if (!example) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setExample(null) } }; addEventListener('keydown', k, true); return () => removeEventListener('keydown', k, true) }, [example])
+  const closeExample = useCallback(() => setExample(null), [])
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const titleKey = (def.fields.find((f) => f.required && f.type === 'text') ?? def.fields.find((f) => f.type === 'text') ?? def.fields[0]).k
@@ -653,23 +655,20 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
                 <h3 className="adm-sec-title">{gr.g.title}</h3>
                 <p className="adm-sec-sub">{richBody && gr.fs.some((f) => f.type === 'blocks') ? 'Write and format the whole article on one page — headings, lists, links, images and more.' : gr.g.sub}</p>
               </div>{EX_PAGE[def.kind] && (gr.g.ex || (def.kind === 'article' && EX_KEY[gr.g.title])) && (
-                <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g!.ex || EX_KEY[gr.g!.title])}>{I.expand}</button>
+                <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g?.ex || EX_KEY[gr.g?.title || ''])}>{I.expand}</button>
               )}</div>
               <div className="adm-form">{gr.fs.map(cell)}</div>
             </section>
           ) : gr.fs.map(cell))
         })()}
       </div>
-      {example && createPortal(
-        <div className="adm adm-example" role="dialog" aria-label={`Example ${def.singular}`}>
-          <iframe src={hubPath(`${EX_PAGE[def.kind]}?example=${example}`)} title={`Example ${def.singular}`} />
-          <button type="button" className="adm-icon-btn adm-example-x" data-tip="Close example" aria-label="Close example" onClick={() => setExample(null)}>{I.x}</button>
-        </div>, document.body)}
+      {example && <ExampleDialog key={example} src={hubPath(`${EX_PAGE[def.kind]}?example=${example}`)} example={example} title={`Example ${def.singular}`} onClose={closeExample} />}
     </Modal>
   )
 }
 
-const EX_PAGE: Record<string, string> = { article: '/articles/15-longevity-biomarkers-everyone-should-track', episode: '/podcast/why-normal-tests-don-t-mean-you-re-healthy', entity: '/knowledge/hrv', biohacker: '/biohackers/kris-gethin' }
+const profileExample = H['kris-gethin'] || Object.values(H).find((profile) => profile.speaker && profile.image && profile.bio?.length && profile.highlights?.length && (profile.topics?.length || profile.focus?.length) && (profile.website || profile.organizations?.length)) || Object.values(H).find((profile) => profile.image && profile.bio?.length && profile.highlights?.length) || Object.values(H)[0]
+const EX_PAGE: Record<string, string> = { article: '/articles/15-longevity-biomarkers-everyone-should-track', episode: '/podcast/why-normal-tests-don-t-mean-you-re-healthy', entity: '/knowledge/hrv', biohacker: profileExample ? `/biohackers/${profileExample.slug}` : '' }
 const EX_KEY: Record<string, string> = { 'Basics': 'basics', 'Cover and summary': 'cover', 'Article body': 'body', 'Tags': 'tags', 'Writer': 'writer', 'Highlights': 'highlights', 'Sources': 'writer', 'FAQ': 'highlights' }
 
 /* ---------------- homepage ---------------- */
