@@ -1,6 +1,6 @@
 import { useHueTracking } from '../components/chrome'
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { PageHead } from '../components/chrome'
 import { Mention, ArticleCard } from '../components/ui'
 import { SocLogo } from '../components/social'
@@ -14,6 +14,7 @@ import { builtInDetail } from '../lib/articleDetails'
 import NotFound from './NotFound'
 import { Img } from '../components/Img'
 import { webpUrl } from '../lib/images'
+import { readArticlePreview } from '../lib/articlePreview'
 
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
@@ -227,6 +228,9 @@ import ExampleHighlight from '../components/ExampleHighlight'
 
 export default function Article() {
   const { slug } = useParams()
+  const [search] = useSearchParams()
+  const previewId = search.get('preview')
+  const preview = previewId && slug ? readArticlePreview(sessionStorage, previewId, slug) : null
   const topRef = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const top = topRef.current
@@ -248,12 +252,21 @@ export default function Article() {
       main.style.removeProperty('--article-promo-height')
     }
   }, [slug])
-  useEffect(() => { if (slug && A[slug]) trackView('article', slug) }, [slug])
-  const a = slug ? A[slug] : undefined
+  useEffect(() => { if (!previewId && slug && A[slug]) trackView('article', slug) }, [slug, previewId])
+  useEffect(() => {
+    if (!previewId) return
+    const previousTitle = document.title
+    document.title = `Preview — ${preview?.article.title || 'Article'}`
+    const meta = document.createElement('meta')
+    meta.name = 'robots'; meta.content = 'noindex, nofollow, noarchive'
+    document.head.appendChild(meta)
+    return () => { meta.remove(); document.title = previousTitle }
+  }, [previewId, preview?.article.title])
+  const a = previewId ? preview?.article : slug ? A[slug] : undefined
   if (!a) return <NotFound />
-  const d = detailFor(a.slug)
+  const d = previewId ? { ...(builtInDetail(a.slug) || {}), ...(a.detail || {}) } : detailFor(a.slug)
   const ents = (a.entities || []).filter((s: string) => s in E)
-  const toc = d ? d.blocks.filter((b: any) => b.t === 'h2') : []
+  const toc = d ? (d.blocks || []).filter((b: any) => b.t === 'h2') : []
   const author = d?.author || { name: 'Biohackers World', role: 'Editorial team' }
   const url = a.sourceUrl || `https://www.biohackers.world/hub/articles/${a.slug}`
   const paras: string[] = d ? [] : (a.body || [a.excerpt || ''])
@@ -284,7 +297,7 @@ export default function Article() {
 
       <section className="section art-body"><div className="wrap">
         <div className="entity-layout art-layout">
-          <article className="prose">
+          <article className="prose" onSubmitCapture={previewId ? e => { e.preventDefault(); e.stopPropagation() } : undefined}>
             {intro && String(intro).split(/\n\n+/).map((t: string, i: number) => <p key={i} className="art-intro"><Inline text={t} /></p>)}
             {!(d?.hideTeaser || d?.blocks?.some((b: any) => b.t === 'newsletter')) && <NewsletterTeaser />}
             {d?.highlights?.length > 0 && (
@@ -292,7 +305,7 @@ export default function Article() {
                 <ul>{d.highlights.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>
               </div>
             )}
-            {d ? numberBlocks(d.blocks).map(([b, start]: [any, number | undefined], i: number) => <Fragment key={i}><Block b={b} start={start} /></Fragment>) : (<>
+            {d ? numberBlocks(d.blocks || []).map(([b, start]: [any, number | undefined], i: number) => <Fragment key={i}><Block b={b} start={start} /></Fragment>) : (<>
               {rest?.map((p, i) => <Block key={i} b={{ t: 'p', text: p }} />)}
               <Events />
               <Academy />
@@ -310,7 +323,7 @@ export default function Article() {
         </div>
       </div></section>
 
-      <section className="section art-bottom"><div className="wrap">
+      <section className="section art-bottom" onSubmitCapture={previewId ? e => { e.preventDefault(); e.stopPropagation() } : undefined}><div className="wrap">
         <Newsletter />
         <div className="rail-head art-related-head">Related articles</div>
         <div className="grid g3 art-related">{related(a).map((b) => <ArticleCard key={b.slug} slug={b.slug} />)}</div>

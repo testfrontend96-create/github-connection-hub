@@ -19,6 +19,7 @@ import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, startHereValue, type StartHere } from '../lib/homeSelection'
 import { setAdminRole, adminRole, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
+import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import './admin.css'
 
 const OWNER = 'mykyta.b@biohackers.world'
@@ -587,12 +588,6 @@ function ContentManager({ def }: { def: KindDef }) {
   )
 }
 
-function wordsIn(d: any) {
-  const blocks = d?.blocks || []
-  const text = [d?.intro || '', ...blocks.map((b: any) => [b.text, ...(b.items || [])].filter(Boolean).join(' '))].join(' ')
-  return text.split(/\s+/).filter(Boolean).length
-}
-
 function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: KindDef; item: any; existing: Set<string>; onClose: () => void; onSave: (slug: string, data: any) => Promise<void>; onRestore?: () => void }) {
   const { _slug, _origin, _visible, _deleted, _new, ...initial } = item
   const [v, setV] = useState<any>(() => def.kind === 'article' && !initial.sources && initial.sourceUrl ? { ...initial, sources: [initial.sourceUrl] } : initial)
@@ -613,12 +608,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
     if (_new && existing.has(finalSlug)) return setErr('Another item already uses this web address — change the slug.')
     let data = { ...v }
     for (const f of def.fields) if (f.type === 'lines' || f.type === 'list') { const x = getPath(data, f.k); if (Array.isArray(x)) data = setPath(data, f.k, x.map((s: string) => s.trim()).filter(Boolean)) }
-    if (def.kind === 'article') {
-      data.sourceUrl = data.sources?.[0] || undefined
-      if (!data.readTime) data.readTime = Math.max(1, Math.round(wordsIn(data.detail) / 220))
-      if (!data.categories?.length) data.categories = ['Blog']
-      if (!data.excerpt && data.detail?.intro) data.excerpt = data.detail.intro.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 200)
-    }
+    if (def.kind === 'article') data = prepareArticle(data, finalSlug)
     if (_new) data.slug = finalSlug
     setBusy(true); setErr('')
     await onSave(finalSlug, data)
@@ -632,6 +622,10 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
         {!err && <span className="adm-grow adm-hint">{_origin === 'edited' ? 'This item has edits saved over the original.' : _new ? 'New items stay unpublished until Save changes.' : 'Apply edits, then publish with Save changes.'}</span>}
         {onRestore && <button type="button" className="adm-pill" onClick={onRestore}>{I.restore} Restore original</button>}
         <button type="button" className="adm-pill" onClick={onClose}>Cancel</button>
+        {def.kind === 'article' && <button type="button" className="adm-pill" disabled={busy} onClick={() => {
+          const previewSlug = (_new ? autoSlug : _slug) || 'untitled'
+          setErr(openArticlePreview(prepareArticle(v, previewSlug), previewSlug) || '')
+        }}>{I.eye} Preview {I.ext}</button>}
         <button type="button" className="adm-btn" onClick={save} disabled={busy}>{busy ? 'Applying…' : _new ? 'Create' : 'Apply edits'}</button>
       </>}>
       <div className="adm-form">
