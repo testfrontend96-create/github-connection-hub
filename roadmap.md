@@ -15,7 +15,7 @@
 - [x] Verify the latest feed episode and artwork render on the Podcast page.
 
 # Admin refinements
-- [ ] Add a new-tab article preview beside Cancel / Apply edits, without publishing or listing draft articles; verify the authenticated flow.
+- [x] Add a new-tab article preview beside Cancel / Apply edits; verified unsaved text opens privately, Subscribe sends nothing and Blog stays unchanged.
 - [x] Prefill Start here and edit its problem chips.
 - [x] Add searchable hero content selection and return to Homepage.
 - [x] Stage website changes with sticky Save / Discard controls.

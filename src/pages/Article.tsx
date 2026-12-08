@@ -290,7 +290,7 @@ export default function Article() {
             <div><b>{author.name}</b><span>{author.role}</span></div>
           </div>
           <div><b>{articleTopic(a, T)}</b><span>Topic</span></div>
-          <div><b>{pretty(a.date)}</b><span>Published</span></div>
+          <div><b>{a.date ? pretty(a.date) : '—'}</b><span>Published</span></div>
           <div><b>{a.readTime} min read</b><span>{toc.length ? `${toc.length} sections` : 'Reading time'}</span></div>
         </div>
       </div></section>
