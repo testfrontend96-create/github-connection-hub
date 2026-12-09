@@ -34,7 +34,7 @@
 - Knowledge Base rail pictures resolve from `src/assets/knowledge/<slug>.asset.json` unless the entry sets its own `image`, so new entries can add art without code changes.
 - FAQ items are a Knowledge Base entry type (`faq`) built in KnowledgeBase.tsx; `/faq` and the Hub nav FAQ link open `/knowledge-base?type=faq`, so questions live in one directory.
 - Topics are a Knowledge Base entry type (`topic`) listed in KnowledgeBase.tsx and linking to /topics/:slug; the directory has no topic filter chips since each Topic page acts as the filter.
-- Resolve exact YouTube/Apple/Spotify episode links through the cached `platform-links` function (browser Apple lookup as backup) matched by normalized title; never a guessed episode.
+- Resolve exact YouTube/Apple/Spotify episode links through the cached `platform-links` function (browser Apple backup) by normalized title; never a guessed episode.
 - Scope the homepage editorial/Instagram row to `bento--social` (Blog/Podcast 16:9, Instagram 1:1); date saved Instagram posts, never present a snapshot as live.
 - Download Instagram artwork from the rendered post's full media image, not its square Open Graph preview, so original text and framing survive contain-fit rendering.
 - Resolve Instagram artwork in the shared data layer; the homepage tile shows only the first picture at full width, vertically centered with top/bottom overflow clipped.
@@ -42,4 +42,4 @@
 - Balance small editorial copy through BalancedStoryGrid's width-aware measurements, so preview clamping preserves full titles and metadata across mixed-content rows.
 - Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed YouTube buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
-- Returning visits render from the browser-saved live content (`remoteCache.ts`), refreshed in the background; changes apply on the next full page load.
+- Returning visits render from saved live content (`remoteCache.ts`); background refresh applies on the next full load.
