@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'bun:test'
-import { SITE_ORIGIN, isoDuration, pageSeo, seoDescription, seoTitle, shareImage, sitemapEntries, sitemapXml } from '../src/lib/seo'
+import { SEARCH_LISTING_OPEN, SITE_ORIGIN, robotsFor, isoDuration, pageSeo, seoDescription, seoTitle, shareImage, sitemapEntries, sitemapXml } from '../src/lib/seo'
 import { articles, episodes } from '../src/lib/data'
 
 describe('page head data', () => {
@@ -59,5 +59,17 @@ describe('page head data', () => {
     for (const p of episodes) expect(paths).toContain(`/podcast/${p.slug}`)
     expect(paths.some((p) => p.startsWith('/admin') || p.startsWith('/search'))).toBe(false)
     expect(sitemapXml([{ path: '/blog', lastmod: '2026-12-08' }])).toContain(`<loc>${SITE_ORIGIN}/blog</loc><lastmod>2026-12-08</lastmod>`)
+  })
+})
+
+describe('search listing hold', () => {
+  it('keeps every page out of search engines until the public address is live', () => {
+    expect(SEARCH_LISTING_OPEN).toBe(false)
+    expect(robotsFor(false)).toBe('noindex, nofollow')
+    expect(robotsFor(true)).toBe('noindex, nofollow')
+  })
+  it('lists pages again once opened, except the ones marked private', () => {
+    expect(robotsFor(false, true)).toBeUndefined()
+    expect(robotsFor(true, true)).toBe('noindex, follow')
   })
 })

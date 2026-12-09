@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { SITE_NAME, absoluteUrl, pageSeo, type PageSeo } from '../lib/seo'
+import { SITE_NAME, absoluteUrl, pageSeo, robotsFor, type PageSeo } from '../lib/seo'
 
 function setMeta(attr: 'name' | 'property', key: string, content?: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -18,7 +18,8 @@ export function applySeo(seo: PageSeo) {
   const url = absoluteUrl(seo.path)
   document.title = seo.title
   setMeta('name', 'description', seo.description)
-  setMeta('name', 'robots', seo.noindex ? 'noindex, follow' : undefined)
+  const robots = robotsFor(seo.noindex)
+  setMeta('name', 'robots', robots)
   setMeta('property', 'og:site_name', SITE_NAME)
   setMeta('property', 'og:title', seo.title)
   setMeta('property', 'og:description', seo.description)
@@ -34,7 +35,7 @@ export function applySeo(seo: PageSeo) {
   setMeta('name', 'twitter:image', seo.image)
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  if (seo.noindex) canonical?.remove()
+  if (robots) canonical?.remove()
   else {
     if (!canonical) {
       canonical = document.createElement('link')

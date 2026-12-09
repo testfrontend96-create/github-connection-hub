@@ -4,6 +4,10 @@ import { A, E, EP, H, PR, T, articles, entities, episodes, hackers, problems, to
 import articleAuthors from '../data/article-authors.json'
 
 export const SITE_ORIGIN = 'https://biohacking-hub.lovable.app'
+/** Search engines stay out of every page until the Hub moves to its public address; set true then, and drop the robots tag in index.html. */
+export const SEARCH_LISTING_OPEN = false
+/** Robots value for a page, or undefined when it may be listed. */
+export const robotsFor = (noindex?: boolean, open = SEARCH_LISTING_OPEN) => (!open ? 'noindex, nofollow' : noindex ? 'noindex, follow' : undefined)
 export const SITE_NAME = 'Biohacking Hub'
 export const PUBLISHER = 'Biohackers World'
 export const PODCAST_NAME = 'Biohack Your World'
