@@ -216,6 +216,10 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   #main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head > .wrap { grid-template-rows: minmax(88px, auto) auto; }
   #main:has(.blog-listing:not(.podcast-listing), .dir[data-noun="biohackers"]) > .page-head .lede { justify-self: end; max-width: none; white-space: nowrap; }
 }
+/* Match the homepage masthead's bottom edge without changing shared heading type. */
+@media (min-width: 901px) {
+  #main:has(.blog-listing:not(.podcast-listing)) > .page-head > .wrap { grid-template-rows: minmax(calc(44px * 1.05 + 14px), auto) auto; }
+}
 @media (max-width: 600px) {
   #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { width: 100%; }
