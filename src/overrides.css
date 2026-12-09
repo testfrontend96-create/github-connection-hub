@@ -165,7 +165,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .hub-section-nav a { display: inline-flex; align-items: center; min-height: 44px; margin-left: .5em; padding: 8px 0; border-bottom: 2px solid transparent; color: var(--hub-section-text); font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: 0; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
 .hub-section-nav a:hover, .hub-section-nav a[aria-current="page"] { color: var(--hub-section-active); }
 .hub-section-label { position: relative; }
-.hub-section-pill { display: none; flex-shrink: 0; width: 5px; height: 18px; border-radius: 999px; background: var(--white); }
+.hub-section-pill { display: none; flex-shrink: 0; width: 6.5px; height: 18px; border-radius: 999px; background: var(--white); }
 .home .hub-section-pill { display: block; margin-right: calc(28px + .5em); }
 .hub-section-label::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 999px; background: var(--hub-section-accent); opacity: 0; }
 .hub-section-nav a:hover .hub-section-label::after, .hub-section-nav a[aria-current="page"] .hub-section-label::after { opacity: 1; }
