@@ -177,9 +177,12 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 @media (min-width: 901px) {
   .home .hub-masthead > .hub-section-nav { position: relative; margin-top: 0; min-height: 52px; align-items: center; border-bottom: 0; }
   .home .hub-masthead > .hub-section-nav::before,
-  .home .hub-masthead > .hub-section-nav::after { content: ''; position: absolute; left: 0; width: calc(100% + 20px); height: 1px; background: var(--hub-section-rule); pointer-events: none; }
+  .home .hub-masthead > .hub-section-nav::after { content: ''; position: absolute; left: 0; width: calc(100% + 10px); height: 1px; background: var(--hub-section-rule); pointer-events: none; }
   .home .hub-masthead > .hub-section-nav::before { top: calc(50% - 20px); }
   .home .hub-masthead > .hub-section-nav::after { top: calc(50% + 19px); }
+  .home .hub-masthead > .hub-section-nav a { position: relative; height: 40px; min-height: 40px; border-bottom: 0; }
+  .home .hub-masthead > .hub-section-nav .hub-section-label { position: static; }
+  .home .hub-masthead > .hub-section-nav .hub-section-label::after { bottom: 1px; }
 }
 .home .hub-masthead form { min-width: 0; }
 @media (min-width: 901px) { #main > .home > .board:has(.hub-section-nav) { padding-top: 99px; } }
