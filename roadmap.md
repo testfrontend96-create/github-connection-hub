@@ -60,3 +60,7 @@
 
 # Latest Blog import
 - [x] Import the December 8 menopause article with its full body, highlights, FAQs, author and seven WebP images; verify the Blog listing and article page.
+
+# Search visibility
+- [x] Give every public page its own title, description, canonical address, share picture and structured data; add robots.txt and a 384-page sitemap; verified on 16 page types.
+- [ ] Switch `SITE_ORIGIN`, robots.txt and the sitemap to https://hub.biohackers.world — waits on that domain's DNS going live.

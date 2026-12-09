@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-r
 import { PlayerProvider } from './components/Player'
 import { TopNav, Footer } from './components/chrome'
 import { useFavicon } from './lib/favicon'
+import Seo from './components/Seo'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
 import KnowledgeBase from './pages/KnowledgeBase'
@@ -48,6 +49,7 @@ export default function App() {
   return (
     <PlayerProvider>
       <ScrollToTop />
+      <Seo />
       <TopNav />
       <main id="main">
         <Routes>
