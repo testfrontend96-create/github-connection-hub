@@ -55,6 +55,7 @@
 
 # Detail page headers
 - [x] Remove the small blue line above the breadcrumbs (Hub / …) on every detail page.
+- [x] Match the detail search field to the homepage glass style, reduce its width by 30%, and verify desktop and phone.
 
 # Blog browsing
 - [x] Load more adds 15 articles; browser Back restores loaded articles, filters and exact scroll position, verified on desktop and phone.
