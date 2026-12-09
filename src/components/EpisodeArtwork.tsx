@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Img } from './Img'
+import { episodeArtworkSource } from '../lib/episodePreview'
 
 /** Keep the cover visible while the optional animation loads. */
 export default function EpisodeArtwork({ image, preview }: { image: string; preview?: string }) {
   const [ready, setReady] = useState<string>()
+  const [hovered, setHovered] = useState(false)
   useEffect(() => {
     setReady(undefined)
     if (!preview) return
@@ -31,5 +33,11 @@ export default function EpisodeArtwork({ image, preview }: { image: string; prev
       motion.removeEventListener('change', preferenceChanged)
     }
   }, [preview])
-  return <Img className="ep-hero-cover" src={ready || image} maxW={1400} alt={ready ? 'Five-second opening preview of this episode' : ''} onError={() => setReady(undefined)} />
+  const source = episodeArtworkSource(image, ready, hovered)
+  return <Img className="ep-hero-cover" src={source} maxW={1400}
+    alt={source !== image ? 'Five-second opening preview of this episode' : ''}
+    onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true) }}
+    onPointerLeave={() => setHovered(false)}
+    onPointerCancel={() => setHovered(false)}
+    onError={() => setReady(undefined)} />
 }

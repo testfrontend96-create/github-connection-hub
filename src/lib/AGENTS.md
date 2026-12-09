@@ -5,3 +5,4 @@
 
 # Episode previews
 - Resolve optional animated preview assets by stable episode slug in `episodePreview.ts`, separate from feed artwork, so live title/image refreshes preserve the preview and other episodes retain their covers.
+- Preload episode animations independently, but display them only during non-touch pointer hover; restore the cover on leave and respect reduced motion so page loading never triggers playback.
