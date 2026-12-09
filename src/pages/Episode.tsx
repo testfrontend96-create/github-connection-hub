@@ -32,6 +32,8 @@ export default function Episode() {
   if (!p) return <NotFound />
   const ents = (p.entities || []).filter((s: string) => s in E)
   const tops = (p.topics || []).filter((s: string) => T[s])
+  const platforms = listenLinks(p)
+  const youtubeUrl = platforms.find(([label]) => label === 'YouTube')?.[1]
   const track = p.audio ? { src: p.audio, title: p.title, img: p.image, url: p.listenUrl } : undefined
   // Episode credits list the guest first and the host second.
   const [guest, host] = String(p.guest || '').split(/,\s*/)
@@ -60,12 +62,12 @@ export default function Episode() {
             </div>
           </div>
           <aside className="ep-rail"><div className="ep-rail-inner">
-            {p.image && <EpisodeArtwork image={p.image} preview={episodePreview(slug)} />}
+            {p.image && <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${p.title} on YouTube (opens in a new tab)`}><EpisodeArtwork image={p.image} preview={episodePreview(slug)} /></a>}
             {track && <div className="ep-side-block ep-listen-play"><span className="ep-detail-play"><PlayButton track={track} className="play-btn" /></span><span><b>Play episode</b><i>{p.duration}</i></span><Link to="/podcast" className="ep-play-logo" aria-label="Biohack Your World podcast"><Img src={podLogoB.url} alt="" /></Link></div>}
             <div className="ep-side-block" ref={listenRef}>
               <span className="art-share-label">Listen on</span>
               <div className="ep-listen-links">
-                {listenLinks(p).map(([label, href]) => <a key={label} className="btn btn--outline ep-platform" href={href} target="_blank" rel="noopener">
+                {platforms.map(([label, href]) => <a key={label} className="btn btn--outline ep-platform" href={href} target="_blank" rel="noopener">
                   {label === 'YouTube' && <YouTubeMark />}{PLATFORM_LOGO[label] && <Img src={PLATFORM_LOGO[label]} alt="" width={18} height={18} />}{label}</a>)}
               </div>
             </div>
