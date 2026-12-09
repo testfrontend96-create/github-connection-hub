@@ -22,7 +22,7 @@ export function HubSectionNav({ activeHref }: { activeHref?: string }) {
   return (
     <nav className="hub-section-nav" aria-label="Biohacking Hub sections">
       {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={activeHref === href ? 'page' : undefined}>
-        {href === '/blog' && <svg className="hub-section-compass" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" /></svg>}
+        {href === '/blog' && <span className="hub-section-pill" aria-hidden="true" />}
         <span className="hub-section-label">{label}</span>
       </Link>)}
     </nav>
