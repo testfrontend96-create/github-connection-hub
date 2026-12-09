@@ -159,6 +159,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   --hub-section-text: var(--nav-muted);
   --hub-section-active: var(--nav-text);
   --hub-section-rule: var(--nav-border);
+  --hub-section-beam: linear-gradient(90deg, transparent 0%, var(--hub-section-rule) 20%, var(--nav-muted) 50%, var(--hub-section-rule) 80%, transparent 100%);
+  --hub-section-beam-glow: 0 0 8px var(--hub-section-rule);
   --hub-section-accent: var(--pulse);
 }
 .hub-section-nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; border-bottom: 1px solid var(--hub-section-rule); font-family: var(--ds-font); }
@@ -176,7 +178,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .home .hub-masthead > .hub-section-nav { margin-top: 8px; }
 @media (min-width: 901px) {
   .home .hub-masthead > .hub-section-nav { position: relative; border-bottom-color: transparent; }
-  .home .hub-masthead > .hub-section-nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: -11px; height: 1px; background: var(--hub-section-rule); pointer-events: none; }
+  .home .hub-masthead > .hub-section-nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: -11px; height: 1px; background: var(--hub-section-beam); filter: drop-shadow(var(--hub-section-beam-glow)); pointer-events: none; }
 }
 .home .hub-masthead form { min-width: 0; }
 @media (min-width: 901px) { #main > .home > .board:has(.hub-section-nav) { padding-top: 99px; } }
