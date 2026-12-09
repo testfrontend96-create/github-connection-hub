@@ -2147,6 +2147,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head > .wrap { grid-template-columns: auto minmax(0, 1fr) 52px; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head .lede { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { grid-column: 3; grid-row: 1; top: 0; width: 52px; height: 52px; margin: 0; padding: 0; }
+  #main:has(.podcast-listing) > .page-head > .wrap { grid-template-columns: auto minmax(0, 1fr) calc(44px * 1.05 + 44px); }
+  #main:has(.podcast-listing) > .page-head .pod-logo { position: absolute; right: 24px; top: 0; width: calc(44px * 1.05 + 44px); height: calc(44px * 1.05 + 44px); }
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { position: relative; top: -6px; }
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-label::after { bottom: -8px; }
 }
