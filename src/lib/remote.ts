@@ -1,7 +1,13 @@
-// Content edits made in the admin panel, loaded once before the site renders.
+// Content edits made in the admin panel, loaded before the site renders.
 // Built-in JSON stays the base; rows here add, replace, hide or delete items.
 import { supabase } from '../integrations/supabase/client'
-import { APPLE_LOOKUP_URL, parseAppleLinkCatalog, setPlatformLinkCatalog, withBrowserAppleLinks } from './platformCatalog'
+import { APPLE_LOOKUP_URL, parseAppleLinkCatalog, setPlatformLinkCatalog, withBrowserAppleLinks, type PlatformCatalog } from './platformCatalog'
+import { clearSnapshot, contentChanged, readSnapshot, writeSnapshot } from './remoteCache'
+
+// A first visit waits this long for the podcast services before showing built-in episodes.
+const FIRST_VISIT_WAIT_MS = 2500
+// A tab left open asks for fresh content again when the visitor returns to it.
+const RECHECK_MS = 5 * 60 * 1000
 
 export type ContentRow = {
   kind: string
@@ -21,54 +27,121 @@ type Remote = {
   popular: Record<string, string[]>
   feedEpisodes: Record<string, any>[]
 }
+type Loaded = Remote & { links: PlatformCatalog }
 
 const EMPTY: Remote = { rows: [], features: [], settings: {}, popular: {}, feedEpisodes: [] }
 let remote: Remote = EMPTY
+// What the open page was rendered from, compared with later background loads.
+let rendered: Loaded | null = null
+let freshContentWaiting = false
+let lastCheck = 0
 
 const withTimeout = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
   Promise.race([Promise.resolve(p), new Promise<null>((r) => setTimeout(() => r(null), ms))])
 
-/** Loads admin edits and the live podcast feed, with saved content as the offline fallback. */
-export async function loadRemote(): Promise<void> {
+/**
+ * One full load. A part that does not answer in time keeps its previous value,
+ * so a slow service never erases content the visitor already has.
+ */
+async function fetchRemote(previous: Loaded | null, functionsMs: number): Promise<{ loaded: Loaded; complete: boolean }> {
+  const all: ContentRow[] = []
+  const page = async (from: number) => supabase.from('content_items').select('kind,slug,data,visible,deleted,sort,updated_at').range(from, from + 999)
+  const [first, feats, sets, popA, popE, feed, platform, apple] = await Promise.all([
+    withTimeout(page(0), 3000),
+    withTimeout(supabase.from('home_features').select('slot,mode,item_kind,item_slug'), 3000),
+    withTimeout(supabase.from('site_settings').select('key,value'), 3000),
+    withTimeout(supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), 3000),
+    withTimeout(supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 }), 3000),
+    withTimeout(supabase.functions.invoke('podcast-feed', { method: 'GET' }), functionsMs),
+    withTimeout(supabase.functions.invoke('platform-links', { method: 'GET' }), functionsMs),
+    // Apple sometimes refuses server requests, so the browser asks Apple directly too.
+    withTimeout(fetch(APPLE_LOOKUP_URL).then((r) => (r.ok ? r.text() : '{}')).then(parseAppleLinkCatalog).catch(() => ({})), Math.min(functionsMs, 4500)),
+  ])
+  let rowsComplete = !!first?.data
+  if (first?.data) {
+    all.push(...(first.data as ContentRow[]))
+    let from = 1000
+    while (all.length === from) {
+      const next = await withTimeout(page(from), 3000)
+      if (!next?.data) { rowsComplete = false; break }
+      if (!next.data.length) break
+      all.push(...(next.data as ContentRow[]))
+      from += 1000
+    }
+  }
+  const episodes = (feed?.data as any)?.episodes
+  const serverLinks = (platform?.data as any)?.links
+  const loaded: Loaded = {
+    rows: rowsComplete ? all : previous?.rows ?? all,
+    features: (feats?.data as HomeFeature[]) ?? previous?.features ?? [],
+    settings: sets?.data ? Object.fromEntries((sets.data as any[]).map((s) => [s.key, s.value])) : previous?.settings ?? {},
+    popular: {
+      article: popA?.data ? (popA.data as any[]).map((r) => r.slug) : previous?.popular.article ?? [],
+      episode: popE?.data ? (popE.data as any[]).map((r) => r.slug) : previous?.popular.episode ?? [],
+    },
+    feedEpisodes: Array.isArray(episodes) && episodes.length ? episodes : previous?.feedEpisodes ?? [],
+    links: serverLinks ? withBrowserAppleLinks(serverLinks, apple ?? {}) : withBrowserAppleLinks(previous?.links ?? {}, apple ?? {}),
+  }
+  const complete = rowsComplete && !!feats?.data && !!sets?.data && Array.isArray(episodes) && !!serverLinks
+  return { loaded, complete }
+}
+
+function render(loaded: Loaded) {
+  const { links, ...content } = loaded
+  remote = content
+  rendered = loaded
+  setPlatformLinkCatalog(links)
+}
+
+// "Most popular" shifts with every visit, so it never counts as a content change.
+const comparable = ({ popular: _popular, links: _links, ...content }: Loaded) => content
+
+/**
+ * Fetches the latest content without holding up the page. Platform links update
+ * the open page at once; other changes are saved and shown on the visitor's
+ * next page (see freshContentReady).
+ */
+async function refreshInBackground() {
+  lastCheck = Date.now()
   try {
-    const all: ContentRow[] = []
-    const page = async (from: number) => supabase.from('content_items').select('kind,slug,data,visible,deleted,sort,updated_at').range(from, from + 999)
-    const [first, feats, sets, popA, popE, feed, platform, apple] = await Promise.all([
-      withTimeout(page(0), 3000),
-      withTimeout(supabase.from('home_features').select('slot,mode,item_kind,item_slug'), 3000),
-      withTimeout(supabase.from('site_settings').select('key,value'), 3000),
-      withTimeout(supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), 3000),
-      withTimeout(supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 }), 3000),
-      withTimeout(supabase.functions.invoke('podcast-feed', { method: 'GET' }), 9000),
-      withTimeout(supabase.functions.invoke('platform-links', { method: 'GET' }), 9000),
-      // Apple sometimes refuses server requests, so the browser asks Apple directly too.
-      withTimeout(fetch(APPLE_LOOKUP_URL).then((r) => (r.ok ? r.text() : '{}')).then(parseAppleLinkCatalog).catch(() => ({})), 4500),
-    ])
-    setPlatformLinkCatalog(withBrowserAppleLinks((platform?.data as any)?.links ?? {}, apple ?? {}))
-    if (first?.data) {
-      all.push(...(first.data as ContentRow[]))
-      let from = 1000
-      while (all.length === from) {
-        const next = await withTimeout(page(from), 3000)
-        if (!next?.data?.length) break
-        all.push(...(next.data as ContentRow[]))
-        from += 1000
-      }
-    }
-    remote = {
-      rows: all,
-      features: (feats?.data as HomeFeature[]) ?? [],
-      settings: Object.fromEntries(((sets?.data as any[]) ?? []).map((s) => [s.key, s.value])),
-      popular: {
-        article: ((popA?.data as any[]) ?? []).map((r) => r.slug),
-        episode: ((popE?.data as any[]) ?? []).map((r) => r.slug),
-      },
-      feedEpisodes: Array.isArray((feed?.data as any)?.episodes) ? (feed!.data as any).episodes : [],
-    }
+    const { loaded, complete } = await fetchRemote(rendered, 9000)
+    if (complete) writeSnapshot(loaded)
+    setPlatformLinkCatalog(loaded.links)
+    if (rendered && contentChanged(comparable(loaded), comparable(rendered))) freshContentWaiting = true
+  } catch { /* keep what is on screen */ }
+}
+
+/**
+ * Loads admin edits and the live podcast feed. A returning visitor starts from
+ * the copy saved on their last visit and is refreshed in the background; a
+ * first visit waits briefly for the live services, then falls back to the
+ * built-in content while they finish.
+ */
+export async function loadRemote(): Promise<void> {
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
+  })
+  const saved = readSnapshot<Loaded>()
+  if (saved) {
+    render(saved.content)
+    void refreshInBackground()
+    return
+  }
+  try {
+    const { loaded, complete } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
+    render(loaded)
+    lastCheck = Date.now()
+    if (complete) writeSnapshot(loaded)
+    else void refreshInBackground()
   } catch {
     remote = EMPTY
   }
 }
+
+/** True once newer content than the open page shows has been saved for the next page load. */
+export const freshContentReady = () => freshContentWaiting
+/** Forgets the saved copy, so the next load fetches everything fresh (after publishing edits). */
+export const forgetSavedContent = () => clearSnapshot()
 
 export const remoteRows = (kind: string) => remote.rows.filter((r) => r.kind === kind)
 export const feedEpisodes = () => remote.feedEpisodes

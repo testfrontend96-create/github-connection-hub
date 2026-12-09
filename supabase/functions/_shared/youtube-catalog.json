@@ -1,10 +1,14 @@
 {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-09",
   "channel": "https://www.youtube.com/@BiohackYourWorld",
   "videos": [
     {
+      "id": "kZO0E_szURY",
+      "title": "How Top Athletes and CEOs Hack Energy With Mitochondrial Peptides"
+    },
+    {
       "id": "KpLIwgHphWY",
-      "title": "Toxic Relationships Wreck Your Mitochondria — And GLP-1 Isn't Enough",
+      "title": "Stress Makes You Fat: How Cortisol Stores Belly Fat - Toxic Relationships Are Destroying Your Health",
       "duration": 2237
     },
     {
@@ -948,6 +952,10 @@
     {
       "title": "How 10 Minutes Can Change Your Body: Russell Mall & Sheanah Rivers, Healing Arts Specialist",
       "id": "zsBZy1NxaJY"
+    },
+    {
+      "title": "Toxic Relationships Wreck Your Mitochondria — And GLP-1 Isn't Enough",
+      "id": "KpLIwgHphWY"
     }
   ]
 }

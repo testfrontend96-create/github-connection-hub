@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { trackView } from '../lib/remote'
 import podLogoB from '../assets/biohack-your-world-logo-black.png.asset.json'
 import { Link, useParams } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { Mention } from '../components/ui'
 import { PlayButton } from '../components/Player'
 import { EP, E, T, pretty } from '../lib/data'
 import { episodeLabel, listenLinks } from '../lib/browsing'
+import { platformLinksVersion, subscribePlatformLinks } from '../lib/platformCatalog'
 import NotFound from './NotFound'
 import ExampleHighlight from '../components/ExampleHighlight'
 import appleLogo from '../assets/platforms/apple_podcasts_logo.svg.asset.json'
@@ -20,6 +21,8 @@ const PLATFORM_LOGO: Record<string, string> = { 'Apple Podcasts': appleLogo.url,
 
 export default function Episode() {
   const { slug } = useParams()
+  // Redraw the Listen on links when a background refresh confirms an exact video.
+  useSyncExternalStore(subscribePlatformLinks, platformLinksVersion)
   const p = slug ? EP[slug] : undefined
   const colRef = useRef<HTMLDivElement>(null)
   const listenRef = useRef<HTMLDivElement>(null)

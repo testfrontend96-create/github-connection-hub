@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { supabase } from '../integrations/supabase/client'
 import { stageChange, type DraftChange } from './draftState'
+import { forgetSavedContent } from '../lib/remote'
 
 const DraftContext = createContext({ changes: [] as DraftChange[], stage: (_c: DraftChange) => {}, revision: 0 })
 export const useDrafts = () => useContext(DraftContext)
@@ -20,6 +21,8 @@ export function DraftProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.rpc('publish_admin_changes', { changes })
     setBusy(false)
     if (error) { setError(error.message); return }
+    // The editor's next look at the site must show what was just published.
+    forgetSavedContent()
     setChanges([]); setRevision(x => x + 1)
     window.dispatchEvent(new Event('hub-admin-saved'))
   }

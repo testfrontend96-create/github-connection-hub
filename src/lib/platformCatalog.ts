@@ -73,9 +73,19 @@ export function withBrowserAppleLinks(server: PlatformCatalog, apple: PlatformCa
 }
 
 let catalog: PlatformCatalog = {}
+let version = 0
+const listeners = new Set<() => void>()
 
 export function setPlatformLinkCatalog(next: PlatformCatalog) {
   catalog = next || {}
+  version += 1
+  listeners.forEach((listener) => listener())
+}
+// Lets open pages redraw their "Listen on" links when a background refresh lands.
+export const platformLinksVersion = () => version
+export function subscribePlatformLinks(listener: () => void) {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
 }
 
 export function platformLinksFor(title: string): PlatformLinkSet {

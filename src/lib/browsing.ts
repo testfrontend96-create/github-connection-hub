@@ -1,4 +1,4 @@
-import { APPLE_SHOW_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
+import { APPLE_SHOW_URL, YOUTUBE_CHANNEL_URL, canonicalAppleUrl, platformLinksFor } from './platformCatalog'
 import { savedYouTubeEpisode } from '../../supabase/functions/_shared/youtube'
 import { findSpotifyEpisode } from '../../supabase/functions/_shared/spotify'
 type Content = Record<string, any>
@@ -47,12 +47,17 @@ const VERIFIED_YOUTUBE_LINKS: Record<string, string> = {
   'episode-16-rewriting-your-dna-story-genetic-keys-to-healing-energy-and-longevity': 'https://www.youtube.com/watch?v=6mS9BXcyxFs',
 }
 
+/** The episode's own video, only when it is confirmed; never a channel or playlist. */
+function exactYouTubeUrl(item: Content, found = platformLinksFor(item.title)): string | undefined {
+  return VERIFIED_YOUTUBE_LINKS[item.slug] || found.youtubeUrl || savedYouTubeEpisode(item.title, item.youtubeUrl)
+}
+
 export function listenLinks(item: Content): [string, string][] {
   const found = platformLinksFor(item.title)
-  const youtubeUrl = VERIFIED_YOUTUBE_LINKS[item.slug] || found.youtubeUrl || savedYouTubeEpisode(item.title, item.youtubeUrl)
   const spotifyUrl = findSpotifyEpisode(item.title, found.spotifyUrl, item.spotifyUrl)
   return [
-    ...(youtubeUrl ? [['YouTube', youtubeUrl] as [string, string]] : []),
+    // The YouTube button always shows: the channel stands in until the exact video is confirmed.
+    ['YouTube', exactYouTubeUrl(item, found) || YOUTUBE_CHANNEL_URL],
     ['Apple Podcasts', appleEpisodeLink(item.appleUrl, found.appleUrl)],
     ...(spotifyUrl ? [['Spotify', spotifyUrl] as [string, string]] : []),
   ]
@@ -63,7 +68,8 @@ export function episodePlaybackUrl(title: string, url?: string): string | undefi
   try {
     const host = new URL(url).hostname
     if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host)) {
-      return listenLinks({ title, youtubeUrl: url }).find(([label]) => label === 'YouTube')?.[1]
+      // The player title links only to the exact video; a channel is not this episode's page.
+      return exactYouTubeUrl({ title, youtubeUrl: url })
     }
   } catch { return undefined }
   return url

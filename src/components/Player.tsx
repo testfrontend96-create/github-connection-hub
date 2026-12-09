@@ -66,7 +66,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       if (Date.now() - last > 2000) { last = Date.now(); save() }
     }
     const onMeta = () => setDur(audio.duration)
-    const onState = () => setPlaying(!audio.paused)
+    const onState = () => {
+      setPlaying(!audio.paused)
+      // Read by the content refresh, which never reloads a page while audio plays.
+      document.documentElement.toggleAttribute('data-audio-playing', !audio.paused)
+    }
     audio.addEventListener('timeupdate', onTime)
     audio.addEventListener('loadedmetadata', onMeta)
     audio.addEventListener('play', onState)

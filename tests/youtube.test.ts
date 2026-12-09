@@ -8,9 +8,14 @@ describe('exact YouTube episodes', () => {
     expect(episodePlaybackUrl('Unmatched episode', 'https://www.youtube.com/@BiohackYourWorld')).toBeUndefined()
     expect(episodePlaybackUrl('A podcast episode', 'https://example.com/episode')).toBe('https://example.com/episode')
   })
-  it('does not show a channel or playlist as an unmatched episode video', () => {
-    expect(listenLinks({title: 'Unmatched episode', youtubeUrl: 'https://www.youtube.com/playlist?list=abc'}).some(([label]) => label === 'YouTube')).toBe(false)
-    expect(listenLinks({title: 'Unmatched episode', youtubeUrl: 'https://www.youtube.com/@BiohackYourWorld'}).some(([label]) => label === 'YouTube')).toBe(false)
+  it('always shows the YouTube button, opening the channel until the exact video is confirmed', () => {
+    const channel = 'https://www.youtube.com/@BiohackYourWorld'
+    expect(listenLinks({title: 'Unmatched episode'}).find(([label]) => label === 'YouTube')?.[1]).toBe(channel)
+    expect(listenLinks({title: 'Unmatched episode', youtubeUrl: 'https://www.youtube.com/playlist?list=abc'}).find(([label]) => label === 'YouTube')?.[1]).toBe(channel)
+  })
+  it('opens the exact videos for the December 7 and November 30 episodes', () => {
+    expect(listenLinks({title: 'How Top Athletes and CEOs Hack Energy With Mitochondrial Peptides'})[0]).toEqual(['YouTube', 'https://www.youtube.com/watch?v=kZO0E_szURY'])
+    expect(listenLinks({title: 'Stress Makes You Fat: How Cortisol Stores Belly Fat - Toxic Relationships Are Destroying Your Health'})[0]).toEqual(['YouTube', 'https://www.youtube.com/watch?v=KpLIwgHphWY'])
   })
   it('quarantines an unresolved saved pair while allowing a later explicit correction', () => {
     const title = 'Why Your Brain Shrinks At Night (And How To Fix It) | Dr. Patrick Porter'
