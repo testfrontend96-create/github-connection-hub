@@ -171,7 +171,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .hub-nav-sub-row > .hub-section-nav { flex: 0 1 auto; padding: 0; background: var(--nav-glass-condensed); }
 .hub-nav.is-over-band .hub-section-nav { background: transparent; }
 @media (max-width: 900px) { .hub-nav-sub .hub-section-nav { display: none; } }
-.home .hub-masthead { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 8px 20px; padding-top: 1px; padding-bottom: 20px; }
+.home .hub-masthead { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 8px 20px; padding-top: 1px; padding-bottom: 15px; }
 .home .hub-masthead h1 { grid-column: 1 / -1; }
 .home .hub-masthead > .hub-section-nav { margin-top: 8px; }
 @media (min-width: 901px) {
