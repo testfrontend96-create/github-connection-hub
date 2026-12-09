@@ -3,6 +3,7 @@
 - [ ] Activate https://www.biohackers.world/biohackinghub — blocked by declined Cloudflare access; the existing main website must remain unchanged.
 
 # Live podcast feed
+- [x] Verify the first-five-second Frame.io animated WebP on the mitochondrial peptides episode only, with static artwork while loading and reduced-motion fallback; desktop/phone playback checked, nine tests pass.
 - [x] Always show the YouTube button (channel until the exact video is confirmed) and add the December 7 and November 30 videos.
 - [x] Start returning visits instantly from the saved copy and refresh episodes, artwork and links in the background.
 - [x] Keep stable WebP proxy variants, prioritize the first six directory images, and replace black thumbnail backgrounds; verified phone/desktop loading, 16:9 frames and unchanged proxy addresses after refresh.
