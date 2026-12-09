@@ -40,6 +40,6 @@
 - Resolve Instagram artwork in the shared data layer; the homepage tile shows only the first picture at full width, vertically centered with top/bottom overflow clipped.
 - Initialize homepage profile picks once per mount using a tested helper and session-stored previous slugs, so groups change on reload but remain stable during interactions.
 - Balance small editorial copy through BalancedStoryGrid's width-aware measurements, so preview clamping preserves full titles and metadata across mixed-content rows.
-- Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed YouTube buttons open the channel.
+- Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
-- Returning visits render from saved live content (`remoteCache.ts`); background refresh applies on the next full load.
+- Visits render from saved live content (`remoteCache.ts`); background refresh applies on next full load.
