@@ -42,4 +42,4 @@
 - Balance small editorial copy through BalancedStoryGrid's width-aware measurements, so preview clamping preserves full titles and metadata across mixed-content rows.
 - Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
-- Visits render from saved live content (`remoteCache.ts`); background refresh applies on next full load.
+- Visits render from saved live content (`remoteCache.ts`); refresh applies on next full load.
