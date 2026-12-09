@@ -1,10 +1,18 @@
 {
-  "_note": "Publicly visible posts from instagram.com/biohackers.world.media, including collaborative posts, checked 2026-12-08. The latest post visible on this account was published 2026-12-08. This is a dated snapshot, not an automatically refreshing feed. Full rendered pictures are hosted as WebP; follower and engagement counts are omitted because they could not be verified.",
+  "_note": "Publicly visible posts from instagram.com/biohackers.world.media, including collaborative posts, checked 2026-12-09. The latest post visible on this account was published 2026-12-09. This is a dated snapshot, not an automatically refreshing feed. Full rendered pictures are hosted as WebP; follower and engagement counts are omitted because they could not be verified.",
   "account": {
     "handle": "biohackers.world.media",
     "url": "https://www.instagram.com/biohackers.world.media/"
   },
   "posts": [
+    {
+      "id": "DgvCgtHCP6O",
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgvCgtHCP6O/",
+      "timestamp": "2026-12-09",
+      "image": "DgvCgtHCP6O",
+      "alt": "Can sea buckthorn support heart health? What current research says about cholesterol"
+    },
     {
       "id": "DgsZhZqCBOk",
       "media_type": "CAROUSEL_ALBUM",
@@ -28,6 +36,14 @@
       "timestamp": "2026-12-05",
       "image": "DglCf1tCFBS",
       "alt": "A 5-minute routine to support lymph flow on a cold winter morning"
+    },
+    {
+      "id": "DgiRuZJlS1k",
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgiRuZJlS1k/",
+      "timestamp": "2026-12-04",
+      "image": "DgiRuZJlS1k",
+      "alt": "Miami was chasing longevity before biohacking had a name: a 1960 spa on Belle Isle"
     },
     {
       "id": "Df2gaaijdij",
