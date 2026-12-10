@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { Tag, EntityCard, ArticleCard, EpisodeCard } from '../components/ui'
 import { PageHead } from '../components/chrome'
 import { IconArrow } from '../components/icons'
+import { Img } from '../components/Img'
 import { T, E, clip } from '../lib/data'
 import NotFound from './NotFound'
 
@@ -45,12 +46,7 @@ export default function Topic() {
             {t.intro.map((p: string, i: number) => <p key={i}>{p}</p>)}
           </div>
           <aside className="side">
-            <div className="side-block" style={{ background: 'var(--surface)', border: 0 }}>
-              <h4>Start here</h4>
-              <p style={{ fontSize: '.86rem', color: 'var(--muted)', margin: '0 0 6px', lineHeight: 1.55 }}>
-                A five-step path through {t.name.toLowerCase()} for someone starting from zero.
-              </p>
-            </div>
+            {t.image && <figure className="entity-photo"><Img src={t.image} alt={t.imageAlt || t.name} /></figure>}
           </aside>
         </div>
       </div></section>

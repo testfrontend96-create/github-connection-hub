@@ -54,6 +54,7 @@
 - [ ] Backlog: homepage hero — no dropdown in the hero cards; the Choose button opens a picker with Blog article / Podcast episode tabs
 
 # Detail page headers
+- [x] Replace Topic Start here boxes with Biomarker-style pictures and expose their pictures in Admin; verify public pages and authenticated editing.
 - [x] Remove the small blue line above the breadcrumbs (Hub / …) on every detail page.
 - [x] Match the detail search field to the homepage glass style, reduce its width by 30%, and verify desktop and phone.
 

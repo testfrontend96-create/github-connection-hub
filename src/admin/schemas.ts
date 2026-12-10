@@ -140,10 +140,12 @@ export const KIND_DEFS: KindDef[] = [
   },
   {
     kind: 'topic', label: 'Topics', singular: 'topic',
-    title: (x) => x.name, sub: (x) => x.question || '', url: (s) => `/topics/${s}`,
+    title: (x) => x.name, sub: (x) => x.question || '', image: (x) => x.image, url: (s) => `/topics/${s}`,
     fields: [
       { k: 'name', label: 'Name', type: 'text', required: true, ph: 'e.g. Sleep', group: { title: 'Basics', sub: 'Topic name and its accent colour.' } },
       { k: 'color', label: 'Colour', type: 'text', ph: 'Hex, e.g. #38389C' },
+      { k: 'image', label: 'Topic picture', type: 'image', wide: true, group: { title: 'Picture', sub: 'The picture beside the introduction on the topic page.' } },
+      { k: 'imageAlt', label: 'Picture description', type: 'text', wide: true, help: 'Describe the picture for readers who cannot see it.' },
       { k: 'question', label: 'Question', type: 'text', wide: true, ph: 'e.g. How do I sleep better?', group: { title: 'Heading', sub: 'The question, tagline and summary in the topic heading.' } },
       { k: 'tagline', label: 'Tagline', type: 'text', wide: true, ph: 'A short line under the question' },
       { k: 'summary', label: 'Summary', type: 'textarea', wide: true, ph: 'One or two sentences about the topic.' },
