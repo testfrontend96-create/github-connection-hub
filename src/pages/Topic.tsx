@@ -46,7 +46,7 @@ export default function Topic() {
             {t.intro.map((p: string, i: number) => <p key={i}>{p}</p>)}
           </div>
           <aside className="side">
-            {t.image && <figure className="entity-photo"><Img src={t.image} alt={t.imageAlt || t.name} /></figure>}
+            {t.image && <figure className="entity-photo"><Img src={t.image} alt={t.imageAlt || t.name} loading="eager" fetchPriority="high" decoding="async" /></figure>}
           </aside>
         </div>
       </div></section>
