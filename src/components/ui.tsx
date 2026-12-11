@@ -59,7 +59,7 @@ export const Motif = ({ kind }: { kind: string }) => {
 
 export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string; duration?: string }) => {
   const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
-  const image = item.img || (item.k === 'entity' || item.k === 'howto' ? knowledgePicture({ ...item, slug: item.u?.split('/').pop() }) : undefined)
+  const image = item.img || (item.k === 'entity' || item.k === 'howto' ? knowledgePicture({ ...item, slug: item.slug || item.u?.split('/').pop() }) : undefined)
   return (
     <div className={`art ${extra}${image ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
       {image && <Img src={image} maxW={1000} alt="" loading="lazy" decoding="async" />}
