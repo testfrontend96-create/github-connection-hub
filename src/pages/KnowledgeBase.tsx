@@ -3,11 +3,22 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { Tag, Mention } from '../components/ui'
 import { SearchField } from '../components/controls'
-import { entities, howtos, faqs, topics, KIND_LABEL, clip, pretty } from '../lib/data'
+import { Img } from '../components/Img'
+import { entities, howtos, faqs, topics, E, T, KIND_LABEL, clip, pretty } from '../lib/data'
 import { filterKnowledge } from '../lib/browsing'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'howto', 'faq']
 const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'concept', 'howto', 'faq']
+const PICS = import.meta.glob('../assets/knowledge/webp/*.asset.json', { eager: true, import: 'default' }) as Record<string, { url: string }>
+const entryPicture = (e: any): string | undefined => e.image || PICS[`../assets/knowledge/webp/${e.slug}.asset.json`]?.url
+  || (e.entities || []).map((slug: string) => E[slug]?.image || PICS[`../assets/knowledge/webp/${slug}.asset.json`]?.url).find(Boolean)
+  || (e.topics || []).map((slug: string) => T[slug]?.image).find(Boolean)
+  || T['metabolic-health']?.image
+
+function EntryPicture({ entry }: { entry: any }) {
+  const image = entryPicture(entry)
+  return image ? <span className="kb-entry-picture"><Img src={image} alt="" maxW={240} loading="lazy" decoding="async" /></span> : null
+}
 
 function faqEntries(): any[] {
   const out: any[] = faqs.map((f: any, i: number) => ({ slug: `faq-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: f.topics || [], entities: f.entities || [] }))
@@ -79,6 +90,7 @@ export default function KnowledgeBase() {
             <article key={e.slug} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
               <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
                 onClick={() => setOpenSlug(openSlug === e.slug ? null : e.slug)}>
+                <EntryPicture entry={e} />
                 <div className="erow-main"><div className="erow-name">{e.name}</div>{e.type !== 'faq' && <div className="erow-sum">{clip(e.summary, 150)}</div>}</div>
                 <div className="erow-side">
                   <Tag kind={e.type} />
@@ -93,6 +105,7 @@ export default function KnowledgeBase() {
             </article>
           ) : (
             <Link key={e.slug} className="erow" to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
+              <EntryPicture entry={e} />
               <div className="erow-main"><div className="erow-name">{e.name}</div><div className="erow-sum">{clip(e.summary, 150)}</div></div>
               <div className="erow-side">
                 <Tag kind={e.type} />

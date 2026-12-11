@@ -3,3 +3,6 @@
 
 # Episode artwork links
 - Resolve the episode picture and Listen on buttons from the same platform links per render; pictures open YouTube in a new tab so background link corrections and channel fallbacks remain consistent.
+
+# Knowledge Base previews
+- Resolve directory thumbnails from the item's saved picture, then its optimized Knowledge Base artwork, related entries or Topics; use lazy-loaded contain-fit images so previews preserve artwork without changing entry navigation or expansion.
