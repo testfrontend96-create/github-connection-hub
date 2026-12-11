@@ -1446,6 +1446,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .art-top .art-hero { align-items: start; }
 }
 .art-hero-title .art-share { margin: 28px 0 0; padding: 0; border: 0; }
+.art-hero-title .mentions { margin-top: 20px; }
+.art-top .mention i, .art-body .mention i { display: none; }
 .art-layout .side .art-toc { padding-top: 0; }
 
 /* Podcast episode v3: credits + About under the title on the left; right rail pinned below the header */

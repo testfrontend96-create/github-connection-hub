@@ -53,7 +53,6 @@ function Share({ title, url }: { title: string; url: string }) {
   ]
   return (
     <div className="art-share">
-      <span className="art-share-label">Share</span>
       <div className="art-share-row">
         {links.map(([n, href, icon]) => <a key={n} href={href} target="_blank" rel="noopener" aria-label={`Share on ${n}`} title={n}>{icon}</a>)}
       </div>
@@ -281,7 +280,13 @@ export default function Article() {
       <PageHead compact crumbs={[['Hub', '/'], ['Blog', '/blog'], ['Article', null]]} />
       <section className="section art-top" ref={topRef}><div className="wrap">
         <div className="art-hero">
-          <div className="art-hero-title"><h1 className="display">{a.title}</h1><Share title={a.title} url={url} /></div>
+          <div className="art-hero-title">
+            <div>
+              <h1 className="display">{a.title}</h1>
+              {ents.length > 0 && <nav className="mentions" aria-label="Knowledge Base entries">{ents.map((s: string) => <Mention key={s} slug={s} />)}</nav>}
+            </div>
+            <Share title={a.title} url={url} />
+          </div>
           {a.image && <Img className="art-hero-img" src={a.image} alt="" />}
         </div>
         <div className="art-meta">
@@ -293,7 +298,6 @@ export default function Article() {
           <div><b>{a.date ? pretty(a.date) : '—'}</b><span>Published</span></div>
           <div><b>{a.readTime} min read</b><span>{toc.length ? `${toc.length} sections` : 'Reading time'}</span></div>
         </div>
-        {ents.length > 0 && <nav className="mentions" aria-label="Knowledge Base entries">{ents.map((s: string) => <Mention key={s} slug={s} />)}</nav>}
       </div></section>
 
       <section className="section art-body"><div className="wrap">
