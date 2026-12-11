@@ -1236,7 +1236,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .kb-results > a.erow, .kb-results .erow-toggle { padding: 0 20px 0 0; align-items: stretch; }
 .kb-results .erow-main, .kb-results .erow-side { margin-top: 18px; margin-bottom: 18px; }
 .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 3em; overflow: hidden; }
-@media (min-width: 601px) { .kb-results .erow-main { flex: 0 1 66%; } .kb-results .erow-side { margin-left: auto; } }
+@media (min-width: 601px) { .kb-results .erow-main { flex: 1 1 0; } .kb-results .erow-side { margin-left: auto; } }
 .kb-entry-picture { position: relative; display: block; flex: 0 0 88px; width: 88px; min-height: 88px; align-self: stretch; overflow: hidden; border-radius: 8px 0 0 8px; background: var(--surface); }
 .kb-entry-picture img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 @media (max-width: 600px) {
