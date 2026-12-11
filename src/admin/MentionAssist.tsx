@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../integrations/supabase/client'
 import { KINDS } from '../lib/contentKinds'
-import { MIN_SCAN_WORDS, articlePlainText, articleWordCount, mergeMentions, scanDue, scanMentions, type ScanEntry } from '../lib/mentionScan'
+import { MIN_SCAN_WORDS, articlePlainText, articleWordCount, entryAbout, mergeMentions, scanDue, scanMentions, type ScanEntry } from '../lib/mentionScan'
 import { canEdit } from './role'
 import { FieldInput } from './fields'
 import { I } from './icons'
@@ -12,7 +12,7 @@ type Status = { kind: 'idle' | 'busy' | 'done' | 'error'; text: string }
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`
 
 export function MentionAssist({ f, article, value, onChange }: { f: Field; article: any; value: string[]; onChange: (next: string[]) => void }) {
-  const entries = useMemo(() => (KINDS.entity.base() as any[]).map(entry => ({ slug: KINDS.entity.key(entry), name: entry.name, aka: entry.aka }) as ScanEntry), [])
+  const entries = useMemo(() => (KINDS.entity.base() as any[]).map(entry => ({ slug: KINDS.entity.key(entry), name: entry.name, aka: entry.aka, summary: entry.summary }) as ScanEntry), [])
   const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry.name || entry.slug])), [entries])
   const words = articleWordCount(article)
   const box = useRef<HTMLDivElement>(null)
@@ -45,16 +45,16 @@ export function MentionAssist({ f, article, value, onChange }: { f: Field; artic
     timer.current = window.setTimeout(() => {
       const added = apply(scanMentions(live.current.article, entries), !manual)
       scannedAt.current = live.current.words
-      setStatus({ kind: 'done', text: added.length ? `Added ${plural(added.length, 'entry', 'entries')} from the article text: ${list(added)}.` : 'Scan finished — no new entries found. Mentions are up to date.' })
+      setStatus({ kind: 'done', text: added.length ? `Added ${plural(added.length, 'entry', 'entries')} the article names or is about: ${list(added)}.` : 'Scan finished — no new entries found. Mentions are up to date.' })
     }, 700)
   }
 
   const scanWithAi = async () => {
     const { article: current, words: count } = live.current
-    setStatus({ kind: 'busy', text: `AI is reading ${plural(count, 'word', 'words')}… this can take a few seconds.` })
+    setStatus({ kind: 'busy', text: `AI is reading ${plural(count, 'word', 'words')} for meaning… this can take a few seconds.` })
     window.clearTimeout(timer.current)
     try {
-      const { data, error } = await supabase.functions.invoke('suggest-mentions', { body: { title: current.title || '', text: articlePlainText(current), entries: entries.map(entry => ({ slug: entry.slug, name: entry.name || entry.slug })) } })
+      const { data, error } = await supabase.functions.invoke('suggest-mentions', { body: { title: current.title || '', text: articlePlainText(current), entries: entries.map(entry => ({ slug: entry.slug, name: entry.name || entry.slug, about: entryAbout(entry) })) } })
       if (error) {
         const detail = await (error as any).context?.json?.().catch(() => null)
         throw new Error(detail?.error || 'The AI scan could not finish. Your mentions were left as they are.')

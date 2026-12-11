@@ -41,3 +41,19 @@ test('finds entries named in headings or repeatedly in the text, most relevant f
 test('counts the words of the body, opening paragraph and highlights', () => {
   expect(articleWordCount({ title: 'Ignored title', detail: { intro: 'one two', highlights: ['three'], blocks: [{ t: 'p', text: 'four five [six](https://example.com)' }, { t: 'img', text: 'not counted' }] } })).toBe(6)
 })
+
+test('tags an entry the article is about even when its name never appears', () => {
+  const kb = [{ slug: 'blue-light', name: 'Blue Light' }, { slug: 'cortisol', name: 'Cortisol' }, { slug: 'probiotics', name: 'Probiotics' }]
+  const article = { title: 'Why your evenings wreck your nights', detail: { blocks: [
+    { t: 'h2', text: 'Screens before bed' },
+    { t: 'p', text: 'Scrolling on your phone at night keeps the brain alert. Screen time late in the evening and bright LED lighting cause melatonin suppression.' },
+    { t: 'p', text: 'Cut screen time an hour earlier and dim the artificial light at home.' },
+  ] } }
+  expect(scanMentions(article, kb)).toEqual(['blue-light'])
+})
+
+test('one related phrase in passing does not tag an article', () => {
+  const kb = [{ slug: 'blue-light', name: 'Blue Light' }, { slug: 'probiotics', name: 'Probiotics' }]
+  const article = { title: 'Desk stretches', detail: { blocks: [{ t: 'p', text: 'Take breaks from screen time and eat fermented foods at lunch.' }] } }
+  expect(scanMentions(article, kb)).toEqual([])
+})

@@ -1,5 +1,6 @@
-// In-browser scan that proposes Knowledge Base mentions from an article's own text.
-export type ScanEntry = { slug: string; name?: string; aka?: string[] }
+// In-browser scan that proposes Knowledge Base mentions from an article's own text: entries it names, and entries its subject matter points to.
+import { CONCEPTS } from './mentionConcepts'
+export type ScanEntry = { slug: string; name?: string; aka?: string[]; summary?: string }
 type Block = { t?: string; text?: string; items?: string[]; rows?: string[][] }
 export type ScanArticle = { title?: string; excerpt?: string; body?: string[]; detail?: { intro?: string; highlights?: string[]; blocks?: Block[] } }
 
@@ -58,19 +59,29 @@ export function scanDue(words: number, scannedAt: number | null): boolean {
   return Math.abs(words - scannedAt) >= Math.max(DRIFT_WORDS, scannedAt * DRIFT_SHARE)
 }
 
-/** Entries the article clearly covers, most relevant first. */
+const pad = (value: string) => ` ${value} `
+const pattern = (term: string) => new RegExp(`(?<= )${term.length > 4 && term.endsWith('s') ? term.slice(0, -1) : term}s?(?= )`, 'g')
+
+/** Entries the article names or is clearly about, most relevant first. */
 export function scanMentions(article: ScanArticle, entries: ScanEntry[]): string[] {
   const text = parts(article)
-  const pad = (value: string) => ` ${value} `
   const padded = { title: pad(text.title), headings: pad(text.headings), lead: pad(text.lead), body: pad(text.body) }
+  const everything = pad([text.title, text.headings, text.lead, text.body].join(' '))
+  const top = pad([text.title, text.headings].join(' '))
   return entries.map((entry, index) => {
     const terms = [...new Set([entry.name || '', entry.slug.replace(/-/g, ' '), ...(entry.aka || []), ...(EXTRA[entry.slug] || [])].map(normalize))]
       .filter(term => term.length >= 3 && !SKIP.has(term))
-    const patterns = terms.map(term => new RegExp(`(?<= )${term.length > 4 && term.endsWith('s') ? term.slice(0, -1) : term}s?(?= )`, 'g'))
-    const matches = (value: string) => Math.max(0, ...patterns.map(pattern => (value.match(pattern) || []).length))
+    const patterns = terms.map(pattern)
+    const matches = (value: string) => Math.max(0, ...patterns.map(item => (value.match(item) || []).length))
     const title = matches(padded.title), headings = matches(padded.headings), running = matches(padded.lead) + matches(padded.body)
-    const score = title * 100 + headings * 25 + matches(padded.lead) * 10 + matches(padded.body)
-    return { slug: entry.slug, index, score, keep: title > 0 || headings > 0 || running >= 3 }
+    // Meaning: several different related ideas must appear, so one stray phrase never tags an article.
+    const ideas = [...new Set((CONCEPTS[entry.slug] || []).map(normalize))].filter(idea => idea.length >= 3 && !terms.includes(idea))
+    const hits = ideas.map(idea => ({ all: (everything.match(pattern(idea)) || []).length, top: (top.match(pattern(idea)) || []).length })).filter(hit => hit.all > 0)
+    const distinct = hits.length, total = hits.reduce((sum, hit) => sum + hit.all, 0), leading = hits.reduce((sum, hit) => sum + hit.top, 0)
+    const named = title > 0 || headings > 0 || running >= 3
+    const about = (distinct >= 3 && total >= 6) || (distinct >= 2 && leading >= 1 && total >= 4) || (running >= 1 && distinct >= 2 && total >= 4)
+    const score = title * 100 + headings * 25 + matches(padded.lead) * 10 + matches(padded.body) + leading * 12 + distinct * 3 + total
+    return { slug: entry.slug, index, score, keep: named || about }
   }).filter(item => item.keep).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, MAX_SCAN_MENTIONS).map(item => item.slug)
 }
 
@@ -78,4 +89,12 @@ export function scanMentions(article: ScanArticle, entries: ScanEntry[]): string
 export function mergeMentions(current: string[], found: string[], dismissed: string[] = []): { next: string[]; added: string[] } {
   const added = [...new Set(found)].filter(slug => !current.includes(slug) && !dismissed.includes(slug))
   return { next: [...current, ...added], added }
+}
+
+/** What an entry covers, in a sentence, so the AI scan can judge by meaning rather than by name. */
+export function entryAbout(entry: ScanEntry): string {
+  const summary = (entry.summary || '').replace(/\s+/g, ' ').trim()
+  const sentence = summary.split(/(?<=[.!?])\s/)[0] || ''
+  const also = (entry.aka || []).slice(0, 4).join(', ')
+  return [also && `Also called ${also}.`, sentence].filter(Boolean).join(' ').slice(0, 400)
 }
