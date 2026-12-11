@@ -602,8 +602,6 @@
     ],
     "updated": "2026-08-22"
   },
-
-
   {
     "slug": "rbc-magnesium",
     "name": "RBC Magnesium",
@@ -1185,6 +1183,97 @@
       "hrv",
       "meditation",
       "ashwagandha"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "testosterone",
+    "name": "Testosterone",
+    "type": "biomarker",
+    "aka": [
+      "Total testosterone",
+      "Free testosterone",
+      "Low T",
+      "T levels"
+    ],
+    "topics": [
+      "hormones",
+      "performance",
+      "longevity"
+    ],
+    "evidence": "Strong",
+    "summary": "Testosterone is the main androgen hormone, made mostly in the testes in men and in smaller amounts by the ovaries and adrenal glands in women. It supports muscle and bone, red blood cell production, libido, mood and energy. Levels peak in the morning and drift down slowly with age, so a result only means something alongside symptoms and the time of the sample.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Androgen steroid hormone"
+      },
+      {
+        "label": "Typical adult male range",
+        "value": "Roughly 300–1,000 ng/dL total testosterone, depending on the lab"
+      },
+      {
+        "label": "Typical adult female range",
+        "value": "Roughly 15–70 ng/dL, depending on the lab"
+      },
+      {
+        "label": "Best time to test",
+        "value": "Morning, ideally fasted, confirmed on two separate days"
+      },
+      {
+        "label": "Change with age",
+        "value": "Falls by about 1% a year from midlife in men"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What testosterone does",
+        "body": [
+          "In both sexes testosterone helps build and maintain muscle and bone, drives libido, supports red blood cell production and influences mood, motivation and energy. Men make far more of it, but women need it too, and some of it is converted to estrogen in both.",
+          "Most testosterone in blood is bound to proteins, mainly SHBG and albumin; only a small share is free. Total testosterone is the usual first test, and free testosterone or SHBG is added when the total does not match the symptoms."
+        ]
+      },
+      {
+        "h": "What lowers it",
+        "list": [
+          "Short or broken sleep, including untreated sleep apnea.",
+          "Excess body fat, especially around the middle, and type 2 diabetes.",
+          "Heavy alcohol use and long-term opioid or steroid medicines.",
+          "Very hard training combined with too little food.",
+          "Ageing, and conditions of the testes or pituitary gland."
+        ]
+      },
+      {
+        "h": "Testing and treatment",
+        "list": [
+          "Test in the morning, when levels are highest, and repeat a low result before acting on it.",
+          "A diagnosis of low testosterone needs both consistent symptoms and repeatedly low readings.",
+          "Sleep, weight loss, strength training and less alcohol can raise levels meaningfully in many men.",
+          "Testosterone therapy is a prescription treatment; it lowers sperm production and can raise red blood cell count, so it needs regular blood monitoring.",
+          "Supplements sold as testosterone boosters have little reliable evidence behind them."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the symptoms of low testosterone?",
+        "a": "Low libido, fewer morning erections, tiredness, loss of muscle, more body fat and low mood are the common ones. They overlap with poor sleep, stress and thyroid problems, so a blood test is needed to confirm the cause."
+      },
+      {
+        "q": "What is a normal testosterone level?",
+        "a": "For adult men most labs use a range of roughly 300 to 1,000 ng/dL for total testosterone, measured in the morning. Ranges differ between labs, and women's levels are far lower."
+      },
+      {
+        "q": "How can I raise testosterone naturally?",
+        "a": "Consistent sleep, losing excess body fat, regular resistance training, limiting alcohol and correcting a vitamin D or zinc deficiency are the steps with the best support. They help most when one of those factors was the reason levels were low."
+      }
+    ],
+    "related": [
+      "hormone-replacement-therapy",
+      "thyroid-panel",
+      "cortisol",
+      "sleep-hygiene-protocol",
+      "vitamin-d"
     ],
     "updated": "2026-12-11"
   }

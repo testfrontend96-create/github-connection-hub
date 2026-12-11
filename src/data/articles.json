@@ -37,8 +37,11 @@
    "hormones"
   ],
   "entities": [
-      "cortisol"
-    ],
+   "testosterone",
+   "thyroid-panel",
+   "hormone-replacement-therapy",
+   "cortisol"
+  ],
   "answers": "Hormone Optimization: Testosterone, Thyroid Health and HRT Explained",
   "body": [
    "Learn how hormone optimization supports health through balanced testosterone, thyroid function, and hormone replacement therapy (HRT). Discover benefits, risks, testing, and lifestyle factors that influence hormonal health."

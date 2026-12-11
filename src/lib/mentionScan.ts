@@ -18,6 +18,7 @@ const EXTRA: Record<string, string[]> = {
   'ketogenic-diet': ['ketogenic', 'keto'], 'hrv': ['heart rate variability'], 'nad': ['nad'],
   'cold-exposure': ['cold plunge', 'ice bath', 'cold therapy'], 'sauna-heat-therapy': ['sauna'],
   'continuous-glucose-monitoring': ['cgm', 'continuous glucose monitor'], 'zone-2-training': ['zone 2'],
+  'hormone-replacement-therapy': ['hrt', 'hormone therapy', 'trt'], 'thyroid-panel': ['thyroid', 'tsh'],
 }
 const SKIP = new Set(['sleep', 'protein', 'fasting', 'diet', 'light', 'heat', 'cold', 'iron', 'air', 'test', 'ring', 'scan', 'if', 'mb', 'insulin'])
 

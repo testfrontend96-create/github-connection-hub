@@ -262,7 +262,6 @@
     ],
     "updated": "2026-08-09"
   },
-
   {
     "slug": "red-light-therapy",
     "name": "Red Light Therapy",
@@ -2181,6 +2180,187 @@
       "sauna-heat-therapy",
       "protein-intake",
       "hrv"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "thyroid-panel",
+    "name": "Thyroid Panel",
+    "type": "diagnostic",
+    "aka": [
+      "Thyroid function test",
+      "TSH test",
+      "TSH, Free T4 and Free T3",
+      "Thyroid blood test"
+    ],
+    "topics": [
+      "hormones",
+      "tracking",
+      "metabolic-health"
+    ],
+    "evidence": "Strong",
+    "summary": "A thyroid panel is a blood test that shows how well the thyroid gland is working. It starts with TSH, the pituitary signal that tells the thyroid to make hormone, and adds Free T4, Free T3 and thyroid antibodies when more detail is needed. Because thyroid hormone sets the pace of metabolism, the panel helps explain tiredness, weight change, feeling cold or hot, and changes in heart rate or mood.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Blood test"
+      },
+      {
+        "label": "Core markers",
+        "value": "TSH, Free T4, Free T3"
+      },
+      {
+        "label": "Typical TSH range",
+        "value": "About 0.4–4.0 mIU/L, depending on the lab"
+      },
+      {
+        "label": "Often added",
+        "value": "TPO antibodies, to check for autoimmune thyroid disease"
+      },
+      {
+        "label": "Can distort results",
+        "value": "High-dose biotin supplements taken in the days before the test"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the panel measures",
+        "body": [
+          "TSH is made by the pituitary gland and rises when the body senses too little thyroid hormone and falls when there is too much, which makes it the most sensitive single screening marker. Free T4 is the main hormone the thyroid releases, and Free T3 is the active form made from it in the tissues.",
+          "Thyroid peroxidase (TPO) antibodies show whether the immune system is attacking the gland. That is the usual cause of an underactive thyroid in countries where iodine intake is adequate."
+        ]
+      },
+      {
+        "h": "Reading the pattern",
+        "list": [
+          "High TSH with low Free T4: an underactive thyroid (hypothyroidism).",
+          "High TSH with normal Free T4: subclinical hypothyroidism, often simply rechecked after a few months.",
+          "Low TSH with high Free T4 or Free T3: an overactive thyroid (hyperthyroidism).",
+          "Raised TPO antibodies: autoimmune thyroid disease, most often Hashimoto's.",
+          "Results shift with illness, pregnancy and some medicines, so one abnormal reading is usually repeated."
+        ]
+      },
+      {
+        "h": "Getting a reliable result",
+        "list": [
+          "Stop biotin supplements for at least two to three days before the test, as they can falsely alter results.",
+          "Test at a similar time of day when comparing results, since TSH varies over 24 hours.",
+          "If you take thyroid medicine, ask whether to take it before or after the blood draw and keep that consistent.",
+          "Bring symptoms to a clinician along with the numbers; treatment decisions rest on both."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a normal TSH level?",
+        "a": "Most labs report a reference range of about 0.4 to 4.0 mIU/L for adults. Ranges vary between labs and are different in pregnancy and older age."
+      },
+      {
+        "q": "What are the symptoms of an underactive thyroid?",
+        "a": "Tiredness, weight gain, feeling cold, dry skin, constipation, low mood and heavier periods are typical. They develop slowly and overlap with many other conditions, which is why a blood test is needed."
+      },
+      {
+        "q": "Do I need to fast for a thyroid test?",
+        "a": "No, fasting is not required. It matters more to avoid biotin supplements beforehand and to test at a consistent time of day."
+      }
+    ],
+    "related": [
+      "testosterone",
+      "hormone-replacement-therapy",
+      "cortisol",
+      "ferritin",
+      "ldl-cholesterol"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "hormone-replacement-therapy",
+    "name": "Hormone Replacement Therapy",
+    "type": "protocol",
+    "aka": [
+      "HRT",
+      "Menopausal hormone therapy",
+      "Hormone therapy",
+      "Testosterone replacement therapy",
+      "TRT"
+    ],
+    "topics": [
+      "hormones",
+      "longevity"
+    ],
+    "evidence": "Strong",
+    "summary": "Hormone replacement therapy (HRT) is prescription treatment that replaces hormones the body no longer makes enough of. Most often it means estrogen, with a progestogen for women who have a uterus, to relieve menopause symptoms; in men with confirmed low levels it means testosterone. It works well for the right person, but the benefits and risks depend on age, timing, dose and how it is taken.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Prescription hormone treatment"
+      },
+      {
+        "label": "Main uses",
+        "value": "Menopause symptoms; confirmed low testosterone in men"
+      },
+      {
+        "label": "Forms",
+        "value": "Tablets, skin patches, gels, sprays, vaginal products and injections"
+      },
+      {
+        "label": "Best-supported benefits",
+        "value": "Relief of hot flashes and night sweats; protection against bone loss"
+      },
+      {
+        "label": "Main risks",
+        "value": "Blood clots and stroke with oral estrogen; a small rise in breast cancer risk with long-term combined therapy"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "Around menopause the ovaries make much less estrogen and progesterone, which causes hot flashes, night sweats, poor sleep, vaginal dryness and faster bone loss. Replacing estrogen is the most effective treatment for those symptoms. Women with a uterus also take a progestogen to protect its lining.",
+          "In men, testosterone therapy is used when symptoms and repeated morning blood tests both point to low testosterone. It is a medical treatment for a diagnosed deficiency, not a general anti-ageing therapy."
+        ]
+      },
+      {
+        "h": "Benefits and risks",
+        "list": [
+          "For most healthy women under 60, or within ten years of menopause, the benefits of treating troublesome symptoms outweigh the risks.",
+          "Estrogen through the skin (patch or gel) carries a lower risk of blood clots than tablets.",
+          "Combined estrogen and progestogen therapy slightly raises breast cancer risk with longer use.",
+          "It is not recommended for preventing heart disease or dementia.",
+          "Testosterone therapy reduces sperm production and can thicken the blood, so fertility plans and red blood cell count need checking."
+        ]
+      },
+      {
+        "h": "Starting and monitoring",
+        "list": [
+          "Start with a clinician who reviews your symptoms, medical history and personal risk factors.",
+          "Use the lowest dose that controls symptoms and review it at least once a year.",
+          "Keep up with routine screening, such as mammograms, while on treatment.",
+          "A history of breast cancer, blood clots, stroke or unexplained bleeding usually rules out standard HRT.",
+          "Compounded or pellet hormones are not tested and regulated like licensed products."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is HRT safe?",
+        "a": "For most healthy women who start it before 60 or within ten years of menopause, the benefits of treating symptoms outweigh the risks. The balance depends on personal history, the type of hormone and how it is taken, so the decision is individual."
+      },
+      {
+        "q": "What is the difference between HRT and TRT?",
+        "a": "HRT usually refers to estrogen-based treatment for menopause, while TRT is testosterone treatment for men with confirmed low testosterone. Both replace a hormone that has fallen and both need a prescription and monitoring."
+      },
+      {
+        "q": "How long can you stay on HRT?",
+        "a": "There is no fixed limit. Treatment is reviewed regularly and continued for as long as the benefits outweigh the risks for that person."
+      }
+    ],
+    "related": [
+      "testosterone",
+      "thyroid-panel",
+      "dexa-scan",
+      "cortisol",
+      "sleep-hygiene-protocol"
     ],
     "updated": "2026-12-11"
   }
