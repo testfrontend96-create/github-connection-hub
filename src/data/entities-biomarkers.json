@@ -3,16 +3,41 @@
     "slug": "hrv",
     "name": "HRV",
     "type": "biomarker",
-    "aka": ["Heart rate variability", "RMSSD", "Vagal tone"],
-    "topics": ["recovery", "sleep", "cognition", "performance", "tracking"],
+    "aka": [
+      "Heart rate variability",
+      "RMSSD",
+      "Vagal tone"
+    ],
+    "topics": [
+      "recovery",
+      "sleep",
+      "cognition",
+      "performance",
+      "tracking"
+    ],
     "evidence": "Strong",
     "summary": "Heart rate variability is the variation in time between consecutive heartbeats. It reflects the balance between the sympathetic and parasympathetic branches of the autonomic nervous system, and is the most widely used recovery marker in biohacking.",
     "keyFacts": [
-      {"label": "Type", "value": "Autonomic nervous system marker"},
-      {"label": "Common metric", "value": "RMSSD, measured in milliseconds"},
-      {"label": "Measured by", "value": "Wearables, chest straps, morning readiness apps"},
-      {"label": "Normal range", "value": "Highly individual — compare only to your own baseline"},
-      {"label": "Best measurement window", "value": "During sleep or on waking, consistently"}
+      {
+        "label": "Type",
+        "value": "Autonomic nervous system marker"
+      },
+      {
+        "label": "Common metric",
+        "value": "RMSSD, measured in milliseconds"
+      },
+      {
+        "label": "Measured by",
+        "value": "Wearables, chest straps, morning readiness apps"
+      },
+      {
+        "label": "Normal range",
+        "value": "Highly individual — compare only to your own baseline"
+      },
+      {
+        "label": "Best measurement window",
+        "value": "During sleep or on waking, consistently"
+      }
     ],
     "sections": [
       {
@@ -42,28 +67,71 @@
       }
     ],
     "faq": [
-      {"q": "What is HRV?", "a": "HRV, or heart rate variability, is the variation in the time interval between consecutive heartbeats. It is used as a non-invasive indicator of autonomic nervous system balance and therefore of recovery status."},
-      {"q": "What is a good HRV score?", "a": "There is no universal good score. HRV varies enormously with age, genetics and measurement method. What matters is the trend relative to your own baseline over seven to thirty days."},
-      {"q": "How can I improve my HRV?", "a": "The most reliable levers are removing alcohol, increasing sleep duration and consistency, building aerobic base through zone 2 training, slow-paced breathing practice, and managing psychological stress."},
-      {"q": "Why did my HRV drop suddenly?", "a": "Common causes are alcohol the previous evening, a hard training session, a late or short night, incoming illness, or acute stress. A single drop is normal variation; a sustained multi-day drop signals accumulated load."}
+      {
+        "q": "What is HRV?",
+        "a": "HRV, or heart rate variability, is the variation in the time interval between consecutive heartbeats. It is used as a non-invasive indicator of autonomic nervous system balance and therefore of recovery status."
+      },
+      {
+        "q": "What is a good HRV score?",
+        "a": "There is no universal good score. HRV varies enormously with age, genetics and measurement method. What matters is the trend relative to your own baseline over seven to thirty days."
+      },
+      {
+        "q": "How can I improve my HRV?",
+        "a": "The most reliable levers are removing alcohol, increasing sleep duration and consistency, building aerobic base through zone 2 training, slow-paced breathing practice, and managing psychological stress."
+      },
+      {
+        "q": "Why did my HRV drop suddenly?",
+        "a": "Common causes are alcohol the previous evening, a hard training session, a late or short night, incoming illness, or acute stress. A single drop is normal variation; a sustained multi-day drop signals accumulated load."
+      }
     ],
-    "related": ["breathwork", "cold-exposure", "zone-2-training", "deep-sleep", "sauna-heat-therapy"],
+    "related": [
+      "breathwork",
+      "cold-exposure",
+      "zone-2-training",
+      "deep-sleep",
+      "sauna-heat-therapy"
+    ],
     "updated": "2026-08-25"
   },
   {
     "slug": "deep-sleep",
     "name": "Deep Sleep",
     "type": "biomarker",
-    "aka": ["Slow-wave sleep", "SWS", "N3"],
-    "topics": ["sleep", "recovery", "longevity", "tracking", "hormones"],
+    "aka": [
+      "Slow-wave sleep",
+      "SWS",
+      "N3"
+    ],
+    "topics": [
+      "sleep",
+      "recovery",
+      "longevity",
+      "tracking",
+      "hormones"
+    ],
     "evidence": "Strong",
     "summary": "Deep sleep, or slow-wave sleep, is the stage in which growth hormone is released, the glymphatic system clears metabolic waste from the brain, and physical restoration is concentrated. It is front-loaded into the first half of the night.",
     "keyFacts": [
-      {"label": "Type", "value": "Sleep architecture stage (N3)"},
-      {"label": "Typical amount", "value": "13–23 percent of total sleep in healthy adults"},
-      {"label": "When it occurs", "value": "Predominantly in the first half of the night"},
-      {"label": "Measured by", "value": "Polysomnography (gold standard); wearables estimate it"},
-      {"label": "Declines with", "value": "Age, alcohol, late eating, elevated evening temperature"}
+      {
+        "label": "Type",
+        "value": "Sleep architecture stage (N3)"
+      },
+      {
+        "label": "Typical amount",
+        "value": "13–23 percent of total sleep in healthy adults"
+      },
+      {
+        "label": "When it occurs",
+        "value": "Predominantly in the first half of the night"
+      },
+      {
+        "label": "Measured by",
+        "value": "Polysomnography (gold standard); wearables estimate it"
+      },
+      {
+        "label": "Declines with",
+        "value": "Age, alcohol, late eating, elevated evening temperature"
+      }
     ],
     "sections": [
       {
@@ -92,27 +160,67 @@
       }
     ],
     "faq": [
-      {"q": "What is deep sleep?", "a": "Deep sleep, also called slow-wave sleep or stage N3, is the most physically restorative sleep stage. Growth hormone is released, brain waste clearance increases, and the body performs most of its tissue repair."},
-      {"q": "How much deep sleep do I need?", "a": "Healthy adults typically spend 13 to 23 percent of total sleep time in deep sleep, which is roughly 60 to 110 minutes for an eight hour night. The proportion declines naturally with age."},
-      {"q": "How can I get more deep sleep?", "a": "Keep the bedroom cool, stop eating three hours before bed, avoid alcohol, hold a consistent sleep and wake time, and get bright light exposure in the morning to strengthen circadian amplitude."}
+      {
+        "q": "What is deep sleep?",
+        "a": "Deep sleep, also called slow-wave sleep or stage N3, is the most physically restorative sleep stage. Growth hormone is released, brain waste clearance increases, and the body performs most of its tissue repair."
+      },
+      {
+        "q": "How much deep sleep do I need?",
+        "a": "Healthy adults typically spend 13 to 23 percent of total sleep time in deep sleep, which is roughly 60 to 110 minutes for an eight hour night. The proportion declines naturally with age."
+      },
+      {
+        "q": "How can I get more deep sleep?",
+        "a": "Keep the bedroom cool, stop eating three hours before bed, avoid alcohol, hold a consistent sleep and wake time, and get bright light exposure in the morning to strengthen circadian amplitude."
+      }
     ],
-    "related": ["circadian-rhythm", "sleep-hygiene-protocol", "melatonin", "magnesium", "hrv"],
+    "related": [
+      "circadian-rhythm",
+      "sleep-hygiene-protocol",
+      "melatonin",
+      "magnesium",
+      "hrv"
+    ],
     "updated": "2026-08-18"
   },
   {
     "slug": "vo2-max",
     "name": "VO2 Max",
     "type": "biomarker",
-    "aka": ["Maximal oxygen uptake", "Cardiorespiratory fitness", "CRF"],
-    "topics": ["longevity", "recovery", "metabolic-health", "performance", "tracking"],
+    "aka": [
+      "Maximal oxygen uptake",
+      "Cardiorespiratory fitness",
+      "CRF"
+    ],
+    "topics": [
+      "longevity",
+      "recovery",
+      "metabolic-health",
+      "performance",
+      "tracking"
+    ],
     "evidence": "Strong",
     "summary": "VO2 max is the maximum rate at which your body can take in and use oxygen during intense exercise. Among all measurable markers, it has one of the strongest associations with all-cause mortality.",
     "keyFacts": [
-      {"label": "Type", "value": "Cardiorespiratory fitness marker"},
-      {"label": "Units", "value": "mL of oxygen per kg of bodyweight per minute"},
-      {"label": "Measured by", "value": "Lab gas-exchange test; estimated by wearables"},
-      {"label": "Trainability", "value": "15–20 percent improvement is realistic over months"},
-      {"label": "Age-related decline", "value": "Roughly 10 percent per decade if untrained"}
+      {
+        "label": "Type",
+        "value": "Cardiorespiratory fitness marker"
+      },
+      {
+        "label": "Units",
+        "value": "mL of oxygen per kg of bodyweight per minute"
+      },
+      {
+        "label": "Measured by",
+        "value": "Lab gas-exchange test; estimated by wearables"
+      },
+      {
+        "label": "Trainability",
+        "value": "15–20 percent improvement is realistic over months"
+      },
+      {
+        "label": "Age-related decline",
+        "value": "Roughly 10 percent per decade if untrained"
+      }
     ],
     "sections": [
       {
@@ -140,27 +248,64 @@
       }
     ],
     "faq": [
-      {"q": "What is VO2 max?", "a": "VO2 max is the maximum volume of oxygen your body can consume per minute during maximal exercise, expressed relative to bodyweight. It reflects the combined capacity of your heart, lungs, blood and muscles to deliver and use oxygen."},
-      {"q": "Why is VO2 max linked to longevity?", "a": "In large cohort studies, low cardiorespiratory fitness is associated with a greater increase in all-cause mortality risk than smoking, diabetes or hypertension. It appears to act as a proxy for whole-system physiological reserve."},
-      {"q": "How do I improve VO2 max?", "a": "Combine a base of low-intensity zone 2 aerobic work with one weekly high-intensity interval session. Improvements of 15 to 20 percent are realistic within three to six months for previously untrained people."}
+      {
+        "q": "What is VO2 max?",
+        "a": "VO2 max is the maximum volume of oxygen your body can consume per minute during maximal exercise, expressed relative to bodyweight. It reflects the combined capacity of your heart, lungs, blood and muscles to deliver and use oxygen."
+      },
+      {
+        "q": "Why is VO2 max linked to longevity?",
+        "a": "In large cohort studies, low cardiorespiratory fitness is associated with a greater increase in all-cause mortality risk than smoking, diabetes or hypertension. It appears to act as a proxy for whole-system physiological reserve."
+      },
+      {
+        "q": "How do I improve VO2 max?",
+        "a": "Combine a base of low-intensity zone 2 aerobic work with one weekly high-intensity interval session. Improvements of 15 to 20 percent are realistic within three to six months for previously untrained people."
+      }
     ],
-    "related": ["zone-2-training", "mitochondria", "biological-age", "protein-intake", "fasting-insulin"],
+    "related": [
+      "zone-2-training",
+      "mitochondria",
+      "biological-age",
+      "protein-intake",
+      "fasting-insulin"
+    ],
     "updated": "2026-08-09"
   },
   {
     "slug": "fasting-insulin",
     "name": "Fasting Insulin",
     "type": "biomarker",
-    "aka": ["Insulin", "HOMA-IR"],
-    "topics": ["metabolic-health", "longevity", "hormones"],
+    "aka": [
+      "Insulin",
+      "HOMA-IR"
+    ],
+    "topics": [
+      "metabolic-health",
+      "longevity",
+      "hormones"
+    ],
     "evidence": "Strong",
     "summary": "Fasting insulin measures how much insulin your pancreas needs to secrete to keep blood glucose normal while fasted. It rises years before fasting glucose does, making it an early warning marker for insulin resistance.",
     "keyFacts": [
-      {"label": "Type", "value": "Metabolic hormone marker"},
-      {"label": "Optimal range", "value": "Commonly cited as below 5–7 µIU/mL"},
-      {"label": "Derived metric", "value": "HOMA-IR = (glucose × insulin) / 405"},
-      {"label": "Why it matters", "value": "Rises years before fasting glucose becomes abnormal"},
-      {"label": "Rarely included in", "value": "Standard annual blood panels — usually must be requested"}
+      {
+        "label": "Type",
+        "value": "Metabolic hormone marker"
+      },
+      {
+        "label": "Optimal range",
+        "value": "Commonly cited as below 5–7 µIU/mL"
+      },
+      {
+        "label": "Derived metric",
+        "value": "HOMA-IR = (glucose × insulin) / 405"
+      },
+      {
+        "label": "Why it matters",
+        "value": "Rises years before fasting glucose becomes abnormal"
+      },
+      {
+        "label": "Rarely included in",
+        "value": "Standard annual blood panels — usually must be requested"
+      }
     ],
     "sections": [
       {
@@ -189,27 +334,63 @@
       }
     ],
     "faq": [
-      {"q": "What does fasting insulin tell you?", "a": "It shows how hard your pancreas is working to maintain normal blood glucose. A high fasting insulin with normal glucose indicates insulin resistance that is still being compensated for — an early stage that routine testing usually misses."},
-      {"q": "What is a good fasting insulin level?", "a": "Many longevity-oriented clinicians target below 5 to 7 µIU/mL, which is considerably tighter than typical laboratory reference ranges. Interpretation should always be done with your own clinician and alongside glucose."},
-      {"q": "How do I lower fasting insulin?", "a": "Reducing visceral fat, adding resistance training, building aerobic capacity, improving sleep duration, and aligning meals earlier in the day all improve insulin sensitivity."}
+      {
+        "q": "What does fasting insulin tell you?",
+        "a": "It shows how hard your pancreas is working to maintain normal blood glucose. A high fasting insulin with normal glucose indicates insulin resistance that is still being compensated for — an early stage that routine testing usually misses."
+      },
+      {
+        "q": "What is a good fasting insulin level?",
+        "a": "Many longevity-oriented clinicians target below 5 to 7 µIU/mL, which is considerably tighter than typical laboratory reference ranges. Interpretation should always be done with your own clinician and alongside glucose."
+      },
+      {
+        "q": "How do I lower fasting insulin?",
+        "a": "Reducing visceral fat, adding resistance training, building aerobic capacity, improving sleep duration, and aligning meals earlier in the day all improve insulin sensitivity."
+      }
     ],
-    "related": ["continuous-glucose-monitoring", "time-restricted-eating", "zone-2-training", "apob", "vo2-max"],
+    "related": [
+      "continuous-glucose-monitoring",
+      "time-restricted-eating",
+      "zone-2-training",
+      "apob",
+      "vo2-max"
+    ],
     "updated": "2026-08-14"
   },
   {
     "slug": "apob",
     "name": "ApoB",
     "type": "biomarker",
-    "aka": ["Apolipoprotein B", "Atherogenic particle count"],
-    "topics": ["metabolic-health", "longevity"],
+    "aka": [
+      "Apolipoprotein B",
+      "Atherogenic particle count"
+    ],
+    "topics": [
+      "metabolic-health",
+      "longevity"
+    ],
     "evidence": "Strong",
     "summary": "ApoB counts the number of atherogenic lipoprotein particles in blood — one ApoB molecule per particle. It predicts cardiovascular risk more accurately than LDL cholesterol, which measures cargo rather than vehicles.",
     "keyFacts": [
-      {"label": "Type", "value": "Cardiovascular risk marker"},
-      {"label": "What it counts", "value": "Atherogenic particles (LDL, VLDL, IDL, Lp(a))"},
-      {"label": "Advantage over LDL-C", "value": "Measures particle number, not cholesterol content"},
-      {"label": "Commonly cited targets", "value": "Below 80 mg/dL general; lower with existing risk"},
-      {"label": "Availability", "value": "Inexpensive, widely available, rarely ordered by default"}
+      {
+        "label": "Type",
+        "value": "Cardiovascular risk marker"
+      },
+      {
+        "label": "What it counts",
+        "value": "Atherogenic particles (LDL, VLDL, IDL, Lp(a))"
+      },
+      {
+        "label": "Advantage over LDL-C",
+        "value": "Measures particle number, not cholesterol content"
+      },
+      {
+        "label": "Commonly cited targets",
+        "value": "Below 80 mg/dL general; lower with existing risk"
+      },
+      {
+        "label": "Availability",
+        "value": "Inexpensive, widely available, rarely ordered by default"
+      }
     ],
     "sections": [
       {
@@ -237,27 +418,64 @@
       }
     ],
     "faq": [
-      {"q": "What is ApoB?", "a": "ApoB, or apolipoprotein B, is the structural protein found on every atherogenic lipoprotein particle. Measuring it gives a direct count of the particles capable of causing arterial plaque."},
-      {"q": "Is ApoB better than LDL cholesterol?", "a": "For risk prediction, generally yes. LDL-C measures the cholesterol carried inside particles; ApoB counts the particles themselves, which is what drives plaque formation. The two diverge most in people with metabolic dysfunction."},
-      {"q": "What is a good ApoB level?", "a": "Commonly discussed targets sit below 80 mg/dL for people without known cardiovascular disease, and considerably lower for those with existing disease or elevated risk. Targets are a clinical decision."}
+      {
+        "q": "What is ApoB?",
+        "a": "ApoB, or apolipoprotein B, is the structural protein found on every atherogenic lipoprotein particle. Measuring it gives a direct count of the particles capable of causing arterial plaque."
+      },
+      {
+        "q": "Is ApoB better than LDL cholesterol?",
+        "a": "For risk prediction, generally yes. LDL-C measures the cholesterol carried inside particles; ApoB counts the particles themselves, which is what drives plaque formation. The two diverge most in people with metabolic dysfunction."
+      },
+      {
+        "q": "What is a good ApoB level?",
+        "a": "Commonly discussed targets sit below 80 mg/dL for people without known cardiovascular disease, and considerably lower for those with existing disease or elevated risk. Targets are a clinical decision."
+      }
     ],
-    "related": ["fasting-insulin", "omega-3", "hs-crp", "time-restricted-eating", "biological-age"],
+    "related": [
+      "fasting-insulin",
+      "omega-3",
+      "hs-crp",
+      "time-restricted-eating",
+      "biological-age"
+    ],
     "updated": "2026-08-14"
   },
   {
     "slug": "hs-crp",
     "name": "hs-CRP",
     "type": "biomarker",
-    "aka": ["High-sensitivity C-reactive protein", "Inflammation marker"],
-    "topics": ["longevity", "metabolic-health", "recovery"],
+    "aka": [
+      "High-sensitivity C-reactive protein",
+      "Inflammation marker"
+    ],
+    "topics": [
+      "longevity",
+      "metabolic-health",
+      "recovery"
+    ],
     "evidence": "Strong",
     "summary": "High-sensitivity C-reactive protein is a blood marker of systemic inflammation. Chronically elevated low-grade levels are associated with cardiovascular risk, metabolic dysfunction and accelerated biological aging.",
     "keyFacts": [
-      {"label": "Type", "value": "Inflammation marker"},
-      {"label": "Low risk", "value": "Below 1.0 mg/L"},
-      {"label": "Average risk", "value": "1.0–3.0 mg/L"},
-      {"label": "High risk", "value": "Above 3.0 mg/L"},
-      {"label": "Caution", "value": "Acute infection or hard training can spike it temporarily"}
+      {
+        "label": "Type",
+        "value": "Inflammation marker"
+      },
+      {
+        "label": "Low risk",
+        "value": "Below 1.0 mg/L"
+      },
+      {
+        "label": "Average risk",
+        "value": "1.0–3.0 mg/L"
+      },
+      {
+        "label": "High risk",
+        "value": "Above 3.0 mg/L"
+      },
+      {
+        "label": "Caution",
+        "value": "Acute infection or hard training can spike it temporarily"
+      }
     ],
     "sections": [
       {
@@ -285,26 +503,60 @@
       }
     ],
     "faq": [
-      {"q": "What does hs-CRP measure?", "a": "It measures C-reactive protein at low concentrations, which serves as an indicator of chronic systemic inflammation rather than acute infection."},
-      {"q": "What is a good hs-CRP level?", "a": "Below 1.0 mg/L is generally considered low cardiovascular risk, 1.0 to 3.0 mg/L average, and above 3.0 mg/L high — provided you are not currently ill or recently injured."}
+      {
+        "q": "What does hs-CRP measure?",
+        "a": "It measures C-reactive protein at low concentrations, which serves as an indicator of chronic systemic inflammation rather than acute infection."
+      },
+      {
+        "q": "What is a good hs-CRP level?",
+        "a": "Below 1.0 mg/L is generally considered low cardiovascular risk, 1.0 to 3.0 mg/L average, and above 3.0 mg/L high — provided you are not currently ill or recently injured."
+      }
     ],
-    "related": ["omega-3", "sauna-heat-therapy", "biological-age", "apob", "vitamin-d"],
+    "related": [
+      "omega-3",
+      "sauna-heat-therapy",
+      "biological-age",
+      "apob",
+      "vitamin-d"
+    ],
     "updated": "2026-08-05"
   },
   {
     "slug": "biological-age",
     "name": "Biological Age",
     "type": "biomarker",
-    "aka": ["Epigenetic age", "DNA methylation age", "Pace of aging"],
-    "topics": ["longevity", "tracking"],
+    "aka": [
+      "Epigenetic age",
+      "DNA methylation age",
+      "Pace of aging"
+    ],
+    "topics": [
+      "longevity",
+      "tracking"
+    ],
     "evidence": "Emerging",
     "summary": "Biological age estimates how old your body appears physiologically, most often from DNA methylation patterns. Second-generation clocks that predict pace of aging are more useful than first-generation clocks that predict chronological age.",
     "keyFacts": [
-      {"label": "Type", "value": "Composite aging estimate"},
-      {"label": "Main method", "value": "DNA methylation (epigenetic clocks)"},
-      {"label": "Notable clocks", "value": "PhenoAge, GrimAge, DunedinPACE"},
-      {"label": "Test-retest variability", "value": "Can be meaningful — repeat before acting"},
-      {"label": "Cheaper proxies", "value": "VO2 max, grip strength, ApoB, hs-CRP, HbA1c"}
+      {
+        "label": "Type",
+        "value": "Composite aging estimate"
+      },
+      {
+        "label": "Main method",
+        "value": "DNA methylation (epigenetic clocks)"
+      },
+      {
+        "label": "Notable clocks",
+        "value": "PhenoAge, GrimAge, DunedinPACE"
+      },
+      {
+        "label": "Test-retest variability",
+        "value": "Can be meaningful — repeat before acting"
+      },
+      {
+        "label": "Cheaper proxies",
+        "value": "VO2 max, grip strength, ApoB, hs-CRP, HbA1c"
+      }
     ],
     "sections": [
       {
@@ -330,26 +582,59 @@
       }
     ],
     "faq": [
-      {"q": "What is biological age?", "a": "Biological age is an estimate of how old your body appears physiologically compared with your chronological age, usually calculated from DNA methylation patterns or from a composite of clinical biomarkers."},
-      {"q": "Are epigenetic age tests accurate?", "a": "They are reproducible enough for population research but show meaningful test-retest variability at the individual level. Treat a single consumer result as indicative rather than definitive."},
-      {"q": "How can I lower my biological age?", "a": "The interventions with the best supporting evidence are the same ones that improve functional markers: cardiorespiratory fitness, resistance training, sleep quality, metabolic health, not smoking, and moderate alcohol intake."}
+      {
+        "q": "What is biological age?",
+        "a": "Biological age is an estimate of how old your body appears physiologically compared with your chronological age, usually calculated from DNA methylation patterns or from a composite of clinical biomarkers."
+      },
+      {
+        "q": "Are epigenetic age tests accurate?",
+        "a": "They are reproducible enough for population research but show meaningful test-retest variability at the individual level. Treat a single consumer result as indicative rather than definitive."
+      },
+      {
+        "q": "How can I lower my biological age?",
+        "a": "The interventions with the best supporting evidence are the same ones that improve functional markers: cardiorespiratory fitness, resistance training, sleep quality, metabolic health, not smoking, and moderate alcohol intake."
+      }
     ],
-    "related": ["vo2-max", "hs-crp", "nmn", "autophagy", "apob"],
+    "related": [
+      "vo2-max",
+      "hs-crp",
+      "nmn",
+      "autophagy",
+      "apob"
+    ],
     "updated": "2026-08-22"
   },
   {
     "slug": "rbc-magnesium",
     "name": "RBC Magnesium",
     "type": "biomarker",
-    "aka": ["Red blood cell magnesium", "Erythrocyte magnesium"],
-    "topics": ["nutrition", "sleep"],
+    "aka": [
+      "Red blood cell magnesium",
+      "Erythrocyte magnesium"
+    ],
+    "topics": [
+      "nutrition",
+      "sleep"
+    ],
     "evidence": "Moderate",
     "summary": "RBC magnesium measures magnesium inside red blood cells rather than in serum, giving a better picture of tissue status. Serum magnesium is tightly regulated and stays normal even when body stores are low.",
     "keyFacts": [
-      {"label": "Type", "value": "Micronutrient status marker"},
-      {"label": "Why not serum", "value": "Under 1 percent of body magnesium is in serum"},
-      {"label": "Commonly targeted range", "value": "Upper half of the laboratory reference range"},
-      {"label": "Availability", "value": "Widely available, inexpensive, rarely ordered by default"}
+      {
+        "label": "Type",
+        "value": "Micronutrient status marker"
+      },
+      {
+        "label": "Why not serum",
+        "value": "Under 1 percent of body magnesium is in serum"
+      },
+      {
+        "label": "Commonly targeted range",
+        "value": "Upper half of the laboratory reference range"
+      },
+      {
+        "label": "Availability",
+        "value": "Widely available, inexpensive, rarely ordered by default"
+      }
     ],
     "sections": [
       {
@@ -361,25 +646,53 @@
       }
     ],
     "faq": [
-      {"q": "Is serum magnesium a good test?", "a": "No. Less than one percent of total body magnesium circulates in serum, and the body holds that concentration steady by drawing on tissue stores. RBC magnesium reflects intracellular status more usefully."}
+      {
+        "q": "Is serum magnesium a good test?",
+        "a": "No. Less than one percent of total body magnesium circulates in serum, and the body holds that concentration steady by drawing on tissue stores. RBC magnesium reflects intracellular status more usefully."
+      }
     ],
-    "related": ["magnesium", "deep-sleep", "vitamin-d"],
+    "related": [
+      "magnesium",
+      "deep-sleep",
+      "vitamin-d"
+    ],
     "updated": "2026-08-18"
   },
   {
     "slug": "vitamin-d-blood",
     "name": "25(OH)D",
     "type": "biomarker",
-    "aka": ["Serum 25-hydroxyvitamin D", "Vitamin D blood level"],
-    "topics": ["nutrition", "longevity"],
+    "aka": [
+      "Serum 25-hydroxyvitamin D",
+      "Vitamin D blood level"
+    ],
+    "topics": [
+      "nutrition",
+      "longevity"
+    ],
     "evidence": "Strong",
     "summary": "Serum 25-hydroxyvitamin D is the standard measure of vitamin D status, reflecting both sun-derived synthesis and dietary intake over the preceding weeks.",
     "keyFacts": [
-      {"label": "Type", "value": "Micronutrient status marker"},
-      {"label": "Deficiency", "value": "Below 20 ng/mL (50 nmol/L)"},
-      {"label": "Insufficiency", "value": "20–30 ng/mL"},
-      {"label": "Commonly targeted", "value": "30–50 ng/mL"},
-      {"label": "Best test timing", "value": "End of winter, for your seasonal low point"}
+      {
+        "label": "Type",
+        "value": "Micronutrient status marker"
+      },
+      {
+        "label": "Deficiency",
+        "value": "Below 20 ng/mL (50 nmol/L)"
+      },
+      {
+        "label": "Insufficiency",
+        "value": "20–30 ng/mL"
+      },
+      {
+        "label": "Commonly targeted",
+        "value": "30–50 ng/mL"
+      },
+      {
+        "label": "Best test timing",
+        "value": "End of winter, for your seasonal low point"
+      }
     ],
     "sections": [
       {
@@ -391,9 +704,546 @@
       }
     ],
     "faq": [
-      {"q": "What vitamin D level should I aim for?", "a": "Most clinicians target a serum 25(OH)D between 30 and 50 ng/mL. Below 20 ng/mL is deficiency. Higher is not better — levels above 100 ng/mL carry a risk of hypercalcaemia."}
+      {
+        "q": "What vitamin D level should I aim for?",
+        "a": "Most clinicians target a serum 25(OH)D between 30 and 50 ng/mL. Below 20 ng/mL is deficiency. Higher is not better — levels above 100 ng/mL carry a risk of hypercalcaemia."
+      }
     ],
-    "related": ["vitamin-d", "magnesium", "circadian-rhythm"],
+    "related": [
+      "vitamin-d",
+      "magnesium",
+      "circadian-rhythm"
+    ],
     "updated": "2026-08-11"
+  },
+  {
+    "slug": "triglycerides",
+    "name": "Triglycerides",
+    "type": "biomarker",
+    "aka": [
+      "TG",
+      "Blood fats",
+      "Triglyceride level"
+    ],
+    "topics": [
+      "metabolic-health",
+      "longevity",
+      "tracking"
+    ],
+    "evidence": "Strong",
+    "summary": "Triglycerides are the main form of fat carried in the blood and stored in fat tissue. A fasting level is part of every standard lipid panel, and a raised number is one of the earliest and cheapest signs that the body is handling sugar and fat poorly.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Blood lipid, part of the standard lipid panel"
+      },
+      {
+        "label": "Normal",
+        "value": "Below 150 mg/dL (1.7 mmol/L) fasting"
+      },
+      {
+        "label": "High",
+        "value": "200–499 mg/dL; 500 or more is very high"
+      },
+      {
+        "label": "What many aim for",
+        "value": "Below 100 mg/dL"
+      },
+      {
+        "label": "Moves fastest with",
+        "value": "Sugar, refined carbohydrate, alcohol and exercise"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What triglycerides tell you",
+        "body": [
+          "After a meal, fat and surplus carbohydrate are packaged into triglycerides and sent through the blood to be burned or stored. When the level stays high between meals, the liver is usually producing more than the body is clearing — a pattern closely tied to insulin resistance and fatty liver.",
+          "Raised triglycerides are linked with a higher risk of heart disease, and levels of 500 mg/dL or more also raise the risk of pancreatitis. Divided by HDL cholesterol, the result gives a rough, free proxy for insulin resistance: a ratio above about 3 (in mg/dL) is a common warning sign."
+        ]
+      },
+      {
+        "h": "What raises them",
+        "list": [
+          "Sugary drinks, sweets and refined starches.",
+          "Alcohol, even in moderate amounts in sensitive people.",
+          "Excess body fat around the waist and a sedentary routine.",
+          "Poorly controlled blood sugar or an underactive thyroid.",
+          "Some medicines, including certain steroids, oral oestrogen and retinoids."
+        ]
+      },
+      {
+        "h": "How to lower them",
+        "list": [
+          "Cut back on added sugar, refined carbohydrate and alcohol first — this is where most of the change comes from.",
+          "Do regular aerobic exercise; a single session lowers the next day's level.",
+          "Losing 5 to 10 percent of body weight typically lowers triglycerides by around 20 percent.",
+          "Eat oily fish twice a week; prescription-strength omega-3 is used when levels stay high.",
+          "Retest after 8 to 12 weeks, fasting, to see the change."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a normal triglyceride level?",
+        "a": "Below 150 mg/dL (1.7 mmol/L) on a fasting test is considered normal. 150 to 199 is borderline high, 200 to 499 is high, and 500 or more is very high. Many clinicians focused on prevention like to see it below 100."
+      },
+      {
+        "q": "Do I need to fast before a triglyceride test?",
+        "a": "Triglycerides rise for several hours after eating, so a 9 to 12 hour fast gives the most comparable number. Non-fasting tests are acceptable for screening, but a high result is usually repeated fasting."
+      },
+      {
+        "q": "What is the fastest way to lower triglycerides?",
+        "a": "Reducing sugar, refined carbohydrate and alcohol while adding regular exercise can lower triglycerides noticeably within a few weeks. Very high levels need medical treatment."
+      }
+    ],
+    "related": [
+      "apob",
+      "fasting-insulin",
+      "insulin-resistance",
+      "ldl-cholesterol",
+      "omega-3"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "ferritin",
+    "name": "Ferritin",
+    "type": "biomarker",
+    "aka": [
+      "Serum ferritin",
+      "Iron stores",
+      "Ferritin level"
+    ],
+    "topics": [
+      "performance",
+      "recovery",
+      "tracking"
+    ],
+    "evidence": "Strong",
+    "summary": "Ferritin is the protein that stores iron inside cells, and the small amount found in blood reflects how much iron the body holds in reserve. It is the most useful single test for iron deficiency, the most common nutrient deficiency in the world and a frequent hidden cause of fatigue.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Iron storage protein, measured in blood"
+      },
+      {
+        "label": "Typical lab range",
+        "value": "Roughly 15–150 ng/mL for women and 30–400 ng/mL for men; ranges vary by lab"
+      },
+      {
+        "label": "Suggests low iron",
+        "value": "Below about 30 ng/mL"
+      },
+      {
+        "label": "Raised by",
+        "value": "Inflammation, infection, liver disease and iron overload"
+      },
+      {
+        "label": "Usually tested with",
+        "value": "Transferrin saturation, haemoglobin and hs-CRP"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why ferritin matters",
+        "body": [
+          "Iron carries oxygen in red blood cells and is needed to make energy in every cell. Ferritin falls before haemoglobin does, so stores can be empty — with fatigue, poor exercise tolerance, hair shedding or restless legs — long before a blood count shows anaemia.",
+          "People who menstruate, pregnant women, endurance athletes, frequent blood donors and those eating little or no meat are the groups most often low."
+        ]
+      },
+      {
+        "h": "Reading the number",
+        "body": [
+          "A ferritin below about 30 ng/mL makes iron deficiency very likely. A normal or high number does not always rule it out: ferritin rises with inflammation, so a result taken during illness, or alongside a raised hs-CRP, can look falsely reassuring.",
+          "A persistently high ferritin deserves a follow-up rather than a supplement. Common causes are inflammation, alcohol, fatty liver and metabolic problems; a high transferrin saturation alongside it points towards hereditary iron overload."
+        ]
+      },
+      {
+        "h": "Raising or lowering it",
+        "list": [
+          "Confirm low iron with a blood test before supplementing — excess iron is harmful.",
+          "Iron is absorbed best on an empty stomach with vitamin C, and away from coffee, tea and calcium.",
+          "Taking iron every other day is absorbed about as well as daily dosing and is often easier on the stomach.",
+          "Find the reason for a low level: heavy periods, low intake or blood loss from the gut.",
+          "High ferritin with high transferrin saturation needs medical assessment; regular blood donation is one treatment."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a normal ferritin level?",
+        "a": "Labs typically quote about 15 to 150 ng/mL for women and 30 to 400 ng/mL for men. Symptoms of low iron are common below about 30 ng/mL, even when the result sits inside the printed range."
+      },
+      {
+        "q": "Can you have low ferritin without anaemia?",
+        "a": "Yes. Iron stores run down before haemoglobin falls, so fatigue and reduced endurance can appear with a normal blood count. This is called iron deficiency without anaemia."
+      },
+      {
+        "q": "What does high ferritin mean?",
+        "a": "Most often inflammation, liver stress, alcohol or metabolic problems rather than too much iron. A transferrin saturation test helps tell the difference, and a doctor should review a persistently high result."
+      }
+    ],
+    "related": [
+      "hs-crp",
+      "vo2-max",
+      "vitamin-b12",
+      "genetic-testing"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "blood-pressure",
+    "name": "Blood Pressure",
+    "type": "biomarker",
+    "aka": [
+      "BP",
+      "Hypertension",
+      "Systolic and diastolic pressure"
+    ],
+    "topics": [
+      "longevity",
+      "tracking",
+      "metabolic-health"
+    ],
+    "evidence": "Strong",
+    "summary": "Blood pressure is the force of blood against the artery walls, recorded as a higher number when the heart beats and a lower one when it rests. High blood pressure is the leading preventable risk factor for heart attack and stroke worldwide, usually causes no symptoms, and can be tracked accurately at home.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Cardiovascular vital sign"
+      },
+      {
+        "label": "Normal",
+        "value": "Below 120/80 mmHg"
+      },
+      {
+        "label": "High (US guidelines)",
+        "value": "130/80 mmHg or above on repeated readings"
+      },
+      {
+        "label": "Measured by",
+        "value": "A validated upper-arm cuff, seated, after five minutes of rest"
+      },
+      {
+        "label": "Biggest levers",
+        "value": "Weight, salt and potassium, exercise, alcohol and sleep"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why it matters",
+        "body": [
+          "Pressure that stays high slowly damages the lining of arteries and makes the heart work harder. Over years this raises the risk of heart attack, stroke, heart failure, kidney disease and dementia. Risk climbs steadily from readings as low as 115/75, which is why prevention-minded clinicians care about the number long before it reaches a treatment threshold.",
+          "US guidelines class 120–129 systolic with a diastolic under 80 as elevated, 130–139 or 80–89 as stage 1 hypertension, and 140/90 or above as stage 2."
+        ]
+      },
+      {
+        "h": "Measuring it properly",
+        "list": [
+          "Use a validated upper-arm cuff in the right size; wrist and finger devices are less reliable.",
+          "Sit with your back supported, feet flat and arm resting at heart level for five minutes first.",
+          "Avoid caffeine, exercise and nicotine for 30 minutes beforehand.",
+          "Take two readings a minute apart, morning and evening, for a week, and average them.",
+          "Home averages are a better guide than a single reading in a clinic."
+        ]
+      },
+      {
+        "h": "Lowering it without medication",
+        "list": [
+          "Losing weight lowers systolic pressure by roughly 1 mmHg per kilogram lost.",
+          "Eat less salt and more potassium-rich foods such as vegetables, beans and fruit.",
+          "Regular aerobic exercise and isometric holds such as wall sits each lower it by several points.",
+          "Limit alcohol and treat snoring or sleep apnoea if present.",
+          "If readings stay high, medication is effective and well studied — lifestyle and treatment work together."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a normal blood pressure?",
+        "a": "Below 120/80 mmHg. US guidelines call 120–129 over less than 80 elevated, and 130/80 or above hypertension when confirmed on repeated readings."
+      },
+      {
+        "q": "Which number matters more, the top or the bottom?",
+        "a": "Both count, but after about age 50 the top number, systolic pressure, is the stronger predictor of heart attack and stroke."
+      },
+      {
+        "q": "Can a smartwatch measure blood pressure?",
+        "a": "Most wearables estimate trends rather than giving a true reading. For decisions about health, use a validated upper-arm cuff."
+      }
+    ],
+    "related": [
+      "apob",
+      "ldl-cholesterol",
+      "zone-2-training",
+      "sleep-study",
+      "hrv"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "ldl-cholesterol",
+    "name": "LDL Cholesterol",
+    "type": "biomarker",
+    "aka": [
+      "LDL-C",
+      "LDL",
+      "\"Bad\" cholesterol"
+    ],
+    "topics": [
+      "longevity",
+      "metabolic-health",
+      "tracking"
+    ],
+    "evidence": "Strong",
+    "summary": "LDL cholesterol is the amount of cholesterol carried inside low-density lipoprotein particles, the particles that deposit cholesterol in artery walls. It is the most widely used target for preventing heart disease, and lower levels sustained over a lifetime mean lower risk.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Blood lipid, part of the standard lipid panel"
+      },
+      {
+        "label": "Often quoted as optimal",
+        "value": "Below 100 mg/dL (2.6 mmol/L)"
+      },
+      {
+        "label": "Target at higher risk",
+        "value": "Below 70 mg/dL, and below 55 mg/dL at very high risk"
+      },
+      {
+        "label": "How it is reported",
+        "value": "Usually calculated from total cholesterol, HDL and triglycerides"
+      },
+      {
+        "label": "Better marker when they disagree",
+        "value": "ApoB, which counts the particles themselves"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What LDL cholesterol measures",
+        "body": [
+          "LDL particles carry cholesterol from the liver to the rest of the body. When there are more of them in the blood for longer, more become trapped in artery walls and start the build-up of plaque. Evidence from genetics, long-term population studies and drug trials all points the same way: risk tracks with cumulative exposure.",
+          "The standard result is an estimate of the cholesterol inside those particles, not a count of them. In people with high triglycerides or insulin resistance the estimate can look fine while the particle number, measured as ApoB, is high."
+        ]
+      },
+      {
+        "h": "What moves it",
+        "list": [
+          "Genetics set the baseline; very high levels from a young age suggest familial hypercholesterolaemia.",
+          "Saturated fat raises it; replacing it with unsaturated fat lowers it.",
+          "Soluble fibre from oats, beans and psyllium lowers it modestly.",
+          "Very-low-carbohydrate diets raise it sharply in some people.",
+          "An underactive thyroid raises it; so can the menopause transition."
+        ]
+      },
+      {
+        "h": "Using the number",
+        "body": [
+          "A single result means more alongside the rest of the picture: age, blood pressure, smoking, family history, Lp(a) and ApoB. Targets tighten as overall risk rises.",
+          "When lifestyle changes are not enough, statins, ezetimibe and PCSK9 inhibitors lower LDL substantially and reduce heart attacks and strokes in trials. That decision belongs with a clinician who can weigh your overall risk."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a good LDL cholesterol level?",
+        "a": "Below 100 mg/dL is the usual goal for healthy adults. People with existing heart disease, diabetes or other major risk factors are generally advised to aim for below 70, or below 55 at very high risk."
+      },
+      {
+        "q": "Is LDL or ApoB the better test?",
+        "a": "For most people they agree. When they do not — common with high triglycerides or insulin resistance — ApoB predicts risk more accurately because it counts the particles."
+      },
+      {
+        "q": "Can diet alone lower LDL?",
+        "a": "Often by 10 to 30 percent, mainly by replacing saturated fat with unsaturated fat and adding soluble fibre. Inherited high LDL usually needs medication as well."
+      }
+    ],
+    "related": [
+      "apob",
+      "lipoprotein-a",
+      "triglycerides",
+      "blood-pressure",
+      "mediterranean-diet"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "lipoprotein-a",
+    "name": "Lipoprotein(a)",
+    "type": "biomarker",
+    "aka": [
+      "Lp(a)",
+      "\"L-P-little-a\"",
+      "Lipoprotein little a"
+    ],
+    "topics": [
+      "longevity",
+      "tracking"
+    ],
+    "evidence": "Strong",
+    "summary": "Lipoprotein(a) is an LDL-like particle with an extra protein attached that makes it more likely to cause artery plaque and clotting. The level is set almost entirely by your genes, stays roughly the same through adult life, and is raised in about one in five people — most of whom have never been tested.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Inherited cardiovascular risk marker"
+      },
+      {
+        "label": "Considered high",
+        "value": "50 mg/dL or 125 nmol/L and above"
+      },
+      {
+        "label": "How common",
+        "value": "Raised in roughly 20 percent of people"
+      },
+      {
+        "label": "How often to test",
+        "value": "Once in adulthood is usually enough"
+      },
+      {
+        "label": "Changed by lifestyle",
+        "value": "Very little"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why it matters",
+        "body": [
+          "A high Lp(a) raises the lifetime risk of heart attack, stroke and narrowing of the aortic valve, independently of LDL cholesterol. It helps explain heart disease in people who are otherwise fit, with normal cholesterol and no obvious risk factors, and in families where heart attacks come early.",
+          "Because the level is inherited, a high result is also a reason for parents, siblings and children to be tested."
+        ]
+      },
+      {
+        "h": "What you can and cannot change",
+        "body": [
+          "Diet and exercise have little effect on Lp(a), and statins do not lower it. PCSK9 inhibitors reduce it by around a quarter, and several medicines designed specifically to lower Lp(a) are in late-stage trials; whether lowering it reduces heart attacks is still being tested.",
+          "What you can do today is lower everything else: keep LDL cholesterol or ApoB lower than you otherwise would, control blood pressure, stay active and do not smoke."
+        ]
+      },
+      {
+        "h": "Getting tested",
+        "list": [
+          "Ask for Lp(a) by name — it is not part of a standard lipid panel.",
+          "Results come in mg/dL or nmol/L; the two cannot be converted exactly.",
+          "One test is usually enough unless it was taken during illness or around menopause.",
+          "Test earlier if there is family history of early heart disease or of high Lp(a).",
+          "Share a high result with close relatives."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a high Lp(a) level?",
+        "a": "50 mg/dL (about 125 nmol/L) or above is generally treated as high. Risk rises gradually, so levels between 30 and 50 mg/dL are sometimes described as borderline."
+      },
+      {
+        "q": "Can you lower lipoprotein(a) naturally?",
+        "a": "Not meaningfully. It is set by genetics and barely responds to diet or exercise. The practical approach is to lower your other risk factors more aggressively."
+      },
+      {
+        "q": "How often should Lp(a) be tested?",
+        "a": "For most adults, once. The level is stable through life, so a single measurement tells you which group you are in."
+      }
+    ],
+    "related": [
+      "apob",
+      "ldl-cholesterol",
+      "genetic-testing",
+      "blood-pressure",
+      "hs-crp"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "cortisol",
+    "name": "Cortisol",
+    "type": "biomarker",
+    "aka": [
+      "Stress hormone",
+      "Morning cortisol",
+      "Cortisol level"
+    ],
+    "topics": [
+      "hormones",
+      "sleep",
+      "recovery"
+    ],
+    "evidence": "Moderate",
+    "summary": "Cortisol is the body's main stress hormone, made by the adrenal glands. It follows a strong daily rhythm — highest shortly after waking, lowest around midnight — and it helps control blood sugar, blood pressure, inflammation and alertness. The shape of that daily curve matters more than any single reading.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Adrenal steroid hormone"
+      },
+      {
+        "label": "Daily peak",
+        "value": "About 30 to 45 minutes after waking"
+      },
+      {
+        "label": "Daily low",
+        "value": "Around midnight"
+      },
+      {
+        "label": "Tested in",
+        "value": "Blood, saliva or a 24-hour urine collection"
+      },
+      {
+        "label": "Typical morning blood range",
+        "value": "Roughly 5–25 µg/dL, depending on the lab"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What cortisol does",
+        "body": [
+          "Cortisol is not a bad hormone. The morning surge gets you out of bed, releases stored energy and sharpens attention; short bursts during exercise or a deadline help you perform. Problems come when it stays raised late in the day, when it should be falling so that melatonin can rise and sleep can begin.",
+          "Because it swings so widely over 24 hours, a blood test at 8 a.m. and one at 4 p.m. can differ several-fold and both be normal. Tests are only meaningful when the time of the sample is known."
+        ]
+      },
+      {
+        "h": "What keeps it high",
+        "list": [
+          "Short or irregular sleep and late-night light.",
+          "Ongoing psychological stress without recovery.",
+          "Large amounts of caffeine, especially later in the day.",
+          "Very hard training with too little food or rest.",
+          "Alcohol, which raises cortisol during the night.",
+          "Steroid medicines, and rarely a tumour (Cushing's syndrome)."
+        ]
+      },
+      {
+        "h": "Supporting a healthy rhythm",
+        "list": [
+          "Get outdoor light soon after waking and keep a regular wake time.",
+          "Keep caffeine to the morning.",
+          "Balance hard training days with easy ones and enough food.",
+          "Use a short daily wind-down: slow breathing, a walk or meditation.",
+          "See a doctor about extreme tiredness, unexplained weight change or easy bruising — true cortisol disorders are uncommon but serious."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the symptoms of high cortisol?",
+        "a": "Long-term high cortisol can cause weight gain around the middle and face, poor sleep, raised blood sugar and blood pressure, low mood and easy bruising. These symptoms have many other causes, so testing is needed to confirm it."
+      },
+      {
+        "q": "How do I lower cortisol?",
+        "a": "Consistent sleep, morning daylight, regular but not excessive exercise, less late caffeine and alcohol, and a daily relaxation practice all help bring evening cortisol down."
+      },
+      {
+        "q": "Is adrenal fatigue real?",
+        "a": "Adrenal fatigue is not a recognised medical diagnosis, and studies have not shown that stress exhausts the adrenal glands. The tiredness is real, though, and is more often explained by sleep, mood, iron, thyroid or other causes worth checking."
+      }
+    ],
+    "related": [
+      "circadian-rhythm",
+      "sleep-hygiene-protocol",
+      "hrv",
+      "meditation",
+      "ashwagandha"
+    ],
+    "updated": "2026-12-11"
   }
 ]

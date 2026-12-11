@@ -1207,5 +1207,1075 @@
       "red-light-therapy"
     ],
     "updated": "2026-12-10"
+  },
+  {
+    "slug": "insulin-resistance",
+    "name": "Insulin Resistance",
+    "type": "concept",
+    "aka": [
+      "Insulin sensitivity",
+      "Metabolic dysfunction",
+      "Prediabetes"
+    ],
+    "topics": [
+      "metabolic-health",
+      "longevity",
+      "nutrition"
+    ],
+    "evidence": "Strong",
+    "summary": "Insulin resistance is when muscle, liver and fat cells respond poorly to insulin, so the pancreas has to release more of it to keep blood sugar normal. It can build silently for a decade or more before blood sugar rises, and it sits behind type 2 diabetes, fatty liver and much of heart disease.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Metabolic condition"
+      },
+      {
+        "label": "Early sign",
+        "value": "Raised fasting insulin with normal blood sugar"
+      },
+      {
+        "label": "Simple estimate",
+        "value": "HOMA-IR: fasting glucose (mg/dL) × fasting insulin (µU/mL) ÷ 405"
+      },
+      {
+        "label": "Common clues",
+        "value": "A growing waistline, high triglycerides, low HDL, raised blood pressure"
+      },
+      {
+        "label": "Reversible",
+        "value": "Often, especially when caught early"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it develops",
+        "body": [
+          "Insulin's job is to move glucose out of the blood and into cells. When cells — particularly in muscle and liver — are overfilled with energy, they stop responding as well. The pancreas compensates by producing more insulin, which keeps blood sugar looking normal for years.",
+          "Eventually the pancreas cannot keep up and glucose begins to climb: first prediabetes, then type 2 diabetes. By then the high insulin has already been promoting fat storage, raising triglycerides and blood pressure, and stressing the arteries."
+        ]
+      },
+      {
+        "h": "How to spot it early",
+        "list": [
+          "Fasting insulin, and HOMA-IR calculated from it, rise before glucose does.",
+          "A triglyceride-to-HDL ratio above about 3 (in mg/dL) is a useful free clue.",
+          "HbA1c of 5.7 to 6.4 percent indicates prediabetes.",
+          "A waist larger than half your height suggests excess fat around the organs.",
+          "A continuous glucose monitor shows large or prolonged rises after meals."
+        ]
+      },
+      {
+        "h": "What improves it",
+        "list": [
+          "Exercise is the most powerful tool: muscle takes up glucose without needing insulin, and both strength and aerobic training help.",
+          "Losing 5 to 10 percent of body weight, especially from the waist, markedly improves sensitivity.",
+          "Walk for 10 to 15 minutes after meals.",
+          "Favour protein, fibre and whole foods over refined carbohydrate and sugary drinks.",
+          "Protect sleep — a few short nights measurably reduce insulin sensitivity.",
+          "Medicines such as metformin and GLP-1 drugs are options to discuss with a doctor."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the symptoms of insulin resistance?",
+        "a": "There are often none. Possible signs include weight gain around the waist, tiredness after meals, strong sugar cravings, skin tags and dark velvety patches of skin on the neck or armpits."
+      },
+      {
+        "q": "Can insulin resistance be reversed?",
+        "a": "In many people, yes. Regular exercise, loss of excess weight, better sleep and fewer refined carbohydrates can restore normal insulin sensitivity, particularly before diabetes develops."
+      },
+      {
+        "q": "How is insulin resistance tested?",
+        "a": "There is no single routine test. Doctors use fasting glucose, HbA1c and sometimes fasting insulin; the HOMA-IR calculation combines glucose and insulin into one estimate."
+      }
+    ],
+    "related": [
+      "fasting-insulin",
+      "triglycerides",
+      "continuous-glucose-monitoring",
+      "metformin",
+      "berberine"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "genetic-testing",
+    "name": "Genetic Testing",
+    "type": "diagnostic",
+    "aka": [
+      "DNA test",
+      "Genomic testing",
+      "Whole genome sequencing"
+    ],
+    "topics": [
+      "tracking",
+      "longevity"
+    ],
+    "evidence": "Moderate",
+    "summary": "Genetic testing reads parts of your DNA to look for variants linked with disease risk, drug response and inherited conditions. A few results are genuinely actionable; many of the lifestyle claims attached to consumer DNA kits go well beyond what the science supports.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Laboratory DNA analysis from saliva or blood"
+      },
+      {
+        "label": "Consumer kits",
+        "value": "Check a selection of known variants, not your whole genome"
+      },
+      {
+        "label": "Most actionable",
+        "value": "Single-gene conditions such as BRCA1/2, Lynch syndrome and familial hypercholesterolaemia"
+      },
+      {
+        "label": "Does not change",
+        "value": "Your DNA — one good test is enough for life"
+      },
+      {
+        "label": "Think about first",
+        "value": "Privacy, and effects on life or disability insurance"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What a test can tell you",
+        "body": [
+          "Tests fall into three broad kinds. Consumer genotyping kits look at several hundred thousand common variants. Clinical panels sequence specific genes in full to find rare, high-impact changes. Whole genome sequencing reads almost everything, and produces the most data and the most uncertain findings.",
+          "The strongest results are single-gene findings that change medical care: inherited cancer risk, inherited high cholesterol, and how you process certain medicines. Variants such as APOE4 shift the odds of Alzheimer's disease without deciding the outcome."
+        ]
+      },
+      {
+        "h": "Where the limits are",
+        "body": [
+          "Most common conditions — heart disease, diabetes, obesity — are shaped by thousands of small genetic effects plus how you live. Polygenic risk scores add these up, but for most people they move the estimate only modestly, and they are less accurate for people of non-European ancestry.",
+          "Diet, supplement and training plans sold on the basis of a handful of genes, including MTHFR, are not supported by good evidence. A consumer kit that reports a serious variant should always be confirmed by a clinical laboratory before anyone acts on it."
+        ]
+      },
+      {
+        "h": "Before you test",
+        "list": [
+          "Decide what you want to learn; a targeted clinical test often answers it better than a broad kit.",
+          "Read how the company stores, shares and deletes your data.",
+          "In the US, the law protects against genetic discrimination in health insurance and employment, but not in life, disability or long-term-care insurance.",
+          "Results can reveal unexpected family relationships.",
+          "For a serious finding, a genetic counsellor can explain what it means for you and your relatives."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is genetic testing worth it?",
+        "a": "It is most worthwhile when there is a specific question: a strong family history of cancer or early heart disease, very high cholesterol, or planning a pregnancy. Broad testing out of curiosity produces fewer actionable results."
+      },
+      {
+        "q": "How accurate are at-home DNA tests?",
+        "a": "They read the variants they test accurately in most cases, but they cover only a small part of each gene, so a clear result does not rule out risk. Serious findings should be confirmed clinically."
+      },
+      {
+        "q": "Can a DNA test tell me the best diet for me?",
+        "a": "Not reliably. Trials have not shown that diets matched to genotype work better than standard advice."
+      }
+    ],
+    "related": [
+      "lipoprotein-a",
+      "biological-age",
+      "apob",
+      "ferritin"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "sleep-study",
+    "name": "Sleep Study",
+    "type": "diagnostic",
+    "aka": [
+      "Polysomnography",
+      "Home sleep apnea test",
+      "PSG"
+    ],
+    "topics": [
+      "sleep",
+      "tracking",
+      "recovery"
+    ],
+    "evidence": "Strong",
+    "summary": "A sleep study records your breathing, oxygen level, heart rate and — in a lab — brain activity while you sleep. It is the way sleep apnoea and other sleep disorders are diagnosed, and it answers questions that a wearable tracker cannot.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Overnight diagnostic test"
+      },
+      {
+        "label": "Two forms",
+        "value": "In-lab polysomnography or a simpler home sleep apnoea test"
+      },
+      {
+        "label": "Key result",
+        "value": "Apnoea–hypopnoea index (AHI): breathing interruptions per hour"
+      },
+      {
+        "label": "AHI ranges",
+        "value": "Under 5 normal, 5–14 mild, 15–29 moderate, 30 or more severe"
+      },
+      {
+        "label": "Ask about one if",
+        "value": "You snore loudly, stop breathing in sleep or wake unrefreshed"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it measures",
+        "body": [
+          "A home test uses a finger sensor, a small nasal tube and a chest belt to record breathing, oxygen and heart rate in your own bed. It is designed to detect obstructive sleep apnoea and is usually the first step for adults with typical symptoms.",
+          "An in-lab study adds sensors on the scalp, face and legs to record sleep stages, limb movements and heart rhythm. It is used when a home test is unclear, or when the question is about something other than apnoea, such as narcolepsy, unusual night-time behaviour or periodic limb movements."
+        ]
+      },
+      {
+        "h": "Who should consider one",
+        "list": [
+          "Loud, regular snoring, or pauses in breathing noticed by a partner.",
+          "Waking up choking, gasping or with a dry mouth and headache.",
+          "Daytime sleepiness despite enough hours in bed.",
+          "High blood pressure that is hard to control, or atrial fibrillation.",
+          "A wearable repeatedly showing overnight oxygen dips — a reason to test, not a diagnosis."
+        ]
+      },
+      {
+        "h": "Why it is worth doing",
+        "body": [
+          "Sleep apnoea is common and mostly undiagnosed. Untreated, it fragments sleep and is linked with high blood pressure, heart rhythm problems, stroke, insulin resistance and accidents caused by sleepiness.",
+          "It is also very treatable: CPAP, oral appliances, weight loss, positional therapy and in some cases surgery or medication can restore normal breathing and dramatically improve how people feel."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does a sleep study work?",
+        "a": "Small sensors record your breathing, oxygen level and heart rate through the night, either at home or in a sleep lab, where brain waves and movement are recorded too. A specialist then reviews the data."
+      },
+      {
+        "q": "Can I do a sleep study at home?",
+        "a": "Yes. Home tests are widely used to diagnose obstructive sleep apnoea in adults with typical symptoms. Other suspected sleep disorders usually need a lab study."
+      },
+      {
+        "q": "Can a smartwatch or ring detect sleep apnoea?",
+        "a": "Some can flag signs that suggest it, and a few have regulatory clearance for screening, but they cannot diagnose it. A flagged result should be followed by a proper sleep study."
+      }
+    ],
+    "related": [
+      "deep-sleep",
+      "sleep-hygiene-protocol",
+      "smart-ring",
+      "blood-pressure",
+      "hrv"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "air-quality",
+    "name": "Air Quality",
+    "type": "environmental",
+    "aka": [
+      "Indoor air quality",
+      "Air pollution",
+      "PM2.5"
+    ],
+    "topics": [
+      "longevity",
+      "sleep",
+      "cognition"
+    ],
+    "evidence": "Strong",
+    "summary": "Air quality describes how much particle and gas pollution is in the air you breathe. Fine particles known as PM2.5 are the most harmful part: they pass deep into the lungs and bloodstream, and long-term exposure raises the risk of heart and lung disease. Indoor air, where most people spend around 90 percent of their time, is the part you can control.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Environmental exposure"
+      },
+      {
+        "label": "Main pollutant",
+        "value": "PM2.5 — particles smaller than 2.5 micrometres"
+      },
+      {
+        "label": "WHO guideline",
+        "value": "An annual average of 5 µg/m³ for PM2.5"
+      },
+      {
+        "label": "Good outdoor reading",
+        "value": "An Air Quality Index (AQI) of 0 to 50"
+      },
+      {
+        "label": "Indoor ventilation check",
+        "value": "Carbon dioxide below about 1,000 ppm"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why it matters",
+        "body": [
+          "Air pollution is one of the largest environmental causes of early death worldwide. Fine particles from traffic, wildfire smoke, wood burning and cooking trigger inflammation and are linked with heart attack, stroke, asthma, lung cancer and faster cognitive decline.",
+          "Indoors, the main sources are cooking — especially frying and gas hobs — candles and incense, wood stoves, tobacco, and gases released by new furniture, paint and cleaning products. In stuffy rooms, rising carbon dioxide is a sign of poor ventilation and is associated with poorer concentration and sleep."
+        ]
+      },
+      {
+        "h": "How to measure it",
+        "list": [
+          "Check the outdoor AQI in a weather or air-quality app before exercising outside.",
+          "An indoor monitor that shows PM2.5 and carbon dioxide reveals what cooking and closed windows do to your air.",
+          "Low-cost monitors are good for spotting trends, less so for exact numbers.",
+          "Test for radon if you live in an affected area; it is a leading cause of lung cancer in non-smokers.",
+          "Fit a carbon monoxide alarm wherever fuel is burned."
+        ]
+      },
+      {
+        "h": "How to improve it",
+        "list": [
+          "Use an extractor fan that vents outdoors whenever you cook.",
+          "Open windows when outdoor air is clean; keep them shut during smoke or heavy traffic.",
+          "Run a HEPA air purifier sized for the room, especially in the bedroom.",
+          "Fit the highest-rated filter your heating and cooling system can take, and change it on time.",
+          "Cut the sources: no indoor smoking, fewer candles, low-emission paints and furnishings.",
+          "On bad outdoor days, move exercise indoors or wear a well-fitted N95 or FFP2 mask."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a good air quality index?",
+        "a": "An AQI of 0 to 50 is good, 51 to 100 is moderate, and above 100 is unhealthy for sensitive groups. Above 150, everyone is advised to cut back on hard outdoor activity."
+      },
+      {
+        "q": "Is indoor air more polluted than outdoor air?",
+        "a": "It can be. Cooking, candles, cleaning products and poor ventilation often push indoor pollution above outdoor levels, though this varies widely from home to home."
+      },
+      {
+        "q": "Do house plants clean the air?",
+        "a": "Not in any meaningful way. You would need an impractical number of plants; ventilation and filtration do the real work."
+      }
+    ],
+    "related": [
+      "air-purifier",
+      "pfas",
+      "blue-light",
+      "sleep-hygiene-protocol"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "pfas",
+    "name": "PFAS",
+    "type": "environmental",
+    "aka": [
+      "Forever chemicals",
+      "PFOA and PFOS",
+      "Per- and polyfluoroalkyl substances"
+    ],
+    "topics": [
+      "longevity",
+      "hormones",
+      "metabolic-health"
+    ],
+    "evidence": "Moderate",
+    "summary": "PFAS are a family of thousands of man-made chemicals used to make products resist water, grease and stains. They are called forever chemicals because they barely break down, so they build up in water, soil and people — almost everyone tested has some in their blood. The clearest route to lower exposure is filtering drinking water.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Persistent synthetic chemicals"
+      },
+      {
+        "label": "Found in",
+        "value": "Drinking water, non-stick and stain-resistant coatings, grease-proof food packaging, firefighting foam"
+      },
+      {
+        "label": "In the body",
+        "value": "Detected in the blood of nearly all people tested in the US"
+      },
+      {
+        "label": "US drinking water limit",
+        "value": "4 parts per trillion each for PFOA and PFOS"
+      },
+      {
+        "label": "Best filter types",
+        "value": "Reverse osmosis and activated carbon"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "The best-studied PFAS, PFOA and PFOS, stay in the body for years. Higher exposure has been linked with raised cholesterol, a weaker antibody response to vaccines, changes in liver enzymes, lower birth weight and pregnancy-related high blood pressure, and with kidney and testicular cancer. The World Health Organization's cancer agency classifies PFOA as carcinogenic to humans.",
+          "Most of this evidence comes from observational studies, and effects at the low levels typical of the general population are smaller and less certain than in heavily exposed communities. Many newer PFAS have been studied far less."
+        ]
+      },
+      {
+        "h": "Where exposure comes from",
+        "list": [
+          "Drinking water, particularly near industrial sites, airports and military bases.",
+          "Food, through contaminated water and soil, and some freshwater fish.",
+          "Grease-proof wrappers, takeaway containers and microwave popcorn bags.",
+          "Stain- and water-resistant treatments on carpets, furniture and clothing.",
+          "Household dust, where treated products shed particles.",
+          "Some cosmetics and dental floss."
+        ]
+      },
+      {
+        "h": "How to lower your exposure",
+        "list": [
+          "Check your water supplier's report, or have a private well tested.",
+          "Use a reverse osmosis or activated carbon filter certified for PFAS, and change cartridges on schedule.",
+          "Skip optional stain-resistant and water-repellent treatments.",
+          "Replace non-stick pans that are scratched or flaking; stainless steel and cast iron are alternatives.",
+          "Eat fewer foods from grease-proof packaging.",
+          "Vacuum with a HEPA filter and wipe dust with a damp cloth."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are PFAS?",
+        "a": "PFAS are a large group of synthetic chemicals that repel water, grease and stains. Their carbon–fluorine bonds are extremely stable, so they persist in the environment and in the body for years."
+      },
+      {
+        "q": "How do I remove PFAS from drinking water?",
+        "a": "Reverse osmosis systems and good activated carbon filters remove most PFAS. Look for independent certification for PFAS reduction. Boiling water does not remove them."
+      },
+      {
+        "q": "Can you get PFAS out of your body?",
+        "a": "Levels fall slowly on their own once exposure stops, over years. Regular blood or plasma donation lowered levels in one trial of firefighters, but there is no established treatment for the general public."
+      }
+    ],
+    "related": [
+      "air-quality",
+      "air-purifier",
+      "ldl-cholesterol"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "intermittent-fasting",
+    "name": "Intermittent Fasting",
+    "type": "protocol",
+    "aka": [
+      "IF",
+      "16:8 fasting",
+      "5:2 diet",
+      "Alternate-day fasting"
+    ],
+    "topics": [
+      "metabolic-health",
+      "nutrition",
+      "longevity"
+    ],
+    "evidence": "Moderate",
+    "summary": "Intermittent fasting is an eating pattern that cycles between set periods of eating and not eating, rather than prescribing particular foods. It is a practical way for many people to eat less, and in trials it produces about the same weight loss and metabolic improvement as ordinary calorie reduction.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Eating schedule"
+      },
+      {
+        "label": "Common forms",
+        "value": "16:8 daily window, 5:2 weekly, and alternate-day fasting"
+      },
+      {
+        "label": "Typical weight loss",
+        "value": "Roughly 3 to 8 percent of body weight over several months"
+      },
+      {
+        "label": "Main advantage",
+        "value": "Simple rules that many people find easier to keep"
+      },
+      {
+        "label": "Not suitable for",
+        "value": "Pregnancy, a history of eating disorders, or diabetes treated with insulin unless medically supervised"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "After about 12 hours without food, liver glycogen runs low and the body shifts towards burning fat and producing ketones. Insulin falls, and cell-repair processes such as autophagy increase. Most of this has been shown in animals; how much happens in people on everyday fasting schedules is less clear.",
+          "In practice the main effect is simpler: fewer hours of eating usually means fewer calories. When trials match calories, intermittent fasting and conventional dieting give similar results for weight, blood sugar, blood pressure and cholesterol."
+        ]
+      },
+      {
+        "h": "The main approaches",
+        "list": [
+          "16:8 — eat within an eight-hour window each day and fast for sixteen. This is a form of time-restricted eating.",
+          "5:2 — eat normally five days a week and about 500 to 600 calories on two non-consecutive days.",
+          "Alternate-day fasting — a very low-calorie day followed by a normal day.",
+          "Earlier windows, such as 8 a.m. to 4 p.m., fit the body clock better than late ones.",
+          "Water, black coffee and plain tea do not break a fast."
+        ]
+      },
+      {
+        "h": "Doing it well",
+        "list": [
+          "Start with a 12-hour overnight fast and lengthen it gradually.",
+          "Keep protein high and do resistance training so that the weight lost is fat, not muscle.",
+          "Drink plenty of water; add electrolytes on longer fasts.",
+          "Do not treat the eating window as a licence to overeat — food quality still counts.",
+          "Stop if it brings dizziness, poor sleep, missed periods or a preoccupation with food."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long should I fast for intermittent fasting?",
+        "a": "The most popular schedule is 16 hours of fasting with an eight-hour eating window. A 12 to 14 hour overnight fast is a gentler starting point and already suits most people."
+      },
+      {
+        "q": "Is intermittent fasting better than a normal diet?",
+        "a": "For weight loss, no — studies find it works about as well as cutting calories every day. Its advantage is that some people find a time rule easier to follow than counting calories."
+      },
+      {
+        "q": "Does coffee break a fast?",
+        "a": "Black coffee and plain tea have almost no calories and do not meaningfully break a fast. Milk, cream and sugar do."
+      }
+    ],
+    "related": [
+      "time-restricted-eating",
+      "autophagy",
+      "fasting-insulin",
+      "insulin-resistance",
+      "electrolytes"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "mediterranean-diet",
+    "name": "Mediterranean Diet",
+    "type": "protocol",
+    "aka": [
+      "Mediterranean eating pattern",
+      "MedDiet",
+      "Mediterranean-style diet"
+    ],
+    "topics": [
+      "nutrition",
+      "longevity",
+      "metabolic-health"
+    ],
+    "evidence": "Strong",
+    "summary": "The Mediterranean diet is a way of eating built on vegetables, fruit, beans, whole grains, nuts, fish and plenty of extra-virgin olive oil, with little red meat or sugar. It has the strongest long-term evidence of any eating pattern for protecting the heart and brain.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Whole-food eating pattern"
+      },
+      {
+        "label": "Main fat",
+        "value": "Extra-virgin olive oil"
+      },
+      {
+        "label": "Eat daily",
+        "value": "Vegetables, fruit, whole grains, beans, nuts and herbs"
+      },
+      {
+        "label": "Eat weekly",
+        "value": "Fish and seafood at least twice; poultry, eggs and dairy in moderation"
+      },
+      {
+        "label": "Headline trial result",
+        "value": "About 30 percent fewer major cardiovascular events"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "In the large Spanish PREDIMED trial, people at high cardiovascular risk who followed a Mediterranean diet with extra olive oil or nuts had about 30 percent fewer heart attacks, strokes and cardiovascular deaths than those advised to eat a low-fat diet.",
+          "Long-term studies also link the pattern with lower rates of type 2 diabetes, some cancers, depression and cognitive decline, and with longer life. The benefit appears to come from the whole pattern — fibre, unsaturated fat, polyphenols and very little ultra-processed food — rather than any single ingredient."
+        ]
+      },
+      {
+        "h": "What to eat",
+        "list": [
+          "Vegetables at most meals, and fruit instead of dessert.",
+          "Extra-virgin olive oil as the main cooking and dressing fat.",
+          "Beans, lentils or chickpeas several times a week.",
+          "A small handful of nuts most days.",
+          "Fish or seafood at least twice a week, oily fish in particular.",
+          "Whole grains instead of refined ones.",
+          "Red and processed meat, sweets and sugary drinks only occasionally."
+        ]
+      },
+      {
+        "h": "Getting started",
+        "body": [
+          "It is one of the easiest patterns to adopt because nothing is forbidden and it can be built up one swap at a time: olive oil for butter, beans for some of the meat, fruit and nuts for snacks, fish twice a week.",
+          "Wine is traditional but optional; nobody is advised to start drinking for their health. People who want more protein for muscle can add extra fish, yoghurt, eggs and legumes without leaving the pattern."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What foods are in the Mediterranean diet?",
+        "a": "Vegetables, fruit, beans, whole grains, nuts, herbs, fish and extra-virgin olive oil form the core. Poultry, eggs, cheese and yoghurt are eaten in moderation, and red meat and sweets only now and then."
+      },
+      {
+        "q": "Is the Mediterranean diet good for weight loss?",
+        "a": "It can be, particularly when portions are controlled, though it is not designed as a weight-loss diet. Its main strength is protecting long-term heart and metabolic health."
+      },
+      {
+        "q": "Do I have to drink wine on the Mediterranean diet?",
+        "a": "No. Wine with meals is part of the tradition, but the health benefits do not depend on it."
+      }
+    ],
+    "related": [
+      "omega-3",
+      "ldl-cholesterol",
+      "apob",
+      "protein-intake",
+      "insulin-resistance"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "ketogenic-diet",
+    "name": "Keto Diet",
+    "type": "protocol",
+    "aka": [
+      "Ketogenic diet",
+      "Keto",
+      "Low-carb high-fat diet",
+      "Ketosis"
+    ],
+    "topics": [
+      "nutrition",
+      "metabolic-health",
+      "cognition"
+    ],
+    "evidence": "Moderate",
+    "summary": "The ketogenic diet is a very-low-carbohydrate, high-fat way of eating that shifts the body into ketosis, where it burns fat and makes ketones for fuel instead of relying on glucose. It is an established medical treatment for some forms of epilepsy and an effective short-term tool for weight loss and blood sugar control.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Very-low-carbohydrate eating pattern"
+      },
+      {
+        "label": "Carbohydrate limit",
+        "value": "Usually 20 to 50 grams a day"
+      },
+      {
+        "label": "Nutritional ketosis",
+        "value": "Blood ketones of about 0.5 to 3.0 mmol/L"
+      },
+      {
+        "label": "Time to enter ketosis",
+        "value": "Typically two to four days"
+      },
+      {
+        "label": "Watch",
+        "value": "LDL cholesterol and ApoB, which rise sharply in some people"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "With carbohydrate held very low, insulin falls and the liver converts fat into ketones, which the brain and muscles can use for energy. Appetite often drops, which is a large part of why people eat less on it.",
+          "Weight falls quickly in the first weeks, partly from water. Over a year, weight loss is similar to other diets that people manage to stick to. Blood sugar, triglycerides and the need for diabetes medication often improve substantially."
+        ]
+      },
+      {
+        "h": "What to eat",
+        "list": [
+          "Meat, fish, eggs and full-fat dairy.",
+          "Non-starchy vegetables: leafy greens, broccoli, courgette, peppers.",
+          "Olive oil, avocado, nuts and seeds.",
+          "Berries in small amounts.",
+          "Avoid bread, pasta, rice, potatoes, sugar and most fruit.",
+          "Favour unsaturated fats and fish over butter and processed meat to protect cholesterol."
+        ]
+      },
+      {
+        "h": "Side effects and cautions",
+        "list": [
+          "The first week often brings headache, tiredness and cramps — the keto flu — eased by extra fluid, salt, potassium and magnesium.",
+          "Constipation is common; keep fibre up with vegetables and seeds.",
+          "Have a lipid panel checked after two to three months.",
+          "People on diabetes or blood pressure medication need a doctor to adjust doses before starting.",
+          "Not advised in pregnancy, or with pancreatic, liver or certain rare metabolic conditions."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many carbs can I eat on keto?",
+        "a": "Most people need to stay under 20 to 50 grams of carbohydrate a day to remain in ketosis. The exact amount varies with body size and activity."
+      },
+      {
+        "q": "How long does it take to get into ketosis?",
+        "a": "Usually two to four days of very low carbohydrate intake. Blood ketone readings of 0.5 mmol/L or above confirm it."
+      },
+      {
+        "q": "Is the keto diet safe long term?",
+        "a": "Long-term data are limited. Many people do well, but LDL cholesterol can rise markedly in some, so regular blood tests and an emphasis on unsaturated fats are sensible."
+      }
+    ],
+    "related": [
+      "intermittent-fasting",
+      "electrolytes",
+      "ldl-cholesterol",
+      "insulin-resistance",
+      "continuous-glucose-monitoring"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "meditation",
+    "name": "Meditation",
+    "type": "protocol",
+    "aka": [
+      "Mindfulness",
+      "Mindfulness meditation",
+      "MBSR"
+    ],
+    "topics": [
+      "cognition",
+      "recovery",
+      "sleep"
+    ],
+    "evidence": "Moderate",
+    "summary": "Meditation is the practice of training attention, most often by resting it on the breath or the body and returning to it each time the mind wanders. Regular practice modestly reduces anxiety, low mood, stress and the distress of chronic pain, and ten minutes a day is enough to start.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Attention and awareness training"
+      },
+      {
+        "label": "Typical practice",
+        "value": "10 to 20 minutes a day"
+      },
+      {
+        "label": "Best-studied programme",
+        "value": "Eight-week Mindfulness-Based Stress Reduction (MBSR)"
+      },
+      {
+        "label": "Best-supported benefits",
+        "value": "Lower anxiety, depression symptoms, stress and pain distress"
+      },
+      {
+        "label": "Equipment",
+        "value": "None"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "A large review of trials found that mindfulness programmes produce small to moderate improvements in anxiety, depression and pain, comparable to other active treatments. Mindfulness-based cognitive therapy is recommended in several countries for preventing relapse of depression.",
+          "Evidence for better sleep, lower blood pressure and sharper attention is promising but weaker, and claims about reshaping the brain or slowing ageing rest mostly on small studies. It is a useful skill, not a cure-all."
+        ]
+      },
+      {
+        "h": "How to start",
+        "list": [
+          "Sit comfortably, set a timer for five to ten minutes, and close or lower your eyes.",
+          "Rest your attention on the feeling of breathing.",
+          "When you notice you are thinking, gently return to the breath — that return is the exercise.",
+          "Practise at the same time each day; consistency matters more than length.",
+          "Guided recordings help in the first weeks.",
+          "Try other forms if sitting does not suit you: walking, body scan or loving-kindness practice."
+        ]
+      },
+      {
+        "h": "Things to know",
+        "body": [
+          "A busy mind is normal and does not mean it is not working. Benefits build over weeks, much like physical training.",
+          "A minority of people find that intensive practice brings up difficult emotions or anxiety. Anyone with a history of trauma or serious mental illness may do better with a qualified teacher than alone."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long should I meditate each day?",
+        "a": "Ten to twenty minutes a day is enough to see benefits in studies. Five minutes done daily is better than an hour done occasionally."
+      },
+      {
+        "q": "What is the difference between meditation and mindfulness?",
+        "a": "Mindfulness is the quality of paying attention to the present moment without judgement. Meditation is the formal practice used to train it."
+      },
+      {
+        "q": "Does meditation lower cortisol?",
+        "a": "Some studies show small reductions in cortisol and other stress markers, but results are mixed. The more reliable effect is on how stressed people feel."
+      }
+    ],
+    "related": [
+      "breathwork",
+      "cortisol",
+      "hrv",
+      "sleep-hygiene-protocol"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "air-purifier",
+    "name": "Air Purifier",
+    "type": "device",
+    "aka": [
+      "HEPA air purifier",
+      "Air cleaner",
+      "HEPA filter"
+    ],
+    "topics": [
+      "sleep",
+      "longevity",
+      "recovery"
+    ],
+    "evidence": "Moderate",
+    "summary": "An air purifier is a fan that pulls room air through a filter to remove fine particles such as dust, smoke, pollen and pet dander. A HEPA model sized correctly for the room can cut indoor particle levels by half or more, and it is one of the simplest ways to improve the air you breathe at home.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Home air filtration device"
+      },
+      {
+        "label": "Filter to look for",
+        "value": "True HEPA, which captures 99.97 percent of particles 0.3 micrometres in size"
+      },
+      {
+        "label": "Key specification",
+        "value": "CADR — clean air delivery rate"
+      },
+      {
+        "label": "Sizing rule",
+        "value": "A smoke CADR of at least two-thirds of the room's area in square feet"
+      },
+      {
+        "label": "Avoid",
+        "value": "Ozone generators and ionisers that produce ozone"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it does and does not do",
+        "body": [
+          "HEPA filters trap the fine particles (PM2.5) most strongly linked with heart and lung disease, along with pollen, mould spores and pet dander. Trials in homes show indoor particle levels falling by around half or more, with small improvements in blood pressure and allergy and asthma symptoms.",
+          "A particle filter does not remove gases. Odours and chemical vapours need a substantial activated carbon filter, and carbon dioxide and radon need ventilation. A purifier adds to opening windows and using an extractor fan; it does not replace them."
+        ]
+      },
+      {
+        "h": "Choosing one",
+        "list": [
+          "Match the CADR to the room: for a 300 square foot room, look for a smoke CADR of about 200 or more.",
+          "Choose a simple mechanical HEPA filter over models that rely on ionisation, UV or 'plasma'.",
+          "Check noise at the setting you will actually use, especially for a bedroom.",
+          "Look up the price and lifespan of replacement filters before buying.",
+          "Add an activated carbon stage if smoke or odours are a concern."
+        ]
+      },
+      {
+        "h": "Getting the most from it",
+        "list": [
+          "Put it in the room where you spend the most time — for most people, the bedroom.",
+          "Keep doors and windows closed while it runs.",
+          "Run it continuously on a low or automatic setting rather than in short bursts.",
+          "Leave space around it for airflow.",
+          "Replace filters on schedule; a clogged filter moves little air.",
+          "Turn it up during cooking, wildfire smoke and pollen season."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do air purifiers really work?",
+        "a": "Yes, for particles. A HEPA purifier of the right size substantially lowers dust, smoke, pollen and other fine particles in a closed room. It does not remove gases unless it has a large carbon filter."
+      },
+      {
+        "q": "What size air purifier do I need?",
+        "a": "Use the clean air delivery rate. A common rule is a smoke CADR equal to at least two-thirds of the room's floor area in square feet."
+      },
+      {
+        "q": "Should I run my air purifier all day?",
+        "a": "Yes. Particles are produced and drift in continuously, so running it constantly on a low setting keeps levels down better than occasional use."
+      }
+    ],
+    "related": [
+      "air-quality",
+      "pfas",
+      "sleep-hygiene-protocol",
+      "smart-ring"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "blue-light-glasses",
+    "name": "Blue Light Glasses",
+    "type": "device",
+    "aka": [
+      "Blue blockers",
+      "Blue-light-blocking glasses",
+      "Amber glasses"
+    ],
+    "topics": [
+      "sleep",
+      "cognition"
+    ],
+    "evidence": "Emerging",
+    "summary": "Blue light glasses have lenses that filter some of the short-wavelength blue light from screens and lamps. Amber or orange lenses worn in the evening can reduce the effect of light on the body clock and modestly help sleep. The clear lenses sold for computer use block very little, and reviews have found no good evidence that they reduce eye strain.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Light-filtering eyewear"
+      },
+      {
+        "label": "Two kinds",
+        "value": "Clear or lightly tinted daytime lenses, and amber or orange evening lenses"
+      },
+      {
+        "label": "Useful for",
+        "value": "Evening wear, two to three hours before bed"
+      },
+      {
+        "label": "Not shown to help",
+        "value": "Eye strain from screens"
+      },
+      {
+        "label": "Free alternative",
+        "value": "Dimmer, warmer lighting and night mode on devices"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "Blue-rich light in the evening tells the brain it is still daytime and delays melatonin. Small trials find that amber lenses, which block most blue light, can improve sleep in people with insomnia and in shift workers, and help those with a delayed body clock. Results in good sleepers are mixed.",
+          "For eye comfort the picture is different. A Cochrane review of trials concluded that blue-light-filtering lenses probably make no difference to eye strain from computer use compared with ordinary lenses. Screen-related eye strain is caused mainly by reduced blinking and long periods of close focus."
+        ]
+      },
+      {
+        "h": "Choosing a pair",
+        "list": [
+          "For sleep, choose amber or orange lenses that block most light below about 500 nanometres.",
+          "Clear lenses typically filter only 10 to 20 percent of blue light — too little to affect the body clock.",
+          "Look for a published transmission chart, not just a marketing claim.",
+          "Wrap-around or close-fitting frames stop light entering from the sides.",
+          "Prescription wearers can use fit-over styles."
+        ]
+      },
+      {
+        "h": "Using them well",
+        "list": [
+          "Put them on two to three hours before bed, not during the day — daytime blue light keeps you alert and your body clock on time.",
+          "Dim overhead lights as well; total brightness matters as much as colour.",
+          "Do not wear tinted lenses while driving at night.",
+          "For eye strain, follow the 20-20-20 rule: every 20 minutes look at something 20 feet away for 20 seconds.",
+          "Keep a regular bedtime; glasses cannot make up for an irregular schedule."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do blue light glasses actually work?",
+        "a": "Amber-tinted glasses worn in the evening can modestly improve sleep for some people. Clear blue-light glasses have not been shown to reduce eye strain or protect the eyes."
+      },
+      {
+        "q": "When should I wear blue light glasses?",
+        "a": "In the two to three hours before bed. Wearing them during the day is counterproductive, because daytime blue light supports alertness and a healthy body clock."
+      },
+      {
+        "q": "Does blue light from screens damage your eyes?",
+        "a": "There is no good evidence that the amount of blue light from screens harms the eyes. Daylight exposes you to far more."
+      }
+    ],
+    "related": [
+      "blue-light",
+      "circadian-rhythm",
+      "melatonin",
+      "sleep-hygiene-protocol",
+      "deep-sleep"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "massage-gun",
+    "name": "Massage Gun",
+    "type": "device",
+    "aka": [
+      "Percussion massager",
+      "Percussive therapy device",
+      "Theragun-style massager"
+    ],
+    "topics": [
+      "recovery",
+      "performance"
+    ],
+    "evidence": "Emerging",
+    "summary": "A massage gun is a handheld device that delivers rapid pulses into muscle, known as percussive therapy. Used for a minute or two per muscle, it gives a short-term increase in flexibility and can ease the feeling of soreness after exercise. It has not been shown to speed muscle repair or improve strength.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Handheld percussive massage device"
+      },
+      {
+        "label": "Typical use",
+        "value": "One to two minutes per muscle group"
+      },
+      {
+        "label": "Best-supported effects",
+        "value": "Short-term gains in range of motion; less perceived soreness"
+      },
+      {
+        "label": "Not shown",
+        "value": "Faster muscle repair or better strength and power"
+      },
+      {
+        "label": "Avoid over",
+        "value": "Bones, joints, the front of the neck, injuries and areas of numbness"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "Studies consistently find that a few minutes of percussive massage increases range of motion for a short time without reducing strength, which makes it a reasonable part of a warm-up. It also lowers how sore muscles feel in the days after hard exercise.",
+          "The effects appear to work through the nervous system — reduced muscle tone and pain sensitivity — rather than by breaking up tissue or flushing out lactate. Research is still limited, with small studies and varied methods, and no clear benefit for performance or objective recovery has been shown."
+        ]
+      },
+      {
+        "h": "How to use one",
+        "list": [
+          "Before training: 30 to 60 seconds per muscle at moderate speed to loosen up.",
+          "After training or in the evening: one to two minutes per muscle at low speed.",
+          "Let the head float over the muscle and move slowly; there is no need to press hard.",
+          "Stay on the muscle belly and off bone and joints.",
+          "Mild discomfort is fine; sharp pain is a signal to stop."
+        ]
+      },
+      {
+        "h": "When not to use it",
+        "list": [
+          "Over fresh injuries, bruises, sprains or inflamed areas.",
+          "On the front or sides of the neck, the spine or the abdomen.",
+          "If you have, or may have, a blood clot, or take blood thinners.",
+          "Over areas with reduced sensation.",
+          "During pregnancy without advice from your clinician.",
+          "Persistent or unexplained pain needs an assessment, not more massage."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do massage guns actually work?",
+        "a": "They reliably give a short-term improvement in flexibility and reduce the sensation of muscle soreness. They have not been shown to speed recovery in measurable ways or to improve strength."
+      },
+      {
+        "q": "How long should I use a massage gun on one spot?",
+        "a": "About one to two minutes per muscle group is enough. Keep the device moving instead of holding it still."
+      },
+      {
+        "q": "Is it better to use a massage gun before or after a workout?",
+        "a": "Both have a use: briefly before exercise to improve mobility, and for longer afterwards to ease soreness."
+      }
+    ],
+    "related": [
+      "cold-exposure",
+      "sauna-heat-therapy",
+      "protein-intake",
+      "hrv"
+    ],
+    "updated": "2026-12-11"
   }
 ]

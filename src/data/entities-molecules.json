@@ -13,7 +13,7 @@
    "sleep",
    "recovery",
    "nutrition"
- ],
+  ],
   "evidence": "Strong",
   "summary": "Magnesium is an essential mineral involved in more than 300 enzymatic reactions, including energy production, muscle relaxation, nerve signalling and the regulation of the nervous system during sleep.",
   "keyFacts": [
@@ -111,7 +111,7 @@
   ],
   "topics": [
    "longevity"
- ],
+  ],
   "evidence": "Emerging",
   "summary": "NMN (nicotinamide mononucleotide) is a precursor molecule the body converts into NAD+, a coenzyme central to cellular energy production that declines with age. It is one of the most discussed longevity supplements and one of the least settled.",
   "keyFacts": [
@@ -208,7 +208,7 @@
   "topics": [
    "longevity",
    "metabolic-health"
- ],
+  ],
   "evidence": "Strong",
   "summary": "NAD+ is a coenzyme present in every living cell that carries electrons in energy metabolism and acts as a required substrate for DNA repair enzymes and sirtuins. Its decline with age is one of the best-documented biochemical features of aging.",
   "keyFacts": [
@@ -294,7 +294,7 @@
    "cognition",
    "nutrition",
    "performance"
- ],
+  ],
   "evidence": "Strong",
   "summary": "Creatine is a compound stored in muscle and brain tissue that regenerates ATP during short, intense effort. It is the most studied sports supplement in existence, and increasingly studied for cognition and mood.",
   "keyFacts": [
@@ -382,7 +382,7 @@
    "nutrition",
    "recovery",
    "skincare"
- ],
+  ],
   "evidence": "Strong",
   "summary": "Omega-3 fatty acids — principally EPA and DHA — are structural components of cell membranes and precursors to the molecules that resolve inflammation. DHA is a major structural fat in the brain and retina.",
   "keyFacts": [
@@ -473,7 +473,7 @@
    "sleep",
    "skincare",
    "hormones"
- ],
+  ],
   "evidence": "Strong",
   "summary": "Vitamin D is a hormone precursor synthesised in skin from UVB exposure and obtained in smaller amounts from food. It regulates calcium handling, immune function and the expression of hundreds of genes.",
   "keyFacts": [
@@ -559,7 +559,7 @@
    "sleep",
    "longevity",
    "hormones"
- ],
+  ],
   "evidence": "Strong",
   "summary": "Melatonin is the hormone the pineal gland releases in darkness to signal biological night. It is a timing signal rather than a sedative — which explains why dose and timing matter more than most people assume.",
   "keyFacts": [
@@ -643,7 +643,7 @@
   "topics": [
    "cognition",
    "sleep"
- ],
+  ],
   "evidence": "Moderate",
   "summary": "The combination of caffeine with L-theanine, an amino acid from tea leaves, is the most reliably reproduced nootropic stack: caffeine supplies alertness while theanine reduces the associated jitteriness and blood pressure response.",
   "keyFacts": [
@@ -717,7 +717,7 @@
    "recovery",
    "longevity",
    "performance"
- ],
+  ],
   "evidence": "Strong",
   "summary": "Protein intake is the single most consequential dietary variable for body composition, recovery and the preservation of muscle with age. Requirements for an active or aging person are substantially higher than the minimum RDA.",
   "keyFacts": [
@@ -796,7 +796,7 @@
   "topics": [
    "longevity",
    "nutrition"
- ],
+  ],
   "evidence": "Emerging",
   "summary": "Peptides are short chains of amino acids — smaller than proteins — that act as signalling molecules in the body. A handful are well-established drugs; most of the peptides marketed to biohackers for recovery, fat loss and anti-aging are far less proven.",
   "keyFacts": [
@@ -877,5 +877,1064 @@
    "vo2-max"
   ],
   "updated": "2026-10-08"
+ },
+ {
+  "slug": "ashwagandha",
+  "name": "Ashwagandha",
+  "type": "molecule",
+  "aka": [
+   "Withania somnifera",
+   "Indian ginseng",
+   "KSM-66"
+  ],
+  "topics": [
+   "recovery",
+   "sleep",
+   "hormones"
+  ],
+  "evidence": "Moderate",
+  "summary": "Ashwagandha is a root used in Ayurvedic medicine and sold as an adaptogen for stress. Small trials show that standardised extracts lower perceived stress and cortisol and modestly improve sleep, but long-term safety data are thin and it is not suitable for everyone.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Herbal root extract"
+   },
+   {
+    "label": "Typical dose",
+    "value": "300 to 600 mg a day of standardised root extract"
+   },
+   {
+    "label": "Best-supported effects",
+    "value": "Lower perceived stress and anxiety; modestly better sleep"
+   },
+   {
+    "label": "Time to effect",
+    "value": "Around four to eight weeks"
+   },
+   {
+    "label": "Avoid in",
+    "value": "Pregnancy, thyroid disorders, autoimmune disease and liver problems unless advised by a doctor"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What the evidence shows",
+    "body": [
+     "Across several small randomised trials, adults taking ashwagandha extract for six to twelve weeks reported less stress and anxiety than those on placebo, with lower morning cortisol. Sleep quality improves modestly, more so in people with insomnia.",
+     "Some trials in men who lift weights report small gains in strength and testosterone. These studies are short, small and often funded by manufacturers, so the size of the effects should be treated with caution."
+    ]
+   },
+   {
+    "h": "How people use it",
+    "list": [
+     "Choose a root extract standardised for withanolides from a brand that uses independent testing.",
+     "Take 300 mg once or twice a day with food.",
+     "Take it in the evening if sleep is the goal.",
+     "Allow at least four weeks before judging it.",
+     "Many users take breaks, since trials rarely run beyond three months."
+    ]
+   },
+   {
+    "h": "Safety",
+    "list": [
+     "The most common side effects are drowsiness, stomach upset and loose stools.",
+     "Rare cases of liver injury have been reported; stop if you notice dark urine, itching or yellowing skin.",
+     "It can raise thyroid hormone levels and may interfere with thyroid medication.",
+     "Avoid during pregnancy.",
+     "It may add to the effect of sedatives and of medicines for blood sugar or blood pressure.",
+     "Some countries, including Denmark, have restricted its sale on safety grounds."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What does ashwagandha do?",
+    "a": "It is taken mainly to reduce stress. Trials show lower perceived stress and cortisol and slightly better sleep after several weeks of a standardised extract."
+   },
+   {
+    "q": "How long does ashwagandha take to work?",
+    "a": "Most studies show effects after four to eight weeks of daily use. It is not a fast-acting sedative."
+   },
+   {
+    "q": "Is ashwagandha safe to take every day?",
+    "a": "It appears well tolerated for up to about three months in studies. Longer-term safety is not well established, and people with thyroid, liver or autoimmune conditions, or who are pregnant, should avoid it."
+   }
+  ],
+  "related": [
+   "cortisol",
+   "magnesium",
+   "meditation",
+   "sleep-hygiene-protocol",
+   "melatonin"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "berberine",
+  "name": "Berberine",
+  "type": "molecule",
+  "aka": [
+   "Berberine HCl",
+   "Barberry extract",
+   "\"Nature's Ozempic\""
+  ],
+  "topics": [
+   "metabolic-health",
+   "nutrition",
+   "longevity"
+  ],
+  "evidence": "Moderate",
+  "summary": "Berberine is a bitter yellow compound found in barberry and several other plants. Taken as a supplement it lowers blood sugar, triglycerides and LDL cholesterol to a modest degree, mainly in people whose levels are already raised. Its effect on weight is small — far from that of prescription GLP-1 drugs.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Plant alkaloid supplement"
+   },
+   {
+    "label": "Typical dose",
+    "value": "500 mg two or three times a day with meals"
+   },
+   {
+    "label": "Best-supported effects",
+    "value": "Lower fasting glucose, HbA1c, triglycerides and LDL cholesterol"
+   },
+   {
+    "label": "Typical weight change",
+    "value": "About 2 kg in trials"
+   },
+   {
+    "label": "Avoid in",
+    "value": "Pregnancy and breastfeeding; check drug interactions first"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What the evidence shows",
+    "body": [
+     "Berberine activates AMPK, an enzyme that senses cellular energy, and it also alters gut bacteria and increases the liver's clearance of LDL. In pooled trials, mostly in people with type 2 diabetes or metabolic syndrome, it lowers HbA1c by roughly half a percentage point and improves triglycerides and LDL cholesterol.",
+     "Many of these trials are small, short and of mixed quality, and most were carried out in China. There is no evidence yet that berberine reduces heart attacks or extends life."
+    ]
+   },
+   {
+    "h": "How people use it",
+    "list": [
+     "Split the dose across meals; it is cleared quickly, and smaller doses are easier on the gut.",
+     "Start with 500 mg once a day and build up over two weeks.",
+     "Check blood sugar and lipids before and after about three months to see whether it is doing anything for you.",
+     "Supplement quality varies widely; look for independent testing."
+    ]
+   },
+   {
+    "h": "Safety and interactions",
+    "list": [
+     "Stomach cramps, constipation, diarrhoea and nausea are the most common side effects.",
+     "It adds to the effect of diabetes medicines and can cause low blood sugar.",
+     "It affects liver enzymes that process many drugs and raises levels of ciclosporin; check with a pharmacist if you take regular medication.",
+     "Not for use in pregnancy, breastfeeding or in infants.",
+     "It is not a replacement for prescribed diabetes or cholesterol treatment."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is berberine good for?",
+    "a": "Its best-supported use is modestly lowering blood sugar, triglycerides and LDL cholesterol in people with raised levels."
+   },
+   {
+    "q": "Does berberine work for weight loss?",
+    "a": "Only slightly. Trials show an average loss of around 2 kg, far less than prescription weight-loss medicines, so the nickname \"nature's Ozempic\" is misleading."
+   },
+   {
+    "q": "When is the best time to take berberine?",
+    "a": "With or just before meals, split into two or three doses through the day. This matches its short action and reduces stomach upset."
+   }
+  ],
+  "related": [
+   "insulin-resistance",
+   "fasting-insulin",
+   "metformin",
+   "triglycerides",
+   "ldl-cholesterol"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "probiotics",
+  "name": "Probiotics",
+  "type": "molecule",
+  "aka": [
+   "Live cultures",
+   "Good bacteria",
+   "Lactobacillus and Bifidobacterium"
+  ],
+  "topics": [
+   "nutrition",
+   "metabolic-health",
+   "recovery"
+  ],
+  "evidence": "Moderate",
+  "summary": "Probiotics are live bacteria and yeasts that can benefit health when taken in adequate amounts. Their effects are specific to the strain: a few have good evidence for particular digestive problems, while general claims about boosting gut health in healthy people are not well supported.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Live micro-organisms, as supplements or in fermented foods"
+   },
+   {
+    "label": "Best evidence",
+    "value": "Preventing diarrhoea caused by antibiotics"
+   },
+   {
+    "label": "Typical dose",
+    "value": "1 to 10 billion CFU or more a day, depending on the strain"
+   },
+   {
+    "label": "Key principle",
+    "value": "Benefits belong to specific strains, not to probiotics in general"
+   },
+   {
+    "label": "Food sources",
+    "value": "Yoghurt, kefir, sauerkraut, kimchi and other unpasteurised fermented foods"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What the evidence shows",
+    "body": [
+     "The strongest evidence is for reducing the risk of diarrhoea during a course of antibiotics, particularly with Lactobacillus rhamnosus GG and the yeast Saccharomyces boulardii. Certain strains ease symptoms of irritable bowel syndrome for some people, and others shorten infectious diarrhoea in children.",
+     "For healthy adults, the benefit of a daily probiotic is unproven. Most supplement strains pass through without settling in the gut, and effects stop soon after you stop taking them. Claims for mood, immunity, skin and weight are based on early or inconsistent research."
+    ]
+   },
+   {
+    "h": "Choosing and using one",
+    "list": [
+     "Match the strain to the purpose — the full name, including the strain code, should be on the label.",
+     "Check the dose is guaranteed until the expiry date, not only at manufacture.",
+     "During antibiotics, take the probiotic a couple of hours apart from each dose and continue for a week afterwards.",
+     "Give it four weeks; if nothing changes, stop.",
+     "Store as directed — some need refrigeration."
+    ]
+   },
+   {
+    "h": "Food first",
+    "body": [
+     "Fermented foods supply live microbes along with other useful compounds. In one Stanford trial, people who ate several servings of fermented foods a day for ten weeks increased the diversity of their gut bacteria and lowered markers of inflammation.",
+     "Fibre matters just as much: it feeds the bacteria you already have. People who are severely ill or have weakened immune systems should not take probiotics without medical advice, because infections, though rare, have occurred."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What do probiotics do?",
+    "a": "They add live, beneficial microbes to the gut for a time. Specific strains can help prevent antibiotic-related diarrhoea and ease some digestive symptoms."
+   },
+   {
+    "q": "Should I take probiotics every day?",
+    "a": "There is no good evidence that healthy people need a daily probiotic. A varied, fibre-rich diet that includes fermented foods does more for gut bacteria."
+   },
+   {
+    "q": "When is the best time to take probiotics?",
+    "a": "It depends on the product, so follow the label. Many are taken with or just before a meal, which helps the bacteria survive stomach acid."
+   }
+  ],
+  "related": [
+   "insulin-resistance",
+   "protein-intake",
+   "mediterranean-diet",
+   "collagen"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "vitamin-b12",
+  "name": "Vitamin B12",
+  "type": "molecule",
+  "aka": [
+   "Cobalamin",
+   "Methylcobalamin",
+   "Cyanocobalamin"
+  ],
+  "topics": [
+   "cognition",
+   "nutrition",
+   "longevity"
+  ],
+  "evidence": "Strong",
+  "summary": "Vitamin B12 is needed to make red blood cells and DNA and to keep nerves healthy. It is found almost only in animal foods, and absorption falls with age and with some common medicines, so deficiency is frequent in vegans, older adults and people taking metformin or acid-reducing drugs.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Essential water-soluble vitamin"
+   },
+   {
+    "label": "Daily requirement",
+    "value": "2.4 micrograms for adults"
+   },
+   {
+    "label": "Deficiency",
+    "value": "Blood level below about 200 pg/mL; 200–300 is borderline"
+   },
+   {
+    "label": "Most at risk",
+    "value": "Vegans and vegetarians, adults over 60, and users of metformin or acid-reducing medicine"
+   },
+   {
+    "label": "Follow-up test",
+    "value": "Methylmalonic acid (MMA) when the result is borderline"
+   }
+  ],
+  "sections": [
+   {
+    "h": "Why it matters",
+    "body": [
+     "Low B12 causes tiredness, a sore tongue, pins and needles in the hands and feet, poor balance, memory problems and low mood, and eventually a form of anaemia with large red blood cells. Nerve damage can become permanent if deficiency goes untreated for long.",
+     "It develops slowly because the liver stores several years' supply, so symptoms can appear long after intake or absorption fell. Folic acid can mask the anaemia while nerve damage continues, which is why B12 itself should be measured."
+    ]
+   },
+   {
+    "h": "Who should check their level",
+    "list": [
+     "Anyone eating little or no animal food.",
+     "Adults over 60, as stomach acid and absorption decline.",
+     "People who have taken metformin or acid-reducing medicine for years.",
+     "Those with coeliac or Crohn's disease, or who have had stomach or weight-loss surgery.",
+     "Anyone with unexplained fatigue, numbness or memory changes."
+    ]
+   },
+   {
+    "h": "Supplementing",
+    "list": [
+     "Vegans need a reliable source: fortified foods or a supplement.",
+     "Common oral doses are 250 to 1,000 micrograms a day; only a small fraction is absorbed, and excess is excreted.",
+     "Cyanocobalamin and methylcobalamin both work; cyanocobalamin is the most studied and stable.",
+     "High-dose tablets work as well as injections for most people; injections are used when absorption is severely impaired.",
+     "If your level is already normal, extra B12 has not been shown to boost energy."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What are the symptoms of low vitamin B12?",
+    "a": "Tiredness, pale skin, a sore red tongue, pins and needles, unsteadiness, memory problems and low mood. Symptoms come on gradually."
+   },
+   {
+    "q": "How much B12 should I take?",
+    "a": "Adults need 2.4 micrograms a day from food. Supplements usually contain 250 to 1,000 micrograms because only a small share of a large dose is absorbed."
+   },
+   {
+    "q": "Does vitamin B12 give you energy?",
+    "a": "Only if you are deficient. In people with normal levels, extra B12 has not been shown to improve energy or performance."
+   }
+  ],
+  "related": [
+   "ferritin",
+   "metformin",
+   "vitamin-d",
+   "protein-intake"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "collagen",
+  "name": "Collagen",
+  "type": "molecule",
+  "aka": [
+   "Collagen peptides",
+   "Hydrolysed collagen",
+   "Collagen powder"
+  ],
+  "topics": [
+   "skincare",
+   "recovery",
+   "nutrition"
+  ],
+  "evidence": "Moderate",
+  "summary": "Collagen is the most abundant protein in the body, giving structure to skin, tendons, cartilage and bone. Supplements of hydrolysed collagen — collagen broken into small peptides — produce modest improvements in skin elasticity and hydration and may ease joint pain, although many of the studies are funded by manufacturers.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Structural protein, taken as hydrolysed peptides"
+   },
+   {
+    "label": "Typical dose",
+    "value": "2.5 to 15 grams a day"
+   },
+   {
+    "label": "Time to effect",
+    "value": "Eight to twelve weeks"
+   },
+   {
+    "label": "Best-supported effects",
+    "value": "Modest gains in skin hydration and elasticity; some relief of joint pain"
+   },
+   {
+    "label": "Limitation",
+    "value": "Not a complete protein — it lacks tryptophan"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it works",
+    "body": [
+     "The body makes less collagen from the mid-twenties onwards, and sun exposure, smoking and high blood sugar speed its breakdown. Swallowed collagen is digested into amino acids and small peptides; it does not travel intact to the skin.",
+     "Some of these peptides do reach the bloodstream and appear to signal the cells that build collagen to produce more. Pooled trials show measurable but modest improvements in skin and joint symptoms; independent trials tend to find smaller effects than industry-funded ones."
+    ]
+   },
+   {
+    "h": "How people use it",
+    "list": [
+     "Take 2.5 to 10 grams daily for skin; 10 to 15 grams for joints and tendons.",
+     "It dissolves in coffee, smoothies or water, and timing does not matter for skin.",
+     "For tendons and ligaments, some protocols take it with vitamin C 30 to 60 minutes before exercise.",
+     "Bovine and marine collagen perform similarly; choose a product tested for heavy metals.",
+     "Give it three months before deciding whether it helps."
+    ]
+   },
+   {
+    "h": "What matters more",
+    "body": [
+     "For skin, daily sunscreen, not smoking and a retinoid have far stronger evidence than any supplement. For joints and tendons, progressive loading through exercise does most of the work.",
+     "Collagen is poor at building muscle because it is low in leucine and missing tryptophan. Count it as an extra, not as part of your daily protein target."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do collagen supplements really work?",
+    "a": "Trials show modest improvements in skin hydration and elasticity and in joint pain after two to three months. The effects are real but small, and independent studies are less impressive than company-funded ones."
+   },
+   {
+    "q": "How much collagen should I take a day?",
+    "a": "Studies use 2.5 to 15 grams a day. Around 5 to 10 grams is common for skin, and 10 to 15 grams for joints."
+   },
+   {
+    "q": "What is the difference between collagen and collagen peptides?",
+    "a": "Collagen peptides are collagen that has been broken down into small pieces so that it dissolves and is absorbed easily. Almost all powders and capsules are this form."
+   }
+  ],
+  "related": [
+   "protein-intake",
+   "red-light-therapy",
+   "peptides",
+   "vitamin-d"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "coq10",
+  "name": "CoQ10",
+  "type": "molecule",
+  "aka": [
+   "Coenzyme Q10",
+   "Ubiquinol",
+   "Ubiquinone"
+  ],
+  "topics": [
+   "longevity",
+   "performance",
+   "metabolic-health"
+  ],
+  "evidence": "Moderate",
+  "summary": "Coenzyme Q10 is a compound made by the body and found in every cell, where it helps mitochondria produce energy and acts as an antioxidant. Levels fall with age and with statin use. Supplements have their best evidence in heart failure and migraine prevention; benefits for healthy people are less certain.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Fat-soluble compound made by the body"
+   },
+   {
+    "label": "Typical dose",
+    "value": "100 to 200 mg a day, taken with food containing fat"
+   },
+   {
+    "label": "Two forms",
+    "value": "Ubiquinone and ubiquinol; the body converts between them"
+   },
+   {
+    "label": "Best evidence",
+    "value": "An add-on in heart failure, and migraine prevention"
+   },
+   {
+    "label": "Interaction",
+    "value": "May reduce the effect of warfarin"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What the evidence shows",
+    "body": [
+     "In the Q-SYMBIO trial, people with heart failure who took 300 mg a day alongside standard treatment had fewer major cardiac events over two years. Trials also suggest that CoQ10 reduces how often migraines occur.",
+     "Statins lower blood CoQ10, and it is widely taken for statin-related muscle aches, but trials are split on whether it helps. Small studies report modest improvements in blood pressure, fatigue and fertility measures. There is no good evidence that it slows ageing in healthy people."
+    ]
+   },
+   {
+    "h": "How people use it",
+    "list": [
+     "Take it with a meal that contains fat; absorption is poor on an empty stomach.",
+     "Split doses above 200 mg.",
+     "Ubiquinol is somewhat better absorbed, but ubiquinone is the form used in most trials and costs less.",
+     "Take it earlier in the day if it disturbs your sleep.",
+     "Allow four to twelve weeks for any effect."
+    ]
+   },
+   {
+    "h": "Safety",
+    "body": [
+     "CoQ10 is well tolerated, even at high doses. Occasional side effects are stomach upset, nausea and insomnia.",
+     "It is chemically similar to vitamin K and may make warfarin less effective, and it can add slightly to blood-pressure medication. Anyone being treated for a heart condition should mention it to their doctor instead of using it in place of prescribed treatment."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is CoQ10 good for?",
+    "a": "It supports energy production in cells. The best evidence for supplements is as an add-on treatment in heart failure and for reducing migraine frequency."
+   },
+   {
+    "q": "Should I take CoQ10 with a statin?",
+    "a": "Statins lower CoQ10 levels, and some people find it helps with muscle aches, but trials are mixed. It is safe to try for a few months to see whether it helps you."
+   },
+   {
+    "q": "Is ubiquinol better than ubiquinone?",
+    "a": "Ubiquinol is absorbed a little better, but the body converts each form into the other, and most clinical trials used ubiquinone. Either is reasonable."
+   }
+  ],
+  "related": [
+   "mitochondria",
+   "nad",
+   "creatine",
+   "ldl-cholesterol",
+   "omega-3"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "electrolytes",
+  "name": "Electrolytes",
+  "type": "molecule",
+  "aka": [
+   "Sodium, potassium and magnesium",
+   "Hydration salts",
+   "Electrolyte drinks"
+  ],
+  "topics": [
+   "performance",
+   "nutrition",
+   "recovery"
+  ],
+  "evidence": "Strong",
+  "summary": "Electrolytes are minerals — mainly sodium, potassium, magnesium, calcium and chloride — that carry an electrical charge in body fluids. They control fluid balance, nerve signals and muscle contraction. Most people get enough from food; extra helps during long or sweaty exercise, in heat, on low-carbohydrate diets and when fasting or ill.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Essential minerals"
+   },
+   {
+    "label": "The main ones",
+    "value": "Sodium, potassium, magnesium, calcium and chloride"
+   },
+   {
+    "label": "Lost in sweat",
+    "value": "Mostly sodium — roughly a gram per litre, varying widely between people"
+   },
+   {
+    "label": "Extra is useful when",
+    "value": "Exercise lasts over an hour, in heat, on keto, when fasting or with vomiting and diarrhoea"
+   },
+   {
+    "label": "Caution",
+    "value": "High blood pressure, kidney disease or heart failure — ask a doctor first"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What electrolytes do",
+    "body": [
+     "Sodium holds water in the bloodstream and around cells. Potassium balances it inside cells and steadies heart rhythm. Magnesium and calcium govern how muscles contract and relax. When levels drift, the results are fatigue, headache, cramps, dizziness and, in severe cases, dangerous changes in heart rhythm.",
+     "Sweat is mostly water and sodium. Drinking large amounts of plain water during very long events without replacing sodium can dilute the blood — a condition called hyponatraemia, which can be serious."
+    ]
+   },
+   {
+    "h": "When you need more",
+    "list": [
+     "Endurance exercise lasting more than about an hour, or any hard session in heat.",
+     "Heavy or salty sweaters — white marks on clothing are a clue.",
+     "The first weeks of a low-carbohydrate or ketogenic diet, when the kidneys shed more sodium.",
+     "Fasts longer than a day.",
+     "Vomiting, diarrhoea or fever.",
+     "For a short workout or a desk day, water and normal meals are enough."
+    ]
+   },
+   {
+    "h": "Choosing a product",
+    "list": [
+     "For long exercise, look for roughly 300 to 600 mg of sodium per serving, more for heavy sweaters.",
+     "Sugar is useful during long efforts, where it speeds absorption and supplies fuel; otherwise choose low or no sugar.",
+     "Most people already eat more sodium than recommended, so daily use without a reason adds to the load.",
+     "Potassium is best obtained from food: potatoes, beans, bananas and leafy greens.",
+     "For illness, use an oral rehydration solution, which has the right balance of salts and glucose."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What are electrolytes?",
+    "a": "Electrolytes are charged minerals in body fluids, chiefly sodium, potassium, magnesium, calcium and chloride. They regulate hydration, nerve signals and muscle function."
+   },
+   {
+    "q": "Do I need electrolyte drinks every day?",
+    "a": "Usually not. Food supplies enough for most people. They are worthwhile during long or sweaty exercise, in hot weather, on a low-carbohydrate diet, when fasting or when ill."
+   },
+   {
+    "q": "What are the symptoms of low electrolytes?",
+    "a": "Muscle cramps, headache, tiredness, dizziness, nausea and in more serious cases confusion or an irregular heartbeat."
+   }
+  ],
+  "related": [
+   "magnesium",
+   "rbc-magnesium",
+   "ketogenic-diet",
+   "intermittent-fasting",
+   "sauna-heat-therapy"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "tirzepatide",
+  "name": "Tirzepatide",
+  "type": "compound",
+  "aka": [
+   "Mounjaro",
+   "Zepbound",
+   "GIP/GLP-1 receptor agonist"
+  ],
+  "topics": [
+   "metabolic-health",
+   "hormones",
+   "longevity"
+  ],
+  "evidence": "Strong",
+  "summary": "Tirzepatide is a once-weekly prescription injection that mimics two gut hormones, GIP and GLP-1. It lowers appetite and blood sugar, and in trials it produced average weight loss of around 20 percent at the highest dose. It is approved for type 2 diabetes and for weight management, and must be used under medical supervision.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Prescription dual GIP and GLP-1 receptor agonist"
+   },
+   {
+    "label": "Brand names",
+    "value": "Mounjaro (type 2 diabetes) and Zepbound (weight management)"
+   },
+   {
+    "label": "How it is taken",
+    "value": "Injection under the skin once a week, with the dose raised gradually"
+   },
+   {
+    "label": "Average weight loss",
+    "value": "About 21 percent at the top dose over 72 weeks in the SURMOUNT-1 trial"
+   },
+   {
+    "label": "Not for",
+    "value": "People with a personal or family history of medullary thyroid cancer or MEN2; not for use in pregnancy"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it works",
+    "body": [
+     "GLP-1 and GIP are hormones released by the gut after eating. Tirzepatide activates the receptors for both: it slows stomach emptying, reduces appetite and food cravings through the brain, and helps the pancreas release insulin when blood sugar is high.",
+     "In the SURMOUNT-1 trial, adults with obesity lost an average of about 15 to 21 percent of body weight over 72 weeks, depending on dose, alongside diet and exercise advice. Blood pressure, blood sugar, triglycerides and sleep apnoea also improved. Trials reporting its effect on heart attacks and strokes are still being completed and published."
+    ]
+   },
+   {
+    "h": "Side effects and risks",
+    "list": [
+     "Nausea, diarrhoea, constipation and vomiting are common, mostly while the dose is being increased.",
+     "Less common but serious: pancreatitis, gallbladder problems and worsening of diabetic eye disease.",
+     "It carries a warning about thyroid C-cell tumours seen in rodents.",
+     "It can make oral contraceptives less reliable around dose changes.",
+     "Fast weight loss includes muscle as well as fat."
+    ]
+   },
+   {
+    "h": "Using it well",
+    "list": [
+     "It is a prescription medicine: obtain it only from a licensed prescriber and pharmacy, never from unregulated online sellers.",
+     "Eat enough protein and do resistance training to protect muscle.",
+     "Smaller meals, less fat and plenty of fluid ease stomach side effects.",
+     "In the SURMOUNT-4 trial, people who stopped regained much of the weight within a year, so it works as long-term treatment.",
+     "Sleep, activity and food quality still shape how well you do."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How does tirzepatide work?",
+    "a": "It activates the receptors for two gut hormones, GIP and GLP-1. This reduces appetite, slows stomach emptying and improves the body's insulin response, leading to lower food intake and blood sugar."
+   },
+   {
+    "q": "How much weight can you lose on tirzepatide?",
+    "a": "In the main trial, adults with obesity lost about 15 to 21 percent of their body weight over 72 weeks, depending on dose. Individual results vary widely."
+   },
+   {
+    "q": "What is the difference between tirzepatide and semaglutide?",
+    "a": "Semaglutide acts on the GLP-1 receptor only; tirzepatide acts on both GIP and GLP-1. In a head-to-head trial, tirzepatide produced greater average weight loss."
+   }
+  ],
+  "related": [
+   "semaglutide",
+   "retatrutide",
+   "insulin-resistance",
+   "protein-intake",
+   "peptides"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "retatrutide",
+  "name": "Retatrutide",
+  "type": "compound",
+  "aka": [
+   "LY3437943",
+   "Triple agonist",
+   "\"GLP-3\" (informal nickname)"
+  ],
+  "topics": [
+   "metabolic-health",
+   "hormones"
+  ],
+  "evidence": "Emerging",
+  "summary": "Retatrutide is an experimental once-weekly injection that activates three hormone receptors — GIP, GLP-1 and glucagon. In clinical trials it has produced average weight loss of up to about a quarter of body weight, the largest seen with a medicine so far. It is still being studied, is not approved by any regulator, and cannot legally be sold for human use.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Investigational triple hormone receptor agonist"
+   },
+   {
+    "label": "Targets",
+    "value": "GIP, GLP-1 and glucagon receptors"
+   },
+   {
+    "label": "Status",
+    "value": "In Phase 3 trials; not approved anywhere"
+   },
+   {
+    "label": "Reported weight loss",
+    "value": "About 24 percent at the highest dose after 48 weeks in the Phase 2 trial"
+   },
+   {
+    "label": "Availability",
+    "value": "Only through clinical trials"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it works",
+    "body": [
+     "Retatrutide builds on the approach of semaglutide, which acts on one receptor, and tirzepatide, which acts on two. The third target, the glucagon receptor, is thought to increase the energy the body burns and to reduce fat in the liver, on top of the appetite-lowering effects of the other two.",
+     "In the Phase 2 trial published in 2023, adults with obesity lost an average of about 24 percent of body weight at the highest dose over 48 weeks. Phase 3 results announced since then have been in a similar range. It is also being studied for type 2 diabetes, fatty liver disease, sleep apnoea and knee osteoarthritis."
+    ]
+   },
+   {
+    "h": "What is known about safety",
+    "body": [
+     "Side effects in trials resemble those of related medicines: nausea, diarrhoea, vomiting and constipation, mainly as the dose increases. A rise in heart rate was also seen. Rarer and longer-term risks cannot be known until the large trials are complete and regulators have reviewed the data.",
+     "Because loss is rapid and large, loss of muscle and nutritional adequacy are real considerations that the ongoing trials are assessing."
+    ]
+   },
+   {
+    "h": "Why you should not buy it online",
+    "list": [
+     "It has not been approved, so no legitimate pharmacy can supply it.",
+     "Products sold as retatrutide or 'reta' peptide for research use are unregulated.",
+     "Such products may contain the wrong dose, the wrong substance or contaminants.",
+     "There is no medical monitoring for side effects.",
+     "Approved alternatives exist and can be prescribed by a doctor.",
+     "The safe ways to access it are to join a clinical trial or wait for a regulatory decision."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is retatrutide FDA approved?",
+    "a": "No. Retatrutide is an investigational medicine in Phase 3 trials and has not been approved by the FDA or any other regulator."
+   },
+   {
+    "q": "How is retatrutide different from tirzepatide and semaglutide?",
+    "a": "Semaglutide activates one hormone receptor (GLP-1) and tirzepatide two (GIP and GLP-1). Retatrutide activates three by adding the glucagon receptor."
+   },
+   {
+    "q": "How much weight do people lose on retatrutide?",
+    "a": "In the Phase 2 trial, average weight loss reached about 24 percent after 48 weeks at the highest dose. These are averages from trial participants, not a prediction for any one person."
+   }
+  ],
+  "related": [
+   "tirzepatide",
+   "semaglutide",
+   "peptides",
+   "insulin-resistance"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "metformin",
+  "name": "Metformin",
+  "type": "compound",
+  "aka": [
+   "Glucophage",
+   "Metformin hydrochloride",
+   "Biguanide"
+  ],
+  "topics": [
+   "metabolic-health",
+   "longevity"
+  ],
+  "evidence": "Strong",
+  "summary": "Metformin is the most widely prescribed medicine for type 2 diabetes, in use for more than sixty years. It lowers the amount of glucose the liver releases and improves the body's response to insulin. It has attracted interest as a possible longevity drug, but that use is unproven in people without diabetes.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Prescription blood-sugar-lowering medicine"
+   },
+   {
+    "label": "Approved use",
+    "value": "Type 2 diabetes; also widely prescribed for prediabetes and PCOS"
+   },
+   {
+    "label": "Typical dose",
+    "value": "500 to 2,000 mg a day with meals"
+   },
+   {
+    "label": "Common side effects",
+    "value": "Nausea, diarrhoea and stomach discomfort, usually early on"
+   },
+   {
+    "label": "Long-term watch",
+    "value": "Vitamin B12, which it can lower"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it works",
+    "body": [
+     "Metformin acts mainly in the liver and gut. It mildly inhibits energy production in mitochondria, which activates the energy sensor AMPK, reduces the liver's output of glucose and lowers insulin levels. It does not cause weight gain and, used alone, rarely causes low blood sugar.",
+     "In the Diabetes Prevention Program, metformin reduced progression from prediabetes to diabetes by 31 percent — helpful, but less than the 58 percent achieved by lifestyle change."
+    ]
+   },
+   {
+    "h": "The longevity question",
+    "body": [
+     "Observational studies found that people with diabetes taking metformin sometimes lived as long as, or longer than, people without diabetes, and it extends lifespan in some animal studies. That prompted the proposed TAME trial to test whether it delays age-related disease.",
+     "The evidence in healthy people is not there yet, and later analyses have weakened the original observations. There is also a trade-off: in trials, metformin blunted some of the gains in fitness and muscle from exercise. For a healthy, active person, exercise is the better-proven intervention."
+    ]
+   },
+   {
+    "h": "Safety",
+    "list": [
+     "Stomach upset is common at first; starting low and using slow-release tablets helps.",
+     "Long-term use lowers vitamin B12 in a proportion of users, so periodic testing is sensible.",
+     "Lactic acidosis is rare but serious; the risk is higher with advanced kidney disease or heavy alcohol use.",
+     "Doses are adjusted to kidney function.",
+     "It is a prescription medicine and should be taken only under a doctor's care."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is metformin used for?",
+    "a": "It is the first-line medicine for type 2 diabetes. Doctors also prescribe it for prediabetes and polycystic ovary syndrome."
+   },
+   {
+    "q": "Does metformin help you live longer?",
+    "a": "That is unproven. Early observational studies were encouraging, but there is no trial evidence yet that it extends healthy lifespan in people without diabetes."
+   },
+   {
+    "q": "Does metformin cause weight loss?",
+    "a": "A little. People typically lose 2 to 3 kg, mainly through reduced appetite. It is not approved as a weight-loss medicine."
+   }
+  ],
+  "related": [
+   "insulin-resistance",
+   "fasting-insulin",
+   "berberine",
+   "vitamin-b12",
+   "semaglutide"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "semaglutide",
+  "name": "Semaglutide",
+  "type": "compound",
+  "aka": [
+   "Ozempic",
+   "Wegovy",
+   "Rybelsus",
+   "GLP-1 receptor agonist"
+  ],
+  "topics": [
+   "metabolic-health",
+   "hormones",
+   "longevity"
+  ],
+  "evidence": "Strong",
+  "summary": "Semaglutide is a prescription medicine that mimics the gut hormone GLP-1, reducing appetite and lowering blood sugar. It is given as a weekly injection or a daily tablet. Trials show average weight loss of about 15 percent, and fewer heart attacks and strokes in people with existing cardiovascular disease.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Prescription GLP-1 receptor agonist"
+   },
+   {
+    "label": "Brand names",
+    "value": "Ozempic and Rybelsus (type 2 diabetes), Wegovy (weight management)"
+   },
+   {
+    "label": "How it is taken",
+    "value": "Weekly injection under the skin, or a daily tablet"
+   },
+   {
+    "label": "Average weight loss",
+    "value": "About 15 percent over 68 weeks at 2.4 mg in the STEP 1 trial"
+   },
+   {
+    "label": "Not for",
+    "value": "People with a personal or family history of medullary thyroid cancer or MEN2; not for use in pregnancy"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it works",
+    "body": [
+     "GLP-1 is released by the gut after meals. Semaglutide is a long-lasting copy of it: it acts on appetite centres in the brain so people feel full sooner and think about food less, slows stomach emptying, and helps the pancreas release insulin when glucose is high.",
+     "In the STEP 1 trial, adults with obesity lost about 15 percent of body weight on average over 68 weeks. In the SELECT trial of people with overweight and established heart disease but no diabetes, it cut major cardiovascular events by 20 percent."
+    ]
+   },
+   {
+    "h": "Side effects and risks",
+    "list": [
+     "Nausea, vomiting, diarrhoea and constipation are common, especially as the dose rises.",
+     "Less common but serious: pancreatitis, gallbladder disease and worsening of diabetic eye disease.",
+     "It carries a warning about thyroid C-cell tumours seen in rodents.",
+     "Some of the weight lost is muscle.",
+     "It should be stopped well before a planned pregnancy."
+    ]
+   },
+   {
+    "h": "Using it well",
+    "list": [
+     "Obtain it only by prescription from a licensed pharmacy; unregulated copies may be mis-dosed or contaminated.",
+     "Eat enough protein and do resistance training to hold on to muscle.",
+     "Raising the dose slowly and eating smaller meals reduces nausea.",
+     "Most people regain much of the weight after stopping, so it is generally a long-term treatment.",
+     "It works best alongside changes in diet, activity and sleep."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How does semaglutide work for weight loss?",
+    "a": "It mimics the hormone GLP-1, which acts on the brain to reduce appetite and cravings and slows stomach emptying, so people eat less."
+   },
+   {
+    "q": "What is the difference between Ozempic and Wegovy?",
+    "a": "Both contain semaglutide. Ozempic is approved for type 2 diabetes at doses up to 2 mg a week; Wegovy is approved for weight management at a higher dose of 2.4 mg."
+   },
+   {
+    "q": "What happens when you stop taking semaglutide?",
+    "a": "Appetite returns, and in trials people regained about two-thirds of the lost weight within a year of stopping."
+   }
+  ],
+  "related": [
+   "tirzepatide",
+   "retatrutide",
+   "insulin-resistance",
+   "protein-intake",
+   "metformin"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "methylene-blue",
+  "name": "Methylene Blue",
+  "type": "compound",
+  "aka": [
+   "Methylthioninium chloride",
+   "MB"
+  ],
+  "topics": [
+   "cognition",
+   "longevity"
+  ],
+  "evidence": "Emerging",
+  "summary": "Methylene blue is a synthetic blue dye that has been used in medicine for over a century and is an approved treatment for a rare blood disorder. At low doses it can support energy production in mitochondria, which has made it popular as a brain and longevity supplement — a use that rests on early research and carries real interaction risks.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Synthetic dye and medicine"
+   },
+   {
+    "label": "Approved use",
+    "value": "Methaemoglobinaemia, given in hospital"
+   },
+   {
+    "label": "Proposed effect",
+    "value": "Helps mitochondria carry electrons and make energy"
+   },
+   {
+    "label": "Human evidence for cognition",
+    "value": "A few small, short studies"
+   },
+   {
+    "label": "Serious interaction",
+    "value": "Antidepressants and other medicines that raise serotonin"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What it does",
+    "body": [
+     "Inside cells, low concentrations of methylene blue can accept and donate electrons, helping mitochondria keep producing energy when part of that process is impaired. It also acts as an antioxidant in some settings. At high doses the effect reverses and it becomes harmful — the dose range matters.",
+     "In people, the evidence for brain benefits comes from a small number of studies: a single low dose improved a short-term memory task and increased brain activity on imaging in one trial of healthy adults. Larger trials of a related compound in Alzheimer's disease did not show clear benefit. Claims about ageing are drawn mainly from cell and animal work."
+    ]
+   },
+   {
+    "h": "Risks you need to know",
+    "list": [
+     "It blocks an enzyme that breaks down serotonin; combined with SSRIs, SNRIs, MAOIs and some other medicines it can cause serotonin syndrome, which can be life-threatening.",
+     "It can destroy red blood cells in people with G6PD deficiency.",
+     "It should not be used in pregnancy or while breastfeeding.",
+     "Common effects are blue-green urine, a stained mouth, nausea and headache.",
+     "It can interfere with pulse-oximeter readings."
+    ]
+   },
+   {
+    "h": "If you are considering it",
+    "list": [
+     "Talk to a doctor or pharmacist first, particularly if you take any regular medicine.",
+     "Industrial and aquarium-grade products can contain heavy metals; only pharmaceutical-grade material is intended for people.",
+     "No dose for cognitive or longevity use has been established.",
+     "More is not better — higher doses lose the benefit and add risk.",
+     "Sleep, exercise and blood-sugar control have far stronger evidence for protecting mitochondria and the brain."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is methylene blue used for?",
+    "a": "Its approved medical use is treating methaemoglobinaemia, a condition in which blood cannot carry oxygen properly. It is also used as a surgical dye. Its use as a supplement for brain function is not approved."
+   },
+   {
+    "q": "Is methylene blue safe to take?",
+    "a": "Not for everyone. It can cause dangerous serotonin syndrome with many antidepressants and can harm people with G6PD deficiency. Anyone considering it should check with a doctor first."
+   },
+   {
+    "q": "Does methylene blue improve brain function?",
+    "a": "Small studies suggest a possible short-term effect on memory, but the evidence is early and limited. It has not been shown to prevent cognitive decline."
+   }
+  ],
+  "related": [
+   "mitochondria",
+   "nad",
+   "coq10",
+   "creatine"
+  ],
+  "updated": "2026-12-11"
  }
 ]
