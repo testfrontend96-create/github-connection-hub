@@ -2363,5 +2363,1829 @@
       "sleep-hygiene-protocol"
     ],
     "updated": "2026-12-11"
+  },
+  {
+    "slug": "dietary-fiber",
+    "name": "Dietary Fiber",
+    "type": "concept",
+    "aka": [
+      "Fibre",
+      "Soluble fiber",
+      "Beta-glucan",
+      "Roughage"
+    ],
+    "topics": [
+      "nutrition",
+      "metabolic-health",
+      "longevity"
+    ],
+    "evidence": "Strong",
+    "summary": "Dietary fiber is the part of plant foods that the small intestine cannot digest. Soluble fiber, such as the beta-glucan in oats, forms a gel that slows sugar absorption and lowers LDL cholesterol; insoluble fiber adds bulk and keeps digestion regular. Gut bacteria ferment much of it into short-chain fatty acids that support the gut lining.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Non-digestible plant carbohydrate"
+      },
+      {
+        "label": "Recommended intake",
+        "value": "About 25 g a day for women and 38 g for men, or 14 g per 1,000 kcal"
+      },
+      {
+        "label": "Typical intake",
+        "value": "Around 15 g a day in Western diets"
+      },
+      {
+        "label": "Cholesterol effect",
+        "value": "About 3 g of oat beta-glucan a day lowers LDL cholesterol"
+      },
+      {
+        "label": "Best sources",
+        "value": "Legumes, oats, whole grains, vegetables, fruit, nuts and seeds"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why it matters",
+        "body": [
+          "Higher fiber intake is consistently linked with lower rates of heart disease, type 2 diabetes, bowel cancer and early death. Part of the effect is direct: slower glucose absorption, lower cholesterol and greater fullness after meals.",
+          "The rest comes through the microbiome. Fermentable fibers feed beneficial bacteria, which produce short-chain fatty acids such as butyrate that nourish the cells of the colon."
+        ]
+      },
+      {
+        "h": "Easy ways to get more",
+        "list": [
+          "Start the day with oats or another whole grain.",
+          "Add beans or lentils to one meal a day.",
+          "Eat whole fruit instead of juice.",
+          "Keep the skins on vegetables and potatoes.",
+          "Swap refined bread, rice and pasta for whole-grain versions."
+        ]
+      },
+      {
+        "h": "Practical notes",
+        "list": [
+          "Increase gradually over a few weeks to limit gas and bloating.",
+          "Drink more water as intake rises.",
+          "Psyllium is a well-studied supplement when food falls short.",
+          "People with bowel disease should take individual advice."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much fiber do I need a day?",
+        "a": "Guidelines suggest about 25 g a day for women and 38 g for men. Most people eat roughly half that."
+      },
+      {
+        "q": "What is the difference between soluble and insoluble fiber?",
+        "a": "Soluble fiber dissolves into a gel that slows digestion and lowers cholesterol. Insoluble fiber does not dissolve and adds bulk that keeps bowel movements regular."
+      },
+      {
+        "q": "Does fiber help with weight loss?",
+        "a": "It can help. High-fiber foods are filling for fewer calories, and people who eat more fiber tend to gain less weight over time."
+      }
+    ],
+    "related": [
+      "probiotics",
+      "ldl-cholesterol",
+      "blood-sugar",
+      "insulin-resistance",
+      "mediterranean-diet"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "health-coaching",
+    "name": "Health Coaching",
+    "type": "protocol",
+    "aka": [
+      "Health coach",
+      "Biohacking coach",
+      "Wellness coaching"
+    ],
+    "topics": [
+      "tracking",
+      "performance"
+    ],
+    "evidence": "Moderate",
+    "summary": "Health coaching is structured one-to-one support for changing habits around sleep, food, movement and stress. A coach helps set goals, build routines and stay accountable, often using data from wearables and lab tests. Coaches do not diagnose or treat disease; they work alongside medical care.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Behaviour-change support"
+      },
+      {
+        "label": "Typical format",
+        "value": "Regular sessions over 3 to 6 months"
+      },
+      {
+        "label": "Recognised credential",
+        "value": "NBC-HWC, from the National Board for Health & Wellness Coaching"
+      },
+      {
+        "label": "Best-supported outcomes",
+        "value": "Weight, blood sugar control, activity levels and medication adherence"
+      },
+      {
+        "label": "Not a substitute for",
+        "value": "Diagnosis or treatment by a licensed clinician"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What a coach does",
+        "body": [
+          "Most people know what would improve their health; the hard part is doing it consistently. Coaching uses goal-setting, motivational interviewing and regular check-ins to turn intentions into routines.",
+          "Trials show modest improvements in weight, HbA1c and physical activity, especially in people with chronic conditions. A biohacking-focused coach adds interpretation of wearable and lab data, which makes their training and scope of practice especially important."
+        ]
+      },
+      {
+        "h": "How to choose one",
+        "list": [
+          "Check for an accredited certification and relevant education.",
+          "Ask how they use data and when they refer to a doctor.",
+          "Look for a clear program length, price and measure of progress.",
+          "Have a trial conversation to see whether the style suits you."
+        ]
+      },
+      {
+        "h": "Red flags",
+        "list": [
+          "Diagnosing conditions or changing prescription medicines.",
+          "Selling large supplement bundles as part of the program.",
+          "Guaranteed results or one protocol for everyone.",
+          "Ordering extensive tests without explaining why."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a health coach do?",
+        "a": "A health coach helps you set realistic goals, build habits and stay accountable. They do not diagnose or treat medical conditions."
+      },
+      {
+        "q": "Is health coaching worth it?",
+        "a": "It helps most when the barrier is consistency. Studies show modest but real improvements in weight, activity and blood sugar control."
+      },
+      {
+        "q": "What qualifications should a health coach have?",
+        "a": "Look for training from an accredited program and, in the United States, the NBC-HWC board certification."
+      }
+    ],
+    "related": [
+      "habit-formation",
+      "hrv",
+      "smart-ring",
+      "blood-panel",
+      "continuous-glucose-monitoring"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "yellow-light-therapy",
+    "name": "Yellow Light Therapy",
+    "type": "protocol",
+    "aka": [
+      "Amber light therapy",
+      "Yellow LED therapy",
+      "590 nm light"
+    ],
+    "topics": [
+      "skincare"
+    ],
+    "evidence": "Emerging",
+    "summary": "Yellow light therapy uses LED light at around 570 to 590 nanometres on the skin. It reaches only the upper layers and is used to calm redness and support recovery after cosmetic procedures. It has far less research behind it than red or blue light, and the results reported so far are modest.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "LED light therapy (photobiomodulation)"
+      },
+      {
+        "label": "Wavelength",
+        "value": "About 570–590 nm"
+      },
+      {
+        "label": "Reaches",
+        "value": "The upper layers of the skin"
+      },
+      {
+        "label": "Typical session",
+        "value": "10 to 20 minutes, several times a week"
+      },
+      {
+        "label": "Evidence",
+        "value": "Small studies; less than for red or blue light"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it is used for",
+        "body": [
+          "Yellow, or amber, light is absorbed in the superficial skin, where it is thought to reduce redness and support circulation. A few small studies report improvements in skin texture and faster settling of redness after laser treatment.",
+          "Red light penetrates deeper and has stronger evidence for collagen and wrinkles, while blue light targets acne bacteria. Many masks combine several colours for this reason."
+        ]
+      },
+      {
+        "h": "Using it at home",
+        "list": [
+          "Start with clean, dry skin free of products.",
+          "Follow the device's timing; more is not better.",
+          "Use the eye protection supplied.",
+          "Expect any change to take 8 to 12 weeks of regular use."
+        ]
+      },
+      {
+        "h": "Safety",
+        "list": [
+          "Generally well tolerated; it does not contain UV.",
+          "Avoid if you take medicines that make skin light-sensitive.",
+          "Check with a doctor if you have epilepsy, an eye condition or melasma.",
+          "Choose a device with stated wavelengths and safety certification."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does yellow light therapy do?",
+        "a": "It is used to reduce redness and improve skin tone. The evidence is limited to small studies, so results are modest and not guaranteed."
+      },
+      {
+        "q": "Is yellow light better than red light?",
+        "a": "They do different things. Red light reaches deeper and is better studied for collagen and fine lines; yellow acts nearer the surface on redness."
+      },
+      {
+        "q": "Is yellow light therapy safe?",
+        "a": "It is generally safe for most skin types when used as directed. People on photosensitising medicines should avoid it."
+      }
+    ],
+    "related": [
+      "red-light-therapy",
+      "led-face-mask",
+      "collagen",
+      "blue-light"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "led-face-mask",
+    "name": "LED Face Mask",
+    "type": "device",
+    "aka": [
+      "LED mask",
+      "Light therapy mask",
+      "LED light therapy mask"
+    ],
+    "topics": [
+      "skincare"
+    ],
+    "evidence": "Moderate",
+    "summary": "An LED face mask is a wearable device that shines specific colours of light onto the face. Red and near-infrared light are used for fine lines and skin texture, blue for acne, and yellow or amber for redness. Home masks are weaker than clinic panels, so results depend on regular use over months.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Wearable light therapy device"
+      },
+      {
+        "label": "Common wavelengths",
+        "value": "Blue about 415 nm, yellow about 590 nm, red about 630 nm, near-infrared about 830 nm"
+      },
+      {
+        "label": "Typical use",
+        "value": "10 to 20 minutes, three to five times a week"
+      },
+      {
+        "label": "Time to results",
+        "value": "About 8 to 12 weeks"
+      },
+      {
+        "label": "Look for",
+        "value": "Stated wavelengths, light output and FDA clearance"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "Controlled studies of red and near-infrared LED treatment show modest improvements in wrinkles, skin roughness and collagen density. Blue light reduces mild to moderate inflammatory acne for as long as treatment continues.",
+          "Most trials used clinic-strength devices. Home masks deliver less energy, so benefits tend to be smaller and slower, and quality varies widely between brands."
+        ]
+      },
+      {
+        "h": "Using one well",
+        "list": [
+          "Cleanse first and use on dry, product-free skin.",
+          "Stick to the recommended session length.",
+          "Be consistent for at least two months before judging it.",
+          "Keep up sunscreen; a mask does not replace sun protection."
+        ]
+      },
+      {
+        "h": "Safety",
+        "list": [
+          "Use built-in eye shields or goggles.",
+          "Avoid with photosensitising medicines such as isotretinoin or some antibiotics.",
+          "Check with a doctor if you have epilepsy, migraine triggered by light or an eye condition.",
+          "Stop if skin becomes irritated or darker patches appear."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do LED face masks really work?",
+        "a": "Red and near-infrared light have reasonable evidence for small improvements in fine lines, and blue light for acne. Home masks give subtler results than clinic treatments."
+      },
+      {
+        "q": "How often should I use an LED mask?",
+        "a": "Most makers recommend 10 to 20 minutes three to five times a week. Using it longer does not improve results."
+      },
+      {
+        "q": "Are LED masks safe for eyes?",
+        "a": "They are considered safe when eye protection is used as directed. People with eye conditions should ask their eye doctor first."
+      }
+    ],
+    "related": [
+      "red-light-therapy",
+      "yellow-light-therapy",
+      "collagen",
+      "blue-light"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "posture",
+    "name": "Posture",
+    "type": "concept",
+    "aka": [
+      "Body alignment",
+      "Good posture",
+      "Ergonomics"
+    ],
+    "topics": [
+      "performance",
+      "recovery"
+    ],
+    "evidence": "Moderate",
+    "summary": "Posture is how the body is held while sitting, standing and moving. No single position has been shown to be correct; what matters most is changing position often and having the strength to hold positions comfortably. Upright, open posture also affects breathing, voice and how confident a person appears.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Movement and body-awareness concept"
+      },
+      {
+        "label": "Key idea",
+        "value": "The best posture is the next one: vary position often"
+      },
+      {
+        "label": "Break up sitting",
+        "value": "Stand or move every 30 to 60 minutes"
+      },
+      {
+        "label": "Supports it",
+        "value": "Strong back, hip and core muscles"
+      },
+      {
+        "label": "Evidence on back pain",
+        "value": "Slouching alone is not proven to cause it"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence says",
+        "body": [
+          "Research has not found a clear link between a particular sitting or standing shape and back or neck pain. Long periods without moving, low overall activity, stress and poor sleep are more consistent contributors.",
+          "Posture still matters for function. An upright chest lets the diaphragm move fully, which supports steadier breathing and a stronger voice, and open body language changes how others read you."
+        ]
+      },
+      {
+        "h": "Habits that help",
+        "list": [
+          "Change position regularly and take short movement breaks.",
+          "Set the screen at eye level and keep feet supported.",
+          "Strengthen the upper back, glutes and core two or three times a week.",
+          "Stretch the chest and hip flexors if you sit for long periods."
+        ]
+      },
+      {
+        "h": "When to get help",
+        "list": [
+          "Pain that lasts more than a few weeks.",
+          "Numbness, tingling or weakness in an arm or leg.",
+          "Pain after a fall or injury.",
+          "A physiotherapist can assess movement and give targeted exercises."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does bad posture cause back pain?",
+        "a": "Evidence does not show that slouching by itself causes back pain. Staying still for long periods and low activity levels matter more."
+      },
+      {
+        "q": "How can I improve my posture?",
+        "a": "Move often, set up your desk so the screen is at eye level, and strengthen your back and core. Reminders to shift position work better than trying to hold one pose."
+      },
+      {
+        "q": "Do posture correctors work?",
+        "a": "They can act as a short-term reminder, but there is little evidence of lasting benefit. Strength and regular movement are more effective."
+      }
+    ],
+    "related": [
+      "breathwork",
+      "massage-gun",
+      "zone-2-training",
+      "meditation"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "gene-therapy",
+    "name": "Gene Therapy",
+    "type": "protocol",
+    "aka": [
+      "Gene transfer",
+      "AAV gene therapy",
+      "Genetic medicine"
+    ],
+    "topics": [
+      "longevity"
+    ],
+    "evidence": "Moderate",
+    "summary": "Gene therapy treats disease by adding, replacing or switching off a gene inside a person's cells. A working copy of the gene is usually delivered by a harmless modified virus, sometimes in a single treatment. Several therapies are approved for rare inherited conditions and some cancers; uses for ageing in healthy people are unproven.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Medical treatment that alters gene activity"
+      },
+      {
+        "label": "Usual delivery",
+        "value": "Modified viruses such as AAV, or lipid nanoparticles"
+      },
+      {
+        "label": "Approved examples",
+        "value": "Luxturna for inherited blindness; Zolgensma for spinal muscular atrophy"
+      },
+      {
+        "label": "Typical dosing",
+        "value": "Often a single treatment"
+      },
+      {
+        "label": "Main limits",
+        "value": "Immune reactions, very high cost and uncertain durability"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "Many inherited diseases come from one faulty gene. Gene therapy delivers a correct copy to the affected cells, or silences a harmful one, so the cells can make the protein they were missing.",
+          "Treatment can be given directly into the body or to cells removed, modified in a lab and returned. Early setbacks in the field led to stricter safety monitoring, and approved therapies now follow patients for many years."
+        ]
+      },
+      {
+        "h": "Where it is used today",
+        "list": [
+          "Inherited retinal disease and spinal muscular atrophy.",
+          "Hemophilia A and B.",
+          "Sickle cell disease and beta thalassemia.",
+          "Certain blood cancers, through engineered immune cells."
+        ]
+      },
+      {
+        "h": "What to be wary of",
+        "list": [
+          "Clinics offering gene therapy for anti-ageing or performance outside clinical trials.",
+          "Treatments without regulatory approval or published human data.",
+          "Germline editing, which would pass changes to children and is banned in most countries.",
+          "Genuine therapies are given in specialist centres with long-term follow-up."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is gene therapy in simple terms?",
+        "a": "It is a treatment that fixes or replaces a faulty gene inside your cells so they can work properly."
+      },
+      {
+        "q": "Is gene therapy safe?",
+        "a": "Approved therapies have passed clinical trials, but they can cause serious immune reactions and their very long-term effects are still being studied."
+      },
+      {
+        "q": "What is the difference between gene therapy and CRISPR?",
+        "a": "Gene therapy is the broad approach of treating disease by changing genes. CRISPR is one tool for doing it, by cutting and editing DNA at a chosen spot."
+      }
+    ],
+    "related": [
+      "crispr",
+      "cell-therapy",
+      "genetic-testing",
+      "epigenetics",
+      "biological-age"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "crispr",
+    "name": "CRISPR",
+    "type": "concept",
+    "aka": [
+      "CRISPR-Cas9",
+      "Gene editing",
+      "Genome editing"
+    ],
+    "topics": [
+      "longevity"
+    ],
+    "evidence": "Moderate",
+    "summary": "CRISPR is a gene-editing tool adapted from a bacterial defence system. A guide RNA leads the Cas9 enzyme to a chosen DNA sequence, where it cuts so that a gene can be switched off or rewritten. The first CRISPR medicine was approved in 2023 for sickle cell disease, and newer versions edit single DNA letters without cutting.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Gene-editing technology"
+      },
+      {
+        "label": "Key parts",
+        "value": "A guide RNA and a Cas enzyme"
+      },
+      {
+        "label": "Recognition",
+        "value": "2020 Nobel Prize in Chemistry to Doudna and Charpentier"
+      },
+      {
+        "label": "First approved therapy",
+        "value": "Casgevy, for sickle cell disease and beta thalassemia"
+      },
+      {
+        "label": "Main risk",
+        "value": "Off-target edits elsewhere in the genome"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "The guide RNA is written to match one stretch of DNA. Cas9 follows it, cuts both strands at that spot, and the cell's own repair machinery either disables the gene or inserts a supplied template.",
+          "Base editing and prime editing are refinements that change individual letters with fewer unintended breaks. Trials are testing one-time edits to lower LDL cholesterol and to treat inherited blindness and some cancers."
+        ]
+      },
+      {
+        "h": "Where it is being used",
+        "list": [
+          "Blood disorders, by editing a patient's own stem cells.",
+          "Engineered immune cells for cancer.",
+          "Experimental one-time treatments for inherited high cholesterol.",
+          "Research, crops and diagnostics."
+        ]
+      },
+      {
+        "h": "Limits and ethics",
+        "list": [
+          "Edits in the wrong place could cause harm, so long follow-up is required.",
+          "Delivering the editor to the right tissue remains difficult.",
+          "Editing embryos or reproductive cells is prohibited in most countries.",
+          "Do-it-yourself CRISPR kits and injections are unsafe and unproven."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is CRISPR in simple terms?",
+        "a": "It is a tool that lets scientists find a specific piece of DNA and cut or change it, like editing a word in a document."
+      },
+      {
+        "q": "Has CRISPR cured any diseases?",
+        "a": "Yes. A CRISPR therapy for sickle cell disease and beta thalassemia was approved in 2023 and has freed most treated patients from severe symptoms."
+      },
+      {
+        "q": "Is CRISPR safe?",
+        "a": "Approved uses have shown acceptable safety so far, but unintended edits are a known risk, and long-term monitoring continues."
+      }
+    ],
+    "related": [
+      "gene-therapy",
+      "cell-therapy",
+      "genetic-testing",
+      "ldl-cholesterol",
+      "lipoprotein-a"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "cell-therapy",
+    "name": "Cell Therapy",
+    "type": "protocol",
+    "aka": [
+      "Cellular therapy",
+      "Stem cell therapy",
+      "CAR-T therapy"
+    ],
+    "topics": [
+      "longevity",
+      "recovery"
+    ],
+    "evidence": "Moderate",
+    "summary": "Cell therapy treats disease by giving a patient living cells, either their own or a donor's. Bone marrow transplants and CAR-T cells for blood cancers are established, life-saving examples. Stem cell injections sold by private clinics for joints, ageing or general wellness are mostly unapproved and unproven.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Treatment using living cells"
+      },
+      {
+        "label": "Established uses",
+        "value": "Bone marrow transplant; CAR-T for some blood cancers"
+      },
+      {
+        "label": "Cell sources",
+        "value": "The patient (autologous) or a donor (allogeneic)"
+      },
+      {
+        "label": "Common cell types",
+        "value": "Blood stem cells, T cells, mesenchymal stromal cells"
+      },
+      {
+        "label": "Caution",
+        "value": "Most clinic stem cell treatments are not approved by regulators"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "In a bone marrow transplant, healthy blood-forming stem cells rebuild a patient's blood and immune system. In CAR-T therapy, a patient's T cells are removed, engineered to recognise cancer cells, multiplied and returned.",
+          "Mesenchymal stromal cells from bone marrow or fat are widely studied for joints and inflammation, but trials have given mixed results, and there is little evidence that they turn into new tissue."
+        ]
+      },
+      {
+        "h": "Questions to ask a clinic",
+        "list": [
+          "Is this specific product approved for my condition?",
+          "Is it part of a registered clinical trial?",
+          "What published human results support it?",
+          "What are the known risks and who provides follow-up care?"
+        ]
+      },
+      {
+        "h": "Known risks of unregulated treatments",
+        "list": [
+          "Serious infections from contaminated products.",
+          "Blindness after injections into the eye.",
+          "Tumour growth and blood clots.",
+          "High costs with no proven benefit."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is cell therapy used for?",
+        "a": "Its established uses are treating blood cancers and blood disorders through bone marrow transplants and CAR-T cells. Many other uses are still experimental."
+      },
+      {
+        "q": "Do stem cell injections work for joints?",
+        "a": "Trials for knee osteoarthritis show inconsistent results, and there is no good evidence that they regrow cartilage."
+      },
+      {
+        "q": "What is the difference between cell therapy and gene therapy?",
+        "a": "Cell therapy gives living cells; gene therapy changes genes inside cells. Some treatments, such as CAR-T, combine both."
+      }
+    ],
+    "related": [
+      "gene-therapy",
+      "crispr",
+      "peptides",
+      "hs-crp"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "habit-formation",
+    "name": "Habit Formation",
+    "type": "concept",
+    "aka": [
+      "Habit stacking",
+      "Habit building",
+      "Behaviour change"
+    ],
+    "topics": [
+      "performance",
+      "cognition"
+    ],
+    "evidence": "Moderate",
+    "summary": "Habit formation is the process by which a repeated action becomes automatic. A habit runs on a loop of cue, routine and reward, and it strengthens each time the action is repeated in the same context. In one well-known study, new daily habits took a median of 66 days to feel automatic, with a wide range between people.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Behavioural science concept"
+      },
+      {
+        "label": "Core loop",
+        "value": "Cue, routine, reward"
+      },
+      {
+        "label": "Time to automatic",
+        "value": "A median of about 66 days; from 18 to over 250"
+      },
+      {
+        "label": "Most reliable tactic",
+        "value": "An if-then plan tied to an existing routine"
+      },
+      {
+        "label": "Missing a day",
+        "value": "Does not undo progress"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How habits form",
+        "body": [
+          "Each time you repeat an action in response to the same cue, the brain links the two more tightly until the cue triggers the action with little thought. Consistency of context matters more than motivation or willpower.",
+          "Simple actions become automatic faster than complex ones. This is why starting with a small version of a habit, and attaching it to something you already do, works better than a complete overhaul."
+        ]
+      },
+      {
+        "h": "Building a new habit",
+        "list": [
+          "Pick one small action and a specific cue: after I pour my coffee, I take my supplements.",
+          "Make it easy by preparing the environment in advance.",
+          "Track it visibly for the first two months.",
+          "Add the next habit only once the first feels automatic."
+        ]
+      },
+      {
+        "h": "Keeping it going",
+        "list": [
+          "Plan for obstacles with a fallback version.",
+          "If you miss a day, restart the next day.",
+          "Link the habit to a reason you care about.",
+          "Review monthly and drop what is not helping."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long does it take to form a habit?",
+        "a": "It varies widely. In a University College London study the median was 66 days, with a range from 18 to 254 days."
+      },
+      {
+        "q": "What is habit stacking?",
+        "a": "It means attaching a new habit to an existing one, so the established routine acts as the cue for the new action."
+      },
+      {
+        "q": "Why do new habits fail?",
+        "a": "The usual reasons are starting too big, having no clear cue and relying on motivation. Smaller actions tied to a fixed moment last longer."
+      }
+    ],
+    "related": [
+      "health-coaching",
+      "sleep-hygiene-protocol",
+      "meditation",
+      "smart-ring",
+      "flow-state"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "genetic-counseling",
+    "name": "Genetic Counseling",
+    "type": "protocol",
+    "aka": [
+      "Genetic counselor",
+      "Genetic counselling",
+      "Carrier screening"
+    ],
+    "topics": [
+      "tracking",
+      "longevity"
+    ],
+    "evidence": "Strong",
+    "summary": "Genetic counseling is a consultation with a trained specialist who helps people understand genetic test results and inherited health risks. A counselor reviews family history, explains which tests are useful and what a result does and does not mean, and supports decisions about screening, prevention or family planning.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Specialist health consultation"
+      },
+      {
+        "label": "Provided by",
+        "value": "Certified genetic counselors or clinical geneticists"
+      },
+      {
+        "label": "Common reasons",
+        "value": "Family history of cancer or heart disease, pregnancy planning, an unexpected DNA test result"
+      },
+      {
+        "label": "Covers",
+        "value": "Test choice, interpretation and next steps"
+      },
+      {
+        "label": "Consumer tests",
+        "value": "Health findings should be confirmed in a clinical lab"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why it matters",
+        "body": [
+          "A genetic result is a probability, not a verdict. Most common conditions depend on many genes plus lifestyle, while a few single-gene variants, such as BRCA1 and BRCA2, change risk substantially and call for specific screening.",
+          "Consumer DNA tests check only a limited set of variants and can produce false positives. A counselor puts results into the context of personal and family history and arranges confirmatory testing when needed."
+        ]
+      },
+      {
+        "h": "When to consider it",
+        "list": [
+          "Several relatives with the same cancer, or cancer at a young age.",
+          "Early heart disease or sudden death in the family.",
+          "Before or during pregnancy, to discuss carrier screening.",
+          "After a worrying result from a consumer DNA test."
+        ]
+      },
+      {
+        "h": "How to prepare",
+        "list": [
+          "Collect health details for three generations of relatives where possible.",
+          "Bring any previous genetic reports.",
+          "Write down what you want to learn and how results might change your choices.",
+          "Ask about privacy and insurance implications before testing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a genetic counselor do?",
+        "a": "They assess inherited risk from your personal and family history, explain testing options and help you understand what results mean for you and your relatives."
+      },
+      {
+        "q": "Do I need genetic counseling after a home DNA test?",
+        "a": "It is worth it if the test reports a health-related variant. Results should be confirmed in a clinical laboratory before any medical decision."
+      },
+      {
+        "q": "What is carrier screening?",
+        "a": "It is a test that shows whether you carry a gene variant for a condition you could pass to a child, even though you are healthy yourself."
+      }
+    ],
+    "related": [
+      "genetic-testing",
+      "lipoprotein-a",
+      "biological-age",
+      "blood-panel"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "mindful-eating",
+    "name": "Mindful Eating",
+    "type": "protocol",
+    "aka": [
+      "Intuitive eating",
+      "Eating mindfully",
+      "Slow eating"
+    ],
+    "topics": [
+      "nutrition",
+      "metabolic-health"
+    ],
+    "evidence": "Moderate",
+    "summary": "Mindful eating means paying full attention to food and to the body's hunger and fullness signals while eating. It involves slowing down, removing distractions and noticing taste, texture and satisfaction. Research links it to less binge and emotional eating; its effect on weight is smaller and less consistent.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Eating behaviour practice"
+      },
+      {
+        "label": "Core habits",
+        "value": "Eat slowly, without screens, and check hunger before and during meals"
+      },
+      {
+        "label": "Fullness signals",
+        "value": "Take roughly 20 minutes to register"
+      },
+      {
+        "label": "Best-supported benefit",
+        "value": "Less binge and emotional eating"
+      },
+      {
+        "label": "Weight loss",
+        "value": "Modest and inconsistent across studies"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "Fullness hormones rise gradually over a meal, so eating quickly makes it easy to overshoot before the signal arrives. Eating while distracted also reduces memory of the meal, which leads to more snacking later.",
+          "Mindful eating applies the attention skills of mindfulness to meals. It is not a diet and sets no food rules; the aim is to respond to physical hunger instead of stress, boredom or habit."
+        ]
+      },
+      {
+        "h": "How to practise",
+        "list": [
+          "Sit down to eat and put the phone away.",
+          "Rate your hunger before starting and halfway through.",
+          "Take smaller bites and put the fork down between them.",
+          "Notice flavour and texture in the first few mouthfuls.",
+          "Stop when comfortably satisfied, not full."
+        ]
+      },
+      {
+        "h": "Common obstacles",
+        "list": [
+          "Rushed meals: start with one unhurried meal a day.",
+          "Emotional eating: pause and name the feeling first.",
+          "Skipping meals, which leads to fast, heavy eating later.",
+          "Anyone with a history of an eating disorder should work with a specialist."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is mindful eating?",
+        "a": "It is the practice of eating with full attention, noticing hunger, fullness and the experience of the food, without distraction or judgement."
+      },
+      {
+        "q": "Does mindful eating help you lose weight?",
+        "a": "It can help modestly, mainly by reducing overeating and emotional eating. It is not reliably better than other approaches for weight loss."
+      },
+      {
+        "q": "How do I start eating mindfully?",
+        "a": "Begin with one meal a day eaten seated, without screens, at a slower pace, checking how hungry you are before and partway through."
+      }
+    ],
+    "related": [
+      "meditation",
+      "cortisol",
+      "blood-sugar",
+      "dietary-fiber",
+      "habit-formation"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "facial-massage",
+    "name": "Facial Massage",
+    "type": "protocol",
+    "aka": [
+      "Face massage",
+      "Face yoga",
+      "Facial exercises"
+    ],
+    "topics": [
+      "skincare"
+    ],
+    "evidence": "Emerging",
+    "summary": "Facial massage is the manual working of the skin and muscles of the face, by hand or with tools such as rollers and gua sha stones. It temporarily increases blood flow, reduces puffiness and relaxes tense facial muscles. Evidence for lasting anti-ageing effects is limited to a few small studies.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Manual skin and muscle technique"
+      },
+      {
+        "label": "Typical session",
+        "value": "5 to 10 minutes, daily or a few times a week"
+      },
+      {
+        "label": "Immediate effects",
+        "value": "More blood flow, less puffiness, relaxed muscles"
+      },
+      {
+        "label": "Always use",
+        "value": "A facial oil or cream so fingers glide"
+      },
+      {
+        "label": "Direction",
+        "value": "Upward and outward, with light pressure"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it can and cannot do",
+        "body": [
+          "Massage increases skin blood flow for a short time and helps move fluid, which is why the face looks less puffy and more toned straight afterwards. It also eases tension in the jaw and forehead.",
+          "A small trial of daily facial exercises over 20 weeks found fuller upper cheeks and a slightly younger rated appearance in middle-aged women. Claims of lifting, collagen building or removing wrinkles go beyond what has been shown."
+        ]
+      },
+      {
+        "h": "A simple routine",
+        "list": [
+          "Cleanse, then apply a few drops of oil.",
+          "Stroke from the centre of the face outward and up toward the temples.",
+          "Sweep along the jawline from chin to ear.",
+          "Finish with light strokes down the sides of the neck."
+        ]
+      },
+      {
+        "h": "When to avoid it",
+        "list": [
+          "Active acne, rosacea flares, eczema or infection.",
+          "Sunburn or broken skin.",
+          "Within two weeks of fillers or botulinum toxin unless your practitioner agrees.",
+          "Heavy pressure, which can irritate skin and break small vessels."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does facial massage reduce wrinkles?",
+        "a": "There is no strong evidence that it removes wrinkles. It improves circulation and puffiness for a short time, and one small study found modest changes in facial fullness with daily exercises."
+      },
+      {
+        "q": "How often should I massage my face?",
+        "a": "A few minutes daily or several times a week is typical. Gentle and regular works better than occasional and forceful."
+      },
+      {
+        "q": "Can facial massage cause breakouts?",
+        "a": "It can if hands, tools or oils are not clean, or if the oil clogs pores. Avoid massaging over active acne."
+      }
+    ],
+    "related": [
+      "gua-sha",
+      "lymphatic-drainage",
+      "collagen",
+      "red-light-therapy",
+      "led-face-mask"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "lymphatic-drainage",
+    "name": "Lymphatic Drainage",
+    "type": "protocol",
+    "aka": [
+      "Lymphatic massage",
+      "Manual lymphatic drainage",
+      "MLD"
+    ],
+    "topics": [
+      "recovery",
+      "skincare"
+    ],
+    "evidence": "Moderate",
+    "summary": "Lymphatic drainage is a very light massage technique that encourages lymph fluid to move toward the lymph nodes. It is an established part of treatment for lymphedema, the swelling that can follow cancer surgery. For healthy people it can reduce temporary puffiness, but it does not remove toxins or cause fat loss.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Light-pressure massage technique"
+      },
+      {
+        "label": "Medical use",
+        "value": "Lymphedema, as part of complete decongestive therapy"
+      },
+      {
+        "label": "Pressure",
+        "value": "Very light; lymph vessels sit just under the skin"
+      },
+      {
+        "label": "The system has no pump",
+        "value": "Movement, muscle contraction and breathing drive lymph flow"
+      },
+      {
+        "label": "Not shown",
+        "value": "Detoxification or weight loss"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How the lymphatic system works",
+        "body": [
+          "The lymphatic system collects fluid that leaks out of blood vessels, filters it through lymph nodes and returns it to the bloodstream. It also carries immune cells. Unlike the blood circulation, it relies on body movement to keep fluid flowing.",
+          "In lymphedema, trained therapists use manual drainage alongside compression and exercise. In cosmetic use, light strokes along the face and neck shift fluid for a few hours, which explains the less puffy look."
+        ]
+      },
+      {
+        "h": "Ways to support lymph flow",
+        "list": [
+          "Walk and move regularly through the day.",
+          "Practise slow, deep diaphragmatic breathing.",
+          "Use light strokes toward the collarbones, armpits or groin.",
+          "Stay hydrated and limit long periods of sitting."
+        ]
+      },
+      {
+        "h": "When to take medical advice first",
+        "list": [
+          "Sudden swelling in one limb, which can signal a blood clot.",
+          "Heart failure or kidney disease.",
+          "Active infection or cellulitis.",
+          "Current or recent cancer treatment; see a certified lymphedema therapist."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does lymphatic drainage massage really work?",
+        "a": "It is effective as part of lymphedema treatment. In healthy people it reduces temporary puffiness, but claims about detox and fat loss are not supported."
+      },
+      {
+        "q": "How can I drain my lymphatic system naturally?",
+        "a": "Regular movement, deep breathing and staying hydrated keep lymph flowing. The system does not need special products to work."
+      },
+      {
+        "q": "How hard should lymphatic massage be?",
+        "a": "Very gentle. The vessels lie just below the skin, so firm pressure is unnecessary and can be counterproductive."
+      }
+    ],
+    "related": [
+      "facial-massage",
+      "gua-sha",
+      "massage-gun",
+      "breathwork",
+      "sauna-heat-therapy"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "gua-sha",
+    "name": "Gua Sha",
+    "type": "protocol",
+    "aka": [
+      "Facial gua sha",
+      "Scraping therapy",
+      "Gua sha stone"
+    ],
+    "topics": [
+      "skincare",
+      "recovery"
+    ],
+    "evidence": "Emerging",
+    "summary": "Gua sha is a traditional East Asian technique of stroking the skin with a smooth-edged tool. On the body, firm strokes are used for muscle pain and raise temporary red marks. On the face, a much lighter version with a stone tool and oil is used to reduce puffiness and relax facial muscles.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Tool-assisted massage technique"
+      },
+      {
+        "label": "Tool",
+        "value": "A smooth stone or steel plate, often jade or rose quartz"
+      },
+      {
+        "label": "Facial pressure",
+        "value": "Light, with the tool held nearly flat to the skin"
+      },
+      {
+        "label": "Shown in studies",
+        "value": "Higher local blood flow; short-term relief of neck and back pain"
+      },
+      {
+        "label": "Not shown",
+        "value": "Lasting lifting or wrinkle reduction"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "Small studies of body gua sha found a several-fold increase in surface blood flow for a short time and short-term improvement in chronic neck and low back pain. The red marks are small vessels leaking under the skin and fade within days.",
+          "Facial gua sha has almost no controlled research. Its visible effects, less puffiness and a temporary glow, are consistent with moving fluid and increasing circulation, and they last hours, not weeks."
+        ]
+      },
+      {
+        "h": "How to do facial gua sha",
+        "list": [
+          "Apply facial oil so the tool glides.",
+          "Hold the tool almost flat against the skin.",
+          "Stroke from the centre of the face outward, and from jaw to ear.",
+          "Repeat each stroke three to five times with light pressure.",
+          "Wash the tool after each use."
+        ]
+      },
+      {
+        "h": "Avoid it if",
+        "list": [
+          "You have active acne, rosacea, sunburn or broken skin.",
+          "You take blood thinners or bruise easily.",
+          "You have had recent fillers or botulinum toxin.",
+          "Strokes leave bruising on the face, which means the pressure is too high."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does gua sha actually work?",
+        "a": "It temporarily increases blood flow and reduces puffiness. There is no good evidence that it lifts the face or removes wrinkles."
+      },
+      {
+        "q": "How often should you do gua sha?",
+        "a": "Two to three times a week is common, and gentle daily use is fine for most skin."
+      },
+      {
+        "q": "Does gua sha help the jawline?",
+        "a": "It can make the jawline look more defined for a few hours by moving fluid. It does not change fat or bone structure."
+      }
+    ],
+    "related": [
+      "facial-massage",
+      "lymphatic-drainage",
+      "collagen",
+      "massage-gun"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "cryotherapy",
+    "name": "Cryotherapy",
+    "type": "protocol",
+    "aka": [
+      "Whole-body cryotherapy",
+      "WBC",
+      "Cryo chamber",
+      "Cryosauna"
+    ],
+    "topics": [
+      "recovery",
+      "performance"
+    ],
+    "evidence": "Emerging",
+    "summary": "Cryotherapy is the use of extreme cold as a treatment. In whole-body cryotherapy a person stands for two to three minutes in a chamber cooled to around minus 110 to minus 140 degrees Celsius. It can reduce the feeling of muscle soreness after exercise, but it has not been shown to work better than a cold-water bath.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Extreme cold exposure"
+      },
+      {
+        "label": "Chamber temperature",
+        "value": "About −110 °C to −140 °C"
+      },
+      {
+        "label": "Session length",
+        "value": "2 to 3 minutes"
+      },
+      {
+        "label": "Best-supported effect",
+        "value": "Less perceived muscle soreness"
+      },
+      {
+        "label": "Regulatory status",
+        "value": "No whole-body device is FDA-cleared to treat a medical condition"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it does",
+        "body": [
+          "The intense cold narrows blood vessels in the skin, lowers skin temperature within seconds and triggers a surge of noradrenaline and endorphins, which is why people report feeling alert and elated afterwards.",
+          "Reviews find small, inconsistent reductions in soreness after training and little evidence for faster objective recovery. Because air cools the body less efficiently than water, tissue temperature drops less than in an ice bath. Local cryotherapy, as used by dermatologists to freeze skin lesions, is a separate, established treatment."
+        ]
+      },
+      {
+        "h": "Safety rules",
+        "list": [
+          "Skin and clothing must be completely dry.",
+          "Wear gloves, socks, footwear and ear and face protection.",
+          "Never exceed the set time, and never use a chamber unsupervised.",
+          "Nitrogen-cooled units can lower oxygen levels in the room."
+        ]
+      },
+      {
+        "h": "Who should avoid it",
+        "list": [
+          "People with uncontrolled high blood pressure or heart disease.",
+          "Raynaud's disease or cold allergy.",
+          "Pregnancy.",
+          "Nerve conditions that reduce sensation in the skin."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is cryotherapy good for?",
+        "a": "Its best-supported use is easing muscle soreness after hard exercise. Claims about weight loss, immunity and anti-ageing lack good evidence."
+      },
+      {
+        "q": "Is cryotherapy better than an ice bath?",
+        "a": "No clear advantage has been shown. Cold-water immersion cools tissue more and costs far less."
+      },
+      {
+        "q": "Is cryotherapy safe?",
+        "a": "It is generally safe when supervised, but frostbite, burns and fainting have been reported. People with heart or circulation problems should avoid it."
+      }
+    ],
+    "related": [
+      "cold-exposure",
+      "sauna-heat-therapy",
+      "massage-gun",
+      "hs-crp",
+      "hrv"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "pemf-therapy",
+    "name": "PEMF Therapy",
+    "type": "protocol",
+    "aka": [
+      "Pulsed electromagnetic field therapy",
+      "PEMF mat",
+      "Electromagnetic therapy"
+    ],
+    "topics": [
+      "recovery"
+    ],
+    "evidence": "Emerging",
+    "summary": "PEMF therapy applies low-frequency pulsed electromagnetic fields to the body through a mat, pad or coil. Specific medical devices are cleared for bone fractures that fail to heal, and trials suggest modest pain relief in knee osteoarthritis. Broader wellness claims about energy, sleep and cellular recharging are not well supported.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Pulsed electromagnetic field treatment"
+      },
+      {
+        "label": "Established use",
+        "value": "Non-healing bone fractures and support of spinal fusion"
+      },
+      {
+        "label": "Other studied uses",
+        "value": "Osteoarthritis pain; depression, using a related high-intensity technique"
+      },
+      {
+        "label": "Typical home session",
+        "value": "15 to 30 minutes"
+      },
+      {
+        "label": "Avoid with",
+        "value": "Pacemakers and other implanted electronic devices"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "Pulsed fields induce tiny electrical currents in tissue, which in bone appear to stimulate the cells that lay down new tissue. This is the basis for bone growth stimulators prescribed after fractures that have not healed.",
+          "For knee osteoarthritis, reviews report small to moderate improvements in pain and function. Home wellness mats use far lower intensities than medical devices, and the settings vary so much that results from one device cannot be assumed for another."
+        ]
+      },
+      {
+        "h": "Choosing a device",
+        "list": [
+          "Check which condition, if any, the device is cleared for.",
+          "Look for published intensity and frequency settings.",
+          "Be sceptical of claims to treat many unrelated conditions.",
+          "For a diagnosed problem, ask a clinician which device was used in trials."
+        ]
+      },
+      {
+        "h": "Safety",
+        "list": [
+          "Generally well tolerated, with few reported side effects.",
+          "Do not use with a pacemaker, cochlear implant or insulin pump.",
+          "Avoid during pregnancy, as safety has not been studied.",
+          "People with epilepsy or active cancer should take medical advice first."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does PEMF therapy really work?",
+        "a": "It is proven for helping certain bone fractures heal and shows modest benefit for osteoarthritis pain. Evidence for general wellness uses is weak."
+      },
+      {
+        "q": "Is PEMF therapy safe?",
+        "a": "It is considered low risk for most people. It should not be used by anyone with an implanted electronic device."
+      },
+      {
+        "q": "How often should you use a PEMF mat?",
+        "a": "Makers usually suggest 15 to 30 minutes once or twice a day, but there is no agreed evidence-based schedule for wellness use."
+      }
+    ],
+    "related": [
+      "red-light-therapy",
+      "massage-gun",
+      "cold-exposure",
+      "dexa-scan"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "sleep-tracking",
+    "name": "Sleep Tracking",
+    "type": "device",
+    "aka": [
+      "Sleep tracker",
+      "Sleep app",
+      "Sleep score"
+    ],
+    "topics": [
+      "sleep",
+      "tracking"
+    ],
+    "evidence": "Moderate",
+    "summary": "Sleep tracking uses a wearable, bedside sensor or phone app to estimate how long and how well you sleep. Trackers are fairly accurate for total sleep time and timing, and much less accurate at separating light, deep and REM sleep. Their main value is showing trends and the effect of habits over weeks.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Wearables, under-mattress sensors and phone apps"
+      },
+      {
+        "label": "Signals used",
+        "value": "Movement, heart rate, heart rate variability, temperature, sound"
+      },
+      {
+        "label": "Most reliable outputs",
+        "value": "Total sleep time, bedtime and wake time consistency"
+      },
+      {
+        "label": "Least reliable outputs",
+        "value": "Minutes in each sleep stage"
+      },
+      {
+        "label": "Clinical standard",
+        "value": "A sleep study (polysomnography)"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What trackers can tell you",
+        "body": [
+          "Consumer devices infer sleep from movement and heart signals, not from brain activity. Compared with laboratory sleep studies, the better wearables detect sleep versus wake well but tend to miss quiet wakefulness and misjudge stages.",
+          "That is enough to answer useful questions: how regular your schedule is, how much time you actually spend asleep, and whether late caffeine, alcohol or evening exercise change your nights. Phone-only apps that rely on the microphone or mattress movement are the least accurate."
+        ]
+      },
+      {
+        "h": "Using the data well",
+        "list": [
+          "Watch weekly averages, not single nights.",
+          "Track sleep duration and consistency before worrying about stages.",
+          "Test one change at a time for a week or two.",
+          "Compare the numbers with how you feel during the day."
+        ]
+      },
+      {
+        "h": "Limits to keep in mind",
+        "list": [
+          "Worrying about scores can itself worsen sleep, sometimes called orthosomnia.",
+          "Trackers cannot diagnose sleep apnea or insomnia.",
+          "Loud snoring, gasping or persistent daytime sleepiness needs a medical assessment.",
+          "Take a break from tracking if it raises anxiety."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How accurate are sleep trackers?",
+        "a": "They are reasonably accurate for total sleep time and sleep timing. Estimates of deep and REM sleep are much less reliable."
+      },
+      {
+        "q": "Which is better for sleep tracking, a ring or a watch?",
+        "a": "Both use similar sensors and perform comparably. The better choice is the one you find comfortable enough to wear every night."
+      },
+      {
+        "q": "Can a sleep tracker detect sleep apnea?",
+        "a": "Some devices can flag breathing disturbances or low oxygen, but they cannot diagnose sleep apnea. A sleep study is needed."
+      }
+    ],
+    "related": [
+      "smart-ring",
+      "deep-sleep",
+      "hrv",
+      "sleep-study",
+      "sleep-hygiene-protocol"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "epigenetics",
+    "name": "Epigenetics",
+    "type": "concept",
+    "aka": [
+      "DNA methylation",
+      "Epigenetic clock",
+      "Epigenome"
+    ],
+    "topics": [
+      "longevity",
+      "tracking"
+    ],
+    "evidence": "Moderate",
+    "summary": "Epigenetics is the study of chemical tags on DNA and its packaging proteins that switch genes on or off without changing the genetic code. These tags respond to age, diet, smoking, stress and exercise. Patterns of one tag, DNA methylation, change so predictably with age that they are used to estimate biological age.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Field of biology; gene regulation"
+      },
+      {
+        "label": "Main mechanisms",
+        "value": "DNA methylation, histone modification, non-coding RNA"
+      },
+      {
+        "label": "Changes with",
+        "value": "Age, smoking, diet, exercise, stress and environment"
+      },
+      {
+        "label": "Epigenetic clocks",
+        "value": "Horvath, GrimAge, DunedinPACE"
+      },
+      {
+        "label": "Measured from",
+        "value": "Blood or saliva"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "body": [
+          "Every cell carries the same DNA, yet a nerve cell and a liver cell behave differently because different genes are active. Epigenetic marks are part of how that is controlled: methyl groups attached to DNA generally silence nearby genes.",
+          "Epigenetic clocks use methylation at selected sites to estimate biological age or the pace of ageing. Newer clocks predict disease and death risk better than calendar age in large groups, but results for one person can shift between tests and labs."
+        ]
+      },
+      {
+        "h": "What is linked to a younger epigenetic age",
+        "list": [
+          "Not smoking.",
+          "Regular physical activity.",
+          "A diet rich in vegetables, fish and whole foods.",
+          "Healthy weight and good sleep."
+        ]
+      },
+      {
+        "h": "Using epigenetic tests sensibly",
+        "list": [
+          "Treat a result as one data point, not a diagnosis.",
+          "Repeat with the same company and method to follow a trend.",
+          "Expect normal variation of a year or more between tests.",
+          "No supplement has been shown to reverse epigenetic age reliably in large trials."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is epigenetics in simple terms?",
+        "a": "It is how your body switches genes on and off using chemical tags, without changing the DNA sequence itself."
+      },
+      {
+        "q": "Can lifestyle change your epigenetics?",
+        "a": "Yes. Smoking, diet, exercise and stress all alter epigenetic marks, and some of those changes are reversible."
+      },
+      {
+        "q": "How accurate are epigenetic age tests?",
+        "a": "They are informative across large groups but less precise for individuals, with results that can vary by a year or more between tests."
+      }
+    ],
+    "related": [
+      "biological-age",
+      "genetic-testing",
+      "nmn",
+      "autophagy",
+      "gene-therapy"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "blood-panel",
+    "name": "Blood Panel",
+    "type": "diagnostic",
+    "aka": [
+      "Blood test",
+      "Lab testing",
+      "Blood work",
+      "Biomarker testing"
+    ],
+    "topics": [
+      "tracking",
+      "longevity",
+      "metabolic-health"
+    ],
+    "evidence": "Strong",
+    "summary": "A blood panel is a set of laboratory tests run on a single blood sample to check how the body's main systems are working. Standard panels cover blood cells, kidney and liver function, blood sugar and cholesterol; extended panels add markers such as ApoB, hs-CRP, ferritin, vitamin D and hormones. Repeating the same tests over time shows trends that a single result cannot.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Laboratory blood test"
+      },
+      {
+        "label": "Core components",
+        "value": "Complete blood count, metabolic panel, lipid panel, HbA1c"
+      },
+      {
+        "label": "Common additions",
+        "value": "ApoB, Lp(a), hs-CRP, ferritin, vitamin D, thyroid and sex hormones"
+      },
+      {
+        "label": "Preparation",
+        "value": "Often an 8 to 12 hour fast, in the morning"
+      },
+      {
+        "label": "Sensible frequency",
+        "value": "Yearly for most healthy adults"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it shows",
+        "body": [
+          "A complete blood count looks at red and white cells and platelets. A metabolic panel covers electrolytes, kidney function, liver enzymes and glucose, and a lipid panel measures cholesterol and triglycerides.",
+          "Reference ranges describe the middle 95% of a tested population, so a small proportion of results in healthy people fall outside them by chance. The direction of change across several tests, read alongside symptoms and history, is more informative than one flagged value."
+        ]
+      },
+      {
+        "h": "Getting a reliable result",
+        "list": [
+          "Test at a similar time of day, ideally in the morning.",
+          "Fast if asked, and drink water.",
+          "Avoid hard exercise and alcohol for 24 hours beforehand.",
+          "Stop biotin supplements for two to three days before the test."
+        ]
+      },
+      {
+        "h": "Using results well",
+        "list": [
+          "Compare with your own previous results.",
+          "Recheck an unexpected value before acting on it.",
+          "Review results with a clinician who knows your history.",
+          "Testing dozens of markers without a question in mind increases false alarms."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a full blood panel include?",
+        "a": "Typically a complete blood count, a metabolic panel covering kidney, liver and glucose, and a lipid panel. Extended panels add inflammation, vitamin and hormone markers."
+      },
+      {
+        "q": "How often should I get blood work done?",
+        "a": "Once a year is reasonable for most healthy adults, and more often when following a condition or a change in treatment."
+      },
+      {
+        "q": "Do I need to fast before a blood test?",
+        "a": "It depends on the tests. Fasting for 8 to 12 hours is usually requested for glucose and triglycerides."
+      }
+    ],
+    "related": [
+      "apob",
+      "hs-crp",
+      "blood-sugar",
+      "ferritin",
+      "thyroid-panel"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "flow-state",
+    "name": "Flow State",
+    "type": "concept",
+    "aka": [
+      "Flow",
+      "Being in the zone",
+      "Deep focus"
+    ],
+    "topics": [
+      "cognition",
+      "performance"
+    ],
+    "evidence": "Moderate",
+    "summary": "Flow is a state of complete absorption in a task, in which attention feels effortless, self-consciousness fades and time seems to pass differently. The psychologist Mihaly Csikszentmihalyi described it as arising when a clear, meaningful challenge is closely matched to a person's skill. It is linked to better performance and greater satisfaction with work.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Psychological state of deep focus"
+      },
+      {
+        "label": "Described by",
+        "value": "Mihaly Csikszentmihalyi, in the 1970s"
+      },
+      {
+        "label": "Key conditions",
+        "value": "Clear goals, immediate feedback, challenge matched to skill"
+      },
+      {
+        "label": "Needs",
+        "value": "An uninterrupted block of time"
+      },
+      {
+        "label": "Biggest obstacles",
+        "value": "Interruptions, multitasking and fatigue"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How flow happens",
+        "body": [
+          "Flow tends to appear when a task is hard enough to demand full attention but not so hard that it causes anxiety. Clear goals and quick feedback let you adjust continuously without stopping to evaluate yourself.",
+          "It cannot be forced, but its conditions can be arranged. Research links regular flow experiences with higher productivity, creativity and wellbeing, though much of the evidence relies on self-report."
+        ]
+      },
+      {
+        "h": "Setting up for flow",
+        "list": [
+          "Choose one clearly defined task with a visible end point.",
+          "Block 60 to 90 minutes and silence notifications.",
+          "Pick a difficulty slightly above your comfort level.",
+          "Start with a short routine that signals focus, such as the same music or place."
+        ]
+      },
+      {
+        "h": "Foundations that make it easier",
+        "list": [
+          "Enough sleep the night before.",
+          "Regular exercise, which improves attention.",
+          "Moderate caffeine, taken early.",
+          "A brief mindfulness practice to train steady attention."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a flow state?",
+        "a": "It is a state of deep, enjoyable concentration in which you are fully absorbed in what you are doing and lose track of time."
+      },
+      {
+        "q": "How do you get into a flow state?",
+        "a": "Remove distractions, set a clear goal, and choose a task that stretches your skills slightly. Protect an uninterrupted block of time."
+      },
+      {
+        "q": "How long does a flow state last?",
+        "a": "It varies from several minutes to a few hours. Most people sustain it best in blocks of roughly 60 to 90 minutes."
+      }
+    ],
+    "related": [
+      "meditation",
+      "caffeine",
+      "nootropics",
+      "sleep-hygiene-protocol",
+      "habit-formation"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "vegan-diet",
+    "name": "Vegan Diet",
+    "type": "protocol",
+    "aka": [
+      "Veganism",
+      "Plant-based diet",
+      "Plant-based eating"
+    ],
+    "topics": [
+      "nutrition",
+      "longevity",
+      "metabolic-health"
+    ],
+    "evidence": "Moderate",
+    "summary": "A vegan diet excludes all animal products, including meat, fish, dairy and eggs. Well-planned versions built on legumes, whole grains, vegetables, nuts and seeds are linked to lower LDL cholesterol, blood pressure and body weight. Vitamin B12 must be supplemented, and several other nutrients need deliberate attention.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Dietary pattern"
+      },
+      {
+        "label": "Excludes",
+        "value": "Meat, fish, dairy, eggs and usually honey"
+      },
+      {
+        "label": "Essential supplement",
+        "value": "Vitamin B12"
+      },
+      {
+        "label": "Nutrients to watch",
+        "value": "Iron, zinc, iodine, calcium, vitamin D, omega-3 (EPA and DHA)"
+      },
+      {
+        "label": "Protein sources",
+        "value": "Legumes, tofu, tempeh, seitan, soy milk, nuts and seeds"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the evidence shows",
+        "body": [
+          "Trials and large cohort studies link vegan and other plant-based diets with lower LDL cholesterol, lower blood pressure, lower body weight and a reduced risk of type 2 diabetes. Much of the benefit comes from eating more fiber and less saturated fat.",
+          "Vegan does not automatically mean healthy; diets built on refined and ultra-processed plant foods lose these advantages. Some studies also find lower bone density and more fractures in vegans with low calcium and protein intake."
+        ]
+      },
+      {
+        "h": "Covering the gaps",
+        "list": [
+          "Take a B12 supplement or eat B12-fortified foods daily.",
+          "Eat iron-rich legumes and greens with a source of vitamin C.",
+          "Use iodised salt or a modest iodine supplement.",
+          "Consider an algae-based EPA and DHA supplement.",
+          "Choose calcium-fortified plant milks and tofu set with calcium."
+        ]
+      },
+      {
+        "h": "Getting enough protein",
+        "list": [
+          "Include legumes or soy at most meals.",
+          "Combine different plant proteins across the day.",
+          "Aim a little higher than standard targets, as plant protein is slightly less digestible.",
+          "Athletes may find a pea or soy protein powder useful."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a vegan diet healthy?",
+        "a": "A well-planned vegan diet is healthy and supports heart and metabolic health. It needs a reliable source of vitamin B12 and attention to a few other nutrients."
+      },
+      {
+        "q": "What supplements do vegans need?",
+        "a": "Vitamin B12 is essential. Vitamin D, iodine and algae-based omega-3 are commonly advised, and iron or calcium when intake or blood tests are low."
+      },
+      {
+        "q": "Can you build muscle on a vegan diet?",
+        "a": "Yes. With enough total protein from soy, legumes and other plant sources, studies show similar muscle gains to diets that include animal protein."
+      }
+    ],
+    "related": [
+      "vitamin-b12",
+      "ferritin",
+      "omega-3",
+      "protein-intake",
+      "dietary-fiber"
+    ],
+    "updated": "2026-12-11"
   }
 ]

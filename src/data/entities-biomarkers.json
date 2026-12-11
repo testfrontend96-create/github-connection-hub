@@ -1276,5 +1276,184 @@
       "vitamin-d"
     ],
     "updated": "2026-12-11"
+  },
+  {
+    "slug": "growth-hormone",
+    "name": "Growth Hormone",
+    "type": "biomarker",
+    "aka": [
+      "HGH",
+      "Human growth hormone",
+      "Somatotropin",
+      "IGF-1"
+    ],
+    "topics": [
+      "hormones",
+      "recovery",
+      "longevity"
+    ],
+    "evidence": "Strong",
+    "summary": "Growth hormone is made by the pituitary gland and released in pulses, mostly during deep sleep. It drives growth in childhood and in adults helps maintain muscle, bone and the balance between fat and lean tissue. Because it pulses, levels are usually judged through IGF-1, the more stable hormone it triggers in the liver.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Pituitary peptide hormone"
+      },
+      {
+        "label": "Largest release",
+        "value": "During deep sleep early in the night"
+      },
+      {
+        "label": "Usual blood marker",
+        "value": "IGF-1, which stays steady through the day"
+      },
+      {
+        "label": "Natural boosters",
+        "value": "Deep sleep, intense exercise and fasting"
+      },
+      {
+        "label": "Change with age",
+        "value": "Declines steadily from early adulthood"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What it does",
+        "body": [
+          "Growth hormone tells the liver to make IGF-1, and together they support tissue repair, muscle protein building and the release of stored fat. It also raises blood sugar by opposing insulin.",
+          "True deficiency in adults, usually from pituitary disease, causes low energy, more body fat and weaker bones, and is treated with prescription growth hormone. Giving it to healthy adults adds a little lean mass but not strength, with frequent side effects."
+        ]
+      },
+      {
+        "h": "What supports healthy levels",
+        "list": [
+          "Enough deep sleep on a regular schedule.",
+          "Resistance and high-intensity training.",
+          "Keeping body fat, especially around the middle, in a healthy range.",
+          "Avoiding large late-night meals and alcohol, which blunt the night-time pulse."
+        ]
+      },
+      {
+        "h": "Risks of taking it without a deficiency",
+        "list": [
+          "Fluid retention, joint pain and carpal tunnel symptoms.",
+          "Higher blood sugar and diabetes risk.",
+          "Possible promotion of existing cancers.",
+          "Use for anti-ageing or sport is illegal in many countries and banned in competition."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How can I increase growth hormone naturally?",
+        "a": "Deep sleep and intense exercise are the strongest natural triggers. Losing excess body fat also restores a more normal release pattern."
+      },
+      {
+        "q": "How is growth hormone tested?",
+        "a": "A single blood level is unreliable because the hormone pulses. Doctors measure IGF-1 and, if deficiency is suspected, run a stimulation test."
+      },
+      {
+        "q": "Does HGH slow ageing?",
+        "a": "There is no good evidence that it does. In healthy older adults it changes body composition slightly while causing side effects."
+      }
+    ],
+    "related": [
+      "deep-sleep",
+      "cjc-1295",
+      "testosterone",
+      "peptides",
+      "intermittent-fasting"
+    ],
+    "updated": "2026-12-11"
+  },
+  {
+    "slug": "blood-sugar",
+    "name": "Blood Sugar",
+    "type": "biomarker",
+    "aka": [
+      "Blood glucose",
+      "Fasting glucose",
+      "HbA1c",
+      "Glucose levels"
+    ],
+    "topics": [
+      "metabolic-health",
+      "nutrition",
+      "tracking"
+    ],
+    "evidence": "Strong",
+    "summary": "Blood sugar is the amount of glucose in the bloodstream, the body's main fuel. Insulin keeps it within a narrow range by moving glucose into cells after meals. Persistently raised levels damage blood vessels and nerves over years, so fasting glucose and HbA1c are core markers of metabolic health.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Blood marker"
+      },
+      {
+        "label": "Normal fasting glucose",
+        "value": "Under 100 mg/dL (5.6 mmol/L)"
+      },
+      {
+        "label": "Prediabetes",
+        "value": "Fasting 100–125 mg/dL, or HbA1c 5.7–6.4%"
+      },
+      {
+        "label": "Diabetes",
+        "value": "Fasting 126 mg/dL or higher, or HbA1c 6.5% or higher"
+      },
+      {
+        "label": "HbA1c reflects",
+        "value": "Average glucose over about three months"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How it is measured",
+        "body": [
+          "A fasting glucose test shows the level after at least eight hours without food. HbA1c measures the share of hemoglobin with glucose attached, giving a three-month average that does not require fasting.",
+          "A continuous glucose monitor shows the pattern through the day, including rises after meals. Rises after eating are normal; the concern is levels that stay high or a fasting level that creeps up over the years."
+        ]
+      },
+      {
+        "h": "What steadies it",
+        "list": [
+          "Fiber, protein and fat with carbohydrate-rich meals.",
+          "A 10 to 15 minute walk after eating.",
+          "Regular resistance and aerobic exercise.",
+          "Enough sleep, since short nights reduce insulin sensitivity.",
+          "Losing excess weight around the middle."
+        ]
+      },
+      {
+        "h": "When to act",
+        "list": [
+          "Ask for fasting glucose and HbA1c at routine check-ups.",
+          "Prediabetes is reversible with lifestyle change in many people.",
+          "Great thirst, frequent urination and unexplained weight loss need prompt testing.",
+          "People on glucose-lowering medicine should discuss targets with their doctor."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a normal blood sugar level?",
+        "a": "A fasting level under 100 mg/dL is normal. Two hours after eating, a level under 140 mg/dL is considered normal."
+      },
+      {
+        "q": "What is HbA1c?",
+        "a": "It is a blood test that reflects average blood sugar over roughly three months. Under 5.7% is normal, 5.7 to 6.4% is prediabetes and 6.5% or above indicates diabetes."
+      },
+      {
+        "q": "How can I lower blood sugar naturally?",
+        "a": "Walking after meals, eating more fiber and protein, cutting back on sugary drinks and refined starch, sleeping well and losing excess weight all help."
+      }
+    ],
+    "related": [
+      "fasting-insulin",
+      "insulin-resistance",
+      "continuous-glucose-monitoring",
+      "dietary-fiber",
+      "berberine"
+    ],
+    "updated": "2026-12-11"
   }
 ]

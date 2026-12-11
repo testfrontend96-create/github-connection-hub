@@ -127,6 +127,9 @@
    "cognition"
   ],
   "entities": [
+   "nootropics",
+   "caffeine",
+   "l-theanine",
    "creatine"
   ],
   "answers": "Nootropics for Longevity: Reviews, Evidence and Cognitive Benefits",
@@ -333,6 +336,9 @@
    "recovery"
   ],
   "entities": [
+   "bpc-157",
+   "cjc-1295",
+   "growth-hormone",
    "peptides"
   ],
   "answers": "Peptides 101: BPC-157, CJC-1295 & What’s Hype vs. What’s Real",
@@ -352,6 +358,9 @@
    "nutrition"
   ],
   "entities": [
+   "dietary-fiber",
+   "gluten",
+   "blood-sugar",
    "protein-intake"
   ],
   "answers": "Is Oatmeal Good for You Every Day? Benefits, Risks & Best Ways to Eat It",
@@ -458,6 +467,8 @@
    "tracking"
   ],
   "entities": [
+   "health-coaching",
+   "blood-panel",
    "continuous-glucose-monitoring"
   ],
   "answers": "How to Find the Best Biohacking Coach",
@@ -1205,6 +1216,8 @@
    "skincare"
   ],
   "entities": [
+   "yellow-light-therapy",
+   "led-face-mask",
    "red-light-therapy"
   ],
   "answers": "Biohacking With Yellow Light Therapy",
@@ -1636,8 +1649,10 @@
    "cognition"
   ],
   "entities": [
-      "blood-pressure"
-    ],
+   "alcohol",
+   "sleep-hygiene-protocol",
+   "blood-pressure"
+  ],
   "answers": "Sober-Curious Biohacking",
   "body": [
    "Learn how a sober-curious, alcohol-free lifestyle can improve your sleep, cognition, physical performance, and long-term health."
@@ -1655,6 +1670,7 @@
    "cognition"
   ],
   "entities": [
+   "posture",
    "breathwork"
   ],
   "answers": "Tips to Speak and Communicate Confidently",
@@ -1689,8 +1705,11 @@
    "longevity"
   ],
   "entities": [
-      "triglycerides"
-    ],
+   "gene-therapy",
+   "crispr",
+   "cell-therapy",
+   "triglycerides"
+  ],
   "answers": "Gene Therapy, Cell Therapy, and CRISPR in Simple Words",
   "body": [
    "How gene therapy, cell therapy, and CRISPR gene editing work, their applications in medicine and biohacking, and what the future holds for genome modification."
@@ -1773,8 +1792,9 @@
   "sourceUrl": "https://www.biohackers.world/blog/30-day-post-conference-action-plan-for-health-optimization",
   "topics": [],
   "entities": [
-      "meditation"
-    ],
+   "habit-formation",
+   "meditation"
+  ],
   "answers": "30-Day Post-Conference Action Plan for Health Optimization",
   "body": [
    "Follow this 30-day post-conference action plan to build long-term health habits. Step-by-step routine for wellness and productivity optimization."
@@ -1997,8 +2017,9 @@
    "tracking"
   ],
   "entities": [
-      "genetic-testing"
-    ],
+   "genetic-counseling",
+   "genetic-testing"
+  ],
   "answers": "Top Rated Health-Focused DNA Tests",
   "body": [
    "Top health DNA tests for personalized wellness. Our experts analyzed home kits, predictive tests, and genetic screenings for your biohacking."
@@ -2539,8 +2560,9 @@
    "nutrition"
   ],
   "entities": [
-      "cortisol"
-    ],
+   "mindful-eating",
+   "cortisol"
+  ],
   "answers": "Practical Biohacking Guide to Mindful Eating",
   "body": [
    "Mindful eating is an approach to improving your relationship with food, eating with awareness, boosting digestion, and increasing energy. Find expert tips now!"
@@ -2558,6 +2580,8 @@
    "nutrition"
   ],
   "entities": [
+   "amino-acids",
+   "protein-powder",
    "protein-intake"
   ],
   "answers": "Everything You Need to Know About Protein",
@@ -2617,8 +2641,11 @@
    "skincare"
   ],
   "entities": [
-      "collagen"
-    ],
+   "facial-massage",
+   "lymphatic-drainage",
+   "gua-sha",
+   "collagen"
+  ],
   "answers": "How to Use Face Massage for Biohacking Skin Health and Anti-Aging",
   "body": [
    "How to biohack your skincare with face massage? Exercises to reduce double chin, smile lines & eye puffiness. Full face fitness routine. Slow aging naturally."
@@ -2764,6 +2791,7 @@
    "recovery"
   ],
   "entities": [
+   "cryotherapy",
    "cold-exposure"
   ],
   "answers": "Biohacking Recovery with Cryotherapy",
@@ -2848,6 +2876,7 @@
    "recovery"
   ],
   "entities": [
+   "pemf-therapy",
    "sauna-heat-therapy"
   ],
   "answers": "Biohacking Recovery with PEMF Therapy",
@@ -2915,8 +2944,10 @@
    "tracking"
   ],
   "entities": [
-      "meditation"
-    ],
+   "sleep-tracking",
+   "intermittent-fasting",
+   "meditation"
+  ],
   "answers": "Biohacking Apps for Health Optimization",
   "body": [
    "Analysis of free and premium biohacking apps for beginners and advanced. Find the best tools to optimize health, performance, and longevity."
@@ -3212,6 +3243,7 @@
    "longevity"
   ],
   "entities": [
+   "epigenetics",
    "biological-age"
   ],
   "answers": "Exploring the Science of Biological Aging: Insights from TruDiagnostic CEO Matt Dawson",
@@ -3231,8 +3263,9 @@
    "tracking"
   ],
   "entities": [
-      "smart-ring"
-    ],
+   "blood-panel",
+   "smart-ring"
+  ],
   "answers": "The Rise of Personalized Health Tracking: Insights from Biohackers World Conference",
   "body": [
    "The Rise of Personalized Health Tracking: Insights from Biohackers World Conference Making Sense of Health Data The core idea behind Heads Up Health is straightforward: harness objective data to understand and improve health outcomes. The app consolidates diverse metrics into one centralized system, from blood test results to sleep tracking and body composition scans. This makes it easier for users to analyze trends over time and"
@@ -3277,6 +3310,7 @@
    "tracking"
   ],
   "entities": [
+   "health-coaching",
    "hrv"
   ],
   "answers": "Unlocking Ownership of Health: A Conversation with Justin Roethlingshoefer",
@@ -3544,8 +3578,9 @@
    "metabolic-health"
   ],
   "entities": [
-      "ldl-cholesterol"
-    ],
+   "saturated-fat",
+   "ldl-cholesterol"
+  ],
   "answers": "Cholesterol Concerns: Does a High-Fat Diet Impact Your Levels?",
   "body": [
    "Our experts have prepared practical and scientific information about cholesterol. Diet, nutrition, exercise, supplements and other interventions."
@@ -3639,8 +3674,10 @@
    "cognition"
   ],
   "entities": [
-      "meditation"
-    ],
+   "flow-state",
+   "sleep-hygiene-protocol",
+   "meditation"
+  ],
   "answers": "Flow State and Biohacking in the Workplace: Enhancing Productivity and Well-Being",
   "body": [
    "Biohacking offers various strategies to optimize the physical and mental conditions that contribute to achieving a state of flow. Here are the key techniques to apply in the workplace."
@@ -3658,8 +3695,10 @@
    "nutrition"
   ],
   "entities": [
-      "vitamin-b12"
-    ],
+   "vegan-diet",
+   "ferritin",
+   "vitamin-b12"
+  ],
   "answers": "Veganism in the Biohacking Toolkit",
   "body": [
    "A simple biohacking vegan diet to optimize your health. Our experts have selected a practical list of products for you."

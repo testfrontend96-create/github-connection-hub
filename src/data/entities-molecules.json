@@ -1862,5 +1862,884 @@
    "creatine"
   ],
   "updated": "2026-12-11"
+ },
+ {
+  "slug": "nootropics",
+  "name": "Nootropics",
+  "type": "compound",
+  "aka": [
+   "Smart drugs",
+   "Cognitive enhancers",
+   "Brain supplements"
+  ],
+  "topics": [
+   "cognition",
+   "longevity"
+  ],
+  "evidence": "Emerging",
+  "summary": "Nootropics are substances taken to support memory, focus or mental energy. The term covers everyday compounds such as caffeine and L-theanine, herbal extracts such as bacopa and lion's mane, nutrients such as creatine, and prescription medicines used off-label. Evidence varies widely from one compound to the next, and most effects in healthy adults are modest.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Category of cognitive-support compounds"
+   },
+   {
+    "label": "Common examples",
+    "value": "Caffeine, L-theanine, creatine, bacopa, lion's mane, ginseng, alpha-GPC"
+   },
+   {
+    "label": "Best-supported",
+    "value": "Caffeine for alertness; caffeine with L-theanine for focus"
+   },
+   {
+    "label": "Typical time to effect",
+    "value": "Minutes for stimulants; 8 to 12 weeks for herbs such as bacopa"
+   },
+   {
+    "label": "Regulation",
+    "value": "Sold as supplements; products are not tested for effectiveness before sale"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What counts as a nootropic",
+    "body": [
+     "The word was coined in the 1970s for compounds that improve learning and memory with few side effects. Today it is used loosely for almost anything marketed for the brain, from coffee to synthetic racetams.",
+     "Benefits are best documented for a handful of compounds and are usually small in people who are already rested and well fed. No nootropic has been shown to slow brain ageing or prevent dementia."
+    ]
+   },
+   {
+    "h": "How to judge a product",
+    "list": [
+     "Look for human trials of the exact ingredient and dose, not animal or cell studies.",
+     "Prefer single ingredients over proprietary blends that hide amounts.",
+     "Choose products with third-party testing for purity.",
+     "Change one thing at a time and track sleep, mood and focus for a few weeks."
+    ]
+   },
+   {
+    "h": "Risks to know",
+    "list": [
+     "Stimulant-type nootropics can worsen anxiety, sleep and heart rate.",
+     "Herbal extracts can interact with blood thinners, antidepressants and blood pressure medicines.",
+     "Prescription stimulants used without a diagnosis carry dependence and heart risks.",
+     "Sleep, exercise and blood pressure control matter far more for long-term brain health."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do nootropics actually work?",
+    "a": "Some do, modestly. Caffeine reliably improves alertness, and caffeine with L-theanine improves attention in several trials. Many other products have weak or inconsistent human evidence."
+   },
+   {
+    "q": "Are nootropics safe?",
+    "a": "Common ones such as caffeine, L-theanine and creatine are safe for most adults at usual doses. Blends and synthetic compounds are less studied, and anyone on medication should check for interactions first."
+   },
+   {
+    "q": "What is the best nootropic for focus?",
+    "a": "Caffeine paired with L-theanine has the most consistent evidence for short-term focus, with less jitteriness than caffeine alone."
+   }
+  ],
+  "related": [
+   "caffeine",
+   "l-theanine",
+   "creatine",
+   "omega-3",
+   "sleep-hygiene-protocol"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "caffeine",
+  "name": "Caffeine",
+  "type": "compound",
+  "aka": [
+   "Coffee",
+   "Caffeine anhydrous",
+   "1,3,7-trimethylxanthine"
+  ],
+  "topics": [
+   "cognition",
+   "performance",
+   "sleep"
+  ],
+  "evidence": "Strong",
+  "summary": "Caffeine is a natural stimulant found in coffee, tea, cocoa and many energy products. It blocks adenosine, the brain signal that builds sleep pressure, which raises alertness and makes effort feel easier. It is one of the best-studied performance aids, but its long half-life means afternoon doses can quietly reduce deep sleep.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Stimulant; adenosine receptor blocker"
+   },
+   {
+    "label": "Peak effect",
+    "value": "About 30 to 60 minutes after drinking"
+   },
+   {
+    "label": "Half-life",
+    "value": "Roughly 5 to 6 hours, with wide variation between people"
+   },
+   {
+    "label": "Upper limit for most adults",
+    "value": "About 400 mg a day, roughly four cups of coffee"
+   },
+   {
+    "label": "In pregnancy",
+    "value": "No more than about 200 mg a day"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How caffeine works",
+    "body": [
+     "Adenosine builds up in the brain through the day and makes you sleepy. Caffeine fits into the same receptors without activating them, so the tiredness signal is muted for a few hours.",
+     "It also raises adrenaline slightly, which improves reaction time and endurance performance. Regular users build tolerance to some of these effects, and stopping abruptly can cause headaches and fatigue for a few days."
+    ]
+   },
+   {
+    "h": "Using it well",
+    "list": [
+     "Keep it to the morning and stop at least eight hours before bed.",
+     "For exercise, about 3 mg per kg of body weight an hour beforehand is a well-studied dose.",
+     "Pairing it with L-theanine can smooth out jitteriness.",
+     "Count all sources: coffee, tea, energy drinks, pre-workouts and some painkillers."
+    ]
+   },
+   {
+    "h": "Who should be careful",
+    "list": [
+     "People with anxiety, insomnia, reflux or heart rhythm problems.",
+     "Anyone pregnant or breastfeeding.",
+     "People who metabolise caffeine slowly and feel wired for many hours.",
+     "Pure caffeine powder is dangerous: a teaspoon can be a lethal dose."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How much caffeine is too much?",
+    "a": "Up to about 400 mg a day is considered safe for most healthy adults. Sensitivity varies, so shakiness, a racing heart or poor sleep are signs to cut back."
+   },
+   {
+    "q": "How long does caffeine stay in your system?",
+    "a": "Its half-life is around five to six hours, so a quarter of an afternoon coffee can still be active at bedtime. In some people it lasts much longer."
+   },
+   {
+    "q": "Is coffee good for you?",
+    "a": "Moderate coffee drinking is linked with lower rates of type 2 diabetes, liver disease and early death in large population studies. These studies show association, not proof of cause."
+   }
+  ],
+  "related": [
+   "l-theanine",
+   "nootropics",
+   "deep-sleep",
+   "sleep-hygiene-protocol",
+   "cortisol"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "l-theanine",
+  "name": "L-Theanine",
+  "type": "molecule",
+  "aka": [
+   "Theanine",
+   "Green tea amino acid"
+  ],
+  "topics": [
+   "cognition",
+   "sleep"
+  ],
+  "evidence": "Moderate",
+  "summary": "L-theanine is an amino acid found almost only in tea leaves. It promotes a calm, alert state without drowsiness and is most often taken with caffeine, where the pair improves attention more than either alone. It is also used in the evening to ease mental tension before sleep.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Amino acid from tea (Camellia sinensis)"
+   },
+   {
+    "label": "Typical dose",
+    "value": "100 to 200 mg"
+   },
+   {
+    "label": "Onset",
+    "value": "About 30 to 60 minutes"
+   },
+   {
+    "label": "Common pairing",
+    "value": "Roughly 2 parts L-theanine to 1 part caffeine"
+   },
+   {
+    "label": "In a cup of green tea",
+    "value": "About 10 to 25 mg"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What it does",
+    "body": [
+     "L-theanine crosses into the brain and increases alpha brain waves, the pattern seen in relaxed wakefulness. Trials show small reductions in stress and anxiety ratings and modest improvements in attention tasks.",
+     "Combined with caffeine it tends to improve focus and accuracy while reducing the jitteriness caffeine can cause. Evidence for sleep is more limited: it may help people fall asleep more calmly, not act as a sedative."
+    ]
+   },
+   {
+    "h": "How people use it",
+    "list": [
+     "With morning coffee, 100 to 200 mg to take the edge off caffeine.",
+     "Before a stressful task for calmer concentration.",
+     "In the evening, 200 mg as part of a wind-down routine.",
+     "Through several cups of green tea across the day."
+    ]
+   },
+   {
+    "h": "Safety",
+    "list": [
+     "Well tolerated in studies at usual doses.",
+     "May lower blood pressure slightly; check with a clinician if you take blood pressure medicine.",
+     "Safety data in pregnancy and breastfeeding are limited.",
+     "Choose products tested by an independent lab."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does L-theanine help with anxiety?",
+    "a": "Trials show a small calming effect on stress and anxiety ratings, especially in stressful situations. It is not a treatment for an anxiety disorder."
+   },
+   {
+    "q": "Can I take L-theanine with coffee?",
+    "a": "Yes. This is the most studied use, and the combination improves attention while reducing the jittery feeling some people get from caffeine."
+   },
+   {
+    "q": "Does L-theanine make you sleepy?",
+    "a": "It relaxes without sedating, so it does not usually cause daytime drowsiness."
+   }
+  ],
+  "related": [
+   "caffeine",
+   "nootropics",
+   "magnesium",
+   "meditation",
+   "sleep-hygiene-protocol"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "bpc-157",
+  "name": "BPC-157",
+  "type": "compound",
+  "aka": [
+   "Body Protection Compound 157",
+   "Pentadecapeptide BPC 157"
+  ],
+  "topics": [
+   "recovery",
+   "performance"
+  ],
+  "evidence": "Emerging",
+  "summary": "BPC-157 is a synthetic peptide of 15 amino acids based on a protein fragment found in stomach fluid. In animal studies it speeds healing of tendons, muscle and gut tissue, which has made it popular for injuries. Human evidence is extremely limited, it is not an approved medicine, and it is banned in sport.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Synthetic 15-amino-acid peptide"
+   },
+   {
+    "label": "Evidence base",
+    "value": "Mostly rodent and cell studies; very few small human reports"
+   },
+   {
+    "label": "Regulatory status",
+    "value": "Not approved by the FDA for any use"
+   },
+   {
+    "label": "In sport",
+    "value": "Prohibited by the World Anti-Doping Agency"
+   },
+   {
+    "label": "Main concern",
+    "value": "Unknown long-term safety and unregulated product quality"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What the research shows",
+    "body": [
+     "In rats, BPC-157 improves healing of tendons, ligaments, muscle and the gut lining, apparently by promoting new blood vessel growth and cell migration. These results are consistent but come largely from a small number of research groups.",
+     "Controlled human trials are essentially absent, so the right dose, the real benefit and the side effects in people are not known. Its effect on blood vessel growth raises a theoretical concern in anyone with cancer."
+    ]
+   },
+   {
+    "h": "Why caution is warranted",
+    "list": [
+     "Products are sold as research chemicals and may be mislabelled or contaminated.",
+     "The FDA has flagged it as a substance with significant safety risks for compounding.",
+     "Injected products carry infection risk if not sterile.",
+     "Athletes can test positive and face sanctions."
+    ]
+   },
+   {
+    "h": "Proven alternatives for injury recovery",
+    "list": [
+     "Progressive loading guided by a physiotherapist.",
+     "Enough protein and total energy to support repair.",
+     "Consistent sleep.",
+     "Medical review of any injury that is not improving."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is BPC-157 legal?",
+    "a": "It is not approved as a medicine and cannot be sold as a dietary supplement in the United States. It is usually sold labelled for research use only."
+   },
+   {
+    "q": "Does BPC-157 work in humans?",
+    "a": "That has not been established. The encouraging results come from animal studies, and there are no good-quality human trials."
+   },
+   {
+    "q": "Is BPC-157 safe?",
+    "a": "Its safety in people is unknown. The lack of human data and the variable quality of grey-market products are the main risks."
+   }
+  ],
+  "related": [
+   "peptides",
+   "cjc-1295",
+   "growth-hormone",
+   "collagen",
+   "protein-intake"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "cjc-1295",
+  "name": "CJC-1295",
+  "type": "compound",
+  "aka": [
+   "Modified GRF 1-29",
+   "CJC-1295 with DAC",
+   "GHRH analog"
+  ],
+  "topics": [
+   "recovery",
+   "hormones",
+   "longevity"
+  ],
+  "evidence": "Emerging",
+  "summary": "CJC-1295 is a synthetic version of growth hormone-releasing hormone designed to last for days in the body. Small human studies show it raises growth hormone and IGF-1 for a week or more after one injection. It has never been approved as a medicine, its long-term effects are unknown, and it is banned in sport.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Synthetic growth hormone-releasing hormone analog"
+   },
+   {
+    "label": "Proven effect",
+    "value": "Raises growth hormone and IGF-1 for several days"
+   },
+   {
+    "label": "Often combined with",
+    "value": "Ipamorelin, in unregulated products"
+   },
+   {
+    "label": "Regulatory status",
+    "value": "Not approved by the FDA"
+   },
+   {
+    "label": "In sport",
+    "value": "Prohibited by the World Anti-Doping Agency"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What it does",
+    "body": [
+     "The body's own growth hormone-releasing hormone lasts only minutes. CJC-1295 is modified to bind to albumin in the blood, which extends its action to about a week and keeps signalling the pituitary to release growth hormone.",
+     "Early trials confirmed the hormone rise in healthy adults. They did not show benefits for muscle, fat loss, recovery or ageing, and development as a medicine was stopped."
+    ]
+   },
+   {
+    "h": "Reported side effects",
+    "list": [
+     "Reactions at the injection site.",
+     "Flushing, headache and water retention.",
+     "Raised blood sugar with sustained high growth hormone.",
+     "Possible antibody formation against the peptide."
+    ]
+   },
+   {
+    "h": "Why caution is warranted",
+    "list": [
+     "No long-term safety data exist.",
+     "Chronically raised IGF-1 is a theoretical concern for cancer risk.",
+     "Grey-market products vary in purity and dose.",
+     "Growth hormone needs are better assessed by an endocrinologist with proper testing."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is CJC-1295 used for?",
+    "a": "It is marketed for muscle gain, fat loss and anti-ageing because it raises growth hormone. Those benefits have not been shown in controlled human trials."
+   },
+   {
+    "q": "Is CJC-1295 legal?",
+    "a": "It is not an approved medicine. It is sold for research use, and its use in competitive sport is banned."
+   },
+   {
+    "q": "What is the difference between CJC-1295 and ipamorelin?",
+    "a": "Both raise growth hormone but through different receptors: CJC-1295 mimics growth hormone-releasing hormone, while ipamorelin mimics ghrelin. They are often sold together."
+   }
+  ],
+  "related": [
+   "growth-hormone",
+   "peptides",
+   "bpc-157",
+   "deep-sleep",
+   "testosterone"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "gluten",
+  "name": "Gluten",
+  "type": "compound",
+  "aka": [
+   "Wheat protein",
+   "Gliadin",
+   "Gluten-free"
+  ],
+  "topics": [
+   "nutrition"
+  ],
+  "evidence": "Strong",
+  "summary": "Gluten is a group of storage proteins in wheat, barley and rye that gives dough its stretch. Most people digest it without trouble. In celiac disease it triggers an immune attack on the small intestine, and some people without celiac disease report gut or other symptoms that improve when they avoid it.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Storage proteins in wheat, barley and rye"
+   },
+   {
+    "label": "Celiac disease",
+    "value": "Affects about 1 in 100 people"
+   },
+   {
+    "label": "Gluten-free label",
+    "value": "Under 20 parts per million"
+   },
+   {
+    "label": "Oats",
+    "value": "Naturally gluten-free but often contaminated during processing"
+   },
+   {
+    "label": "Test before cutting it out",
+    "value": "Celiac blood tests need gluten in the diet to be accurate"
+   }
+  ],
+  "sections": [
+   {
+    "h": "Who needs to avoid it",
+    "body": [
+     "Celiac disease is an autoimmune condition in which gluten damages the lining of the small intestine and impairs nutrient absorption. The only treatment is a strict lifelong gluten-free diet. Wheat allergy is a separate, classic allergic reaction.",
+     "Non-celiac gluten sensitivity describes symptoms such as bloating, fatigue or brain fog without celiac markers. In many cases the trigger appears to be fermentable carbohydrates in wheat (FODMAPs), not gluten itself."
+    ]
+   },
+   {
+    "h": "If you suspect a problem",
+    "list": [
+     "Get a celiac blood test before removing gluten.",
+     "Keep eating gluten until testing is complete.",
+     "If tests are negative, try a supervised elimination and reintroduction.",
+     "Consider a low-FODMAP trial with a dietitian."
+    ]
+   },
+   {
+    "h": "Going gluten-free well",
+    "list": [
+     "Choose naturally gluten-free whole foods: rice, quinoa, buckwheat, potatoes, legumes.",
+     "Buy oats labelled gluten-free.",
+     "Watch fiber, iron and B vitamin intake, which often fall.",
+     "Gluten-free processed foods are not healthier by default."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is gluten bad for you?",
+    "a": "Not for most people. There is no good evidence that avoiding gluten benefits people who do not have celiac disease, wheat allergy or gluten sensitivity."
+   },
+   {
+    "q": "Are oats gluten-free?",
+    "a": "Pure oats do not contain gluten, but they are often contaminated with wheat during growing and milling. People with celiac disease should choose oats labelled gluten-free."
+   },
+   {
+    "q": "What are the symptoms of celiac disease?",
+    "a": "Common ones are diarrhea, bloating, weight loss, tiredness and iron deficiency, though some people have few gut symptoms. A blood test followed by a biopsy confirms it."
+   }
+  ],
+  "related": [
+   "dietary-fiber",
+   "probiotics",
+   "ferritin",
+   "vitamin-b12",
+   "hs-crp"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "alcohol",
+  "name": "Alcohol",
+  "type": "compound",
+  "aka": [
+   "Ethanol",
+   "Drinking",
+   "Sober curious",
+   "Alcohol-free"
+  ],
+  "topics": [
+   "longevity",
+   "sleep",
+   "cognition"
+  ],
+  "evidence": "Strong",
+  "summary": "Alcohol is a sedative drug that the body treats as a toxin and breaks down in the liver. Even moderate drinking fragments sleep, raises blood pressure and adds calories, and it is an established cause of several cancers. Current evidence suggests that less is better for health, with no level that is free of risk.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Ethanol; central nervous system depressant"
+   },
+   {
+    "label": "One US standard drink",
+    "value": "14 g of pure alcohol"
+   },
+   {
+    "label": "Sleep effect",
+    "value": "Faster sleep onset but less REM and more waking later in the night"
+   },
+   {
+    "label": "Cancer risk",
+    "value": "Classified as a Group 1 carcinogen"
+   },
+   {
+    "label": "US guideline",
+    "value": "Up to 1 drink a day for women and 2 for men, if you drink at all"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What it does in the body",
+    "body": [
+     "The liver converts alcohol to acetaldehyde, a toxic compound, before clearing it. While this happens, fat burning is put on hold, blood sugar control worsens and heart rate stays elevated overnight, which shows up on wearables as lower heart rate variability.",
+     "Older studies suggested light drinking protects the heart, but better-designed research has largely explained that away. Risk of high blood pressure, atrial fibrillation, liver disease and cancers of the breast, bowel and throat rises with the amount consumed."
+    ]
+   },
+   {
+    "h": "What people notice when they cut back",
+    "list": [
+     "Deeper, less interrupted sleep within a week or two.",
+     "Lower resting heart rate and higher heart rate variability.",
+     "Lower blood pressure and easier weight control.",
+     "Steadier mood and less next-day anxiety."
+    ]
+   },
+   {
+    "h": "Cutting back safely",
+    "list": [
+     "Set alcohol-free days and track them.",
+     "Swap in alcohol-free drinks in social settings.",
+     "Stop drinking at least three hours before bed.",
+     "Heavy daily drinkers should not stop suddenly; withdrawal can be dangerous and needs medical support."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is any amount of alcohol healthy?",
+    "a": "Current evidence does not show a health benefit from drinking. Risk rises with the amount, and it is lowest for people who drink little or not at all."
+   },
+   {
+    "q": "How does alcohol affect sleep?",
+    "a": "It helps you fall asleep faster but reduces REM sleep and causes more waking in the second half of the night."
+   },
+   {
+    "q": "What does sober curious mean?",
+    "a": "It describes choosing to drink less or not at all in order to see how it affects sleep, mood and health, without necessarily committing to lifelong abstinence."
+   }
+  ],
+  "related": [
+   "deep-sleep",
+   "hrv",
+   "blood-pressure",
+   "sleep-hygiene-protocol",
+   "triglycerides"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "amino-acids",
+  "name": "Amino Acids",
+  "type": "compound",
+  "aka": [
+   "Essential amino acids",
+   "EAAs",
+   "BCAAs",
+   "Leucine"
+  ],
+  "topics": [
+   "nutrition",
+   "performance",
+   "recovery"
+  ],
+  "evidence": "Strong",
+  "summary": "Amino acids are the building blocks of protein. The body uses 20 of them, nine of which are essential and must come from food. Leucine, one of the three branched-chain amino acids, acts as the main signal that switches on muscle building after a meal.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Building blocks of protein"
+   },
+   {
+    "label": "Total used by the body",
+    "value": "20"
+   },
+   {
+    "label": "Essential",
+    "value": "9: histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine"
+   },
+   {
+    "label": "Branched-chain (BCAAs)",
+    "value": "Leucine, isoleucine, valine"
+   },
+   {
+    "label": "Leucine per meal for muscle",
+    "value": "About 2 to 3 g, found in roughly 25 to 30 g of quality protein"
+   }
+  ],
+  "sections": [
+   {
+    "h": "Why they matter",
+    "body": [
+     "Proteins are constantly broken down and rebuilt, and the essential amino acids needed for that have to be eaten. A complete protein, such as eggs, dairy, meat, fish or soy, supplies all nine in useful amounts.",
+     "Most plant proteins are low in one or two essential amino acids, typically lysine in grains and methionine in legumes. Eating a variety across the day covers the gaps."
+    ]
+   },
+   {
+    "h": "Getting enough",
+    "list": [
+     "Include a quality protein source at each meal.",
+     "Combine legumes with grains on plant-based diets.",
+     "Soy, quinoa and buckwheat are complete plant proteins.",
+     "Older adults benefit from a little more protein per meal."
+    ]
+   },
+   {
+    "h": "About supplements",
+    "list": [
+     "BCAA supplements add little if you already eat enough protein.",
+     "Essential amino acid blends can help when appetite or intake is low.",
+     "Whole protein foods or powders supply all amino acids together.",
+     "People with kidney disease should take medical advice on protein."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What are the nine essential amino acids?",
+    "a": "Histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan and valine. The body cannot make them, so they must come from food."
+   },
+   {
+    "q": "Are BCAA supplements worth taking?",
+    "a": "Usually not. If you eat enough total protein you already get plenty of BCAAs, and they work best alongside the other essential amino acids."
+   },
+   {
+    "q": "What is a complete protein?",
+    "a": "A food that provides all nine essential amino acids in adequate amounts, such as eggs, dairy, meat, fish and soy."
+   }
+  ],
+  "related": [
+   "protein-intake",
+   "protein-powder",
+   "creatine",
+   "collagen",
+   "vegan-diet"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "protein-powder",
+  "name": "Protein Powder",
+  "type": "molecule",
+  "aka": [
+   "Whey protein",
+   "Casein",
+   "Plant protein powder",
+   "Protein shake"
+  ],
+  "topics": [
+   "nutrition",
+   "performance",
+   "recovery"
+  ],
+  "evidence": "Strong",
+  "summary": "Protein powder is a concentrated protein supplement made from milk (whey or casein), soy, pea or other sources. It is a convenient way to reach a daily protein target when food alone falls short. It offers no advantage over protein from meals, but whey is especially rich in leucine and digests quickly.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Protein supplement"
+   },
+   {
+    "label": "Typical serving",
+    "value": "20 to 30 g of protein"
+   },
+   {
+    "label": "Whey",
+    "value": "Fast-digesting and high in leucine"
+   },
+   {
+    "label": "Casein",
+    "value": "Slow-digesting; often taken in the evening"
+   },
+   {
+    "label": "Plant options",
+    "value": "Pea, soy and rice blends"
+   },
+   {
+    "label": "Quality check",
+    "value": "Third-party tested for contaminants and label accuracy"
+   }
+  ],
+  "sections": [
+   {
+    "h": "When it helps",
+    "body": [
+     "People who train hard, older adults and those eating in a calorie deficit often need more protein than they comfortably eat. A serving of powder closes that gap without much preparation.",
+     "Trials show protein supplements add a small extra gain in muscle and strength with resistance training, mainly when total daily intake was otherwise too low. Timing matters far less than the daily total."
+    ]
+   },
+   {
+    "h": "Choosing one",
+    "list": [
+     "Whey isolate is low in lactose; concentrate is cheaper.",
+     "Pea and soy blends suit vegan diets and dairy intolerance.",
+     "Look for short ingredient lists with little added sugar.",
+     "Pick products certified by an independent testing programme."
+    ]
+   },
+   {
+    "h": "Using it sensibly",
+    "list": [
+     "Use it to top up meals, not replace them.",
+     "One or two servings a day is enough for most people.",
+     "Mix into oats, yoghurt or smoothies for a fuller meal.",
+     "People with kidney disease should check their protein target with a doctor."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is protein powder necessary to build muscle?",
+    "a": "No. It is simply a convenient protein source. What matters is reaching your daily protein total alongside resistance training."
+   },
+   {
+    "q": "Which is better, whey or plant protein?",
+    "a": "Whey has slightly more leucine per gram, but a somewhat larger serving of a pea or soy blend gives similar results."
+   },
+   {
+    "q": "Is protein powder safe?",
+    "a": "For healthy adults it is safe at normal intakes. Choose third-party tested products, as some powders have contained heavy metals."
+   }
+  ],
+  "related": [
+   "protein-intake",
+   "amino-acids",
+   "creatine",
+   "collagen"
+  ],
+  "updated": "2026-12-11"
+ },
+ {
+  "slug": "saturated-fat",
+  "name": "Saturated Fat",
+  "type": "compound",
+  "aka": [
+   "Saturated fatty acids",
+   "SFA",
+   "Animal fat"
+  ],
+  "topics": [
+   "nutrition",
+   "metabolic-health",
+   "longevity"
+  ],
+  "evidence": "Strong",
+  "summary": "Saturated fat is the type of fat that is solid at room temperature, found mainly in fatty meat, butter, cheese, cream, coconut oil and palm oil. Eating more of it raises LDL cholesterol in most people. Replacing it with unsaturated fats lowers the risk of heart disease; replacing it with refined carbohydrates does not.",
+  "keyFacts": [
+   {
+    "label": "Type",
+    "value": "Dietary fat"
+   },
+   {
+    "label": "Main sources",
+    "value": "Fatty and processed meat, butter, cheese, cream, coconut and palm oil"
+   },
+   {
+    "label": "US Dietary Guidelines limit",
+    "value": "Under 10% of daily calories"
+   },
+   {
+    "label": "American Heart Association target",
+    "value": "Under 6% of daily calories"
+   },
+   {
+    "label": "Best replacements",
+    "value": "Olive oil, nuts, seeds, avocado and oily fish"
+   }
+  ],
+  "sections": [
+   {
+    "h": "What it does",
+    "body": [
+     "Saturated fat reduces the activity of the liver's LDL receptors, so more LDL cholesterol stays in the blood. The size of the rise varies between people and is particularly large in some who follow very high-fat, low-carbohydrate diets.",
+     "The food source matters. Fermented dairy such as yoghurt and cheese appears more neutral than butter or processed meat. Industrial trans fats, a different type, are clearly harmful and have been largely removed from the food supply."
+    ]
+   },
+   {
+    "h": "Practical swaps",
+    "list": [
+     "Cook with olive or rapeseed oil instead of butter.",
+     "Choose fish, poultry or legumes more often than fatty red meat.",
+     "Snack on nuts instead of pastries.",
+     "Keep coconut oil for occasional use."
+    ]
+   },
+   {
+    "h": "On a high-fat or ketogenic diet",
+    "list": [
+     "Check LDL cholesterol or ApoB after two to three months.",
+     "Favour unsaturated fats within the same fat total.",
+     "Add soluble fiber from oats, legumes or psyllium.",
+     "Discuss a large rise in LDL with your doctor."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is saturated fat bad for you?",
+    "a": "In excess it raises LDL cholesterol, a causal factor in heart disease. Replacing some of it with unsaturated fat lowers cardiovascular risk."
+   },
+   {
+    "q": "How much saturated fat can I eat a day?",
+    "a": "Guidelines advise under 10% of calories, about 22 g on a 2,000-calorie diet. The American Heart Association suggests under 6%, about 13 g."
+   },
+   {
+    "q": "Is coconut oil healthy?",
+    "a": "Coconut oil is around 80 to 90% saturated fat and raises LDL cholesterol more than vegetable oils, so it is best used sparingly."
+   }
+  ],
+  "related": [
+   "ldl-cholesterol",
+   "apob",
+   "ketogenic-diet",
+   "mediterranean-diet",
+   "omega-3"
+  ],
+  "updated": "2026-12-11"
  }
 ]

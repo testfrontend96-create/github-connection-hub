@@ -275,10 +275,15 @@
     "electrolytes"
   ],
   "sober-curious-biohacking": [
-    "blood-pressure"
+    "blood-pressure",
+    "alcohol",
+    "sleep-hygiene-protocol"
   ],
   "gene-therapy-cell-therapy-and-crispr": [
-    "triglycerides"
+    "triglycerides",
+    "gene-therapy",
+    "crispr",
+    "cell-therapy"
   ],
   "best-biohacking-fitness-trackers": [
     "smart-ring"
@@ -296,7 +301,8 @@
     "massage-gun"
   ],
   "30-day-post-conference-action-plan-for-health-optimization": [
-    "meditation"
+    "meditation",
+    "habit-formation"
   ],
   "top-biohacking-health-devices-to-grab-this-black-friday": [
     "meditation"
@@ -309,7 +315,8 @@
     "insulin-resistance"
   ],
   "top-rated-dna-tests": [
-    "genetic-testing"
+    "genetic-testing",
+    "genetic-counseling"
   ],
   "13-best-sleep-gadgets": [
     "cortisol",
@@ -396,14 +403,18 @@
     "intermittent-fasting"
   ],
   "biohacking-guide-to-mindful-eating": [
-    "cortisol"
+    "cortisol",
+    "mindful-eating"
   ],
   "cold-water-therapy": [
     "blood-pressure",
     "meditation"
   ],
   "face-massage": [
-    "collagen"
+    "collagen",
+    "facial-massage",
+    "lymphatic-drainage",
+    "gua-sha"
   ],
   "heat-therapy-with-saunas": [
     "blood-pressure",
@@ -452,7 +463,9 @@
     "meditation"
   ],
   "top-biohacking-apps-for-health-sleep-brain-food-and-body": [
-    "meditation"
+    "meditation",
+    "sleep-tracking",
+    "intermittent-fasting"
   ],
   "biohacking-experts-from-pioneers-level-to-modern-innovators": [
     "intermittent-fasting",
@@ -493,7 +506,8 @@
     "intermittent-fasting"
   ],
   "the-rise-of-personalized-health-tracking-insights-from-biohackers-world-conference": [
-    "smart-ring"
+    "smart-ring",
+    "blood-panel"
   ],
   "best-biohacking-supplements": [
     "ashwagandha",
@@ -555,7 +569,8 @@
     "meditation"
   ],
   "cholesterol-and-high-fat-diet": [
-    "ldl-cholesterol"
+    "ldl-cholesterol",
+    "saturated-fat"
   ],
   "can-blue-light-glasses-damage-your-eyes": [
     "blue-light",
@@ -577,13 +592,59 @@
     "meditation"
   ],
   "flow-state-and-biohacking-in-the-workplace-enhancing-productivity-and-well-being": [
-    "meditation"
+    "meditation",
+    "flow-state",
+    "sleep-hygiene-protocol"
   ],
   "veganism-in-the-biohacking-toolkit-explaining-the-basis": [
-    "vitamin-b12"
+    "vitamin-b12",
+    "vegan-diet",
+    "ferritin"
   ],
   "unlocking-the-keto-lifestyle-navigating-beginners-for-a-balanced-journey": [
     "electrolytes",
     "ketogenic-diet"
+  ],
+  "nootropics-for-longevity-reviews": [
+    "nootropics",
+    "caffeine",
+    "l-theanine"
+  ],
+  "peptides-101-bpc-157-cjc-1295": [
+    "bpc-157",
+    "cjc-1295",
+    "growth-hormone"
+  ],
+  "is-oatmeal-good-for-you-every-day": [
+    "dietary-fiber",
+    "gluten",
+    "blood-sugar"
+  ],
+  "how-to-find-the-best-biohacking-coach": [
+    "health-coaching",
+    "blood-panel"
+  ],
+  "biohacking-with-yellow-light-therapy": [
+    "yellow-light-therapy",
+    "led-face-mask"
+  ],
+  "tips-to-speak-and-communicate-confidently": [
+    "posture"
+  ],
+  "biohacking-and-protein": [
+    "amino-acids",
+    "protein-powder"
+  ],
+  "biohacking-cryotherapy": [
+    "cryotherapy"
+  ],
+  "pemf-therapy-for-biohacking": [
+    "pemf-therapy"
+  ],
+  "exploring-the-science-of-biological-aging-insights-from-trudiagnostic-ceo-matt-dawson": [
+    "epigenetics"
+  ],
+  "unlocking-ownership-of-health": [
+    "health-coaching"
   ]
 }
