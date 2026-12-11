@@ -1,0 +1,345 @@
+{
+ "author": {
+  "name": "Irene Kist",
+  "image": "/__l5e/assets-v1/92e2f9c7-852c-46ca-aca6-6df85b8f1cd8/irene-kist.webp",
+  "role": "Writer at Biohackers World"
+ },
+ "intro": "There is a belief that you are what you eat. Indeed, nutrition plays an important role in the quality and length of our lives. Our energy levels, the health of our internal organs, our appearance, and our overall hormonal balance – everything depends on the food we eat, its quality, and the quantity. Biohacking also involves adjusting your diet and staying properly hydrated. In today’s world, it’s important not to blindly lose weight or strive for a specific number on the scale, but rather to make your diet healthy and balanced by developing good eating habits. So how do you do this correctly, and why is it necessary?",
+ "highlights": [
+  "A longevity diet emphasizes whole, nutrient-rich foods that support healthy aging and reduce chronic disease risk.",
+  "Plant-based staples like vegetables, fruits, legumes, whole grains, and healthy fats are consistently linked to better long-term health.",
+  "Adequate protein intake becomes increasingly important with age to help maintain muscle mass, strength, and mobility.",
+  "Biohacking strategies such as hydration, meal timing, and personalized nutrition can help optimize health and longevity."
+ ],
+ "blocks": [
+  {
+   "t": "h2",
+   "text": "What Is a Longevity Diet?",
+   "id": "what-is-a-longevity-diet"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/9d35bb52-355e-4e20-a1e4-58de44e7d627/image-1.webp",
+   "alt": "What Is a Longevity Diet"
+  },
+  {
+   "t": "p",
+   "text": "The longevity diet is a dietary approach aimed at slowing age-related changes, reducing the risk of chronic diseases, and extending healthy life expectancy. Unlike short-term weight-loss diets, it is created as a sustainable eating pattern that emphasizes food quality, moderation, and meal timing."
+  },
+  {
+   "t": "p",
+   "text": "A review of more than 30 large prospective cohort studies suggests that [nutrition for healthy aging should be tailored to age](https://www.the-innovation.org/article/doi/10.59717/j.xinn-nutri.2026.100034). The authors developed a nutrient distribution chart by age group and a “longevity food pyramid.” The study was published in the journal “The Innovation Nutrition.”"
+  },
+  {
+   "t": "p",
+   "text": "The “eat less, live longer” principle has been confirmed in laboratory experiments: calorie restriction prolongs life in species ranging from yeast to mammals. However, the authors of the review believe that this approach is less suitable for humans. In their view, what a person eats may be just as important as how much they eat."
+  },
+  {
+   "t": "p",
+   "text": "Scientists from Shanghai Jiao Tong University drew on data from more than 30 large cohort studies and meta-analyses and advocate for “precision nutrition.” This involves optimizing the quality, sources, and proportions of macronutrients, rather than reducing total calorie intake. Strict restrictions are difficult to maintain over the long term and carry many risks such as reproductive dysfunction, menstrual cycle irregularities, osteoporotic fractures, and arrhythmias."
+  },
+  {
+   "t": "p",
+   "text": "The evidence centers on four nutrients: proteins, fats, carbohydrates, and glucose. For example, according to the researchers, whole grains, legumes, vegetables, and whole fruits are consistently more beneficial than refined grains and sugary drinks, and when it comes to fats, the type matters more than the amount. Unsaturated fats from nuts, olive oil, and fish are associated with better cardiovascular health, while industrial trans fats should be limited."
+  },
+  {
+   "t": "events"
+  },
+  {
+   "t": "p",
+   "text": "Protein requirements change as we age. In middle age, higher animal protein intake is associated with an increased risk of death, while plant-based protein shows beneficial associations. After age 65, when sarcopenia and age-related frailty come to the forefront, the recommendation changes: it’s advisable to moderately increase the proportion of high-quality protein from fish, legumes, and other sources."
+  },
+  {
+   "t": "p",
+   "text": "Biohacking experts are also increasingly recognizing this modern approach, as it supports overall health and reduces the risk of cardiovascular disease, diabetes, cancer, and other chronic conditions associated with aging."
+  },
+  {
+   "t": "p",
+   "text": "There is also Walter Longo’s longevity diet – a daily eating plan for life; its author heads the Longevity Institute at the University of Southern California. He defines the longevity diet as a daily eating plan for life. His book “The Longevity Diet” was published in New York in 2018 and draws heavily on the cuisine of Italian centenarians. It is based on plant-based foods and fish two to three times a week, a moderate amount of protein until age 65, carbohydrates from grains, legumes, and vegetables, and fats from olive oil and nuts. All meals are consumed within an 11-12-hour window, and several times a year, this is supplemented by a five-day diet that mimics fasting. The regimen as a whole has not been tested in clinical trials. The most controversial aspect is the low protein intake: for people over 40, it’s best to tailor protein intake based on muscle mass and lab results."
+  },
+  {
+   "t": "h2",
+   "text": "The Best Foods to Include in a Longevity Diet",
+   "id": "the-best-foods-to-include-in-a-longevity-diet"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/72f9d780-90c0-40a1-9128-70c2b1ead7d1/image-2.webp",
+   "alt": "The Best Foods to Include in a Longevity Diet"
+  },
+  {
+   "t": "p",
+   "text": "As part of a 30-year study, researchers found [a link between a specific dietary pattern and healthy aging](https://www.nature.com/articles/s41591-025-03570-5) – that is, reaching age 70 without serious chronic diseases, with preserved cognitive function, stable mental health, and the ability to remain physically active. Of more than 105,000 participants, only 10% met these criteria. They had one thing in common: a diet dominated by plant-based foods, with minimal processed foods and a moderate intake of animal products. Your recipes for daily nutrition should include:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "grains;",
+    "vegetables;",
+    "fruits;",
+    "lean meats;",
+    "dairy products;",
+    "fish."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Vegetables and Leafy Greens"
+  },
+  {
+   "t": "p",
+   "text": "Dark green leafy and cruciferous vegetables form the basis of a longevity-focused diet; try to consume at least 300-400 grams per day. Regularly including these foods protects cells from oxidative stress, supports vascular health, and nourishes the gut microbiome. They support brain function, visual acuity, gastrointestinal health, vascular elasticity, and strong bones."
+  },
+  {
+   "t": "h3",
+   "text": "Berries and Other Fruits"
+  },
+  {
+   "t": "p",
+   "text": "To maintain good health and longevity, it’s recommended to include dark berries (blueberries, blackberries, currants), strawberries, apples, citrus fruits, pomegranates, and avocados in your daily diet. [Large-scale studies](https://pubmed.ncbi.nlm.nih.gov/33641343/) show that the optimal intake for reducing the risk of chronic diseases and premature mortality is 2 servings of fruits and berries (about 160-200 g) in addition to 3 servings of vegetables per day."
+  },
+  {
+   "t": "p",
+   "text": "Berries and fruits slow cellular aging thanks to polyphenols, antioxidants, and fiber. They protect blood vessels, support cognitive function, and reduce the risk of type 2 diabetes and cardiovascular disease."
+  },
+  {
+   "t": "h3",
+   "text": "Legumes and Whole Grains"
+  },
+  {
+   "t": "p",
+   "text": "One of the key components of a diet geared toward longevity is legumes – affordable, easy-to-store and to prepare foods with a long list of health benefits and high nutritional value. The most well-known legumes include beans, lentils, fava beans, peas, and soybeans. They provide fiber, plant-based protein, and slow-release carbohydrates without causing blood sugar spikes or adding excess saturated fat."
+  },
+  {
+   "t": "p",
+   "text": "They are complemented by whole grains, root vegetables, and nuts. Whole grains also help maintain a healthy weight, thanks to their high fiber content and other bioactive compounds."
+  },
+  {
+   "t": "p",
+   "text": "Read more: [Read The Full Article](/articles/12-foods-for-health-energy-longevity)"
+  },
+  {
+   "t": "h3",
+   "text": "Healthy Fats, Nuts, and Seeds"
+  },
+  {
+   "t": "p",
+   "text": "It’s incredible how nutritious nuts and seeds are! They are rich sources of essential fatty acids, protein, vitamin E, and minerals. Nuts and seeds are also rich in dietary fiber and important phytochemicals that promote good health. One interesting fact about consuming nuts and seeds is that, despite their high-calorie content, studies show frequent consumption is associated with lower rates of obesity and diabetes. Eating nuts and seeds promotes a greater feeling of fullness. They are also associated with a [lower risk of developing diabetes by improving blood sugar control](https://pmc.ncbi.nlm.nih.gov/articles/PMC3257681/)."
+  },
+  {
+   "t": "h3",
+   "text": "Fish and Quality Protein Sources"
+  },
+  {
+   "t": "p",
+   "text": "Protein is essential for the body, and not just for maintaining muscle mass. It helps build and repair tissues, as well as synthesize enzymes, hormones, and other important molecules. So which food is the best source of protein – fish, eggs, meat, or legumes? There is no single clear winner. What matters is not only the amount of protein in a food but also its amino acid profile, digestibility, and its content of fats, fiber, vitamins, and minerals. Therefore, it’s much wiser not to fixate on a single food but to regularly rotate among different sources."
+  },
+  {
+   "t": "p",
+   "text": "Fish provides the body with high-quality protein, and fatty varieties – particularly salmon, mackerel, herring, and sardines – contain the long-chain Omega-3 fatty acids EPA and DHA. [The American Heart Association recommends including fish in your diet](https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/fish-and-omega-3-fatty-acids) at least twice a week, especially fatty fish. Regular fish consumption is associated with a lower risk of cardiovascular disease."
+  },
+  {
+   "t": "p",
+   "text": "The benefit of fish lies precisely in its combination of several nutritional characteristics: high-quality protein, unsaturated fats, Omega-3s, and – in some species – vitamin D and other micronutrients. Therefore, fish can be one of the most nutritionally beneficial ways to diversify the protein component of your diet."
+  },
+  {
+   "t": "p",
+   "text": "Meat also serves as a concentrated source of complete protein, and depending on the type and cut, it can provide iron, zinc, and vitamin B12. For your daily diet, it’s best to choose lean and minimally processed options more often."
+  },
+  {
+   "t": "p",
+   "text": "Eggs also contain all the essential amino acids that the body cannot synthesize on its own and are considered a high-quality protein source. Their practical advantage lies elsewhere: eggs are easy to prepare, pair well with vegetables, grains, legumes, and other foods, and help make your diet more varied."
+  },
+  {
+   "t": "p",
+   "text": "**Other longevity diet tips:**"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Hydration**: in biohacking, water is the main aspect throughout the day. Consider adding electrolytes for better hydration.",
+    "**Mindful eating:** eat slowly and mindfully, focusing on your food and how it makes you feel.",
+    "**Food quality:** try to buy only natural organic products or grow them by yourself."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Popular Dietary Patterns Associated With Longevity",
+   "id": "popular-dietary-patterns-associated-with-longevity"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/7e378491-962d-4383-8ca0-b3e70d16050a/image-3.webp",
+   "alt": "Popular Dietary Patterns Associated With Longevity"
+  },
+  {
+   "t": "p",
+   "text": "Dietary patterns linked to longevity often have one thing in common: they focus on whole or minimally processed foods. The Mediterranean diet, plant-forward eating, and traditional diets found in some long-lived populations all emphasize vegetables, legumes, whole grains, and other nutrient-rich foods. Research links these approaches to better cardiovascular health and overall diet quality. However, studies of long-lived populations are mostly observational, so they cannot prove that any specific diet 100% directly leads to a longer life."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Dietary pattern",
+     "Main characteristics",
+     "Potential health benefits"
+    ],
+    [
+     "Mediterranean diet",
+     "Rich in vegetables, fruits, legumes, whole grains, olive oil, nuts, and fish.",
+     "Strong evidence for cardiovascular benefits and improved overall health."
+    ],
+    [
+     "Plant-forward diet",
+     "Focuses on plant foods while allowing moderate or flexible inclusion of animal products.",
+     "Higher fiber intake and better overall dietary quality, with potential benefits for metabolic and cardiovascular health."
+    ],
+    [
+     "Traditional longevity-region diets",
+     "Mostly minimally processed foods, including vegetables, legumes, whole grains, and moderate portions.",
+     "Observational studies associate these dietary habits with healthy aging and lower rates of some chronic diseases in certain populations."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Protein, Muscle and Metabolic Health as You Age",
+   "id": "protein-muscle-and-metabolic-health-as-you-age"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/b2770e8c-3114-4b8a-b995-3480ad635a1b/image-4.webp",
+   "alt": "Protein, Muscle and Metabolic Health as You Age"
+  },
+  {
+   "t": "p",
+   "text": "As we age, the need for adequate protein becomes particularly important, as the loss of muscle mass and strength can gradually impair mobility and the ability to perform daily tasks. Adequate protein intake protects muscles from breakdown, especially during weight loss and as we age. A review of studies involving older adults [shows](https://pubmed.ncbi.nlm.nih.gov/37325954/) that protein intake below the recommended 0.8 grams per kilogram of body weight per day may exacerbate age-related declines in muscle mass and function."
+  },
+  {
+   "t": "p",
+   "text": "To maintain muscle mass, it is not any single “best” protein source that matters, but rather an adequate total amount of protein in the diet, its distribution throughout the day, and physical activity. Research data indicate that [combining adequate protein intake with strength training is particularly important](https://pubmed.ncbi.nlm.nih.gov/33851213/)for preserving muscle function as we age."
+  },
+  {
+   "t": "p",
+   "text": "A sufficient amount of protein in the diet is also important for muscle recovery, healthy skin and hair, and the formation of healthy red blood cells. It also boosts metabolism – the body burns more calories breaking down and digesting protein than it does with fats and carbohydrates."
+  },
+  {
+   "t": "p",
+   "text": "For people over 65, the European Group of Experts on Aging recommends at least 1.0-1.2 g of protein per kilogram of body weight, and 1.2 g or more for those who exercise regularly. For a ±60-kg woman, this amounts to 60-72 g per day – about 1.5 times Longo’s lower limit. If you’re already losing muscle or bone mass, discuss your protein intake with your doctor before reducing it."
+  },
+  {
+   "t": "academy"
+  },
+  {
+   "t": "h2",
+   "text": "Biohacking Your Nutrition: Fasting, Meal Timing and Personalized Diets",
+   "id": "biohacking-your-nutrition-fasting-meal-timing-and-personalized-diets"
+  },
+  {
+   "t": "p",
+   "text": "Another principle of biohacking your diet is to eat nutritious foods: fruits and vegetables, lean proteins, healthy fats, and complex carbohydrates. Eliminating processed foods, sugar, and trans fats reduces inflammation, improves gut function, and strengthens the immune system."
+  },
+  {
+   "t": "p",
+   "text": "Dietary regimen matters, too. Eating regular meals at the same time helps normalize metabolism and improve digestion. It is important to control portion sizes and avoid overeating, which leads to weight gain."
+  },
+  {
+   "t": "p",
+   "text": "Biomarkers should be monitored regularly and used as a basis for an individualized diet. To talk about diets – first of all, don’t start any of them without consulting specialists. Second, consider your goals and preferences when choosing any of these biohacking approaches."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Intermittent fasting:**this is a form of fasting in which a person cycles between eating and fasting on a set daily schedule. Interval fasting is becoming increasingly popular, and scientists are even interested in this fasting method. Initial small studies indicate that regular fasting can reduce the risk of chronic diseases such as type 2 diabetes, cardiovascular disease, neurological diseases, and cancer. Such fasting also has a positive effect on brain function. Clinical studies on humans have not confirmed this, but they indicate that interval fasting positively affects our health and can serve as an alternative to other diets that aim to lose weight.",
+    "**Time-restricted eating:** this is an approach to intermittent fasting that limits daily food intake to a consistent window (typically 6 to 10 hours) followed by a calorie-free fast for the rest of the day. Only water and zero-calorie drinks like black coffee or plain tea are consumed during fasting hours. TRE generally is not recommended for children and teens under 18, pregnant or breastfeeding women, people with a history of eating disorders, or those with certain medical conditions (such as type 1 diabetes or medication-managed diabetes) without medical supervision.",
+    "**Personalized nutrition** tailors a diet to an individual’s unique physiology, lifestyle, and habits, replacing generalized guidelines with precise nutritional solutions to improve health and promote long-term adherence to the diet. While there is a substantial interest in the field, there is also a need to examine the evidence base more. Still, personalized nutrition reduced body weight (–0.58%) compared to control only when including high-risk studies; this effect was not significant.",
+    "**Continuous glucose monitors (CGMs)** can offer valuable real-time feedback on how individual bodies react to food and daily habits, though they are unnecessary for most healthy people and do not measure overall nutritional value. Originally created for diabetes management, they are used for general wellness and biohacking more and more now."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "What Foods and Habits Should You Limit?",
+   "id": "what-foods-and-habits-should-you-limit"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/bbbfb76a-bb4c-4e55-a86c-8404d23374e2/image-5.webp",
+   "alt": "What Foods and Habits Should You Limit?"
+  },
+  {
+   "t": "p",
+   "text": "Try to remove all food garbage or take it less – junk food, flour, sauces, sodas, chips, sweets, convenience foods, etc. The basis of the biohacking diet should be organic, healthy and plant-based food."
+  },
+  {
+   "t": "p",
+   "text": "With meat, do at your discretion – some refuse it, others go mainly to fish, and some leave everything as it is. We remind you that there are no strict rules – focus on yourself, your feelings, and your body’s needs."
+  },
+  {
+   "t": "p",
+   "text": "**Important points:**"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Eliminate sugar and limit salt intake.** It can lead to cardiovascular disease, obesity, and noticeably worsen skin conditions. It may “break” at first, but over time, you’ll get the hang of it and appreciate life without the two “white deaths.”",
+    "**Give up industrially processed food.** It’s full of harmful additives that negatively affect your health. Want meat? Bake it yourself, try not to buy sausages or other non-natural products.",
+    "**Alcohol refusal.** Alcoholic beverages cause the development of various diseases and worsen sleep."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Planning helps you stick to a healthier longevity meal plan and control your weight. If you take the time to organize your menu ahead of time, you won’t have to rack your brains about what to make for dinner. Biohacking your diet can improve energy levels, mental clarity, and physical performance."
+  },
+  {
+   "t": "p",
+   "text": "Read more: [Read The Full Article](/articles/elimination-diet-guide)"
+  },
+  {
+   "t": "h2",
+   "text": "How to Build a Simple Longevity Diet",
+   "id": "how-to-build-a-simple-longevity-diet"
+  },
+  {
+   "t": "p",
+   "text": "Building a longevity-focused diet doesn’t require strict rules or complicated meal plans. Small, consistent changes can help improve overall diet quality and support long-term health."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Make plant foods a priority.** Fill a significant portion of your plate with vegetables, legumes, and other plant-based foods.",
+    "**Include quality protein.** Add sources such as fish, eggs, poultry, beans, or tofu to support muscle health and maintenance.",
+    "**Choose whole grains.**Eat oats, brown rice, whole-grain bread, and legumes regularly for fiber and other nutrients.",
+    "**Use healthy fats**. Choose unsaturated fat sources such as olive oil, nuts, seeds, and avocados.",
+    "**Eat a variety of colors.** Include different fruits and vegetables to get a broader range of vitamins, minerals, and plant compounds.",
+    "**Adjust portions to your needs**. Consider your age, activity level, health status, and individual nutritional requirements.",
+    "**Focus on consistency.**A balanced eating pattern followed over time is more useful than extreme restrictions or short-term diet changes."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Although there is no universal recipe for longevity, certain dietary habits can significantly influence how we age. What ends up on our plates matters. Every person’s body is unique, and the world is constantly changing; therefore, no single diet for maintaining youth and health will work for everyone. Researchers have repeatedly cautioned against drawing conclusions that are too bold or hasty. Any experiment always serves as a scientific foundation for further research, not a definitive solution or a recipe for eternal youth. The general conclusion for public health, which remains valid despite all the research and questions, is that for health and longevity, you should choose high-quality carbohydrate sources, partially replace red and processed meats with plant-based protein, prioritize unsaturated fats, and consume enough fiber. According to scientists and doctors, diet should be viewed as one component of a lifestyle that also includes sleep, circadian rhythms, physical activity, and social connections."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the best longevity diet?",
+   "a": "There is no single diet proven to extend human lifespan. However, the Mediterranean diet has some of the strongest evidence for supporting cardiovascular and overall health. Diets rich in vegetables, fruits, legumes, whole grains, nuts, and healthy fats are also associated with healthier aging."
+  },
+  {
+   "q": "What foods are best for healthy aging?",
+   "a": "Foods that support healthy aging include vegetables, berries, fruits, legumes, whole grains, nuts, seeds, fish, and olive oil. They provide fiber, healthy fats, protein, vitamins, minerals, and other nutrients that support cardiovascular, metabolic, and overall health."
+  },
+  {
+   "q": "Can a longevity diet help you live longer?",
+   "a": "A healthy dietary pattern may support a longer life by reducing the risk of chronic diseases, including cardiovascular disease and type 2 diabetes. Studies associate diets rich in whole plant foods and healthy fats with lower mortality, but they do not prove that diet alone extends lifespan."
+  },
+  {
+   "q": "Is intermittent fasting good for longevity?",
+   "a": "Intermittent fasting may improve some metabolic markers, including insulin sensitivity and blood glucose regulation, in certain people. However, there is not enough human evidence to show that it extends lifespan. Its benefits may also depend on overall diet quality, calorie intake, and individual health."
+  },
+  {
+   "q": "How much protein should you eat as you age?",
+   "a": "Protein needs may increase with age to help maintain muscle mass and physical function. While the general recommended intake for adults is 0.8 g per kilogram of body weight daily, some experts suggest 1.0-1.2 g/kg for healthy older adults. Individual needs vary depending on health and activity levels."
+  }
+ ]
+}
