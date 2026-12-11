@@ -7,17 +7,25 @@
   "readTime": 17,
   "categories": [
    "Blog",
+   "Health & Wellness",
    "Sleep",
-   "Longevity & Anti-Aging"
+   "Nutrition"
   ],
   "image": "/__l5e/assets-v1/9614c490-42eb-40d1-b8a3-42ba72418248/menopause-biohacking-cover-cropped.webp",
   "sourceUrl": "https://www.biohackers.world/blog/menopause-biohacking",
   "topics": [
+   "hormones",
    "sleep",
-   "longevity",
    "metabolic-health"
   ],
-  "entities": [],
+  "entities": [
+   "magnesium",
+   "visceral-fat",
+   "omega-3",
+   "creatine",
+   "vitamin-d",
+   "sleep-hygiene-protocol"
+  ],
   "answers": "Menopause Biohacking: What Helps With Hot Flashes, Sleep, and Metabolism?",
   "body": [
    "Learn how to manage menopause symptoms with evidence-based strategies for hot flashes, better sleep, metabolic health, nutrition, exercise, and HRT."
@@ -31,15 +39,12 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Fitness & Recovery",
-   "Longevity & Anti-Aging"
+   "Health & Wellness"
   ],
   "image": "/__l5e/assets-v1/ea4f50b0-d228-491c-80c4-621a8a18c81f/cover.webp",
   "sourceUrl": "https://www.biohackers.world/blog/hormone-optimization",
   "topics": [
-   "recovery",
-   "longevity",
-   "metabolic-health"
+   "hormones"
   ],
   "entities": [],
   "answers": "Hormone Optimization: Testosterone, Thyroid Health and HRT Explained",
@@ -55,7 +60,8 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Health & Wellness"
+   "Cognitive Enhancement",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-3-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/brain-health-and-dementia-prevention",
@@ -64,7 +70,9 @@
    "nutrition",
    "sleep"
   ],
-  "entities": [],
+  "entities": [
+   "omega-3"
+  ],
   "answers": "Brain Health and Dementia Prevention: Evidence-Based Habits to Start Now",
   "body": [
    "Learn how to support brain health and reduce dementia risk through evidence-based habits involving exercise, nutrition, sleep, mental activity, and more."
@@ -78,15 +86,13 @@
   "readTime": 6,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Sleep",
-   "Devices"
+   "Devices",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-2-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/ai-health-tracking",
   "topics": [
-   "sleep",
-   "metabolic-health"
+   "tracking"
   ],
   "entities": [
    "hrv"
@@ -104,14 +110,14 @@
   "readTime": 8,
   "categories": [
    "Blog",
-   "Longevity & Anti-Aging"
+   "Longevity & Anti-Aging",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Human-Cells-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/biological-age-tests",
   "topics": [
    "longevity",
-   "cognition",
-   "metabolic-health"
+   "tracking"
   ],
   "entities": [
    "biological-age",
@@ -130,16 +136,19 @@
   "readTime": 14,
   "categories": [
    "Blog",
-   "Health & Wellness"
+   "Cognitive Enhancement",
+   "Longevity & Anti-Aging",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-1-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/nootropics-for-longevity-reviews",
   "topics": [
    "cognition",
-   "nutrition",
-   "longevity"
+   "longevity",
+   "nutrition"
   ],
   "entities": [
+   "caffeine-l-theanine",
    "creatine"
   ],
   "answers": "Nootropics for Longevity: Reviews, Evidence and Cognitive Benefits",
@@ -155,18 +164,19 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Longevity & Anti-Aging",
-   "Skin & Body Care"
+   "Skin & Body Care",
+   "Nutrition",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/collagen-peptides",
   "topics": [
    "skincare",
-   "nutrition",
-   "longevity"
+   "nutrition"
   ],
   "entities": [
-   "peptides"
+   "peptides",
+   "protein-intake"
   ],
   "answers": "Collagen Peptides: Benefits, Types and What the Research Says",
   "body": [
@@ -181,16 +191,17 @@
   "readTime": 17,
   "categories": [
    "Blog",
-   "Nutrition"
+   "Nutrition",
+   "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-—-12-Foods-for-Longevity-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/12-foods-for-health-energy-longevity",
   "topics": [
    "nutrition",
-   "metabolic-health",
    "longevity"
   ],
   "entities": [
+   "protein-intake",
    "omega-3"
   ],
   "answers": "12 Foods to Eat Every Day for Health, Energy and Longevity",
@@ -212,7 +223,6 @@
   "sourceUrl": "https://www.biohackers.world/blog/fish-oil-myths-heart-health-longevity",
   "topics": [
    "nutrition",
-   "metabolic-health",
    "longevity"
   ],
   "entities": [
@@ -236,9 +246,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-—-Longevity-Hype-vs-Science-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/longevity-hype-vs-science",
   "topics": [
-   "longevity",
-   "sleep",
-   "nutrition"
+   "longevity"
   ],
   "entities": [
    "peptides"
@@ -255,19 +263,14 @@
   "date": "2026-11-03",
   "readTime": 13,
   "categories": [
+   "Blog",
    "Event Releases",
-   "Blog"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Biohacking-vs.-Wellness-Events_-Which-One-Is-Worth-Attending_-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-vs-wellness-events",
-  "topics": [
-   "longevity",
-   "cognition",
-   "nutrition"
-  ],
-  "entities": [
-   "biological-age"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Biohacking vs. Wellness Events: Which One Is Worth Attending?",
   "body": [
    "Compare biohacking events and wellness events, explore their benefits, and discover why Biohackers World may be worth attending."
@@ -280,16 +283,18 @@
   "date": "2026-10-29",
   "readTime": 22,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/1.-Cover-—-25-Wellness-Activities-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/25-wellness-activities-improve-your-health",
   "topics": [
-   "recovery",
-   "longevity",
-   "cognition"
+   "cognition",
+   "performance"
   ],
-  "entities": [],
+  "entities": [
+   "breathwork"
+  ],
   "answers": "25 Wellness Activities That Actually Improve Your Health and Well-Being",
   "body": [
    "Discover 25 wellness activities to support physical health, mental well-being, sleep, stress management, and healthy daily habits."
@@ -302,14 +307,12 @@
   "date": "2026-10-27",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/1.-Cover_-Best-Biohacking-Integrative-Medicine-Conferences-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-integrative-medicine-conferences",
-  "topics": [
-   "longevity",
-   "cognition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Best Biohacking & Integrative Medicine Conferences to Attend in 2026-2027",
   "body": [
@@ -324,18 +327,18 @@
   "readTime": 15,
   "categories": [
    "Blog",
+   "Regenerative",
    "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/Peptides-for-Energy-and-Longevity_-What-the-Science-Actually-Says-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/peptides-for-energy-and-longevity",
   "topics": [
-   "nutrition",
    "longevity",
-   "recovery"
+   "metabolic-health"
   ],
   "entities": [
-   "mitochondria",
-   "peptides"
+   "peptides",
+   "mitochondria"
   ],
   "answers": "Peptides for Energy and Longevity: What the Science Actually Says",
   "body": [
@@ -349,17 +352,20 @@
   "date": "2026-10-20",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/GLP-1s-Rapamycin-Metformin_-Longevity-Therapies-to-Watch-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/glp-1s-rapamycin-metformin-longevity-therapies",
   "topics": [
    "longevity",
-   "metabolic-health",
-   "nutrition"
+   "metabolic-health"
   ],
   "entities": [
-   "nad"
+   "peptides",
+   "autophagy",
+   "mitochondria"
   ],
   "answers": "GLP-1s, Rapamycin & Metformin: Longevity Therapies to Watch",
   "body": [
@@ -374,14 +380,13 @@
   "readTime": 9,
   "categories": [
    "Blog",
-   "Skin & Body Care"
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/Peptides-101_-BPC-157-CJC-1295-Whats-Hype-vs.-Whats-Real-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/peptides-101-bpc-157-cjc-1295",
   "topics": [
-   "nutrition",
-   "longevity",
-   "recovery"
+   "recovery",
+   "longevity"
   ],
   "entities": [
    "peptides"
@@ -398,15 +403,17 @@
   "date": "2026-10-12",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/1.-Cover-—-Is-Oatmeal-Good-for-You-Every-Day_-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/is-oatmeal-good-for-you-every-day",
   "topics": [
-   "nutrition",
-   "metabolic-health"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "protein-intake"
+  ],
   "answers": "Is Oatmeal Good for You Every Day? Benefits, Risks & Best Ways to Eat It",
   "body": [
    "Discover the science-backed benefits of oats, potential risks to consider, and the healthiest ways to enjoy oatmeal for better heart, gut, and metabolic health."
@@ -419,18 +426,16 @@
   "date": "2026-10-07",
   "readTime": 14,
   "categories": [
-   "Blog"
+   "Blog",
+   "Regenerative",
+   "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/1-cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/exosomes-vs-stem-cell-therapy",
   "topics": [
-   "skincare",
-   "longevity",
-   "nutrition"
+   "longevity"
   ],
-  "entities": [
-   "peptides"
-  ],
+  "entities": [],
   "answers": "Exosomes vs Stem Cell Therapy: How They Work and What the Science Says",
   "body": [
    "Exosome therapy vs stem cell therapy: learn how they work, how they differ, what research shows, and what is still unknown about their safety and effectiveness."
@@ -444,17 +449,19 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Fitness & Recovery",
    "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/1-Blood-Sugar-Spikes-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/prevent-blood-sugar-spikes-best-foods",
   "topics": [
    "metabolic-health",
-   "nutrition",
-   "sleep"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "protein-intake",
+   "continuous-glucose-monitoring",
+   "fasting-insulin"
+  ],
   "answers": "How to Prevent Blood Sugar Spikes: Best Foods & Daily Habits",
   "body": [
    "Learn how to prevent blood sugar spikes with fiber-rich foods, protein, meal timing, walking, exercise, sleep, and other evidence-based daily habits."
@@ -468,15 +475,16 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Skin & Body Care"
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/Best-Supplements-for-Gut-Microbiome-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-supplements-for-gut-microbiome-diversity",
   "topics": [
    "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "omega-3"
+  ],
   "answers": "Best supplements for gut microbiome diversity: what actually works?",
   "body": [
    "Which gut health supplements actually work? Explore probiotics, prebiotics, fiber, resistant starch, and other options backed by microbiome research."
@@ -489,17 +497,21 @@
   "date": "2026-09-24",
   "readTime": 13,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/Smart-Home-Biohacking-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/smart-home-biohacking",
   "topics": [
    "sleep",
-   "cognition",
-   "recovery"
+   "recovery",
+   "tracking"
   ],
   "entities": [
-   "circadian-rhythm"
+   "circadian-rhythm",
+   "sauna-heat-therapy",
+   "melatonin"
   ],
   "answers": "Smart Home Biohacking: How to Optimize Sleep, Light, Air & Recovery",
   "body": [
@@ -513,18 +525,16 @@
   "date": "2026-09-21",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/How-to-Find-the-Best-Biohacking-Coach-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-coach",
   "topics": [
-   "longevity",
-   "metabolic-health",
-   "nutrition"
+   "tracking"
   ],
   "entities": [
-   "nad",
-   "protein-intake"
+   "continuous-glucose-monitoring"
   ],
   "answers": "How to Find the Best Biohacking Coach",
   "body": [
@@ -544,13 +554,9 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/Meal-Delivery-Services-in-Biohacking-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/meal-delivery-services-in-biohacking",
   "topics": [
-   "nutrition",
-   "recovery",
-   "longevity"
+   "nutrition"
   ],
-  "entities": [
-   "protein-intake"
-  ],
+  "entities": [],
   "answers": "Meal Delivery Services in Biohacking",
   "body": [
    "Explore the best meal delivery services for biohackers. Learn how personalized meal plans, portion-controlled nutrition, and healthy food delivery can support weight management, performance, and overall wellness."
@@ -563,12 +569,19 @@
   "date": "2026-09-14",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Testing & Monitoring",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/Personalized-Biohacking-Health-Plans-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/personalized-biohacking-health-plans",
-  "topics": [],
-  "entities": [],
+  "topics": [
+   "tracking"
+  ],
+  "entities": [
+   "peptides",
+   "continuous-glucose-monitoring"
+  ],
   "answers": "Personalized Biohacking Health Plans: How to Build a Plan for Your Goals",
   "body": [
    "Learn how to create a personalized biohacking health plan tailored to your goals. Discover key metrics, tracking tools, evidence-based strategies, and common mistakes to avoid for long-term health and longevity."
@@ -582,17 +595,26 @@
   "readTime": 14,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Longevity & Anti-Aging"
+   "Testing & Monitoring",
+   "Longevity & Anti-Aging",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/Biohacking-Trends-of-2026-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-trends-of-2026",
   "topics": [
+   "tracking",
    "longevity",
-   "metabolic-health"
+   "nutrition"
   ],
   "entities": [
-   "nad"
+   "biological-age",
+   "red-light-therapy",
+   "nad",
+   "continuous-glucose-monitoring",
+   "creatine",
+   "cold-exposure",
+   "nmn",
+   "circadian-rhythm"
   ],
   "answers": "Biohacking Trends of 2026: The Biggest Health and Longevity Trends to Watch",
   "body": [
@@ -606,17 +628,18 @@
   "date": "2026-09-03",
   "readTime": 13,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/Best-Nootropics-for-Focus-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/best-nootropics-for-focus-ranked-and-reviewed",
   "topics": [
-   "nutrition",
-   "recovery",
-   "longevity"
+   "cognition",
+   "nutrition"
   ],
   "entities": [
-   "protein-intake"
+   "caffeine-l-theanine",
+   "creatine"
   ],
   "answers": "Best Nootropics for Focus and Productivity Ranked and Reviewed",
   "body": [
@@ -630,18 +653,21 @@
   "date": "2026-08-31",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/Affordable-supplements-popular-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/affordable-supplements-popular-in-the-biohacking-community",
   "topics": [
-   "longevity",
-   "metabolic-health",
    "nutrition"
   ],
   "entities": [
-   "nad",
-   "protein-intake"
+   "omega-3",
+   "protein-intake",
+   "magnesium",
+   "creatine",
+   "vitamin-d",
+   "caffeine-l-theanine"
   ],
   "answers": "Affordable Supplements Popular in the Biohacking Community",
   "body": [
@@ -656,19 +682,20 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Devices"
+   "Devices",
+   "Testing & Monitoring",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/Best-Wearable-Devices-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/best-wearable-devices-for-biohacking-optimization",
   "topics": [
-   "sleep",
-   "recovery",
-   "cognition"
+   "tracking"
   ],
   "entities": [
-   "sleep-hygiene-protocol",
-   "continuous-glucose-monitoring"
+   "hrv",
+   "vo2-max",
+   "continuous-glucose-monitoring",
+   "circadian-rhythm"
   ],
   "answers": "Best Wearable Devices for Biohacking Optimization",
   "body": [
@@ -683,16 +710,24 @@
   "readTime": 9,
   "categories": [
    "Blog",
+   "Nutrition",
    "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/supplements-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-supplements-for-longevity",
   "topics": [
-   "longevity",
-   "metabolic-health"
+   "nutrition",
+   "longevity"
   ],
   "entities": [
-   "nad"
+   "vitamin-d",
+   "omega-3",
+   "magnesium",
+   "creatine",
+   "autophagy",
+   "nmn",
+   "nad",
+   "mitochondria"
   ],
   "answers": "Best Biohacking Supplements for Longevity available online",
   "body": [
@@ -706,16 +741,21 @@
   "date": "2026-08-10",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/Women-and-longevity-1-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/women-and-longevity-female-biohacking",
   "topics": [
+   "hormones",
    "longevity",
-   "metabolic-health"
+   "performance"
   ],
   "entities": [
-   "nad"
+   "cold-exposure",
+   "time-restricted-eating",
+   "fasting-insulin"
   ],
   "answers": "Women and Longevity: Why Female biohacking requires a different approach",
   "body": [
@@ -730,19 +770,17 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Longevity & Anti-Aging",
-   "Testing & Monitoring"
+   "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/The-Science-of-NAD-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/the-science-of-nad-benefits-risks",
   "topics": [
-   "longevity",
-   "cognition",
-   "recovery"
+   "longevity"
   ],
   "entities": [
    "nad",
-   "mitochondria"
+   "mitochondria",
+   "nmn"
   ],
   "answers": "The Science of NAD+: Benefits, Risks, and What the Latest Research Says",
   "body": [
@@ -757,17 +795,18 @@
   "readTime": 13,
   "categories": [
    "Blog",
+   "Testing & Monitoring",
    "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/07/Continuous-Glucose-Monitoring-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/continuous-glucose-monitoring-cgm",
   "topics": [
-   "metabolic-health",
-   "nutrition",
-   "sleep"
+   "tracking",
+   "metabolic-health"
   ],
   "entities": [
-   "continuous-glucose-monitoring"
+   "continuous-glucose-monitoring",
+   "fasting-insulin"
   ],
   "answers": "Continuous Glucose Monitoring (CGM): Is It Worth It for Healthy Adults?",
   "body": [
@@ -781,16 +820,21 @@
   "date": "2026-07-21",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/07/Why-AI-Matters-for-Longevity-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/ai-powered-health-optimization",
   "topics": [
-   "nutrition",
-   "longevity",
-   "recovery"
+   "tracking",
+   "longevity"
   ],
-  "entities": [],
+  "entities": [
+   "hrv",
+   "biological-age",
+   "continuous-glucose-monitoring"
+  ],
   "answers": "AI-Powered Health Optimization: How Artificial Intelligence Is Transforming Longevity",
   "body": [
    "Health optimization using AI involves algorithms and machine learning to analyze medical data, diagnose diseases early, and develop personalized nutrition, exercise, or treatment plans"
@@ -803,18 +847,19 @@
   "date": "2026-07-13",
   "readTime": 7,
   "categories": [
-   "Longevity & Anti-Aging"
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/07/Biological-Age-vs-Chronological-Age-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/longevity/biological-age-vs-chronological-age",
   "topics": [
    "longevity",
-   "cognition",
-   "nutrition"
+   "tracking"
   ],
   "entities": [
-   "apob",
-   "biological-age"
+   "biological-age",
+   "apob"
   ],
   "answers": "Biological Age vs Chronological Age: Which One Matters More?",
   "body": [
@@ -829,20 +874,25 @@
   "readTime": 12,
   "categories": [
    "Blog",
+   "Testing & Monitoring",
    "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/07/What-Are-Longevity-Biomarkers-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/15-longevity-biomarkers-everyone-should-track",
   "topics": [
+   "tracking",
    "longevity",
-   "nutrition",
-   "cognition"
+   "metabolic-health"
   ],
   "entities": [
-   "apob",
-   "biological-age",
+   "hrv",
    "hs-crp",
-   "omega-3"
+   "biological-age",
+   "apob",
+   "omega-3",
+   "continuous-glucose-monitoring",
+   "fasting-insulin",
+   "vitamin-d"
   ],
   "answers": "The Top 15 Longevity Biomarkers Everyone Should Track in 2026",
   "body": [
@@ -856,14 +906,13 @@
   "date": "2026-06-22",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/06/The-Gap-Nobody-Talks-About-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/student-of-longevity-and-start-leading-others",
   "topics": [
-   "longevity",
-   "cognition",
-   "metabolic-health"
+   "longevity"
   ],
   "entities": [],
   "answers": "The Moment You Stop Being a Student of Longevity and Start Leading Others Through It",
@@ -878,14 +927,13 @@
   "date": "2026-06-19",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/06/Questioning-Conventional-Healthcare-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/longevity-coaching-and-biohacking-education",
   "topics": [
-   "longevity",
-   "nutrition",
-   "cognition"
+   "longevity"
   ],
   "entities": [],
   "answers": "Why More People Are Turning to Longevity Coaching and Biohacking Education",
@@ -900,19 +948,19 @@
   "date": "2026-06-16",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/06/Regular-Sleep-Schedule-1024x684-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/improve-deep-sleep-8-proven-tips",
   "topics": [
-   "sleep",
-   "cognition",
-   "nutrition"
+   "sleep"
   ],
   "entities": [
-   "circadian-rhythm",
    "deep-sleep",
-   "melatonin"
+   "sleep-hygiene-protocol",
+   "melatonin",
+   "circadian-rhythm"
   ],
   "answers": "How to Improve Deep Sleep – 8 Proven Tips",
   "body": [
@@ -926,7 +974,10 @@
   "date": "2026-06-10",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness & Recovery",
+   "Nutrition",
+   "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/06/Recovery-Stacks-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/10-best-biohacking-stacks",
@@ -936,9 +987,12 @@
    "nutrition"
   ],
   "entities": [
-   "circadian-rhythm",
+   "sauna-heat-therapy",
+   "cold-exposure",
+   "peptides",
+   "breathwork",
    "red-light-therapy",
-   "mitochondria"
+   "magnesium"
   ],
   "answers": "10 Best Biohacking Stacks",
   "body": [
@@ -952,17 +1006,18 @@
   "date": "2026-06-08",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/How-to-fall-asleep-faster​-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-fall-asleep-in-5-minutes",
   "topics": [
-   "sleep",
-   "recovery",
-   "cognition"
+   "sleep"
   ],
   "entities": [
-   "breathwork"
+   "breathwork",
+   "sleep-hygiene-protocol",
+   "circadian-rhythm"
   ],
   "answers": "How to Fall Asleep in 5 Minutes",
   "body": [
@@ -976,16 +1031,22 @@
   "date": "2026-06-05",
   "readTime": 15,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/How-to-improve-focus-and-concentration​-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-methods-for-better-focus",
   "topics": [
    "cognition",
-   "nutrition",
-   "sleep"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "omega-3",
+   "creatine",
+   "caffeine-l-theanine",
+   "cold-exposure"
+  ],
   "answers": "Biohacking Methods for Better Focus",
   "body": [
    "Improve cognitive performance using nutrition, supplements, and lifestyle strategies. How to stay focused, improve attention span, and support brain function."
@@ -998,18 +1059,17 @@
   "date": "2026-05-27",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/10-Step-Evening-Routine-for-Better-Sleep​-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-evening-routine",
   "topics": [
-   "sleep",
-   "metabolic-health",
-   "nutrition"
+   "sleep"
   ],
   "entities": [
    "circadian-rhythm",
-   "deep-sleep",
+   "sleep-hygiene-protocol",
    "melatonin"
   ],
   "answers": "Biohacker’s Evening Routine​",
@@ -1024,13 +1084,13 @@
   "date": "2026-05-15",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/Color-Noise-is-Best-for-Sleep-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/best-color-noise-for-sleep",
   "topics": [
-   "sleep",
-   "cognition"
+   "sleep"
   ],
   "entities": [],
   "answers": "Best Color Noise for Sleep​",
@@ -1045,18 +1105,22 @@
   "date": "2026-05-12",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness & Recovery",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/Biohacking-Recovery-Methods-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-recovery-techniques",
   "topics": [
    "recovery",
-   "cognition",
-   "skincare"
+   "performance"
   ],
   "entities": [
-   "red-light-therapy",
-   "mitochondria"
+   "sauna-heat-therapy",
+   "cold-exposure",
+   "breathwork",
+   "peptides",
+   "red-light-therapy"
   ],
   "answers": "Biohacking Recovery Techniques ​",
   "body": [
@@ -1070,16 +1134,18 @@
   "date": "2026-05-12",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Testing & Monitoring",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/15-Digital-Biomarkers​-to-Track-in-Biohacking-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/what-to-track-in-biohacking",
   "topics": [
-   "sleep",
-   "recovery",
-   "cognition"
+   "tracking"
   ],
   "entities": [
+   "hrv",
+   "vo2-max",
    "circadian-rhythm"
   ],
   "answers": "What to Track in Biohacking",
@@ -1094,18 +1160,21 @@
   "date": "2026-05-10",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/Biohacking-the-Immune-System-—-Boost-Immunity-Naturally-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-raise-your-immune-system",
   "topics": [
-   "recovery",
-   "nutrition",
-   "cognition"
+   "nutrition"
   ],
   "entities": [
+   "autophagy",
    "cold-exposure",
-   "autophagy"
+   "red-light-therapy",
+   "vitamin-d",
+   "time-restricted-eating"
   ],
   "answers": "How to Raise Your Immune System",
   "body": [
@@ -1119,17 +1188,17 @@
   "date": "2026-05-06",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/05/Best-Wellness-Gifts-for-Mothers-Day-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/best-gifts-for-mothers-day",
   "topics": [
-   "skincare",
-   "nutrition",
-   "sleep"
+   "skincare"
   ],
   "entities": [
-   "red-light-therapy"
+   "circadian-rhythm"
   ],
   "answers": "Best Wellness Gifts for Mother’s Day",
   "body": [
@@ -1143,16 +1212,17 @@
   "date": "2026-04-26",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/What-Is-CagriSema-and-How-It-Works-for-Weight-Los-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/cagrisema-in-biohacking-for-weight-loss",
   "topics": [
-   "metabolic-health",
-   "nutrition",
-   "cognition"
+   "metabolic-health"
   ],
-  "entities": [],
+  "entities": [
+   "peptides"
+  ],
   "answers": "CagriSema in Biohacking for Weight Loss",
   "body": [
    "СagriSema is a combination of cagrilintide and semaglutide. We reviewed clinical trial data and compared CagriSema vs Tirzepatide vs Retatrutide for weight loss"
@@ -1165,14 +1235,14 @@
   "date": "2026-04-22",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/Organize-Your-Workspace-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-stay-healthy-at-a-desk-job",
   "topics": [
-   "recovery",
-   "cognition",
-   "longevity"
+   "performance"
   ],
   "entities": [],
   "answers": "How to Stay Healthy at a Desk Job​",
@@ -1187,18 +1257,20 @@
   "date": "2026-04-18",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/Biohacking-Beauty-Tips-to-Look-Pretty-Naturally​-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/simple-daily-habits-for-biohacking-beauty",
   "topics": [
-   "skincare",
-   "cognition",
-   "nutrition"
+   "skincare"
   ],
   "entities": [
+   "sleep-hygiene-protocol",
    "circadian-rhythm",
-   "omega-3"
+   "omega-3",
+   "mitochondria",
+   "biological-age"
   ],
   "answers": "Simple Daily Habits for Biohacking Beauty",
   "body": [
@@ -1212,17 +1284,17 @@
   "date": "2026-04-14",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/internal-alarm-clock-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-your-circadian-rhythm",
   "topics": [
-   "sleep",
-   "metabolic-health",
-   "cognition"
+   "sleep"
   ],
   "entities": [
    "circadian-rhythm",
+   "sleep-hygiene-protocol",
    "melatonin"
   ],
   "answers": "Biohacking Your Circadian Rhythm​",
@@ -1237,16 +1309,20 @@
   "date": "2026-04-14",
   "readTime": 13,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/How-to-Recover-from-Sleep-Debt-and-Establish-a-Sleep-Rhyth-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-recover-from-lack-of-sleep",
   "topics": [
-   "sleep",
-   "cognition",
-   "nutrition"
+   "sleep"
   ],
-  "entities": [],
+  "entities": [
+   "sleep-hygiene-protocol",
+   "circadian-rhythm",
+   "deep-sleep",
+   "melatonin"
+  ],
   "answers": "How to Recover From Lack of Sleep ​",
   "body": [
    "Struggling with sleep deprivation​? Our biohacking guide explains how to catch up on lost sleep, manage symptoms, and rebuild healthy sleep habits."
@@ -1259,17 +1335,18 @@
   "date": "2026-04-13",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/What-Is-a-Biohacking-Breakfast-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-breakfast-ideas",
   "topics": [
    "nutrition",
-   "cognition",
    "metabolic-health"
   ],
   "entities": [
-   "magnesium"
+   "protein-intake",
+   "time-restricted-eating"
   ],
   "answers": "Simple Biohacking Breakfast Ideas",
   "body": [
@@ -1283,15 +1360,18 @@
   "date": "2026-04-13",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/1.-Cover-1-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-with-yellow-light-therapy",
   "topics": [
-   "skincare",
-   "cognition"
+   "skincare"
   ],
-  "entities": [],
+  "entities": [
+   "red-light-therapy"
+  ],
   "answers": "Biohacking With Yellow Light Therapy",
   "body": [
    "Yellow LED light therapy is a skincare method often referred to as amber light therapy. Learn how to use it at home, the best devices and what to expect."
@@ -1304,18 +1384,16 @@
   "date": "2026-04-09",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/10-Biohacking-Motivation-Tips-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-stay-motivated",
   "topics": [
-   "cognition",
-   "sleep",
-   "recovery"
+   "cognition"
   ],
-  "entities": [
-   "circadian-rhythm"
-  ],
+  "entities": [],
   "answers": "How to Stay Motivated​",
   "body": [
    "Practical tips to gain motivation every day. Simple productivity hacks, routines, and strategies to help achieve your goals."
@@ -1328,13 +1406,14 @@
   "date": "2026-04-06",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/10-Best-Biohacking-Fitness-Equipment-in-2026-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/home-workout-equipment",
   "topics": [
-   "recovery",
-   "metabolic-health"
+   "performance"
   ],
   "entities": [],
   "answers": "Top Home Workout Equipment",
@@ -1349,17 +1428,18 @@
   "date": "2026-04-04",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/1.-What-Is-Purple-Light-Therapy-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-with-purple-light-therapy",
   "topics": [
    "skincare",
-   "longevity",
-   "cognition"
+   "recovery"
   ],
   "entities": [
-   "mitochondria"
+   "red-light-therapy"
   ],
   "answers": "Biohacking with Purple Light Therapy​",
   "body": [
@@ -1373,18 +1453,24 @@
   "date": "2026-04-04",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Nutrition",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/Proven-Biohacks-for-Energy-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/proven-biohacks-for-energy",
   "topics": [
+   "cognition",
    "sleep",
-   "nutrition",
-   "metabolic-health"
+   "nutrition"
   ],
   "entities": [
-   "mitochondria",
-   "melatonin"
+   "peptides",
+   "cold-exposure",
+   "melatonin",
+   "circadian-rhythm",
+   "magnesium"
   ],
   "answers": "Proven Biohacks for Energy",
   "body": [
@@ -1398,7 +1484,10 @@
   "date": "2026-04-04",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices",
+   "Fitness & Recovery",
+   "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/red-light-therapy-panels",
@@ -1407,7 +1496,8 @@
    "skincare"
   ],
   "entities": [
-   "red-light-therapy"
+   "red-light-therapy",
+   "sauna-heat-therapy"
   ],
   "answers": "Top Rated Red Light Therapy Panels​",
   "body": [
@@ -1421,14 +1511,13 @@
   "date": "2026-03-03",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/Retatrutide-vs-Tirzepatide-for-Weight-Loss-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/glp-2-vs-glp-3-in-biohacking",
   "topics": [
-   "metabolic-health",
-   "nutrition",
-   "longevity"
+   "metabolic-health"
   ],
   "entities": [
    "peptides"
@@ -1445,14 +1534,16 @@
   "date": "2026-03-03",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness",
+   "Fitness & Recovery",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/Electrical-Muscle-Stimulation-for-Fitness-and-Pain-Relief-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/electrical-muscle-stimulation",
   "topics": [
-   "recovery",
-   "metabolic-health",
-   "cognition"
+   "performance",
+   "recovery"
   ],
   "entities": [],
   "answers": "How Does Electrical Muscle Stimulation Work​",
@@ -1467,12 +1558,16 @@
   "date": "2026-03-03",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices",
+   "Fitness & Recovery",
+   "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/red-light-therapy-mask",
   "topics": [
-   "skincare"
+   "skincare",
+   "recovery"
   ],
   "entities": [
    "red-light-therapy"
@@ -1489,18 +1584,20 @@
   "date": "2026-03-03",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/5-Biohacks-to-Trigger-Autophagy-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/5-biohacks-to-trigger-autophagy",
   "topics": [
-   "metabolic-health",
    "longevity",
-   "nutrition"
+   "nutrition",
+   "metabolic-health"
   ],
   "entities": [
    "autophagy",
-   "mitochondria"
+   "peptides"
   ],
   "answers": "5 Biohacks to Trigger Autophagy",
   "body": [
@@ -1514,17 +1611,17 @@
   "date": "2026-03-03",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/Green-Light-Therapy-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/green-light-therapy",
   "topics": [
-   "skincare",
-   "sleep",
-   "recovery"
+   "skincare"
   ],
   "entities": [
-   "melatonin"
+   "circadian-rhythm"
   ],
   "answers": "Biohacking With Green Light Therapy",
   "body": [
@@ -1538,12 +1635,13 @@
   "date": "2026-03-03",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/1.-Cover-—-Top-Hot-Springs-in-the-US-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/top-hot-springs-in-the-us",
   "topics": [
-   "longevity"
+   "recovery"
   ],
   "entities": [],
   "answers": "Top Hot Springs in the US",
@@ -1558,17 +1656,18 @@
   "date": "2026-03-03",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/1-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/top-wellness-retreats-in-the-us",
   "topics": [
-   "cognition",
    "recovery",
-   "nutrition"
+   "cognition"
   ],
   "entities": [
-   "breathwork"
+   "breathwork",
+   "cold-exposure"
   ],
   "answers": "Top Wellness Retreats in the US​",
   "body": [
@@ -1582,18 +1681,14 @@
   "date": "2026-02-08",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/1.-Cover-—-Valentines-Day-Gifts-for-Health-Nuts-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/present-ideas-on-valentines-day",
-  "topics": [
-   "cognition",
-   "metabolic-health",
-   "nutrition"
-  ],
-  "entities": [
-   "mitochondria"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Present Ideas on Valentine’s Day for Health Nuts ​",
   "body": [
    "Looking for good gift suggestions for Valentine’s Day? We selected gift ideas for him, her and couples who love wellness and smart solutions."
@@ -1606,16 +1701,18 @@
   "date": "2026-02-05",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/what-are-electrolytes-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/what-are-electrolytes",
   "topics": [
-   "recovery",
-   "nutrition"
+   "nutrition",
+   "performance"
   ],
   "entities": [
-   "magnesium"
+   "magnesium",
+   "sauna-heat-therapy"
   ],
   "answers": "What Are Electrolytes? Definition, Benefits, Sources",
   "body": [
@@ -1629,17 +1726,20 @@
   "date": "2026-02-03",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care",
+   "Nutrition",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/collagen-peptides-vs-collagen-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/collagen-and-collagen-peptides-for-skin",
   "topics": [
    "skincare",
-   "nutrition",
-   "recovery"
+   "nutrition"
   ],
   "entities": [
-   "peptides"
+   "peptides",
+   "protein-intake"
   ],
   "answers": "Difference Between Collagen and Collagen Peptides for Skin",
   "body": [
@@ -1653,18 +1753,20 @@
   "date": "2026-02-02",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Regenerative",
+   "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-studied-peptides-for-biohackers",
   "topics": [
-   "longevity",
-   "metabolic-health",
-   "recovery"
+   "recovery",
+   "skincare",
+   "metabolic-health"
   ],
   "entities": [
-   "hs-crp",
-   "protein-intake"
+   "peptides",
+   "fasting-insulin"
   ],
   "answers": "Top-Studied Peptides for Biohackers",
   "body": [
@@ -1678,18 +1780,16 @@
   "date": "2026-01-31",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/Peptide-Stack-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/peptide-combos-for-biohacking",
   "topics": [
-   "nutrition",
    "recovery",
-   "sleep"
+   "cognition"
   ],
   "entities": [
-   "circadian-rhythm",
-   "melatonin",
    "peptides"
   ],
   "answers": "Top Peptide Combos for Biohacking",
@@ -1704,16 +1804,20 @@
   "date": "2026-01-23",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/1-cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-get-through-afternoon-slump",
   "topics": [
-   "sleep",
    "cognition",
-   "nutrition"
+   "nutrition",
+   "sleep"
   ],
-  "entities": [],
+  "entities": [
+   "magnesium"
+  ],
   "answers": "How to Get Through Afternoon Slump",
   "body": [
    "Many experience afternoon lethargy. Our expert tips will help you get over the afternoon slump. We selected simple strategies, a food list and supplements."
@@ -1726,19 +1830,16 @@
   "date": "2026-01-23",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/hypermax_w1-1-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/what-is-ewot",
   "topics": [
-   "recovery",
-   "cognition",
-   "metabolic-health"
+   "performance"
   ],
-  "entities": [
-   "breathwork",
-   "mitochondria"
-  ],
+  "entities": [],
   "answers": "What is EWOT — Guide for Beginners",
   "body": [
    "EWOT is a workout method using enhanced oxygen. Learn how it works, its benefits, required equipment, beginner protocols, side effects, and user reviews."
@@ -1751,14 +1852,14 @@
   "date": "2026-01-13",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/view-toilet-bag-baggage-still-life-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-travel-bag",
   "topics": [
    "sleep",
-   "skincare",
-   "cognition"
+   "nutrition"
   ],
   "entities": [],
   "answers": "What’s in a Biohacker’s Travel Bag",
@@ -1773,13 +1874,12 @@
   "date": "2026-01-13",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/outdoor-shot-thoughtful-sporty-young-woman-dressed-activewear-takes-break-after-sport-training-feels-thirsty-drinks-water-from-sport-bottle-sits-looks-away-pensively-uses-fitness-mat-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/sober-curious-biohacking",
   "topics": [
-   "sleep",
-   "nutrition",
    "cognition"
   ],
   "entities": [],
@@ -1795,16 +1895,17 @@
   "date": "2026-01-08",
   "readTime": 14,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/authentic-group-therapy-meeting-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/tips-to-speak-and-communicate-confidently",
   "topics": [
-   "cognition",
-   "sleep",
-   "nutrition"
+   "cognition"
   ],
-  "entities": [],
+  "entities": [
+   "breathwork"
+  ],
   "answers": "Tips to Speak and Communicate Confidently",
   "body": [
    "To communicate better you need to focus on your body language, voice and conversation itself. Our experts share practical tips to boost interpersonal skills."
@@ -1817,14 +1918,12 @@
   "date": "2026-01-08",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/AdobeStock_354121890-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/all-conference-session-formats-and-event-activities",
-  "topics": [
-   "nutrition",
-   "longevity"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "All Conference Session Formats and Event Activities",
   "body": [
@@ -1838,13 +1937,13 @@
   "date": "2026-01-07",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/sepppt_12-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/gene-therapy-cell-therapy-and-crispr",
   "topics": [
-   "cognition",
-   "nutrition"
+   "longevity"
   ],
   "entities": [],
   "answers": "Gene Therapy, Cell Therapy, and CRISPR in Simple Words",
@@ -1859,16 +1958,22 @@
   "date": "2026-01-04",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices",
+   "Fitness",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/closeup-athletic-woman-using-fitness-tracker-sunset-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-fitness-trackers",
   "topics": [
-   "recovery",
-   "cognition",
-   "sleep"
+   "tracking",
+   "performance"
   ],
-  "entities": [],
+  "entities": [
+   "hrv",
+   "vo2-max",
+   "deep-sleep"
+  ],
   "answers": "Best Rated Fitness Trackers",
   "body": [
    "Top rated fitness trackers include smartwatches, rings, upper-arm and chest strap wearables. Some other workout tracking devices may surprise you."
@@ -1881,19 +1986,18 @@
   "date": "2025-12-27",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/20944828-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/precision-nutrition-in-biohacking",
   "topics": [
    "nutrition",
-   "metabolic-health",
-   "recovery"
+   "metabolic-health"
   ],
   "entities": [
-   "vitamin-d",
-   "continuous-glucose-monitoring",
-   "omega-3"
+   "time-restricted-eating",
+   "continuous-glucose-monitoring"
   ],
   "answers": "What is Precision Nutrition in Biohacking",
   "body": [
@@ -1907,14 +2011,14 @@
   "date": "2025-12-09",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/christmas-fitness-weights-training-gift-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/gifts-for-biohackers",
   "topics": [
-   "recovery",
-   "cognition",
-   "nutrition"
+   "sleep",
+   "tracking"
   ],
   "entities": [],
   "answers": "Gift Guide for Biohackers",
@@ -1929,14 +2033,12 @@
   "date": "2025-12-08",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/AdobeStock_296412297-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/30-day-post-conference-action-plan-for-health-optimization",
-  "topics": [
-   "cognition",
-   "sleep"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "30-Day Post-Conference Action Plan for Health Optimization",
   "body": [
@@ -1950,19 +2052,13 @@
   "date": "2025-12-08",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/How-to-Ask-Insightful-Questions-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-ask-insightful-questions-at-a-biohacking-conference",
-  "topics": [
-   "recovery",
-   "cognition",
-   "longevity"
-  ],
-  "entities": [
-   "breathwork",
-   "circadian-rhythm"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "How to Ask Insightful Questions at a Biohacking Conference",
   "body": [
    "Not sure what to ask during Q&A? Learn how to approach speakers with confidence, ask engaging questions, and leave a lasting impression."
@@ -1975,15 +2071,12 @@
   "date": "2025-12-08",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/people-work-meeting-medium-shot-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/attending-a-biohacking-conference-solo-or-with-friends",
-  "topics": [
-   "cognition",
-   "nutrition",
-   "sleep"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Attending a Biohacking Conference Solo or With Friends",
   "body": [
@@ -1997,14 +2090,12 @@
   "date": "2025-12-08",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/students-rehashing-theater-class-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/top-12-mistakes-attendees-make-at-biohacking-conferences",
-  "topics": [
-   "sleep",
-   "cognition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Top 12 Mistakes Attendees Make at Biohacking Conferences",
   "body": [
@@ -2018,15 +2109,12 @@
   "date": "2025-12-08",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/Biohacking-Conference-or-Course-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/conference-or-course-how-to-learn-biohacking-better",
-  "topics": [
-   "nutrition",
-   "cognition",
-   "longevity"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Conference or Course — How to Learn Biohacking Better",
   "body": [
@@ -2040,14 +2128,12 @@
   "date": "2025-12-01",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/friendly-smiling-african-american-woman-shop-sales-assistant-explaining-senior-man-customer-black-friday-shopping-rules-clothing-store-retail-worker-holding-sales-flyer-talking-with-shopper-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-approach-exhibitors-at-a-biohacking-expo",
-  "topics": [
-   "recovery",
-   "nutrition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "How to Approach Exhibitors at a Biohacking Expo",
   "body": [
@@ -2061,13 +2147,12 @@
   "date": "2025-12-01",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/AdobeStock_647041489-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/first-time-attendee-guide-how-to-get-the-most-out-and-enjoy-the-conference",
-  "topics": [
-   "longevity"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "First-Time Attendee Guide — How to Get the Most Out and Enjoy the Conference",
   "body": [
@@ -2081,20 +2166,20 @@
   "date": "2025-12-01",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/2.-Best-Peptides-for-Sleep-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-peptides-for-sleep",
   "topics": [
-   "sleep",
-   "nutrition",
-   "cognition"
+   "sleep"
   ],
   "entities": [
+   "peptides",
    "circadian-rhythm",
-   "deep-sleep",
    "melatonin",
-   "peptides"
+   "deep-sleep"
   ],
   "answers": "TOP-Rated Peptides for Better Sleep",
   "body": [
@@ -2108,18 +2193,15 @@
   "date": "2025-11-24",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/17477-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/top-biohacking-health-devices-to-grab-this-black-friday",
   "topics": [
-   "sleep",
-   "cognition",
-   "recovery"
+   "tracking"
   ],
   "entities": [
-   "breathwork",
-   "red-light-therapy",
    "vitamin-d"
   ],
   "answers": "Top Biohacking & Health Devices to Grab This Black Friday",
@@ -2134,13 +2216,12 @@
   "date": "2025-11-18",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/MG_5681-1024x682-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-world-conference-expo-in-miami-2025-recap-and-highlights",
-  "topics": [
-   "longevity"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Biohackers World Conference & Expo in Miami 2025: Recap and Highlights",
   "body": [
@@ -2154,17 +2235,17 @@
   "date": "2025-11-11",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/woman-tying-her-hair-medium-shot-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/top-peptides-for-hair-growth",
   "topics": [
-   "nutrition",
-   "recovery",
-   "longevity"
+   "skincare"
   ],
   "entities": [
-   "protein-intake"
+   "peptides"
   ],
   "answers": "Top Peptides for Hair Growth",
   "body": [
@@ -2178,18 +2259,19 @@
   "date": "2025-11-11",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Regenerative"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/10-Best-Peptides-for-Energy-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-peptides-for-energy",
   "topics": [
-   "nutrition",
-   "recovery",
-   "skincare"
+   "performance",
+   "metabolic-health"
   ],
   "entities": [
+   "peptides",
    "mitochondria",
-   "peptides"
+   "fasting-insulin"
   ],
   "answers": "Top Peptides for Energy",
   "body": [
@@ -2203,18 +2285,13 @@
   "date": "2025-11-11",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/AdobeStock_317417225-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/10-reasons-why-you-should-attend-a-biohacking-event",
-  "topics": [
-   "cognition",
-   "longevity",
-   "nutrition"
-  ],
-  "entities": [
-   "mitochondria"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "10 Reasons Why You Should Attend a Biohacking Event",
   "body": [
    "Why biohacking summits are the must-attend wellness events. Meet leading speakers, explore longevity tech, and connect with the biohacking community."
@@ -2227,14 +2304,13 @@
   "date": "2025-11-11",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/science-engineer-using-microscope-analyze-dna-sample-laboratory-woman-biologist-working-with-microscopic-glass-lens-lab-tool-computer-wearing-protective-goggles-gloves-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/top-rated-dna-tests",
   "topics": [
-   "cognition",
-   "nutrition",
-   "metabolic-health"
+   "tracking"
   ],
   "entities": [],
   "answers": "Top Rated Health-Focused DNA Tests",
@@ -2249,15 +2325,12 @@
   "date": "2025-11-11",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/waiting-room-with-monitors-1-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/virtual-or-physical-biohacking-conference",
-  "topics": [
-   "longevity",
-   "recovery",
-   "cognition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Virtual or Physical Biohacking Conference — What to Choose",
   "body": [
@@ -2271,18 +2344,18 @@
   "date": "2025-10-21",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/6.-Bed-Cooling-Heating-Sleep-System-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/13-best-sleep-gadgets",
   "topics": [
-   "sleep",
-   "longevity",
-   "cognition"
+   "sleep"
   ],
   "entities": [
-   "circadian-rhythm",
-   "melatonin"
+   "melatonin",
+   "deep-sleep"
   ],
   "answers": "13 Best Sleep Gadgets",
   "body": [
@@ -2296,17 +2369,22 @@
   "date": "2025-10-14",
   "readTime": 14,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices",
+   "Fitness & Recovery",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/2.-Sleep-Pod-System-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/top-biohacking-devices",
   "topics": [
-   "sleep",
+   "tracking",
    "recovery",
-   "cognition"
+   "sleep"
   ],
   "entities": [
-   "sleep-hygiene-protocol"
+   "sauna-heat-therapy",
+   "red-light-therapy",
+   "melatonin"
   ],
   "answers": "Top Biohacking Devices for True Biohackers",
   "body": [
@@ -2320,16 +2398,24 @@
   "date": "2025-10-14",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Nutrition",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/unrecognizable-man-with-smart-watch-holding-dumbbell-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/increase-testosterone-levels",
   "topics": [
-   "recovery",
-   "longevity",
-   "nutrition"
+   "hormones",
+   "nutrition",
+   "performance"
   ],
-  "entities": [],
+  "entities": [
+   "vitamin-d",
+   "magnesium",
+   "protein-intake",
+   "omega-3"
+  ],
   "answers": "Proven Ways to Increase Testosterone Levels",
   "body": [
    "Our experts explain what testosterone is, its functions, and the signs of low testosterone. Boost testosterone through sleep, diet, exercise and supplements."
@@ -2342,17 +2428,22 @@
   "date": "2025-10-07",
   "readTime": 12,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/09/nervous-stressed-female-student-feeling-headache-studying-cafe-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/10-mental-clarity-tips",
   "topics": [
    "cognition",
-   "recovery",
-   "sleep"
+   "nutrition"
   ],
   "entities": [
-   "melatonin"
+   "sauna-heat-therapy",
+   "cold-exposure",
+   "time-restricted-eating",
+   "magnesium",
+   "breathwork"
   ],
   "answers": "10 Mental Clarity Tips",
   "body": [
@@ -2366,16 +2457,19 @@
   "date": "2025-10-07",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/09/collection-pills-brain-boost-memory-improvement-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/nootropics-in-biohacking-definition-examples-and-benefits",
   "topics": [
-   "cognition",
-   "sleep",
-   "metabolic-health"
+   "cognition"
   ],
-  "entities": [],
+  "entities": [
+   "caffeine-l-theanine",
+   "omega-3",
+   "creatine"
+  ],
   "answers": "Nootropics in Biohacking — Definition, Examples and Benefits",
   "body": [
    "Nootropic is a smart drug for focus, memory, energy, and brain health. Find most popular nootropics and why biohackers take these supplements."
@@ -2388,18 +2482,19 @@
   "date": "2025-10-07",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/09/charming-blonde-woman-white-blouse-beige-pants-eyeglasses-moves-near-airport-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/what-is-jet-lag-and-how-to-avoid-symptoms",
   "topics": [
-   "sleep",
-   "longevity",
-   "recovery"
+   "sleep"
   ],
   "entities": [
+   "melatonin",
    "circadian-rhythm",
-   "melatonin"
+   "vitamin-d",
+   "caffeine-l-theanine"
   ],
   "answers": "What is Jet Lag and How to Avoid Symptoms",
   "body": [
@@ -2413,18 +2508,13 @@
   "date": "2025-10-03",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/group-creative-business-people-listening-colleague-addressing-office-meeting-business-brainstorming-concept-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-events-how-to-choose-the-right-one",
-  "topics": [
-   "cognition",
-   "longevity",
-   "sleep"
-  ],
-  "entities": [
-   "red-light-therapy"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Biohacking Events — How to Choose the Right One",
   "body": [
    "Find the best biohacking conference for both beginners and advanced with our tips. Compare schedules, costs, reviews, and opportunities for best experience."
@@ -2437,15 +2527,12 @@
   "date": "2025-10-02",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/friends-hanging-out-with-each-other-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-network-at-biohacking-conferences",
-  "topics": [
-   "recovery",
-   "sleep",
-   "nutrition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "How to Network at Biohacking Conferences",
   "body": [
@@ -2459,7 +2546,8 @@
   "date": "2025-09-02",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/08/exterior-portrait-black-man-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/walking-meditation",
@@ -2479,15 +2567,18 @@
   "date": "2025-09-01",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness & Recovery"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/08/beautiful-african-woman-smiling-enjoying-massage-with-closed-eyes-spa-salon-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/massage-therapy",
   "topics": [
-   "recovery",
-   "sleep"
+   "recovery"
   ],
-  "entities": [],
+  "entities": [
+   "sauna-heat-therapy",
+   "breathwork"
+  ],
   "answers": "What You Need to Know About Massage Therapy",
   "body": [
    "Find popular types like Swedish and lymphatic drainage massage. How to prepare for your first session and complementary biohacks for maximum wellness impact."
@@ -2500,16 +2591,18 @@
   "date": "2025-08-31",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/08/person-conducting-reiki-therapy-1-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/sound-therapy-in-biohacking",
   "topics": [
-   "cognition",
-   "sleep",
-   "recovery"
+   "cognition"
   ],
-  "entities": [],
+  "entities": [
+   "hrv",
+   "breathwork"
+  ],
   "answers": "What is Sound Therapy in Biohacking",
   "body": [
    "Does sound therapy really work? Our experts explain its benefits, how it aids healing, and which tools support stress relief and tinnitus management."
@@ -2522,19 +2615,17 @@
   "date": "2025-08-31",
   "readTime": 13,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/08/photo-concentrated-redhead-bearded-student-preparing-university-exam-cafe-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-memorize-fast-and-remember-more",
   "topics": [
-   "cognition",
-   "nutrition",
-   "sleep"
+   "cognition"
   ],
   "entities": [
-   "circadian-rhythm",
-   "deep-sleep",
-   "omega-3"
+   "omega-3",
+   "breathwork"
   ],
   "answers": "How to Memorize Fast and Remember More",
   "body": [
@@ -2548,17 +2639,13 @@
   "date": "2025-08-12",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/BHW-Chicago-2025-1024x571-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-world-conference-expo-ignites-chicago-with-first-ever-wellness-event-of-its-kind",
-  "topics": [
-   "longevity",
-   "nutrition"
-  ],
-  "entities": [
-   "peptides"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Biohackers World Conference & Expo Ignites Chicago with First-Ever Wellness Event of Its Kind",
   "body": [
    "Biohackers World Conference & Expo Ignites Chicago with First-Ever Wellness Event of Its Kind The Biohackers World Conference & Expo made a powerful debut in Chicago this past weekend, bringing together over 700 attendees at the elegant Sofitel Magnificent Mile for two days of groundbreaking wellness, longevity science, and human optimization. This marked the first time the Biohackers World experience came to Chicago and the first event of this"
@@ -2571,7 +2658,8 @@
   "date": "2025-08-12",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/07/high-angle-women-with-fruits-vegetables-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/practical-guide-to-organic-food",
@@ -2591,15 +2679,17 @@
   "date": "2025-08-07",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/07/woman-shopping-with-fabric-tote-bag-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/the-biohackers-guide-to-sustainable-nutrition",
   "topics": [
-   "nutrition",
-   "cognition"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "protein-intake"
+  ],
   "answers": "The Biohacker’s Guide to Sustainable Nutrition",
   "body": [
    "Sustainable nutrition supports health, the environment, and the economy through ethical food systems. But what’s in it for biohackers?"
@@ -2612,15 +2702,17 @@
   "date": "2025-07-24",
   "readTime": 15,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/07/coloured-sweet-peppers-toxic-chemicals-symbol-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/avoiding-food-toxins",
   "topics": [
-   "nutrition",
-   "skincare"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "magnesium"
+  ],
   "answers": "Biohacking Guide to Avoiding Food Toxins",
   "body": [
    "Toxins enter our body through contaminated food, kitchen environments, and harmful ingredients in everyday meals. Click to find out how to spot harmful toxins."
@@ -2633,14 +2725,13 @@
   "date": "2025-06-30",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/06/acupuncture-process-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-acupuncture",
   "topics": [
-   "cognition",
-   "recovery",
-   "sleep"
+   "recovery"
   ],
   "entities": [],
   "answers": "Beginner’s Guide to Acupuncture",
@@ -2655,17 +2746,19 @@
   "date": "2025-06-30",
   "readTime": 11,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/06/woman-digital-disconnecting-home-by-doing-yoga-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-guide-to-yoga",
   "topics": [
-   "recovery",
-   "cognition",
-   "longevity"
+   "performance",
+   "cognition"
   ],
   "entities": [
-   "breathwork"
+   "breathwork",
+   "hrv"
   ],
   "answers": "Biohacker’s Guide to Yoga",
   "body": [
@@ -2679,13 +2772,16 @@
   "date": "2025-05-31",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness",
+   "Fitness & Recovery",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/person-using-massage-gun-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/body-vibration-therapy-for-biohackers",
   "topics": [
-   "recovery",
-   "cognition"
+   "performance",
+   "recovery"
   ],
   "entities": [],
   "answers": "How Vibration Therapy Can Improve Your Health",
@@ -2700,17 +2796,17 @@
   "date": "2025-05-31",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/young-woman-exercising-with-her-headphones-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/metcon-workouts",
   "topics": [
-   "recovery",
-   "metabolic-health",
-   "cognition"
+   "performance"
   ],
   "entities": [
-   "creatine"
+   "protein-intake",
+   "visceral-fat"
   ],
   "answers": "Optimize Your Fitness with MetCon Workouts",
   "body": [
@@ -2724,16 +2820,22 @@
   "date": "2025-05-31",
   "readTime": 14,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/young-man-model-posing-street-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacks-for-entrepreneurs",
   "topics": [
-   "cognition",
-   "nutrition",
-   "longevity"
+   "cognition"
   ],
-  "entities": [],
+  "entities": [
+   "protein-intake",
+   "breathwork",
+   "time-restricted-eating",
+   "omega-3",
+   "caffeine-l-theanine"
+  ],
   "answers": "Biohacks Every Entrepreneur Should Know",
   "body": [
    "Successful entrepreneurs rely on practical and powerful biohacking techniques to improve mental clarity, manage stress, and increase daily productivity."
@@ -2746,17 +2848,16 @@
   "date": "2025-05-31",
   "readTime": 13,
   "categories": [
-   "Blog"
+   "Blog",
+   "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/622dd49c818cad3d55168615a0ec3a1d-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-secrets-for-hair",
   "topics": [
-   "skincare",
-   "cognition",
-   "nutrition"
+   "skincare"
   ],
   "entities": [
-   "vitamin-d"
+   "red-light-therapy"
   ],
   "answers": "Biohacking Secrets for Thick and Vital Hair",
   "body": [
@@ -2770,16 +2871,20 @@
   "date": "2025-05-31",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/diet-concept-composition-with-cutlery-measuring-tape-alarm-clock-color-background-copy-space-top-view-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/intermittent-fasting",
   "topics": [
    "metabolic-health",
-   "nutrition",
-   "cognition"
+   "nutrition"
   ],
   "entities": [
+   "time-restricted-eating",
+   "protein-intake",
+   "fasting-insulin",
    "autophagy"
   ],
   "answers": "How to Start Intermittent Fasting for Maximum Benefits",
@@ -2794,14 +2899,15 @@
   "date": "2025-05-31",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness & Recovery",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/horizontal-shot-active-slim-woman-stretches-legs-demonstrates-her-flexibility-listens-audio-track-wireless-headphones-wears-tracksuit-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/full-body-stretching-exersices",
   "topics": [
    "recovery",
-   "metabolic-health",
-   "cognition"
+   "performance"
   ],
   "entities": [],
   "answers": "Full-Body Stretching Exersices and Tips",
@@ -2816,16 +2922,17 @@
   "date": "2025-05-31",
   "readTime": 9,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/full-shot-woman-doing-yoga-mat-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-guide-to-mindful-eating",
   "topics": [
-   "nutrition",
-   "cognition",
-   "metabolic-health"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "time-restricted-eating"
+  ],
   "answers": "Practical Biohacking Guide to Mindful Eating",
   "body": [
    "Mindful eating is an approach to improving your relationship with food, eating with awareness, boosting digestion, and increasing energy. Find expert tips now!"
@@ -2838,16 +2945,19 @@
   "date": "2025-05-31",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/delicious-ingredients-keto-diet-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-and-protein",
   "topics": [
    "nutrition",
-   "recovery",
-   "metabolic-health"
+   "performance"
   ],
-  "entities": [],
+  "entities": [
+   "protein-intake"
+  ],
   "answers": "Everything You Need to Know About Protein",
   "body": [
    "Looking for the best protein-rich food and supplemets? Our experts ranked the top sources of protein to help you build muscle and stay healthy."
@@ -2860,13 +2970,13 @@
   "date": "2025-05-31",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/flat-lay-salmon-vegetables-arrangement-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/elimination-diet-guide",
   "topics": [
-   "nutrition",
-   "skincare"
+   "nutrition"
   ],
   "entities": [],
   "answers": "The Complete Elimination Diet Guide With Examples",
@@ -2882,19 +2992,20 @@
   "readTime": 9,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Longevity & Anti-Aging",
-   "Skin & Body Care",
-   "Fitness"
+   "Fitness & Recovery",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-6-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/cold-water-therapy",
   "topics": [
    "recovery",
-   "metabolic-health",
-   "cognition"
+   "performance"
   ],
-  "entities": [],
+  "entities": [
+   "cold-exposure",
+   "breathwork",
+   "sauna-heat-therapy"
+  ],
   "answers": "How Cold Water Immersion Improves Your Body & Mind",
   "body": [
    "Сold water therapy boosts mental clarity, muscle recovery, immune strength, fat loss and reduce pain. Find out how to maximize its effects with biohacking!"
@@ -2908,15 +3019,12 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-5-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/face-massage",
   "topics": [
-   "skincare",
-   "recovery",
-   "longevity"
+   "skincare"
   ],
   "entities": [],
   "answers": "How to Use Face Massage for Biohacking Skin Health and Anti-Aging",
@@ -2932,19 +3040,18 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Skin & Body Care",
-   "Devices",
-   "Regenerative"
+   "Fitness & Recovery",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-4-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/heat-therapy-with-saunas",
   "topics": [
-   "recovery",
-   "skincare",
-   "nutrition"
+   "recovery"
   ],
-  "entities": [],
+  "entities": [
+   "sauna-heat-therapy",
+   "cold-exposure"
+  ],
   "answers": "Types of Saunas and Their Health Benefits",
   "body": [
    "Biohacking heat therapy with saunas offers benefits like detox, muscle recovery, weight loss, heart and skin health and more. Learn how to double the effects."
@@ -2958,16 +3065,13 @@
   "readTime": 10,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Fitness & Recovery",
-   "Fitness"
+   "Fitness",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-3-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-for-posture",
   "topics": [
-   "recovery",
-   "metabolic-health",
-   "nutrition"
+   "performance"
   ],
   "entities": [],
   "answers": "How to Improve Posture: Biohacking Strategies and Exercises for Better Health",
@@ -2983,15 +3087,12 @@
   "readTime": 9,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Cognitive Enhancement",
-   "Fitness"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-2-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/grounding-biohacking-practice",
   "topics": [
-   "cognition",
-   "longevity",
+   "recovery",
    "sleep"
   ],
   "entities": [
@@ -3010,17 +3111,20 @@
   "readTime": 10,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Cognitive Enhancement"
+   "Cognitive Enhancement",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-1-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacks-for-happiness-hormones",
   "topics": [
    "cognition",
-   "recovery",
-   "nutrition"
+   "hormones"
   ],
-  "entities": [],
+  "entities": [
+   "protein-intake",
+   "omega-3",
+   "cold-exposure"
+  ],
   "answers": "How Can We Biohack Our Way to Happiness",
   "body": [
    "Dopamine, serotonin, endorphins, oxytocin – hormone biohacking opens up possibilities for enhancing mental health. To boost these hormone levels, you need to."
@@ -3035,14 +3139,12 @@
   "categories": [
    "Blog",
    "Health & Wellness",
-   "Fitness & Recovery",
-   "Fitness"
+   "Fitness & Recovery"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/breathwork-biohacking",
   "topics": [
    "cognition",
-   "sleep",
    "recovery"
   ],
   "entities": [
@@ -3062,14 +3164,12 @@
   "categories": [
    "Blog",
    "Health & Wellness",
-   "Fitness & Recovery",
-   "Fitness"
+   "Fitness & Recovery"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover-2-1024x427-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohack-meditation",
   "topics": [
    "cognition",
-   "sleep",
    "recovery"
   ],
   "entities": [
@@ -3088,16 +3188,14 @@
   "readTime": 8,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Longevity & Anti-Aging",
+   "Fitness & Recovery",
    "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/03/cover3-4-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-cryotherapy",
   "topics": [
-   "skincare",
    "recovery",
-   "metabolic-health"
+   "skincare"
   ],
   "entities": [
    "cold-exposure"
@@ -3115,17 +3213,16 @@
   "readTime": 9,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Regenerative"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/morning-routine-biohacks",
   "topics": [
-   "cognition",
-   "recovery",
-   "sleep"
+   "cognition"
   ],
-  "entities": [],
+  "entities": [
+   "cold-exposure"
+  ],
   "answers": "How to Wake Up Like a Millionaire",
   "body": [
    "Biohacking habits that optimize your mornings, boost your energy, and set a positive tone. Learn how to create a personalized routine that works for you."
@@ -3139,14 +3236,14 @@
   "readTime": 16,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Nutrition"
+   "Nutrition",
+   "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/03/still-life-press-kit-coffee-1-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-coffee",
   "topics": [
    "cognition",
-   "recovery"
+   "nutrition"
   ],
   "entities": [],
   "answers": "How to Biohack Your Coffee Ritual",
@@ -3162,17 +3259,19 @@
   "readTime": 15,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Fitness & Recovery",
    "Cognitive Enhancement",
-   "Fitness"
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/03/young-woman-doing-yoga-lotus-position-home-1-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-meditation",
   "topics": [
    "cognition"
   ],
-  "entities": [],
+  "entities": [
+   "cold-exposure",
+   "breathwork",
+   "hrv"
+  ],
   "answers": "How to Meditate like a Pro with Biohacking",
   "body": [
    "How biohackers use meditation to optimize brain function, reduce stress & anxiety and improve sleep. Learn the best meditation techniques, tools, and apps."
@@ -3186,16 +3285,17 @@
   "readTime": 7,
   "categories": [
    "Blog",
-   "Health & Wellness"
+   "Fitness & Recovery",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/03/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/pemf-therapy-for-biohacking",
   "topics": [
-   "cognition",
-   "recovery",
-   "sleep"
+   "recovery"
   ],
-  "entities": [],
+  "entities": [
+   "sauna-heat-therapy"
+  ],
   "answers": "Biohacking Recovery with PEMF Therapy",
   "body": [
    "How PEMF therapy boosts recovery, relieves pain, and improves health. Learn about benefits, safety, and top devices for effective use as a biohacking tool."
@@ -3209,17 +3309,18 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Devices",
-   "Nutrition"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/03/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/top-13-biohacking-companies-transforming-the-industry",
   "topics": [
-   "nutrition",
-   "cognition"
+   "tracking",
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "continuous-glucose-monitoring"
+  ],
   "answers": "Top Biohacking Companies Revolutionizing Human Optimization",
   "body": [
    "Biohacking companies driving innovation in health, longevity, cognitive function, supplements and human optimization through advanced technology and science."
@@ -3233,20 +3334,22 @@
   "readTime": 10,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Longevity & Anti-Aging",
-   "Devices"
+   "Devices",
+   "Skin & Body Care",
+   "Fitness & Recovery"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/Red-Light-Therapy-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/red-light-therapy-biohacking-methods-for-health-benefits",
   "topics": [
-   "skincare",
-   "sleep",
-   "cognition"
+   "recovery",
+   "skincare"
   ],
   "entities": [
    "red-light-therapy",
-   "mitochondria"
+   "sauna-heat-therapy",
+   "mitochondria",
+   "cold-exposure",
+   "breathwork"
   ],
   "answers": "Biohacking With Red Light Therapy",
   "body": [
@@ -3261,24 +3364,15 @@
   "readTime": 8,
   "categories": [
    "Blog",
-   "Fitness & Recovery",
-   "Sleep",
-   "Skin & Body Care",
    "Devices",
-   "Nutrition",
-   "Fitness"
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-12-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/top-biohacking-apps-for-health-sleep-brain-food-and-body",
   "topics": [
-   "sleep",
-   "cognition",
-   "recovery"
+   "tracking"
   ],
-  "entities": [
-   "circadian-rhythm",
-   "deep-sleep"
-  ],
+  "entities": [],
   "answers": "Biohacking Apps for Health Optimization",
   "body": [
    "Analysis of free and premium biohacking apps for beginners and advanced. Find the best tools to optimize health, performance, and longevity."
@@ -3296,14 +3390,8 @@
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-11-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-experts-from-pioneers-level-to-modern-innovators",
-  "topics": [
-   "nutrition",
-   "cognition",
-   "recovery"
-  ],
-  "entities": [
-   "creatine"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Biohacking experts from pioneers level to modern innovators",
   "body": [
    "How biohacking experts can help you master stress relief, improve sleep, and unlock your physical and mental potential with proven strategies."
@@ -3316,13 +3404,16 @@
   "date": "2025-02-23",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Nutrition",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-10-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/height-biohacking-techniques-nutrition-exercises",
   "topics": [
-   "nutrition",
-   "recovery"
+   "performance",
+   "nutrition"
   ],
   "entities": [],
   "answers": "How To Grow Taller and Increase Height",
@@ -3337,13 +3428,13 @@
   "date": "2025-02-20",
   "readTime": 4,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/What-Is-Quantum-Energy-and-How-It-Powers-Biohacking-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-quantum-energy-impacts-health-and-wellbeing",
-  "topics": [
-   "cognition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "What Is Quantum Energy and How It Powers Biohacking",
   "body": [
@@ -3358,18 +3449,20 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Cognitive Enhancement"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-9-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-for-stress-management-what-about-mental-health",
   "topics": [
-   "cognition",
-   "longevity",
-   "nutrition"
+   "cognition"
   ],
   "entities": [
-   "biological-age"
+   "melatonin",
+   "cold-exposure",
+   "caffeine-l-theanine",
+   "sauna-heat-therapy",
+   "breathwork",
+   "red-light-therapy"
   ],
   "answers": "Biohacks for Stress Relief",
   "body": [
@@ -3383,18 +3476,16 @@
   "date": "2025-02-14",
   "readTime": 4,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover-8-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/love-biohacking-how-science-can-strengthen-your-relationship",
   "topics": [
-   "sleep",
    "cognition",
-   "recovery"
+   "hormones"
   ],
-  "entities": [
-   "magnesium"
-  ],
+  "entities": [],
   "answers": "Love & Biohacking: How Science Can Strengthen Your Relationship",
   "body": [
    "Looking for tips for dating or want to fall in love again? Use our expert advice for couples to deepen intimacy, emotional connection, and be more romantic ❤️"
@@ -3407,14 +3498,14 @@
   "date": "2025-02-09",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover-1024x427-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/emotional-resilience-with-neuro-emotional-technique-insights-from-the-biohackers-world-conference",
   "topics": [
-   "cognition",
-   "recovery",
-   "nutrition"
+   "cognition"
   ],
   "entities": [],
   "answers": "Emotional Resilience with Neuro Emotional Technique: Insights from the Biohackers World Conference",
@@ -3430,20 +3521,18 @@
   "readTime": 14,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Fitness & Recovery",
-   "Cognitive Enhancement",
-   "Fitness"
+   "Fitness",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-4-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-strengthen-muscle-growth-using-biohacking-methods",
   "topics": [
-   "recovery",
-   "cognition",
-   "longevity"
+   "performance",
+   "nutrition"
   ],
   "entities": [
-   "autophagy",
+   "protein-intake",
+   "creatine",
    "mitochondria"
   ],
   "answers": "How to strengthen muscle growth using biohacking methods",
@@ -3459,23 +3548,17 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Longevity & Anti-Aging",
-   "Skin & Body Care",
-   "Nutrition",
-   "Fitness"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-2-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/how-biohacking-can-reverse-aging",
   "topics": [
-   "nutrition",
    "longevity",
-   "cognition"
+   "nutrition"
   ],
   "entities": [
-   "magnesium",
-   "vitamin-d",
-   "omega-3"
+   "cold-exposure"
   ],
   "answers": "What is Biohacking, and How Can it Reverse Aging",
   "body": [
@@ -3489,14 +3572,14 @@
   "date": "2025-01-25",
   "readTime": 4,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover-4-1024x427-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/how-quantum-technology-is-shaping-the-future-of-wellness-and-sports-performance",
   "topics": [
-   "cognition",
-   "recovery",
-   "sleep"
+   "performance"
   ],
   "entities": [],
   "answers": "How Quantum Technology Is Shaping the Future of Wellness and Sports Performance",
@@ -3512,17 +3595,15 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-skincare",
   "topics": [
-   "skincare",
-   "nutrition",
-   "longevity"
+   "skincare"
   ],
   "entities": [
+   "cold-exposure",
    "peptides"
   ],
   "answers": "Top-Rated Biohacking Skincare Products",
@@ -3537,16 +3618,19 @@
   "date": "2025-01-06",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Longevity & Anti-Aging",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2025/01/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-use-metformin-for-biohacking",
   "topics": [
    "metabolic-health",
-   "skincare",
-   "nutrition"
+   "longevity"
   ],
-  "entities": [],
+  "entities": [
+   "fasting-insulin"
+  ],
   "answers": "How To Use Metformin For Biohacking",
   "body": [
    "Our experts have selected 5 of the most effective metformin products for beginners and advanced biohackers."
@@ -3559,12 +3643,14 @@
   "date": "2024-12-26",
   "readTime": 2,
   "categories": [
-   "Blog"
+   "Blog",
+   "Devices",
+   "Fitness & Recovery"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/12/BHWDAY1-346-1024x608-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/the-power-of-pulsed-electromagnetic-fields-insights-from-dr-william-pawluk",
   "topics": [
-   "longevity"
+   "recovery"
   ],
   "entities": [],
   "answers": "The Power of Pulsed Electromagnetic Fields: Insights from Dr. William Pawluk",
@@ -3580,18 +3666,19 @@
   "readTime": 13,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Fitness & Recovery",
-   "Fitness"
+   "Fitness",
+   "Fitness & Recovery"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/12/cover3-4-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/fitness-and-biohacking",
   "topics": [
-   "recovery",
-   "sleep",
-   "metabolic-health"
+   "performance",
+   "recovery"
   ],
-  "entities": [],
+  "entities": [
+   "cold-exposure",
+   "sauna-heat-therapy"
+  ],
   "answers": "What Is Biohacking In Fitness",
   "body": [
    "Our experts have analyzed the habits of biohacking athletes and compiled a list of the best biohacking fitness exercises and equipment."
@@ -3605,15 +3692,12 @@
   "readTime": 11,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Devices",
-   "Testing & Monitoring"
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/12/cover3-2-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-implants",
   "topics": [
-   "cognition",
-   "skincare"
+   "tracking"
   ],
   "entities": [],
   "answers": "Under The Skin And Eye Implants For Biohacking",
@@ -3629,14 +3713,13 @@
   "readTime": 2,
   "categories": [
    "Blog",
-   "Health & Wellness"
+   "Longevity & Anti-Aging",
+   "Testing & Monitoring"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/12/cover-1024x427-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/exploring-the-science-of-biological-aging-insights-from-trudiagnostic-ceo-matt-dawson",
   "topics": [
-   "longevity",
-   "cognition",
-   "recovery"
+   "longevity"
   ],
   "entities": [
    "biological-age"
@@ -3653,18 +3736,16 @@
   "date": "2024-12-10",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Testing & Monitoring",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/12/cover-1-1024x427-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/the-rise-of-personalized-health-tracking-insights-from-biohackers-world-conference",
   "topics": [
-   "sleep",
-   "longevity"
+   "tracking"
   ],
-  "entities": [
-   "magnesium",
-   "biological-age"
-  ],
+  "entities": [],
   "answers": "The Rise of Personalized Health Tracking: Insights from Biohackers World Conference",
   "body": [
    "The Rise of Personalized Health Tracking: Insights from Biohackers World Conference Making Sense of Health Data The core idea behind Heads Up Health is straightforward: harness objective data to understand and improve health outcomes. The app consolidates diverse metrics into one centralized system, from blood test results to sleep tracking and body composition scans. This makes it easier for users to analyze trends over time and"
@@ -3678,20 +3759,19 @@
   "readTime": 10,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover3-5-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-supplements",
   "topics": [
-   "nutrition",
-   "cognition",
-   "sleep"
+   "nutrition"
   ],
   "entities": [
-   "vo2-max",
-   "vitamin-d",
-   "melatonin"
+   "mitochondria",
+   "melatonin",
+   "omega-3",
+   "nad",
+   "vitamin-d"
   ],
   "answers": "Top-Rated Biohacking Supplements, Vitamins and Minerals",
   "body": [
@@ -3705,16 +3785,17 @@
   "date": "2024-12-01",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover-2-1024x427-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/unlocking-ownership-of-health",
   "topics": [
-   "cognition",
-   "nutrition",
-   "sleep"
+   "tracking"
   ],
-  "entities": [],
+  "entities": [
+   "hrv"
+  ],
   "answers": "Unlocking Ownership of Health: A Conversation with Justin Roethlingshoefer",
   "body": [
    "We"
@@ -3727,13 +3808,12 @@
   "date": "2024-11-26",
   "readTime": 1,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover-1024x427-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/black-friday-deals-to-supercharge-your-mind-body-and-future",
-  "topics": [
-   "cognition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Black Friday Deals to Supercharge Your Mind, Body, and Future!",
   "body": [
@@ -3748,22 +3828,18 @@
   "readTime": 13,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Longevity & Anti-Aging",
-   "Devices",
-   "Nutrition"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover3-2-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-for-beginners",
   "topics": [
-   "cognition",
-   "sleep",
-   "nutrition"
+   "nutrition",
+   "cognition"
   ],
   "entities": [
-   "breathwork",
+   "time-restricted-eating",
    "circadian-rhythm",
-   "vitamin-d"
+   "breathwork"
   ],
   "answers": "Biohacking Guide For Beginners",
   "body": [
@@ -3778,7 +3854,7 @@
   "readTime": 5,
   "categories": [
    "Blog",
-   "Health & Wellness",
+   "Cognitive Enhancement",
    "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover3-1-optimized.png",
@@ -3787,9 +3863,7 @@
    "cognition",
    "nutrition"
   ],
-  "entities": [
-   "magnesium"
-  ],
+  "entities": [],
   "answers": "Best Botanical Biohacking Practices",
   "body": [
    "Using botanical biohacking to improve quality of life, best plants, supplements, and practices."
@@ -3803,18 +3877,20 @@
   "readTime": 17,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover3-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-sleep",
   "topics": [
-   "sleep",
-   "cognition",
-   "longevity"
+   "sleep"
   ],
   "entities": [
-   "melatonin"
+   "melatonin",
+   "deep-sleep",
+   "circadian-rhythm",
+   "magnesium",
+   "breathwork",
+   "sleep-hygiene-protocol"
   ],
   "answers": "Biohacking For Better Sleep",
   "body": [
@@ -3829,19 +3905,12 @@
   "readTime": 10,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Cognitive Enhancement"
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/The-Best-10-Biohacking-Books-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/books-about-biohacking",
-  "topics": [
-   "sleep",
-   "longevity",
-   "cognition"
-  ],
-  "entities": [
-   "biological-age"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "10 Top-Rated Books About Biohacking",
   "body": [
    "Our experts have compiled a list of the 10 best books on biohacking. Popular books for beginners and advanced."
@@ -3855,19 +3924,17 @@
   "readTime": 16,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Fitness & Recovery",
    "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/biohacking-diet-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-diet",
   "topics": [
-   "nutrition",
-   "recovery",
-   "longevity"
+   "nutrition"
   ],
   "entities": [
-   "protein-intake"
+   "protein-intake",
+   "time-restricted-eating",
+   "omega-3"
   ],
   "answers": "A Complete Guide To The Biohacking Diet With Examples",
   "body": [
@@ -3882,19 +3949,24 @@
   "readTime": 18,
   "categories": [
    "Blog",
-   "Fitness & Recovery",
-   "Fitness"
+   "Health & Wellness",
+   "Nutrition",
+   "Skin & Body Care"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/10/cover3-2-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-for-women",
   "topics": [
-   "sleep",
-   "recovery",
+   "hormones",
+   "nutrition",
    "skincare"
   ],
   "entities": [
-   "circadian-rhythm",
-   "melatonin"
+   "omega-3",
+   "red-light-therapy",
+   "melatonin",
+   "magnesium",
+   "sauna-heat-therapy",
+   "protein-intake"
   ],
   "answers": "What is Biohacking for Women: Definition, Diet, Tips",
   "body": [
@@ -3908,13 +3980,12 @@
   "date": "2024-10-09",
   "readTime": 2,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/10/cover4-3-1024x471-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-world-conference-expo-heads-to-los-angeles",
-  "topics": [
-   "nutrition"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Biohackers World Conference & Expo Heads to Los Angeles — Join the Movement to Optimize Your Life!",
   "body": [
@@ -3929,18 +4000,20 @@
   "readTime": 17,
   "categories": [
    "Blog",
-   "Health & Wellness",
-   "Fitness & Recovery",
-   "Nutrition"
+   "Nutrition",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/09/cover3-3-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-for-weight-loss",
   "topics": [
    "metabolic-health",
-   "nutrition",
-   "sleep"
+   "nutrition"
   ],
-  "entities": [],
+  "entities": [
+   "cold-exposure",
+   "protein-intake",
+   "time-restricted-eating"
+  ],
   "answers": "A Comprehensive 9-point Guide To Biohacking Your Excess Weight",
   "body": [
    "Biohacking to lose weight consists of a set of actions. These include diet, exercise, supplements. Our experts have compiled 9 areas of work into one guide."
@@ -3953,13 +4026,12 @@
   "date": "2024-09-19",
   "readTime": 1,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/09/cover4-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/boost-your-health-power-at-the-biohackers-world-conference-expo-in-miami-florida",
-  "topics": [
-   "longevity"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Boost Your Health Power at the Biohackers World Conference & Expo in Miami, Florida",
   "body": [
@@ -3974,19 +4046,18 @@
   "readTime": 12,
   "categories": [
    "Blog",
-   "Health & Wellness",
    "Cognitive Enhancement"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/09/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-biohack-brain-health",
   "topics": [
-   "cognition",
-   "nutrition",
-   "recovery"
+   "cognition"
   ],
   "entities": [
-   "magnesium",
-   "omega-3"
+   "cold-exposure",
+   "sauna-heat-therapy",
+   "red-light-therapy",
+   "breathwork"
   ],
   "answers": "How To Biohack Brain Health",
   "body": [
@@ -4000,13 +4071,13 @@
   "date": "2024-09-03",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/09/cover-1024x427-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/cholesterol-and-high-fat-diet",
   "topics": [
    "nutrition",
-   "recovery",
    "metabolic-health"
   ],
   "entities": [],
@@ -4022,16 +4093,17 @@
   "date": "2024-08-22",
   "readTime": 10,
   "categories": [
-   "Blog"
+   "Blog",
+   "Sleep"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/08/cover4-2-1024x471-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/can-blue-light-glasses-damage-your-eyes",
   "topics": [
-   "sleep",
-   "cognition"
+   "sleep"
   ],
   "entities": [
-   "circadian-rhythm"
+   "circadian-rhythm",
+   "melatonin"
   ],
   "answers": "Blue Light Blocking Glasses: Do They Really Work? Exploring the Science and Benefits",
   "body": [
@@ -4051,15 +4123,17 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2024/08/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/what-is-biohacking",
   "topics": [
-   "metabolic-health",
-   "recovery",
-   "sleep"
+   "tracking",
+   "nutrition"
   ],
   "entities": [
-   "magnesium",
-   "breathwork",
+   "hrv",
+   "cold-exposure",
+   "vitamin-d",
+   "sauna-heat-therapy",
+   "omega-3",
    "mitochondria",
-   "biological-age"
+   "breathwork"
   ],
   "answers": "Biohacking: Definition, Examples And Techniques",
   "body": [
@@ -4073,14 +4147,13 @@
   "date": "2024-08-01",
   "readTime": 7,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/08/cover4-1024x471-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/mastering-health-on-the-go-thriving-at-conferences-networking-events-and-business-trips-by-tess-cheng",
   "topics": [
-   "recovery",
-   "sleep",
-   "nutrition"
+   "performance"
   ],
   "entities": [],
   "answers": "Mastering Health on the Go: Thriving at Conferences, Networking Events, and Business Trips By Tess Cheng",
@@ -4095,18 +4168,16 @@
   "date": "2024-07-22",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Cognitive Enhancement",
+   "Devices"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/07/cover5-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/flow-state-and-biohacking-in-the-workplace-enhancing-productivity-and-well-being",
   "topics": [
-   "cognition",
-   "sleep",
-   "nutrition"
+   "cognition"
   ],
-  "entities": [
-   "omega-3"
-  ],
+  "entities": [],
   "answers": "Flow State and Biohacking in the Workplace: Enhancing Productivity and Well-Being",
   "body": [
    "Biohacking offers various strategies to optimize the physical and mental conditions that contribute to achieving a state of flow. Here are the key techniques to apply in the workplace."
@@ -4119,17 +4190,15 @@
   "date": "2024-05-08",
   "readTime": 4,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/05/cover5-1-e1723062363268-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/veganism-in-the-biohacking-toolkit-explaining-the-basis",
   "topics": [
-   "nutrition",
-   "cognition"
+   "nutrition"
   ],
-  "entities": [
-   "omega-3"
-  ],
+  "entities": [],
   "answers": "Veganism in the Biohacking Toolkit",
   "body": [
    "A simple biohacking vegan diet to optimize your health. Our experts have selected a practical list of products for you."
@@ -4142,17 +4211,13 @@
   "date": "2024-04-29",
   "readTime": 8,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/04/unnamed-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-world-in-austin-2024-recap-and-highlights",
-  "topics": [
-   "longevity",
-   "recovery"
-  ],
-  "entities": [
-   "cold-exposure"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Biohackers World in Austin 2024: Recap and Highlights",
   "body": [
    "Highlights from the Biohackers World Conference & Expo, which took place in Austin on April 6-7, 2024."
@@ -4165,16 +4230,13 @@
   "date": "2024-04-03",
   "readTime": 3,
   "categories": [
-   "Blog"
+   "Blog",
+   "Health & Wellness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/04/cover-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/unlocking-greatness-through-biohacking-a-journey-into-biochemistry",
-  "topics": [
-   "cognition"
-  ],
-  "entities": [
-   "melatonin"
-  ],
+  "topics": [],
+  "entities": [],
   "answers": "Greatness through Biohacking: Biochemistry with Clayton Thomas",
   "body": [
    "Biohacking is not just about adding new elements to our biological system, but rather about removing obstacles that hold us back. Let's analyze the theory of Clayton Thomas."
@@ -4187,13 +4249,12 @@
   "date": "2024-03-23",
   "readTime": 2,
   "categories": [
-   "Blog"
+   "Blog",
+   "Event Releases"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/03/austin-2-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/unlock-your-potential-at-the-biohackers-world-conference-expo-in-austin-texas",
-  "topics": [
-   "longevity"
-  ],
+  "topics": [],
   "entities": [],
   "answers": "Unlock Your Potential at the Biohackers World Conference & Expo in Austin, Texas",
   "body": [
@@ -4207,14 +4268,13 @@
   "date": "2024-03-19",
   "readTime": 6,
   "categories": [
-   "Blog"
+   "Blog",
+   "Fitness"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/03/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-bliss-unleashing-the-transformative-power-of-sports-for-body-and-soul",
   "topics": [
-   "cognition",
-   "recovery",
-   "sleep"
+   "performance"
   ],
   "entities": [],
   "answers": "Physical Health With Biohacking Techniques",
@@ -4229,18 +4289,17 @@
   "date": "2024-03-05",
   "readTime": 5,
   "categories": [
-   "Blog"
+   "Blog",
+   "Nutrition"
   ],
   "image": "https://www.biohackers.world/wp-content/uploads/2024/03/1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/unlocking-the-keto-lifestyle-navigating-beginners-for-a-balanced-journey",
   "topics": [
-   "nutrition",
    "metabolic-health",
-   "recovery"
+   "nutrition"
   ],
   "entities": [
-   "protein-intake",
-   "omega-3"
+   "protein-intake"
   ],
   "answers": "Keto Lifestyle for a Balanced Journey",
   "body": [

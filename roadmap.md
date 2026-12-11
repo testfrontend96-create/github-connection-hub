@@ -66,6 +66,9 @@
 # Blog browsing
 - [x] Load more adds 15 articles; browser Back restores loaded articles, filters and exact scroll position, verified on desktop and phone.
 
+# Blog tagging
+- [x] Review all 179 articles and reset their Hub topics, Blog categories and Knowledge Base mentions from their content.
+
 # Latest Blog import
 - [x] Import the December 8 menopause article with its full body, highlights, FAQs, author and seven WebP images; verify the Blog listing and article page.
 
