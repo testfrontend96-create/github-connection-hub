@@ -1,51 +1,7 @@
 [
-  {
-    "slug": "how-to-read-your-hrv-trend",
-    "title": "How to read your HRV trend without over-reacting",
-    "steps": 5,
-    "time": "10 min",
-    "date": "2026-09-10",
-    "topics": [
-      "recovery"
-    ],
-    "entities": [
-      "hrv",
-      "breathwork"
-    ],
-    "excerpt": "Set a seven-day baseline, learn the three patterns that matter, and ignore everything else."
-  },
-  {
-    "slug": "how-to-run-a-two-week-cgm-experiment",
-    "title": "How to run a two-week CGM experiment",
-    "steps": 6,
-    "time": "14 days",
-    "date": "2026-09-03",
-    "topics": [
-      "metabolic-health",
-      "nutrition"
-    ],
-    "entities": [
-      "continuous-glucose-monitoring",
-      "fasting-insulin"
-    ],
-    "excerpt": "One week of baseline, one week of single-variable tests, and a log template that makes the result obvious."
-  },
-  {
-    "slug": "how-to-fix-a-late-sleep-schedule",
-    "title": "How to fix a late sleep schedule in 14 days",
-    "steps": 7,
-    "time": "2 weeks",
-    "date": "2026-08-27",
-    "topics": [
-      "sleep"
-    ],
-    "entities": [
-      "circadian-rhythm",
-      "melatonin",
-      "sleep-hygiene-protocol"
-    ],
-    "excerpt": "Light timing, a fixed wake time, and low-dose melatonin — in the order that actually works."
-  },
+
+
+
   {
     "slug": "how-to-ask-your-doctor-for-a-longevity-panel",
     "title": "How to ask your doctor for a longevity blood panel",
@@ -59,8 +15,7 @@
     "entities": [
       "apob",
       "fasting-insulin",
-      "hs-crp",
-      "vitamin-d-blood"
+      "hs-crp"
     ],
     "excerpt": "The six tests to request, why each one matters, and how to phrase it so the request lands."
   },
@@ -398,8 +353,7 @@
     ],
     "entities": [
       "sleep-hygiene-protocol",
-      "meditation",
-      "caffeine-l-theanine"
+      "meditation"
     ],
     "excerpt": "Build a distraction-light routine, support energy and sleep, and investigate persistent concentration problems.",
     "instructions": [

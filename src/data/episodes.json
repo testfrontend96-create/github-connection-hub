@@ -169,7 +169,6 @@
       "nutrition"
     ],
     "entities": [
-      "time-restricted-eating",
       "mitochondria",
       "breathwork",
       "continuous-glucose-monitoring",
@@ -816,7 +815,6 @@
       "nutrition"
     ],
     "entities": [
-      "time-restricted-eating",
       "mitochondria"
     ],
     "answers": "What does this episode cover?",

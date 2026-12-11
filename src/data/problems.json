@@ -20,7 +20,7 @@
     "topics": ["sleep", "recovery"],
     "measure": ["deep-sleep", "hrv"],
     "protocols": ["sleep-hygiene-protocol", "breathwork", "sauna-heat-therapy"],
-    "molecules": ["magnesium", "melatonin", "caffeine-l-theanine"],
+    "molecules": ["magnesium", "melatonin"],
     "concepts": ["circadian-rhythm"],
     "firstStep": "Fix your wake time for seven days and get outdoor light within an hour of waking. Change nothing else. This one intervention resolves a surprising share of sleep complaints on its own.",
     "clinical": "See a clinician if you snore loudly, have been told you stop breathing in your sleep, fall asleep unintentionally during the day, or have had insomnia for more than three months. CBT-I outperforms sleep medication for chronic insomnia."
@@ -44,9 +44,9 @@
       {"h": "Nutrient and thyroid status", "p": "Low vitamin D, low B12, iron deficiency and under-treated thyroid disease all present as brain fog. All are ruled in or out by standard blood tests."}
     ],
     "topics": ["cognition", "metabolic-health"],
-    "measure": ["deep-sleep", "hs-crp", "continuous-glucose-monitoring", "vitamin-d-blood"],
-    "protocols": ["sleep-hygiene-protocol", "zone-2-training", "time-restricted-eating"],
-    "molecules": ["omega-3", "creatine", "caffeine-l-theanine", "vitamin-d"],
+    "measure": ["deep-sleep", "hs-crp", "continuous-glucose-monitoring"],
+    "protocols": ["sleep-hygiene-protocol", "zone-2-training"],
+    "molecules": ["omega-3", "creatine", "vitamin-d"],
     "concepts": ["mitochondria"],
     "firstStep": "Before buying a nootropic, run a two-week sleep audit and a basic blood panel including vitamin D, B12, ferritin and thyroid function. Most brain fog resolves at that layer.",
     "clinical": "Persistent cognitive change, especially of sudden onset or alongside mood change, headache, or neurological symptoms, should be assessed by a doctor rather than self-managed."
@@ -72,7 +72,7 @@
     "topics": ["recovery", "sleep"],
     "measure": ["hrv", "hs-crp", "deep-sleep"],
     "protocols": ["breathwork", "zone-2-training", "sauna-heat-therapy", "cold-exposure"],
-    "molecules": ["magnesium", "caffeine-l-theanine"],
+    "molecules": ["magnesium"],
     "concepts": ["circadian-rhythm"],
     "firstStep": "Five minutes of slow-paced breathing at six breaths per minute, twice daily. It is free, it moves HRV within a single session, and it gives you a repeatable way to down-regulate on demand.",
     "clinical": "Persistent low mood, anxiety that interferes with daily function, or thoughts of self-harm need professional support. Breathwork and training are adjuncts, not treatments."
@@ -96,8 +96,8 @@
       {"h": "Thyroid, anaemia or other medical causes", "p": "A meaningful proportion of chronic fatigue has a specific medical cause that blood work will find. This is a reason to test rather than to experiment."}
     ],
     "topics": ["metabolic-health", "recovery", "nutrition"],
-    "measure": ["fasting-insulin", "vitamin-d-blood", "rbc-magnesium", "hrv", "vo2-max"],
-    "protocols": ["zone-2-training", "sleep-hygiene-protocol", "time-restricted-eating"],
+    "measure": ["fasting-insulin", "hrv", "vo2-max"],
+    "protocols": ["zone-2-training", "sleep-hygiene-protocol"],
     "molecules": ["vitamin-d", "magnesium", "creatine", "protein-intake"],
     "concepts": ["mitochondria", "nad"],
     "firstStep": "Get bloodwork before you get supplements. Full blood count, ferritin, B12, vitamin D, thyroid function and fasting insulin will explain most cases or rule out the serious ones.",
@@ -149,7 +149,7 @@
     ],
     "topics": ["metabolic-health", "nutrition", "longevity"],
     "measure": ["fasting-insulin", "apob", "continuous-glucose-monitoring", "hs-crp"],
-    "protocols": ["time-restricted-eating", "zone-2-training", "continuous-glucose-monitoring"],
+    "protocols": ["zone-2-training", "continuous-glucose-monitoring"],
     "molecules": ["protein-intake", "omega-3", "creatine"],
     "concepts": ["autophagy", "mitochondria"],
     "firstStep": "Request fasting insulin alongside your next routine bloodwork, and calculate HOMA-IR. It is inexpensive, rarely offered by default, and it reframes the whole picture.",

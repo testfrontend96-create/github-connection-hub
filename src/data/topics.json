@@ -33,8 +33,7 @@
       "biological-age",
       "nad",
       "nmn",
-      "vo2-max",
-      "time-restricted-eating"
+      "vo2-max"
     ],
     "color": "#2E2E88",
     "icon": "infinity"
@@ -72,7 +71,6 @@
     "beginnerPath": [
       "omega-3",
       "creatine",
-      "caffeine-l-theanine",
       "breathwork",
       "zone-2-training"
     ],
@@ -93,7 +91,6 @@
       "fasting-insulin",
       "apob",
       "continuous-glucose-monitoring",
-      "time-restricted-eating",
       "zone-2-training"
     ],
     "color": "#6162EB",
@@ -191,8 +188,7 @@
       "fasting-insulin",
       "circadian-rhythm",
       "deep-sleep",
-      "melatonin",
-      "time-restricted-eating"
+      "melatonin"
     ],
     "icon": "flame"
   }

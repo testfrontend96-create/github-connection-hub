@@ -90,7 +90,7 @@
    }
   ],
   "measuredBy": [
-   "rbc-magnesium"
+
   ],
   "related": [
    "melatonin",
@@ -193,8 +193,7 @@
    "nad",
    "autophagy",
    "mitochondria",
-   "biological-age",
-   "time-restricted-eating"
+   "biological-age"
   ],
   "updated": "2026-08-22"
  },
@@ -276,8 +275,7 @@
    "nmn",
    "mitochondria",
    "autophagy",
-   "zone-2-training",
-   "time-restricted-eating"
+   "zone-2-training"
   ],
   "updated": "2026-08-22"
  },
@@ -536,7 +534,7 @@
    }
   ],
   "measuredBy": [
-   "vitamin-d-blood"
+
   ],
   "related": [
    "magnesium",
@@ -632,77 +630,7 @@
   ],
   "updated": "2026-08-18"
  },
- {
-  "slug": "caffeine-l-theanine",
-  "name": "Caffeine + L-Theanine",
-  "type": "molecule",
-  "aka": [
-   "Smooth caffeine",
-   "Theanine stack"
-  ],
-  "topics": [
-   "cognition",
-   "sleep"
-  ],
-  "evidence": "Moderate",
-  "summary": "The combination of caffeine with L-theanine, an amino acid from tea leaves, is the most reliably reproduced nootropic stack: caffeine supplies alertness while theanine reduces the associated jitteriness and blood pressure response.",
-  "keyFacts": [
-   {
-    "label": "Class",
-    "value": "Stimulant + amino acid"
-   },
-   {
-    "label": "Common ratio",
-    "value": "100 mg caffeine : 200 mg L-theanine"
-   },
-   {
-    "label": "Onset",
-    "value": "30–45 minutes"
-   },
-   {
-    "label": "Caffeine half-life",
-    "value": "Roughly 5–6 hours, highly variable"
-   },
-   {
-    "label": "Sleep rule",
-    "value": "Stop caffeine 8–10 hours before bed"
-   }
-  ],
-  "sections": [
-   {
-    "h": "Why the pairing works",
-    "body": [
-     "Caffeine blocks adenosine receptors, removing the brakes on arousal. The side effect is a sympathetic response — raised heart rate, tension, sometimes anxiety. L-theanine increases alpha wave activity associated with relaxed attention and blunts that sympathetic edge without reducing alertness.",
-     "Trials on the combination show improvements in attention switching and reduced susceptibility to distraction, larger than caffeine alone in several studies."
-    ]
-   },
-   {
-    "h": "The part most people get wrong",
-    "body": [
-     "Caffeine does not create energy. It postpones the perception of fatigue by masking adenosine accumulation — and the adenosine is still there when it wears off. Using caffeine to paper over insufficient sleep compounds the underlying deficit.",
-     "The half-life is the practical issue. With a six hour half-life, an afternoon coffee at 4pm still leaves a quarter of the dose circulating at midnight, measurably reducing deep sleep even in people who report falling asleep fine."
-    ]
-   }
-  ],
-  "faq": [
-   {
-    "q": "What does L-theanine do with caffeine?",
-    "a": "L-theanine smooths the stimulant response to caffeine, reducing jitteriness and the rise in blood pressure while preserving — and in some studies enhancing — the improvement in attention."
-   },
-   {
-    "q": "When should I stop drinking caffeine?",
-    "a": "Eight to ten hours before bedtime is the common recommendation, because caffeine has a half-life of roughly five to six hours and its metabolites continue to reduce deep sleep even when sleep onset feels normal."
-   }
-  ],
-  "related": [
-   "deep-sleep",
-   "circadian-rhythm",
-   "sleep-hygiene-protocol",
-   "hrv",
-   "creatine"
-  ],
-  "updated": "2026-07-21"
- },
+
  {
   "slug": "protein-intake",
   "name": "Protein Intake",
@@ -777,7 +705,6 @@
   ],
   "related": [
    "creatine",
-   "time-restricted-eating",
    "autophagy",
    "vo2-max",
    "zone-2-training"
@@ -1490,7 +1417,6 @@
   ],
   "related": [
    "magnesium",
-   "rbc-magnesium",
    "ketogenic-diet",
    "intermittent-fasting",
    "sauna-heat-therapy"

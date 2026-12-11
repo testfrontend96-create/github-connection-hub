@@ -12,7 +12,7 @@ for (const [slug, name] of [['performance', 'Performance'], ['recovery', 'Recove
     expect(topic?.name).toBe(name)
     if (!topic) throw new Error(`Missing ${slug}`)
     expect(withTopicArtwork(topic).image).toMatch(/\.webp$/)
-    expect(topic.beginnerPath.length).toBe(5)
+    expect(topic.beginnerPath.length).toBe(slug === 'hormones' ? 4 : 5)
     for (const entrySlug of topic.beginnerPath) {
       expect(entries.find(e => e.slug === entrySlug)?.topics).toContain(slug)
     }

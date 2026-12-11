@@ -262,95 +262,7 @@
     ],
     "updated": "2026-08-09"
   },
-  {
-    "slug": "time-restricted-eating",
-    "name": "Time-Restricted Eating",
-    "type": "protocol",
-    "aka": [
-      "TRE",
-      "Intermittent fasting",
-      "16:8",
-      "Eating window"
-    ],
-    "topics": [
-      "metabolic-health",
-      "longevity",
-      "nutrition",
-      "hormones"
-    ],
-    "evidence": "Moderate",
-    "summary": "Time-restricted eating confines food intake to a consistent daily window, most commonly eight to ten hours. Benefits appear to come from both circadian alignment and, in practice, reduced total intake.",
-    "keyFacts": [
-      {
-        "label": "Type",
-        "value": "Dietary timing protocol"
-      },
-      {
-        "label": "Common windows",
-        "value": "16:8, 14:10, 12:12"
-      },
-      {
-        "label": "Best-supported version",
-        "value": "Early time-restricted eating, window ending mid-afternoon"
-      },
-      {
-        "label": "Main mechanisms",
-        "value": "Circadian alignment, reduced intake, improved insulin sensitivity"
-      },
-      {
-        "label": "Watch out for",
-        "value": "Under-eating protein; not advised in eating disorder history"
-      }
-    ],
-    "sections": [
-      {
-        "h": "Timing beats duration",
-        "body": [
-          "The interesting finding of the last few years is that when the window sits matters more than how long it is. Early time-restricted eating — for example 8am to 4pm — improves insulin sensitivity and blood pressure more than a late window of identical length, even when calories are matched.",
-          "This is a circadian effect. Insulin sensitivity is naturally higher in the morning, and eating late runs against the body internal clock as well as against sleep quality."
-        ]
-      },
-      {
-        "h": "How much is calories and how much is timing?",
-        "body": [
-          "Trials that control calories tightly find smaller effects than free-living trials, which suggests a significant part of the real-world benefit comes from simply eating less when the window is shorter.",
-          "That is not a criticism — a protocol that reduces intake without counting is genuinely useful. But it argues against claiming unique metabolic magic."
-        ]
-      },
-      {
-        "h": "Who should be careful",
-        "list": [
-          "Anyone with a history of disordered eating — restriction-based protocols carry real risk here.",
-          "People training heavily, who may struggle to fit protein and total energy into a short window.",
-          "Women with menstrual irregularities, where aggressive fasting sometimes worsens symptoms.",
-          "Anyone on glucose-lowering medication, which requires medical supervision.",
-          "Older adults at risk of sarcopenia, where protein distribution across the day matters."
-        ]
-      }
-    ],
-    "faq": [
-      {
-        "q": "What is time-restricted eating?",
-        "a": "It is a pattern of confining all food intake to a consistent window each day, commonly eight to ten hours, without necessarily changing what is eaten."
-      },
-      {
-        "q": "Is 16:8 fasting effective?",
-        "a": "It produces modest improvements in weight, insulin sensitivity and blood pressure in most trials. A substantial part of the effect in real-world settings comes from eating less overall."
-      },
-      {
-        "q": "Is it better to skip breakfast or dinner?",
-        "a": "Evidence favours skipping dinner. Early eating windows that finish in the mid-afternoon improve insulin sensitivity and blood pressure more than late windows of the same length."
-      }
-    ],
-    "related": [
-      "autophagy",
-      "fasting-insulin",
-      "circadian-rhythm",
-      "protein-intake",
-      "continuous-glucose-monitoring"
-    ],
-    "updated": "2026-08-14"
-  },
+
   {
     "slug": "red-light-therapy",
     "name": "Red Light Therapy",
@@ -603,8 +515,7 @@
       "circadian-rhythm",
       "deep-sleep",
       "melatonin",
-      "magnesium",
-      "caffeine-l-theanine"
+      "magnesium"
     ],
     "updated": "2026-08-18"
   },
@@ -684,7 +595,6 @@
     ],
     "related": [
       "fasting-insulin",
-      "time-restricted-eating",
       "zone-2-training",
       "apob",
       "protein-intake"
@@ -773,7 +683,6 @@
       "melatonin",
       "sleep-hygiene-protocol",
       "deep-sleep",
-      "time-restricted-eating",
       "red-light-therapy"
     ],
     "updated": "2026-08-18"
@@ -855,7 +764,6 @@
       }
     ],
     "related": [
-      "time-restricted-eating",
       "mitochondria",
       "nad",
       "nmn",
@@ -1116,7 +1024,6 @@
       "protein-intake",
       "creatine",
       "vo2-max",
-      "vitamin-d-blood",
       "biological-age"
     ],
     "updated": "2026-12-10"
@@ -1734,7 +1641,6 @@
       }
     ],
     "related": [
-      "time-restricted-eating",
       "autophagy",
       "fasting-insulin",
       "insulin-resistance",

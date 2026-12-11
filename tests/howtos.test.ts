@@ -14,13 +14,37 @@ const popularSlugs = [
 ]
 const entries = [...biomarkers, ...molecules, ...protocols]
 
-test('adds ten distinct popular How To guides while retaining the five existing guides', () => {
+test('retains ten popular How To guides and two unreviewed existing guides', () => {
   expect(popularSlugs).toHaveLength(10)
-  expect(guides).toHaveLength(15)
-  expect(new Set(guides.map(g => g.slug)).size).toBe(15)
+  expect(guides).toHaveLength(12)
+  expect(new Set(guides.map(g => g.slug)).size).toBe(12)
   for (const slug of popularSlugs) expect(guides.some(g => g.slug === slug)).toBe(true)
-  expect(guides.some(g => g.slug === 'how-to-read-your-hrv-trend')).toBe(true)
+  expect(guides.some(g => g.slug === 'how-to-find-your-zone-2')).toBe(true)
 })
+
+// Monthly US searches reported in the approved review; 1,000 is inclusive.
+const removedAtCutoff = [
+  ['time-restricted-eating', 1000],
+  ['vitamin-d-blood', 260],
+  ['rbc-magnesium', 590],
+  ['caffeine-l-theanine', 480],
+  ['how-to-read-your-hrv-trend', 50],
+  ['how-to-run-a-two-week-cgm-experiment', 20],
+  ['how-to-fix-a-late-sleep-schedule', 320],
+] as const
+
+for (const [slug, searches] of removedAtCutoff) {
+  test(`${slug} is removed at ${searches} monthly searches (cutoff 1,000)`, () => {
+    expect(searches).toBeLessThanOrEqual(1000)
+    expect([...entries, ...guides].some(entry => entry.slug === slug)).toBe(false)
+    for (const entry of entries) {
+      expect(entry.related || []).not.toContain(slug)
+      expect('measuredBy' in entry ? entry.measuredBy : []).not.toContain(slug)
+    }
+    for (const guide of guides) expect(guide.entities).not.toContain(slug)
+    for (const topic of topics) expect(topic.beginnerPath).not.toContain(slug)
+  })
+}
 
 for (const slug of popularSlugs) {
   test(`${slug} has five actionable steps and valid topic and entry connections`, () => {

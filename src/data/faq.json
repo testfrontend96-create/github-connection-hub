@@ -4,5 +4,5 @@
   {"q": "Is biohacking safe?", "a": "The foundational practices are the same things medicine recommends. Risk rises with unregulated compounds, extreme fasting, and acting on single data points. Each Hub entry explains what the research shows and what is still unknown.", "entities": ["nmn", "autophagy"]},
   {"q": "Which supplements are actually worth taking?", "a": "For most people: creatine, magnesium, omega-3, and vitamin D where a blood test shows deficiency. Everything else needs a specific reason and ideally a marker you can check.", "entities": ["creatine", "magnesium", "omega-3", "vitamin-d"]},
   {"q": "Do I need a wearable?", "a": "No, but a wearable makes trends visible. Use it for weekly patterns and ignore single nights — a one-off low reading is noise, three days in a row is information.", "entities": ["hrv", "deep-sleep"]},
-  {"q": "What blood tests should I ask for?", "a": "Beyond a standard panel: fasting insulin, ApoB, hs-CRP and 25-hydroxyvitamin D. They catch the decade before disease rather than disease itself.", "entities": ["fasting-insulin", "apob", "hs-crp", "vitamin-d-blood"]}
+  {"q": "What blood tests should I ask for?", "a": "Beyond a standard panel: fasting insulin, ApoB, hs-CRP and 25-hydroxyvitamin D. They catch the decade before disease rather than disease itself.", "entities": ["fasting-insulin", "apob", "hs-crp"]}
 ]

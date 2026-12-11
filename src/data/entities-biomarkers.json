@@ -349,7 +349,6 @@
     ],
     "related": [
       "continuous-glucose-monitoring",
-      "time-restricted-eating",
       "zone-2-training",
       "apob",
       "vo2-max"
@@ -435,7 +434,6 @@
       "fasting-insulin",
       "omega-3",
       "hs-crp",
-      "time-restricted-eating",
       "biological-age"
     ],
     "updated": "2026-08-14"
@@ -604,118 +602,8 @@
     ],
     "updated": "2026-08-22"
   },
-  {
-    "slug": "rbc-magnesium",
-    "name": "RBC Magnesium",
-    "type": "biomarker",
-    "aka": [
-      "Red blood cell magnesium",
-      "Erythrocyte magnesium"
-    ],
-    "topics": [
-      "nutrition",
-      "sleep"
-    ],
-    "evidence": "Moderate",
-    "summary": "RBC magnesium measures magnesium inside red blood cells rather than in serum, giving a better picture of tissue status. Serum magnesium is tightly regulated and stays normal even when body stores are low.",
-    "keyFacts": [
-      {
-        "label": "Type",
-        "value": "Micronutrient status marker"
-      },
-      {
-        "label": "Why not serum",
-        "value": "Under 1 percent of body magnesium is in serum"
-      },
-      {
-        "label": "Commonly targeted range",
-        "value": "Upper half of the laboratory reference range"
-      },
-      {
-        "label": "Availability",
-        "value": "Widely available, inexpensive, rarely ordered by default"
-      }
-    ],
-    "sections": [
-      {
-        "h": "Why the standard test misleads",
-        "body": [
-          "The body defends serum magnesium concentration tightly, pulling from bone and tissue when intake falls. A normal serum magnesium result is therefore compatible with meaningful depletion, which is why it is a poor screening test.",
-          "RBC magnesium reflects intracellular status over the lifespan of a red blood cell — roughly 120 days — making it a better indicator of longer-term intake."
-        ]
-      }
-    ],
-    "faq": [
-      {
-        "q": "Is serum magnesium a good test?",
-        "a": "No. Less than one percent of total body magnesium circulates in serum, and the body holds that concentration steady by drawing on tissue stores. RBC magnesium reflects intracellular status more usefully."
-      }
-    ],
-    "related": [
-      "magnesium",
-      "deep-sleep",
-      "vitamin-d"
-    ],
-    "updated": "2026-08-18"
-  },
-  {
-    "slug": "vitamin-d-blood",
-    "name": "25(OH)D",
-    "type": "biomarker",
-    "aka": [
-      "Serum 25-hydroxyvitamin D",
-      "Vitamin D blood level"
-    ],
-    "topics": [
-      "nutrition",
-      "longevity"
-    ],
-    "evidence": "Strong",
-    "summary": "Serum 25-hydroxyvitamin D is the standard measure of vitamin D status, reflecting both sun-derived synthesis and dietary intake over the preceding weeks.",
-    "keyFacts": [
-      {
-        "label": "Type",
-        "value": "Micronutrient status marker"
-      },
-      {
-        "label": "Deficiency",
-        "value": "Below 20 ng/mL (50 nmol/L)"
-      },
-      {
-        "label": "Insufficiency",
-        "value": "20–30 ng/mL"
-      },
-      {
-        "label": "Commonly targeted",
-        "value": "30–50 ng/mL"
-      },
-      {
-        "label": "Best test timing",
-        "value": "End of winter, for your seasonal low point"
-      }
-    ],
-    "sections": [
-      {
-        "h": "Reading the result",
-        "body": [
-          "Test at the end of winter if you want to know your worst-case level, or three months after starting supplementation if you want to know whether your dose works. Dose response varies several-fold between individuals, driven by body weight, genetics and baseline status.",
-          "Very high levels are not better. Above roughly 100 ng/mL the risk of hypercalcaemia rises, and there is no evidence of additional benefit in that range."
-        ]
-      }
-    ],
-    "faq": [
-      {
-        "q": "What vitamin D level should I aim for?",
-        "a": "Most clinicians target a serum 25(OH)D between 30 and 50 ng/mL. Below 20 ng/mL is deficiency. Higher is not better — levels above 100 ng/mL carry a risk of hypercalcaemia."
-      }
-    ],
-    "related": [
-      "vitamin-d",
-      "magnesium",
-      "circadian-rhythm"
-    ],
-    "updated": "2026-08-11"
-  },
+
+
   {
     "slug": "triglycerides",
     "name": "Triglycerides",

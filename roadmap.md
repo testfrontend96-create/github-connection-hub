@@ -85,3 +85,6 @@
 
 # Popular How To guides
 - [x] Compare US search demand and add ten distinct guides with practical steps, reliable sources, topic tags and related pictures; verified all ten expansions, search, related links, phone layout, signed-in Admin and unchanged noindex protection.
+
+# Low-search entry review
+- [x] Remove the seven reviewed entries at 1,000 monthly searches or below, clean their links, and verify public and signed-in Admin lists; 113 tests pass.

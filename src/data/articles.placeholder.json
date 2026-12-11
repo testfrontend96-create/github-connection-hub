@@ -21,7 +21,7 @@
     "excerpt": "There is no single biohacking diet. There is a method: measure, remove, reintroduce, and let your own markers decide.",
     "date": "2026-08-20",
     "readTime": 17,
-    "entities": ["time-restricted-eating", "continuous-glucose-monitoring", "protein-intake", "fasting-insulin", "omega-3"],
+    "entities": ["continuous-glucose-monitoring", "protein-intake", "fasting-insulin", "omega-3"],
     "topics": ["nutrition", "metabolic-health"],
     "answers": "What is the biohacking diet?",
     "body": [
@@ -53,7 +53,7 @@
     "excerpt": "Most nootropic stacks are built backwards. Start with the interventions that produce the largest measured effects, then consider the compounds.",
     "date": "2026-08-02",
     "readTime": 14,
-    "entities": ["caffeine-l-theanine", "creatine", "omega-3", "deep-sleep", "zone-2-training"],
+    "entities": ["creatine", "omega-3", "deep-sleep", "zone-2-training"],
     "topics": ["cognition"],
     "answers": "What are the best nootropics for focus?",
     "body": [
@@ -101,7 +101,7 @@
     "excerpt": "Your ring says 48 minutes of deep sleep. Is that bad? Here is how to read sleep data without letting it make your sleep worse.",
     "date": "2026-07-08",
     "readTime": 10,
-    "entities": ["deep-sleep", "hrv", "circadian-rhythm", "sleep-hygiene-protocol", "caffeine-l-theanine"],
+    "entities": ["deep-sleep", "hrv", "circadian-rhythm", "sleep-hygiene-protocol"],
     "topics": ["sleep", "recovery"],
     "answers": "How accurate are sleep trackers?",
     "body": [
@@ -133,7 +133,7 @@
     "excerpt": "A standard checkup is designed to catch disease. A longevity panel is designed to catch the decade before it.",
     "date": "2026-06-14",
     "readTime": 11,
-    "entities": ["fasting-insulin", "apob", "hs-crp", "vitamin-d-blood", "rbc-magnesium"],
+    "entities": ["fasting-insulin", "apob", "hs-crp"],
     "topics": ["metabolic-health", "longevity"],
     "answers": "What blood tests should I ask for?",
     "body": [

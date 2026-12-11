@@ -110,7 +110,6 @@
    "cognition"
   ],
   "entities": [
-   "caffeine-l-theanine",
    "creatine"
   ],
   "answers": "Nootropics for Longevity: Reviews, Evidence and Cognitive Benefits",
@@ -496,7 +495,6 @@
    "cognition"
   ],
   "entities": [
-   "caffeine-l-theanine",
    "creatine"
   ],
   "answers": "Best Nootropics for Focus and Productivity Ranked and Reviewed",
@@ -520,8 +518,7 @@
    "protein-intake",
    "magnesium",
    "creatine",
-   "vitamin-d",
-   "caffeine-l-theanine"
+   "vitamin-d"
   ],
   "answers": "Affordable Supplements Popular in the Biohacking Community",
   "body": [
@@ -589,7 +586,6 @@
   ],
   "entities": [
    "cold-exposure",
-   "time-restricted-eating",
    "fasting-insulin"
   ],
   "answers": "Women and Longevity: Why Female biohacking requires a different approach",
@@ -820,7 +816,6 @@
   "entities": [
    "omega-3",
    "creatine",
-   "caffeine-l-theanine",
    "cold-exposure"
   ],
   "answers": "Biohacking Methods for Better Focus",
@@ -925,8 +920,7 @@
    "autophagy",
    "cold-exposure",
    "red-light-therapy",
-   "vitamin-d",
-   "time-restricted-eating"
+   "vitamin-d"
   ],
   "answers": "How to Raise Your Immune System",
   "body": [
@@ -1066,8 +1060,7 @@
    "nutrition"
   ],
   "entities": [
-   "protein-intake",
-   "time-restricted-eating"
+   "protein-intake"
   ],
   "answers": "Simple Biohacking Breakfast Ideas",
   "body": [
@@ -1568,7 +1561,6 @@
    "nutrition"
   ],
   "entities": [
-   "time-restricted-eating",
    "continuous-glucose-monitoring"
   ],
   "answers": "What is Precision Nutrition in Biohacking",
@@ -1918,7 +1910,6 @@
   "entities": [
    "sauna-heat-therapy",
    "cold-exposure",
-   "time-restricted-eating",
    "magnesium",
    "breathwork"
   ],
@@ -1939,7 +1930,6 @@
    "cognition"
   ],
   "entities": [
-   "caffeine-l-theanine",
    "omega-3",
    "creatine"
   ],
@@ -1962,8 +1952,7 @@
   "entities": [
    "melatonin",
    "circadian-rhythm",
-   "vitamin-d",
-   "caffeine-l-theanine"
+   "vitamin-d"
   ],
   "answers": "What is Jet Lag and How to Avoid Symptoms",
   "body": [
@@ -2235,9 +2224,7 @@
   "entities": [
    "protein-intake",
    "breathwork",
-   "time-restricted-eating",
-   "omega-3",
-   "caffeine-l-theanine"
+   "omega-3"
   ],
   "answers": "Biohacks Every Entrepreneur Should Know",
   "body": [
@@ -2275,7 +2262,6 @@
    "metabolic-health"
   ],
   "entities": [
-   "time-restricted-eating",
    "protein-intake",
    "fasting-insulin",
    "autophagy"
@@ -2314,7 +2300,7 @@
    "nutrition"
   ],
   "entities": [
-   "time-restricted-eating"
+
   ],
   "answers": "Practical Biohacking Guide to Mindful Eating",
   "body": [
@@ -2725,7 +2711,6 @@
   "entities": [
    "melatonin",
    "cold-exposure",
-   "caffeine-l-theanine",
    "sauna-heat-therapy",
    "breathwork",
    "red-light-therapy"
@@ -3024,7 +3009,6 @@
    "nutrition"
   ],
   "entities": [
-   "time-restricted-eating",
    "circadian-rhythm",
    "breathwork"
   ],
@@ -3102,7 +3086,6 @@
   ],
   "entities": [
    "protein-intake",
-   "time-restricted-eating",
    "omega-3"
   ],
   "answers": "A Complete Guide To The Biohacking Diet With Examples",
@@ -3162,8 +3145,7 @@
   ],
   "entities": [
    "cold-exposure",
-   "protein-intake",
-   "time-restricted-eating"
+   "protein-intake"
   ],
   "answers": "A Comprehensive 9-point Guide To Biohacking Your Excess Weight",
   "body": [
