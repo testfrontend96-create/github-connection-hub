@@ -1445,7 +1445,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .art-hero-title h1.display, .prof-top .art-hero-title .prof-id, .ep-head-stick { position: static !important; }
   .art-top .art-hero { align-items: start; }
 }
-.art-hero-title .art-share { margin: 28px 0 0; padding: 0; border: 0; }
+.art-hero-title .art-share { display: flex; align-items: center; gap: 12px; margin: 28px 0 0; padding: 0; border: 0; }
+.art-hero-title .art-share > .art-share-label { margin: 0; flex: none; letter-spacing: 0; }
 .art-hero-title .mentions { margin-top: 20px; }
 .art-hero-title .article-tags { position: relative; flex-wrap: nowrap; gap: 7.2px; min-height: 30px; }
 .article-tags .mention { flex: none; white-space: nowrap; font-size: .747rem; padding: 6.3px 13.5px; }
