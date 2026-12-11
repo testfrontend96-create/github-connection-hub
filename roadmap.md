@@ -70,6 +70,7 @@
 - [x] Load more adds 15 articles; browser Back restores loaded articles, filters and exact scroll position, verified on desktop and phone.
 
 # Blog tagging
+- [x] Rank article tags by resolved article relevance, reduce heading tags by 10%, and display only the fitting first row; verified desktop, tablet and phone links.
 - [x] Review all 179 articles and reset their Hub topics, Blog categories and Knowledge Base mentions from their content.
 - [x] Review all 179 Blog article bodies for relevant new Knowledge Base mentions; added 342 across 121 articles, preserved text/topics/existing tags, updated the saved wellness article, and verified five public links; 242 tests pass.
 

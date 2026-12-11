@@ -15,6 +15,8 @@ import NotFound from './NotFound'
 import { Img } from '../components/Img'
 import { webpUrl } from '../lib/images'
 import { readArticlePreview } from '../lib/articlePreview'
+import { rankArticleTags } from '../lib/articleTagRelevance'
+import { ArticleTags } from '../components/ArticleTags'
 
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
@@ -264,7 +266,7 @@ export default function Article() {
   const a = previewId ? preview?.article : slug ? A[slug] : undefined
   if (!a) return <NotFound />
   const d = previewId ? { ...(builtInDetail(a.slug) || {}), ...(a.detail || {}) } : detailFor(a.slug)
-  const ents = (a.entities || []).filter((s: string) => s in E)
+  const ents = rankArticleTags(a, d, E)
   const toc = d ? (d.blocks || []).filter((b: any) => b.t === 'h2') : []
   const author = d?.author || { name: 'Biohackers World', role: 'Editorial team' }
   const url = a.sourceUrl || `https://www.biohackers.world/hub/articles/${a.slug}`
@@ -283,7 +285,7 @@ export default function Article() {
           <div className="art-hero-title">
             <div>
               <h1 className="display">{a.title}</h1>
-              {ents.length > 0 && <nav className="mentions" aria-label="Knowledge Base entries">{ents.map((s: string) => <Mention key={s} slug={s} />)}</nav>}
+              {ents.length > 0 && <ArticleTags slugs={ents} />}
             </div>
             <Share title={a.title} url={url} />
           </div>
