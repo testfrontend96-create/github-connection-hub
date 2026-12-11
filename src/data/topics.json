@@ -21,7 +21,7 @@
   },
   {
     "slug": "longevity",
-    "name": "Longevity & Aging",
+    "name": "Longevity",
     "tagline": "Adding life to years",
     "question": "What actually slows biological aging?",
     "summary": "Longevity biohacking looks at the biology of aging \u2014 cellular energy, senescence, inflammation, autophagy \u2014 and at the measurable markers that track how fast a body is aging relative to the calendar.",
@@ -61,7 +61,7 @@
   },
   {
     "slug": "cognition",
-    "name": "Cognitive Function",
+    "name": "Mind",
     "tagline": "Focus, memory, clarity",
     "question": "What improves focus and mental clarity?",
     "summary": "Cognitive biohacking covers nootropics, brain energy metabolism, neuroinflammation and the lifestyle inputs \u2014 sleep, exercise, light, blood sugar \u2014 that determine how well a brain performs day to day.",
@@ -81,7 +81,7 @@
   },
   {
     "slug": "metabolic-health",
-    "name": "Metabolic Health",
+    "name": "Metabolism",
     "tagline": "The engine underneath everything",
     "question": "How do I know if my metabolism is healthy?",
     "summary": "Metabolic health is how efficiently your body handles fuel. It underpins energy, body composition, cardiovascular risk and \u2014 through insulin signalling \u2014 much of the longevity conversation.",
@@ -101,7 +101,7 @@
   },
   {
     "slug": "nutrition",
-    "name": "Nutrition & Supplementation",
+    "name": "Nutrition",
     "tagline": "Food first, then the gaps",
     "question": "What supplements are actually worth taking?",
     "summary": "Nutrition covers dietary patterns, protein and micronutrient adequacy, and the small set of supplements with enough evidence to be worth the money for most people.",
