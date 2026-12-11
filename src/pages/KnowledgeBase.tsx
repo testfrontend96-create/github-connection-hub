@@ -51,7 +51,6 @@ export default function KnowledgeBase() {
   }, [hash, kind])
 
   const statList = <div className={'kb-counts kb-counts--' + statsLayout} role="group" aria-label="Entries by type">
-    {statsLayout === 'rail' && <span className="kb-counts-head">In the Knowledge Base</span>}
     <button type="button" data-kind="all" className={'kb-count' + (kind === 'all' ? ' is-active' : '')} aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
       <b>{sorted.length}</b><span>All</span>
     </button>
@@ -81,10 +80,9 @@ export default function KnowledgeBase() {
         <div className="content-filter-bar">
           <div className="kb-search-row">
             <SearchField label="Filter the Knowledge Base" placeholder="Filter entries — try HRV, magnesium, fasting…" value={q} onChange={setQ} />
-            
+            <p className="content-result-count" aria-live="polite">Showing {hits.length} of {sorted.length} entries</p>
           </div>
         </div>
-        <p className="content-result-count" aria-live="polite">Showing {hits.length} of {sorted.length} entries</p>
         <div className="kb-results">
           {hits.map((e) => e.type === 'howto' || e.type === 'faq' ? (
             <article key={e.slug} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
