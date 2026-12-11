@@ -653,7 +653,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
         {(() => {
           const richBody = def.kind === 'article'
           const cell = (f: any) => (
-            <div key={f.k} className={f.cls ? f.cls : f.wide || ['blocks', 'records', 'chips', 'image'].includes(f.type) ? 'adm-wide' : ''}>
+            <div key={f.k} data-field={f.k} className={f.cls ? f.cls : f.wide || ['blocks', 'records', 'chips', 'image'].includes(f.type) ? 'adm-wide' : ''}>
               <span className="adm-label">{f.label}{f.required ? ' *' : ''}</span>
               <FieldInput f={f} value={getPath(v, f.k)} onChange={(x) => setV((cur: any) => setPath(cur, f.k, x))} folder={def.kind} rich={richBody} />
               {f.help && <small className="adm-help">{f.help}</small>}
@@ -662,7 +662,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
           const groups: { g?: { title: string; sub: string; ex?: string }; fs: any[] }[] = []
           def.fields.forEach((f: any) => { if (f.group || !groups.length) groups.push({ g: f.group, fs: [] }); groups[groups.length - 1].fs.push(f) })
           return groups.map((gr, i) => gr.g ? (
-            <section key={i} className="adm-sec adm-wide">
+            <section key={i} className="adm-sec adm-wide" data-section={gr.fs[0]?.k}>
               <div className="adm-sec-head"><div>
                 <h3 className="adm-sec-title">{gr.g.title}</h3>
                 <p className="adm-sec-sub">{richBody && gr.fs.some((f) => f.type === 'blocks') ? 'Write and format the whole article on one page — headings, lists, links, images and more.' : gr.g.sub}</p>

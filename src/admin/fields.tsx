@@ -11,7 +11,7 @@ import { RichBody } from './RichBodyEditor'
 export function Modal({ title, onClose, children, wide, fullScreen, footer, className = '' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; fullScreen?: boolean; footer?: ReactNode; className?: string }) {
   return (
     <div className={'adm-modal-wrap' + (fullScreen ? ' adm-modal-wrap--full' : '')}>
-      {!fullScreen && <button type="button" aria-label="Close" className="adm-modal-scrim" onClick={onClose} />}
+      {fullScreen ? <div className="adm-modal-backdrop" aria-hidden="true" /> : <button type="button" aria-label="Close" className="adm-modal-scrim" onClick={onClose} />}
       <div className={'adm-modal' + (wide ? ' adm-modal--wide' : '') + (fullScreen ? ' adm-modal--full' : '') + (className ? ' ' + className : '')} role="dialog" aria-label={title}>
         <div className="adm-modal-head">
           <h2>{title}</h2>
