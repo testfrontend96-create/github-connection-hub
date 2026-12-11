@@ -2035,7 +2035,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .home .pillar-cats--global { margin: 47px 0 6px; padding: 22px 0; border: 0; }
 .home .pillar-cats--global .rail-head { margin-bottom: 14px; }
 .home .pillar-cats--global .chip-row { width: 100%; }
-.home .pillar-cats--global .chip.topic-chip { flex: 1 1 auto; justify-content: center; font-size: 18px; padding: 13px 22px; }
+.home .pillar-cats--global .chip.topic-chip { flex: 0 0 auto; justify-content: center; font-size: 18px; padding: 13px 22px; }
 /* All Topics reads as the head of the topic sections: drop the divider under it
    and pull the first topic section up tight against the box */
 .home #topics > .pillar:first-of-type { border-top: 0 !important; padding-top: 20px !important; }

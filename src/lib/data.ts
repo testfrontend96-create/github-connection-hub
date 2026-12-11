@@ -177,11 +177,10 @@ export const SUB_CHANNELS: [string, string][] = [
   ['/blog', 'Blog'], ['/podcast', 'Podcast'], ['/knowledge-base', 'Knowledge Base'],
   ['/biohackers', 'Top Biohackers'], ['/knowledge-base?type=faq', 'FAQ'],
 ]
-export const PILLARS: [string, string][] = ([
-  ['longevity', 'Longevity'], ['sleep', 'Sleep'], ['nutrition', 'Nutrition'],
-  ['performance', 'Performance'], ['recovery', 'Recovery'], ['tracking', 'Tracking'], ['hormones', 'Hormones'], ['cognition', 'Cognitive Performance'],
-  ['metabolic-health', 'Metabolic Health'], ['skincare', 'Skincare'],
-] as [string, string][]).filter(([s]) => !RETIRED.has(s))
+export const PILLARS: [string, string][] = [
+  'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
+  'hormones', 'cognition', 'metabolic-health', 'skincare',
+].filter((slug) => !RETIRED.has(slug) && T[slug]).map((slug) => [slug, T[slug].name])
 export const FRONT_PILLARS = PILLARS.filter(([s]) => s !== 'metabolic-health')
 export const SUB_TOPICS: [string, string][] = FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l])
 

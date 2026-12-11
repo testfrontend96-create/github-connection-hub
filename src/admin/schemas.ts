@@ -13,7 +13,7 @@ export type Field =
 const list = (kind: Kind, label: (x: any) => string): Opt[] =>
   KINDS[kind].base().map((x: any) => [KINDS[kind].key(x), label(x)] as Opt).sort((a, b) => a[1].localeCompare(b[1]))
 
-export const TOPIC_OPTS = (): Opt[] => list('topic', (t) => t.name).filter(([s]) => s !== 'recovery').concat([['recovery', 'Physical Activity']])
+export const TOPIC_OPTS = (): Opt[] => list('topic', (t) => t.name)
 export const ENTITY_OPTS = (): Opt[] => list('entity', (e) => e.name)
 export const CATEGORY_OPTS = (): Opt[] =>
   ['Event Releases', 'Health & Wellness', 'Fitness & Recovery', 'Sleep', 'Longevity & Anti-Aging', 'Skin & Body Care', 'Devices', 'Nutrition', 'Cognitive Enhancement', 'Fitness', 'Regenerative', 'Testing & Monitoring'].map((c) => [c, c])
