@@ -11,13 +11,15 @@
    "hormones"
   ],
   "entities": [
-   "magnesium",
-   "visceral-fat",
-   "omega-3",
-   "creatine",
-   "vitamin-d",
-   "sleep-hygiene-protocol"
-  ],
+      "magnesium",
+      "visceral-fat",
+      "omega-3",
+      "creatine",
+      "vitamin-d",
+      "sleep-hygiene-protocol",
+      "insulin-resistance",
+      "meditation"
+    ],
   "answers": "Menopause Biohacking: What Helps With Hot Flashes, Sleep, and Metabolism?",
   "body": [
    "Learn how to manage menopause symptoms with evidence-based strategies for hot flashes, better sleep, metabolic health, nutrition, exercise, and HRT."
@@ -34,7 +36,9 @@
   "topics": [
    "hormones"
   ],
-  "entities": [],
+  "entities": [
+      "cortisol"
+    ],
   "answers": "Hormone Optimization: Testosterone, Thyroid Health and HRT Explained",
   "body": [
    "Learn how hormone optimization supports health through balanced testosterone, thyroid function, and hormone replacement therapy (HRT). Discover benefits, risks, testing, and lifestyle factors that influence hormonal health."
@@ -52,8 +56,12 @@
    "cognition"
   ],
   "entities": [
-   "omega-3"
-  ],
+      "omega-3",
+      "blood-pressure",
+      "vitamin-b12",
+      "mediterranean-diet",
+      "meditation"
+    ],
   "answers": "Brain Health and Dementia Prevention: Evidence-Based Habits to Start Now",
   "body": [
    "Learn how to support brain health and reduce dementia risk through evidence-based habits involving exercise, nutrition, sleep, mental activity, and more."
@@ -71,8 +79,10 @@
    "tracking"
   ],
   "entities": [
-   "hrv"
-  ],
+      "hrv",
+      "smart-ring",
+      "sleep-study"
+    ],
   "answers": "AI Health Tracking: Are Wearables and AI Health Coaches Worth It?",
   "body": [
    "Discover how AI health tracking works, compare top wearables and AI health coaches, explore accuracy, benefits, risks, and whether these smart tools are worth your investment."
@@ -90,9 +100,13 @@
    "longevity"
   ],
   "entities": [
-   "biological-age",
-   "vo2-max"
-  ],
+      "biological-age",
+      "vo2-max",
+      "blood-pressure",
+      "cortisol",
+      "intermittent-fasting",
+      "mediterranean-diet"
+    ],
   "answers": "Biological Age Tests: Biomarkers That Reveal How Fast You’re Aging",
   "body": [
    "Discover how biological age tests measure aging through epigenetic clocks, DNA methylation, VO2 max, and biomarkers. Learn what accelerates aging and how to slow it down."
@@ -129,9 +143,10 @@
    "nutrition"
   ],
   "entities": [
-   "peptides",
-   "protein-intake"
-  ],
+      "peptides",
+      "protein-intake",
+      "collagen"
+    ],
   "answers": "Collagen Peptides: Benefits, Types and What the Research Says",
   "body": [
    "Discover collagen peptides benefits, types, and research on skin, joints, bones, and muscle recovery, plus safety and supplement selection tips."
@@ -149,9 +164,12 @@
    "nutrition"
   ],
   "entities": [
-   "protein-intake",
-   "omega-3"
-  ],
+      "protein-intake",
+      "omega-3",
+      "ldl-cholesterol",
+      "vitamin-b12",
+      "mediterranean-diet"
+    ],
   "answers": "12 Foods to Eat Every Day for Health, Energy and Longevity",
   "body": [
    "Discover 12 nutrient-rich foods that support healthy aging, sustained energy, heart health, and longevity. Learn how to add them to your daily diet."
@@ -169,8 +187,10 @@
    "nutrition"
   ],
   "entities": [
-   "omega-3"
-  ],
+      "omega-3",
+      "triglycerides",
+      "blood-pressure"
+    ],
   "answers": "Fish Oil Supplements: Myths About Heart Health, Inflammation and Longevity",
   "body": [
    "Is fish oil worse than seed oils? Explore the science behind omega-3s, omega-6s, inflammation, oxidation, and heart health."
@@ -188,8 +208,12 @@
    "longevity"
   ],
   "entities": [
-   "peptides"
-  ],
+      "peptides",
+      "cortisol",
+      "vitamin-b12",
+      "metformin",
+      "semaglutide"
+    ],
   "answers": "Longevity Hype vs Science: How to Spot Legit Health Claims",
   "body": [
    "Cut through longevity myths and learn what science really says about aging. Discover the roles of inflammation, sleep, nutrition, exercise, and anti-aging therapies in supporting a longer, healthier life."
@@ -222,8 +246,12 @@
    "cognition"
   ],
   "entities": [
-   "breathwork"
-  ],
+      "breathwork",
+      "cortisol",
+      "blue-light",
+      "meditation",
+      "blue-light-glasses"
+    ],
   "answers": "25 Wellness Activities That Actually Improve Your Health and Well-Being",
   "body": [
    "Discover 25 wellness activities to support physical health, mental well-being, sleep, stress management, and healthy daily habits."
@@ -256,9 +284,11 @@
    "longevity"
   ],
   "entities": [
-   "peptides",
-   "mitochondria"
-  ],
+      "peptides",
+      "mitochondria",
+      "vitamin-b12",
+      "semaglutide"
+    ],
   "answers": "Peptides for Energy and Longevity: What the Science Actually Says",
   "body": [
    "What are peptides for longevity? Explore the science behind peptide therapy, energy, healthy aging, BPC-157, CJC-1295, risks, and current research."
@@ -276,10 +306,13 @@
    "longevity"
   ],
   "entities": [
-   "peptides",
-   "autophagy",
-   "mitochondria"
-  ],
+      "peptides",
+      "autophagy",
+      "mitochondria",
+      "vitamin-b12",
+      "metformin",
+      "semaglutide"
+    ],
   "answers": "GLP-1s, Rapamycin & Metformin: Longevity Therapies to Watch",
   "body": [
    "Explore rapamycin, metformin, and GLP-1 therapies for longevity. Learn what current research says about aging, healthspan, risks, and human evidence."
@@ -352,10 +385,13 @@
    "metabolic-health"
   ],
   "entities": [
-   "protein-intake",
-   "continuous-glucose-monitoring",
-   "fasting-insulin"
-  ],
+      "protein-intake",
+      "continuous-glucose-monitoring",
+      "fasting-insulin",
+      "cortisol",
+      "insulin-resistance",
+      "meditation"
+    ],
   "answers": "How to Prevent Blood Sugar Spikes: Best Foods & Daily Habits",
   "body": [
    "Learn how to prevent blood sugar spikes with fiber-rich foods, protein, meal timing, walking, exercise, sleep, and other evidence-based daily habits."
@@ -373,8 +409,10 @@
    "nutrition"
   ],
   "entities": [
-   "omega-3"
-  ],
+      "omega-3",
+      "probiotics",
+      "insulin-resistance"
+    ],
   "answers": "Best supplements for gut microbiome diversity: what actually works?",
   "body": [
    "Which gut health supplements actually work? Explore probiotics, prebiotics, fiber, resistant starch, and other options backed by microbiome research."
@@ -392,10 +430,14 @@
    "sleep"
   ],
   "entities": [
-   "circadian-rhythm",
-   "sauna-heat-therapy",
-   "melatonin"
-  ],
+      "circadian-rhythm",
+      "sauna-heat-therapy",
+      "melatonin",
+      "blue-light",
+      "air-quality",
+      "meditation",
+      "air-purifier"
+    ],
   "answers": "Smart Home Biohacking: How to Optimize Sleep, Light, Air & Recovery",
   "body": [
    "Discover how smart home biohacking can improve sleep, air quality, circadian health, and recovery with practical wellness strategies, smart devices, and automation tips."
@@ -449,9 +491,13 @@
    "tracking"
   ],
   "entities": [
-   "peptides",
-   "continuous-glucose-monitoring"
-  ],
+      "peptides",
+      "continuous-glucose-monitoring",
+      "blood-pressure",
+      "blue-light",
+      "genetic-testing",
+      "blue-light-glasses"
+    ],
   "answers": "Personalized Biohacking Health Plans: How to Build a Plan for Your Goals",
   "body": [
    "Learn how to create a personalized biohacking health plan tailored to your goals. Discover key metrics, tracking tools, evidence-based strategies, and common mistakes to avoid for long-term health and longevity."
@@ -469,15 +515,19 @@
    "longevity"
   ],
   "entities": [
-   "biological-age",
-   "red-light-therapy",
-   "nad",
-   "continuous-glucose-monitoring",
-   "creatine",
-   "cold-exposure",
-   "nmn",
-   "circadian-rhythm"
-  ],
+      "biological-age",
+      "red-light-therapy",
+      "nad",
+      "continuous-glucose-monitoring",
+      "creatine",
+      "cold-exposure",
+      "nmn",
+      "circadian-rhythm",
+      "blood-pressure",
+      "smart-ring",
+      "blue-light",
+      "sleep-study"
+    ],
   "answers": "Biohacking Trends of 2026: The Biggest Health and Longevity Trends to Watch",
   "body": [
    "Discover the top biohacking trends of 2026—from AI health optimization and personalized nutrition to sleep, recovery, and preventive diagnostics—shaping the future of longevity and wellness."
@@ -495,8 +545,10 @@
    "cognition"
   ],
   "entities": [
-   "creatine"
-  ],
+      "creatine",
+      "cortisol",
+      "ashwagandha"
+    ],
   "answers": "Best Nootropics for Focus and Productivity Ranked and Reviewed",
   "body": [
    "Discover the top nootropics for focus and productivity, from caffeine + L‑theanine for instant alertness to creatine and bacopa for long‑term memory support. Evidence‑based reviews, benefits, and safety insights to help you choose smarter cognitive enhancers."
@@ -514,12 +566,15 @@
    "nutrition"
   ],
   "entities": [
-   "omega-3",
-   "protein-intake",
-   "magnesium",
-   "creatine",
-   "vitamin-d"
-  ],
+      "omega-3",
+      "protein-intake",
+      "magnesium",
+      "creatine",
+      "vitamin-d",
+      "triglycerides",
+      "ldl-cholesterol",
+      "electrolytes"
+    ],
   "answers": "Affordable Supplements Popular in the Biohacking Community",
   "body": [
    "Discover affordable biohacking supplements creatine, magnesium, vitamin D, omega‑3, and psyllium to boost strength, sleep, focus, and overall health."
@@ -537,11 +592,12 @@
    "tracking"
   ],
   "entities": [
-   "hrv",
-   "vo2-max",
-   "continuous-glucose-monitoring",
-   "circadian-rhythm"
-  ],
+      "hrv",
+      "vo2-max",
+      "continuous-glucose-monitoring",
+      "circadian-rhythm",
+      "smart-ring"
+    ],
   "answers": "Best Wearable Devices for Biohacking Optimization",
   "body": [
    "Explore the top wearable devices for biohacking, from Oura Ring and WHOOP to Garmin and Fitbit. Learn how these gadgets track sleep, recovery, stress, and longevity to optimize health and performance."
@@ -559,15 +615,16 @@
    "longevity"
   ],
   "entities": [
-   "vitamin-d",
-   "omega-3",
-   "magnesium",
-   "creatine",
-   "autophagy",
-   "nmn",
-   "nad",
-   "mitochondria"
-  ],
+      "vitamin-d",
+      "omega-3",
+      "magnesium",
+      "creatine",
+      "autophagy",
+      "nmn",
+      "nad",
+      "mitochondria",
+      "berberine"
+    ],
   "answers": "Best Biohacking Supplements for Longevity available online",
   "body": [
    "Discover the best biohacking supplements for longevity — from omega‑3s and vitamin D to NMN and GlyNAC. Learn how to choose high‑quality, evidence‑based products that support energy, cellular health, and healthy aging."
@@ -585,9 +642,14 @@
    "hormones"
   ],
   "entities": [
-   "cold-exposure",
-   "fasting-insulin"
-  ],
+      "cold-exposure",
+      "fasting-insulin",
+      "triglycerides",
+      "blood-pressure",
+      "cortisol",
+      "insulin-resistance",
+      "intermittent-fasting"
+    ],
   "answers": "Women and Longevity: Why Female biohacking requires a different approach",
   "body": [
    "Women and Longevity: Why Female biohacking requires a different approach Many popular biohacking tips revolve around the idea of consistent performance: eat less, exercise more, and demonstrate endurance. But a woman's body operates in cycles, and her hormonal balance changes throughout the month. Because of this, nutrition, exercise, and recovery can affect well-being differently across the cycle's phases. Many biohacking tips work, but not all"
@@ -605,10 +667,11 @@
    "longevity"
   ],
   "entities": [
-   "nad",
-   "mitochondria",
-   "nmn"
-  ],
+      "nad",
+      "mitochondria",
+      "nmn",
+      "intermittent-fasting"
+    ],
   "answers": "The Science of NAD+: Benefits, Risks, and What the Latest Research Says",
   "body": [
    "Explore the science of NAD+, a vital coenzyme for energy, DNA repair, and mitochondrial health. Learn why levels decline with age, the potential of boosters like NMN and NR, and how lifestyle habits remain key to healthy aging."
@@ -626,9 +689,10 @@
    "tracking"
   ],
   "entities": [
-   "continuous-glucose-monitoring",
-   "fasting-insulin"
-  ],
+      "continuous-glucose-monitoring",
+      "fasting-insulin",
+      "insulin-resistance"
+    ],
   "answers": "Continuous Glucose Monitoring (CGM): Is It Worth It for Healthy Adults?",
   "body": [
    "Discover if continuous glucose monitoring (CGM) is worth it for healthy adults. Learn benefits, limitations, and how CGM supports metabolic health and longevity."
@@ -646,10 +710,12 @@
    "tracking"
   ],
   "entities": [
-   "hrv",
-   "biological-age",
-   "continuous-glucose-monitoring"
-  ],
+      "hrv",
+      "biological-age",
+      "continuous-glucose-monitoring",
+      "smart-ring",
+      "genetic-testing"
+    ],
   "answers": "AI-Powered Health Optimization: How Artificial Intelligence Is Transforming Longevity",
   "body": [
    "Health optimization using AI involves algorithms and machine learning to analyze medical data, diagnose diseases early, and develop personalized nutrition, exercise, or treatment plans"
@@ -667,9 +733,10 @@
    "longevity"
   ],
   "entities": [
-   "biological-age",
-   "apob"
-  ],
+      "biological-age",
+      "apob",
+      "meditation"
+    ],
   "answers": "Biological Age vs Chronological Age: Which One Matters More?",
   "body": [
    "We all track age by our birthdays, but the calendar only tells half of the story. Chronological age just measures time, while biological age measures how your cells are actually holding up."
@@ -687,15 +754,18 @@
    "tracking"
   ],
   "entities": [
-   "hrv",
-   "hs-crp",
-   "biological-age",
-   "apob",
-   "omega-3",
-   "continuous-glucose-monitoring",
-   "fasting-insulin",
-   "vitamin-d"
-  ],
+      "hrv",
+      "hs-crp",
+      "biological-age",
+      "apob",
+      "omega-3",
+      "continuous-glucose-monitoring",
+      "fasting-insulin",
+      "vitamin-d",
+      "cortisol",
+      "insulin-resistance",
+      "mediterranean-diet"
+    ],
   "answers": "The Top 15 Longevity Biomarkers Everyone Should Track in 2026",
   "body": [
    "Modern longevity science is transforming how we understand aging. By tracking key biomarkers — from ApoB and hs‑CRP to VO₂ Max and biological age — you can measure your body’s true health performance, not just your chronological years."
@@ -747,11 +817,16 @@
    "sleep"
   ],
   "entities": [
-   "deep-sleep",
-   "sleep-hygiene-protocol",
-   "melatonin",
-   "circadian-rhythm"
-  ],
+      "deep-sleep",
+      "sleep-hygiene-protocol",
+      "melatonin",
+      "circadian-rhythm",
+      "cortisol",
+      "smart-ring",
+      "blue-light",
+      "sleep-study",
+      "blue-light-glasses"
+    ],
   "answers": "How to Improve Deep Sleep – 8 Proven Tips",
   "body": [
    "Discover 8 science‑backed tips to boost deep sleep, from consistent bedtime routines and the 10‑3‑2‑1‑0 rule to cooling your bedroom, reducing blue light, and managing stress. Learn how small lifestyle changes can restore energy, balance hormones, and improve overall health."
@@ -769,13 +844,19 @@
    "nutrition"
   ],
   "entities": [
-   "sauna-heat-therapy",
-   "cold-exposure",
-   "peptides",
-   "breathwork",
-   "red-light-therapy",
-   "magnesium"
-  ],
+      "sauna-heat-therapy",
+      "cold-exposure",
+      "peptides",
+      "breathwork",
+      "red-light-therapy",
+      "magnesium",
+      "probiotics",
+      "collagen",
+      "electrolytes",
+      "blue-light",
+      "meditation",
+      "blue-light-glasses"
+    ],
   "answers": "10 Best Biohacking Stacks",
   "body": [
    "we explore the 10 best biohacking stacks - from recovery and nootropics to fitness and lifestyle protocols - showing how they can boost energy, sharpen focus, and support long-term health when applied with discipline and care."
@@ -793,10 +874,12 @@
    "sleep"
   ],
   "entities": [
-   "breathwork",
-   "sleep-hygiene-protocol",
-   "circadian-rhythm"
-  ],
+      "breathwork",
+      "sleep-hygiene-protocol",
+      "circadian-rhythm",
+      "blue-light",
+      "meditation"
+    ],
   "answers": "How to Fall Asleep in 5 Minutes",
   "body": [
    "How to sleep faster using relaxation techniques such as the military sleep method and breathing exercises. Bedtime habits that may improve sleep onset latency."
@@ -814,10 +897,12 @@
    "cognition"
   ],
   "entities": [
-   "omega-3",
-   "creatine",
-   "cold-exposure"
-  ],
+      "omega-3",
+      "creatine",
+      "cold-exposure",
+      "electrolytes",
+      "meditation"
+    ],
   "answers": "Biohacking Methods for Better Focus",
   "body": [
    "Improve cognitive performance using nutrition, supplements, and lifestyle strategies. How to stay focused, improve attention span, and support brain function."
@@ -835,10 +920,15 @@
    "sleep"
   ],
   "entities": [
-   "circadian-rhythm",
-   "sleep-hygiene-protocol",
-   "melatonin"
-  ],
+      "circadian-rhythm",
+      "sleep-hygiene-protocol",
+      "melatonin",
+      "cortisol",
+      "blue-light",
+      "air-quality",
+      "meditation",
+      "blue-light-glasses"
+    ],
   "answers": "Biohacker’s Evening Routine​",
   "body": [
    "A biohacker’s nighttime routine checklist for improving sleep quality naturally. Some of these before-bed habits might surprise you."
@@ -873,12 +963,16 @@
    "recovery"
   ],
   "entities": [
-   "sauna-heat-therapy",
-   "cold-exposure",
-   "breathwork",
-   "peptides",
-   "red-light-therapy"
-  ],
+      "sauna-heat-therapy",
+      "cold-exposure",
+      "breathwork",
+      "peptides",
+      "red-light-therapy",
+      "cortisol",
+      "ashwagandha",
+      "collagen",
+      "meditation"
+    ],
   "answers": "Biohacking Recovery Techniques ​",
   "body": [
    "The best advanced recovery techniques to boost muscle recovery, reduce stress, and optimize your energy. Learn how biohackers recover faster."
@@ -896,10 +990,11 @@
    "tracking"
   ],
   "entities": [
-   "hrv",
-   "vo2-max",
-   "circadian-rhythm"
-  ],
+      "hrv",
+      "vo2-max",
+      "circadian-rhythm",
+      "meditation"
+    ],
   "answers": "What to Track in Biohacking",
   "body": [
    "Essential biohacking and health tracking​ metrics. Learn about sleep, activity, heart rate, brain performance and subjective wellbeing for self-optimization."
@@ -917,11 +1012,14 @@
    "nutrition"
   ],
   "entities": [
-   "autophagy",
-   "cold-exposure",
-   "red-light-therapy",
-   "vitamin-d"
-  ],
+      "autophagy",
+      "cold-exposure",
+      "red-light-therapy",
+      "vitamin-d",
+      "cortisol",
+      "probiotics",
+      "intermittent-fasting"
+    ],
   "answers": "How to Raise Your Immune System",
   "body": [
    "Top biohacking tips to support and restore immune system backed by scientific research. Diet, supplements and lifestyle factors to keep your immune defence."
@@ -939,8 +1037,10 @@
    "skincare"
   ],
   "entities": [
-   "circadian-rhythm"
-  ],
+      "circadian-rhythm",
+      "collagen",
+      "air-purifier"
+    ],
   "answers": "Best Wellness Gifts for Mother’s Day",
   "body": [
    "The best gift suggestions for Mother’s Day with a focus on wellness, health, and self-care designed to help relax, recover, and feel their best."
@@ -958,8 +1058,13 @@
    "metabolic-health"
   ],
   "entities": [
-   "peptides"
-  ],
+      "peptides",
+      "blood-pressure",
+      "tirzepatide",
+      "retatrutide",
+      "semaglutide",
+      "insulin-resistance"
+    ],
   "answers": "CagriSema in Biohacking for Weight Loss",
   "body": [
    "СagriSema is a combination of cagrilintide and semaglutide. We reviewed clinical trial data and compared CagriSema vs Tirzepatide vs Retatrutide for weight loss"
@@ -976,7 +1081,11 @@
   "topics": [
    "performance"
   ],
-  "entities": [],
+  "entities": [
+      "smart-ring",
+      "blue-light",
+      "blue-light-glasses"
+    ],
   "answers": "How to Stay Healthy at a Desk Job​",
   "body": [
    "Simple wellness tips for office workers. Practical advice on breaks, posture, ergonomic desk setup, and exercises for sedentary desk jobs."
@@ -994,12 +1103,14 @@
    "skincare"
   ],
   "entities": [
-   "sleep-hygiene-protocol",
-   "circadian-rhythm",
-   "omega-3",
-   "mitochondria",
-   "biological-age"
-  ],
+      "sleep-hygiene-protocol",
+      "circadian-rhythm",
+      "omega-3",
+      "mitochondria",
+      "biological-age",
+      "cortisol",
+      "collagen"
+    ],
   "answers": "Simple Daily Habits for Biohacking Beauty",
   "body": [
    "Biohacking beauty methods to naturally improve your skin, hair, body shape, and overall appearance. Tips, routines, and supplements for a youthful look."
@@ -1017,10 +1128,14 @@
    "sleep"
   ],
   "entities": [
-   "circadian-rhythm",
-   "sleep-hygiene-protocol",
-   "melatonin"
-  ],
+      "circadian-rhythm",
+      "sleep-hygiene-protocol",
+      "melatonin",
+      "cortisol",
+      "blue-light",
+      "meditation",
+      "blue-light-glasses"
+    ],
   "answers": "Biohacking Your Circadian Rhythm​",
   "body": [
    "Practical tips on how to fix your circadian rhythm. Learn how to regulate your circadian pattern with proper lighting, meal timing, and other expert secrets."
@@ -1038,11 +1153,14 @@
    "sleep"
   ],
   "entities": [
-   "sleep-hygiene-protocol",
-   "circadian-rhythm",
-   "deep-sleep",
-   "melatonin"
-  ],
+      "sleep-hygiene-protocol",
+      "circadian-rhythm",
+      "deep-sleep",
+      "melatonin",
+      "smart-ring",
+      "blue-light",
+      "meditation"
+    ],
   "answers": "How to Recover From Lack of Sleep ​",
   "body": [
    "Struggling with sleep deprivation​? Our biohacking guide explains how to catch up on lost sleep, manage symptoms, and rebuild healthy sleep habits."
@@ -1060,8 +1178,13 @@
    "nutrition"
   ],
   "entities": [
-   "protein-intake"
-  ],
+      "protein-intake",
+      "cortisol",
+      "probiotics",
+      "collagen",
+      "intermittent-fasting",
+      "ketogenic-diet"
+    ],
   "answers": "Simple Biohacking Breakfast Ideas",
   "body": [
    "Start your day right with a biohacking breakfast. Healthy breakfast ideas​ to boost energy, brain function, and metabolism. Easy recipes, nutrient-rich foods."
@@ -1097,7 +1220,10 @@
   "topics": [
    "cognition"
   ],
-  "entities": [],
+  "entities": [
+      "cortisol",
+      "meditation"
+    ],
   "answers": "How to Stay Motivated​",
   "body": [
    "Practical tips to gain motivation every day. Simple productivity hacks, routines, and strategies to help achieve your goals."
@@ -1132,8 +1258,9 @@
    "skincare"
   ],
   "entities": [
-   "red-light-therapy"
-  ],
+      "red-light-therapy",
+      "collagen"
+    ],
   "answers": "Biohacking with Purple Light Therapy​",
   "body": [
    "Purple light therapy is a biohacking method for skincare, combining red and blue light. Learn how to use it at home, the best devices, and expected results."
@@ -1151,12 +1278,19 @@
    "cognition"
   ],
   "entities": [
-   "peptides",
-   "cold-exposure",
-   "melatonin",
-   "circadian-rhythm",
-   "magnesium"
-  ],
+      "peptides",
+      "cold-exposure",
+      "melatonin",
+      "circadian-rhythm",
+      "magnesium",
+      "blood-pressure",
+      "cortisol",
+      "ashwagandha",
+      "blue-light",
+      "insulin-resistance",
+      "intermittent-fasting",
+      "meditation"
+    ],
   "answers": "Proven Biohacks for Energy",
   "body": [
    "How to boost energy levels​ with proven biohacking techniques. Healthy ways to increase mental clarity, stamina​​ and productivity."
@@ -1174,9 +1308,10 @@
    "recovery"
   ],
   "entities": [
-   "red-light-therapy",
-   "sauna-heat-therapy"
-  ],
+      "red-light-therapy",
+      "sauna-heat-therapy",
+      "collagen"
+    ],
   "answers": "Top Rated Red Light Therapy Panels​",
   "body": [
    "We reviewed top red light panels in the US for home use. Find the best biohacking LED panels for skin, muscle recovery, pain relief, and well-being."
@@ -1194,8 +1329,11 @@
    "metabolic-health"
   ],
   "entities": [
-   "peptides"
-  ],
+      "peptides",
+      "tirzepatide",
+      "retatrutide",
+      "semaglutide"
+    ],
   "answers": "GLP-2 vs GLP-3 in Biohacking for Weight Loss",
   "body": [
    "GLP-2 vs GLP-3 in Biohacking for Weight Loss What Are GLP-1 Receptor Agonists GLP-1 (glucagon-like peptide-1) is an incretin hormone that is secreted by intestinal cells in response to food intake and stimulates insulin secretion, inhibits glucagon release, slows gastric emptying, and reduces appetite through central mechanisms. Ozempic is the trade name for a semaglutide-based drug, a GLP-1 receptor agonist. It was originally"
@@ -1230,8 +1368,9 @@
    "skincare"
   ],
   "entities": [
-   "red-light-therapy"
-  ],
+      "red-light-therapy",
+      "collagen"
+    ],
   "answers": "Best Rated Red Light Therapy Mask​",
   "body": [
    "Biohackers use red and infrared masks at home to improve skin health. We’ve ranked the top products, highlighting their prices, features, and key benefits."
@@ -1249,9 +1388,12 @@
    "longevity"
   ],
   "entities": [
-   "autophagy",
-   "peptides"
-  ],
+      "autophagy",
+      "peptides",
+      "cortisol",
+      "intermittent-fasting",
+      "ketogenic-diet"
+    ],
   "answers": "5 Biohacks to Trigger Autophagy",
   "body": [
    "Our experts analyzed all methods like intermittent fasting, autophagy diet, HIIT, and autophatea. We provide a safe guide to increase autophagy naturally."
@@ -1269,8 +1411,9 @@
    "skincare"
   ],
   "entities": [
-   "circadian-rhythm"
-  ],
+      "circadian-rhythm",
+      "blue-light"
+    ],
   "answers": "Biohacking With Green Light Therapy",
   "body": [
    "What green light therapy does for biohacking. Benefits for skin, migraines, pain relief and sleep. How to use it at home with lamps, masks, and other devices."
@@ -1305,9 +1448,10 @@
    "recovery"
   ],
   "entities": [
-   "breathwork",
-   "cold-exposure"
-  ],
+      "breathwork",
+      "cold-exposure",
+      "meditation"
+    ],
   "answers": "Top Wellness Retreats in the US​",
   "body": [
    "Review of top wellness retreats chosen by biohackers. Yoga, mental health and all-inclusive programs to restore body and mind. See prices and locations."
@@ -1322,7 +1466,11 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/1.-Cover-—-Valentines-Day-Gifts-for-Health-Nuts-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/present-ideas-on-valentines-day",
   "topics": [],
-  "entities": [],
+  "entities": [
+      "probiotics",
+      "smart-ring",
+      "genetic-testing"
+    ],
   "answers": "Present Ideas on Valentine’s Day for Health Nuts ​",
   "body": [
    "Looking for good gift suggestions for Valentine’s Day? We selected gift ideas for him, her and couples who love wellness and smart solutions."
@@ -1340,9 +1488,11 @@
    "nutrition"
   ],
   "entities": [
-   "magnesium",
-   "sauna-heat-therapy"
-  ],
+      "magnesium",
+      "sauna-heat-therapy",
+      "blood-pressure",
+      "electrolytes"
+    ],
   "answers": "What Are Electrolytes? Definition, Benefits, Sources",
   "body": [
    "What are electrolytes and why do they matter? Learn how electrolytes work, when you need more of them, the best sources, and how to avoid imbalance."
@@ -1360,9 +1510,10 @@
    "skincare"
   ],
   "entities": [
-   "peptides",
-   "protein-intake"
-  ],
+      "peptides",
+      "protein-intake",
+      "collagen"
+    ],
   "answers": "Difference Between Collagen and Collagen Peptides for Skin",
   "body": [
    "The differences between collagen and collagen peptides, their skin benefits and how to use them, with the best examples in skincare products and supplements."
@@ -1380,9 +1531,12 @@
    "recovery"
   ],
   "entities": [
-   "peptides",
-   "fasting-insulin"
-  ],
+      "peptides",
+      "fasting-insulin",
+      "collagen",
+      "tirzepatide",
+      "semaglutide"
+    ],
   "answers": "Top-Studied Peptides for Biohackers",
   "body": [
    "A review of the most studied research peptides for recovery, weight loss, muscle growth, and skin health, with a focus on safety and current evidence."
@@ -1400,8 +1554,9 @@
    "recovery"
   ],
   "entities": [
-   "peptides"
-  ],
+      "peptides",
+      "collagen"
+    ],
   "answers": "Top Peptide Combos for Biohacking",
   "body": [
    "Peptide blends for recovery, muscle growth, fat loss and anti-aging. Learn which peptide stack works best for your biohacking goals."
@@ -1419,8 +1574,11 @@
    "cognition"
   ],
   "entities": [
-   "magnesium"
-  ],
+      "magnesium",
+      "vitamin-b12",
+      "electrolytes",
+      "meditation"
+    ],
   "answers": "How to Get Through Afternoon Slump",
   "body": [
    "Many experience afternoon lethargy. Our expert tips will help you get over the afternoon slump. We selected simple strategies, a food list and supplements."
@@ -1454,7 +1612,10 @@
   "topics": [
    "sleep"
   ],
-  "entities": [],
+  "entities": [
+      "probiotics",
+      "electrolytes"
+    ],
   "answers": "What’s in a Biohacker’s Travel Bag",
   "body": [
    "The best travel-friendly biohacking items to improve sleep, hydration, energy, and relieve jet lag. Must-have travel health and wellness essentials."
@@ -1471,7 +1632,9 @@
   "topics": [
    "cognition"
   ],
-  "entities": [],
+  "entities": [
+      "blood-pressure"
+    ],
   "answers": "Sober-Curious Biohacking",
   "body": [
    "Learn how a sober-curious, alcohol-free lifestyle can improve your sleep, cognition, physical performance, and long-term health."
@@ -1522,7 +1685,9 @@
   "topics": [
    "longevity"
   ],
-  "entities": [],
+  "entities": [
+      "triglycerides"
+    ],
   "answers": "Gene Therapy, Cell Therapy, and CRISPR in Simple Words",
   "body": [
    "How gene therapy, cell therapy, and CRISPR gene editing work, their applications in medicine and biohacking, and what the future holds for genome modification."
@@ -1540,10 +1705,11 @@
    "tracking"
   ],
   "entities": [
-   "hrv",
-   "vo2-max",
-   "deep-sleep"
-  ],
+      "hrv",
+      "vo2-max",
+      "deep-sleep",
+      "smart-ring"
+    ],
   "answers": "Best Rated Fitness Trackers",
   "body": [
    "Top rated fitness trackers include smartwatches, rings, upper-arm and chest strap wearables. Some other workout tracking devices may surprise you."
@@ -1561,8 +1727,13 @@
    "nutrition"
   ],
   "entities": [
-   "continuous-glucose-monitoring"
-  ],
+      "continuous-glucose-monitoring",
+      "ferritin",
+      "cortisol",
+      "insulin-resistance",
+      "genetic-testing",
+      "intermittent-fasting"
+    ],
   "answers": "What is Precision Nutrition in Biohacking",
   "body": [
    "What is precision nutrition, how to create personalized meal plans, use supplements, and biohack your diet for your personal nutrition needs."
@@ -1579,7 +1750,11 @@
   "topics": [
    "tracking"
   ],
-  "entities": [],
+  "entities": [
+      "blue-light",
+      "genetic-testing",
+      "massage-gun"
+    ],
   "answers": "Gift Guide for Biohackers",
   "body": [
    "Gift guide for wellness enthusiasts is here! We selected and structured 20 health products with budget, medium, and premium options. Click to find the ideas!"
@@ -1594,7 +1769,9 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/AdobeStock_296412297-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/30-day-post-conference-action-plan-for-health-optimization",
   "topics": [],
-  "entities": [],
+  "entities": [
+      "meditation"
+    ],
   "answers": "30-Day Post-Conference Action Plan for Health Optimization",
   "body": [
    "Follow this 30-day post-conference action plan to build long-term health habits. Step-by-step routine for wellness and productivity optimization."
@@ -1724,8 +1901,9 @@
    "tracking"
   ],
   "entities": [
-   "vitamin-d"
-  ],
+      "vitamin-d",
+      "meditation"
+    ],
   "answers": "Top Biohacking & Health Devices to Grab This Black Friday",
   "body": [
    "Biohack Store offers 10–50% off on top Black Friday shopping deals. Discount guide on biohacking devices, health gadgets, and wellness tech."
@@ -1758,8 +1936,9 @@
    "skincare"
   ],
   "entities": [
-   "peptides"
-  ],
+      "peptides",
+      "collagen"
+    ],
   "answers": "Top Peptides for Hair Growth",
   "body": [
    "Biohackers use peptides for hair growth. We ranked top peptides for hair, including cupper and collagen, highlighting benefits, safety and side effects."
@@ -1777,10 +1956,12 @@
    "performance"
   ],
   "entities": [
-   "peptides",
-   "mitochondria",
-   "fasting-insulin"
-  ],
+      "peptides",
+      "mitochondria",
+      "fasting-insulin",
+      "collagen",
+      "insulin-resistance"
+    ],
   "answers": "Top Peptides for Energy",
   "body": [
    "Biohackers use energy boosting peptides for cellular health, endurance and recovery. We ranked top 10 peptides, highlighting benefits, safety, and analogues."
@@ -1812,7 +1993,9 @@
   "topics": [
    "tracking"
   ],
-  "entities": [],
+  "entities": [
+      "genetic-testing"
+    ],
   "answers": "Top Rated Health-Focused DNA Tests",
   "body": [
    "Top health DNA tests for personalized wellness. Our experts analyzed home kits, predictive tests, and genetic screenings for your biohacking."
@@ -1845,9 +2028,14 @@
    "sleep"
   ],
   "entities": [
-   "melatonin",
-   "deep-sleep"
-  ],
+      "melatonin",
+      "deep-sleep",
+      "cortisol",
+      "smart-ring",
+      "blue-light",
+      "sleep-study",
+      "blue-light-glasses"
+    ],
   "answers": "13 Best Sleep Gadgets",
   "body": [
    "Our experts selected the best sleeping tools and tech to combat insomnia, track sleep, and optimize rest for better recovery and overall sleep quality."
@@ -1865,10 +2053,16 @@
    "tracking"
   ],
   "entities": [
-   "sauna-heat-therapy",
-   "red-light-therapy",
-   "melatonin"
-  ],
+      "sauna-heat-therapy",
+      "red-light-therapy",
+      "melatonin",
+      "ferritin",
+      "smart-ring",
+      "blue-light",
+      "meditation",
+      "air-purifier",
+      "blue-light-glasses"
+    ],
   "answers": "Top Biohacking Devices for True Biohackers",
   "body": [
    "Our experts compiled a list of biohacking devices for sleep, fitness, recovery, mental health, beauty, and home. Perfect for beginners and advanced users alike."
@@ -1886,11 +2080,14 @@
    "hormones"
   ],
   "entities": [
-   "vitamin-d",
-   "magnesium",
-   "protein-intake",
-   "omega-3"
-  ],
+      "vitamin-d",
+      "magnesium",
+      "protein-intake",
+      "omega-3",
+      "cortisol",
+      "ashwagandha",
+      "meditation"
+    ],
   "answers": "Proven Ways to Increase Testosterone Levels",
   "body": [
    "Our experts explain what testosterone is, its functions, and the signs of low testosterone. Boost testosterone through sleep, diet, exercise and supplements."
@@ -1908,11 +2105,15 @@
    "cognition"
   ],
   "entities": [
-   "sauna-heat-therapy",
-   "cold-exposure",
-   "magnesium",
-   "breathwork"
-  ],
+      "sauna-heat-therapy",
+      "cold-exposure",
+      "magnesium",
+      "breathwork",
+      "cortisol",
+      "vitamin-b12",
+      "intermittent-fasting",
+      "meditation"
+    ],
   "answers": "10 Mental Clarity Tips",
   "body": [
    "Effective ways to boost mental clarity and reduce brain fog. Our experts reveal top biohacks for better focus and cognitive performance."
@@ -1930,9 +2131,12 @@
    "cognition"
   ],
   "entities": [
-   "omega-3",
-   "creatine"
-  ],
+      "omega-3",
+      "creatine",
+      "cortisol",
+      "ashwagandha",
+      "methylene-blue"
+    ],
   "answers": "Nootropics in Biohacking — Definition, Examples and Benefits",
   "body": [
    "Nootropic is a smart drug for focus, memory, energy, and brain health. Find most popular nootropics and why biohackers take these supplements."
@@ -2000,7 +2204,10 @@
   "topics": [
    "cognition"
   ],
-  "entities": [],
+  "entities": [
+      "blood-pressure",
+      "meditation"
+    ],
   "answers": "How to Practice Walking Meditation for Calm, Focus, and Clarity",
   "body": [
    "Learn how to practice walking meditation with ease. Benefits, step-by-step techniques, posture tips, and how to stay mindful while walking."
@@ -2018,9 +2225,10 @@
    "recovery"
   ],
   "entities": [
-   "sauna-heat-therapy",
-   "breathwork"
-  ],
+      "sauna-heat-therapy",
+      "breathwork",
+      "cortisol"
+    ],
   "answers": "What You Need to Know About Massage Therapy",
   "body": [
    "Find popular types like Swedish and lymphatic drainage massage. How to prepare for your first session and complementary biohacks for maximum wellness impact."
@@ -2038,9 +2246,12 @@
    "cognition"
   ],
   "entities": [
-   "hrv",
-   "breathwork"
-  ],
+      "hrv",
+      "breathwork",
+      "cortisol",
+      "smart-ring",
+      "meditation"
+    ],
   "answers": "What is Sound Therapy in Biohacking",
   "body": [
    "Does sound therapy really work? Our experts explain its benefits, how it aids healing, and which tools support stress relief and tinnitus management."
@@ -2058,9 +2269,14 @@
    "cognition"
   ],
   "entities": [
-   "omega-3",
-   "breathwork"
-  ],
+      "omega-3",
+      "breathwork",
+      "cortisol",
+      "vitamin-b12",
+      "blue-light",
+      "mediterranean-diet",
+      "meditation"
+    ],
   "answers": "How to Memorize Fast and Remember More",
   "body": [
    "Learn smarter with our experts’ top long- and short-term tips to biohack your memory. Achieve sharper thinking and better learning for everyday tasks and exams."
@@ -2110,8 +2326,10 @@
    "nutrition"
   ],
   "entities": [
-   "protein-intake"
-  ],
+      "protein-intake",
+      "blood-pressure",
+      "mediterranean-diet"
+    ],
   "answers": "The Biohacker’s Guide to Sustainable Nutrition",
   "body": [
    "Sustainable nutrition supports health, the environment, and the economy through ethical food systems. But what’s in it for biohackers?"
@@ -2129,8 +2347,10 @@
    "nutrition"
   ],
   "entities": [
-   "magnesium"
-  ],
+      "magnesium",
+      "probiotics",
+      "meditation"
+    ],
   "answers": "Biohacking Guide to Avoiding Food Toxins",
   "body": [
    "Toxins enter our body through contaminated food, kitchen environments, and harmful ingredients in everyday meals. Click to find out how to spot harmful toxins."
@@ -2165,9 +2385,12 @@
    "cognition"
   ],
   "entities": [
-   "breathwork",
-   "hrv"
-  ],
+      "breathwork",
+      "hrv",
+      "cortisol",
+      "smart-ring",
+      "meditation"
+    ],
   "answers": "Biohacker’s Guide to Yoga",
   "body": [
    "Master yoga poses (asanas), pranayama breathing and meditation techniques. Learn to combine yoga with other biohacks and follow our beginner-friendly plan."
@@ -2202,9 +2425,10 @@
    "performance"
   ],
   "entities": [
-   "protein-intake",
-   "visceral-fat"
-  ],
+      "protein-intake",
+      "visceral-fat",
+      "insulin-resistance"
+    ],
   "answers": "Optimize Your Fitness with MetCon Workouts",
   "body": [
    "MetCon is a workout designed to improve strength, endurance, and cardiovascular fitness, offering effective fat-burning strategies. Learn how it works for you!"
@@ -2222,10 +2446,16 @@
    "cognition"
   ],
   "entities": [
-   "protein-intake",
-   "breathwork",
-   "omega-3"
-  ],
+      "protein-intake",
+      "breathwork",
+      "omega-3",
+      "cortisol",
+      "ashwagandha",
+      "smart-ring",
+      "intermittent-fasting",
+      "mediterranean-diet",
+      "meditation"
+    ],
   "answers": "Biohacks Every Entrepreneur Should Know",
   "body": [
    "Successful entrepreneurs rely on practical and powerful biohacking techniques to improve mental clarity, manage stress, and increase daily productivity."
@@ -2243,8 +2473,9 @@
    "skincare"
   ],
   "entities": [
-   "red-light-therapy"
-  ],
+      "red-light-therapy",
+      "collagen"
+    ],
   "answers": "Biohacking Secrets for Thick and Vital Hair",
   "body": [
    "Our experts reveal the most effective strategies to prevent hair loss and stimulate growth. Learn about hair care routine, best products and biohacking methods."
@@ -2262,10 +2493,15 @@
    "metabolic-health"
   ],
   "entities": [
-   "protein-intake",
-   "fasting-insulin",
-   "autophagy"
-  ],
+      "protein-intake",
+      "fasting-insulin",
+      "autophagy",
+      "triglycerides",
+      "blood-pressure",
+      "electrolytes",
+      "insulin-resistance",
+      "intermittent-fasting"
+    ],
   "answers": "How to Start Intermittent Fasting for Maximum Benefits",
   "body": [
    "Intermittent fasting is an eating pattern that cycles between periods of eating and fasting. Click to find different types, meal plans, and expert advice."
@@ -2300,8 +2536,8 @@
    "nutrition"
   ],
   "entities": [
-
-  ],
+      "cortisol"
+    ],
   "answers": "Practical Biohacking Guide to Mindful Eating",
   "body": [
    "Mindful eating is an approach to improving your relationship with food, eating with awareness, boosting digestion, and increasing energy. Find expert tips now!"
@@ -2355,10 +2591,12 @@
    "recovery"
   ],
   "entities": [
-   "cold-exposure",
-   "breathwork",
-   "sauna-heat-therapy"
-  ],
+      "cold-exposure",
+      "breathwork",
+      "sauna-heat-therapy",
+      "blood-pressure",
+      "meditation"
+    ],
   "answers": "How Cold Water Immersion Improves Your Body & Mind",
   "body": [
    "Сold water therapy boosts mental clarity, muscle recovery, immune strength, fat loss and reduce pain. Find out how to maximize its effects with biohacking!"
@@ -2375,7 +2613,9 @@
   "topics": [
    "skincare"
   ],
-  "entities": [],
+  "entities": [
+      "collagen"
+    ],
   "answers": "How to Use Face Massage for Biohacking Skin Health and Anti-Aging",
   "body": [
    "How to biohack your skincare with face massage? Exercises to reduce double chin, smile lines & eye puffiness. Full face fitness routine. Slow aging naturally."
@@ -2393,9 +2633,13 @@
    "recovery"
   ],
   "entities": [
-   "sauna-heat-therapy",
-   "cold-exposure"
-  ],
+      "sauna-heat-therapy",
+      "cold-exposure",
+      "blood-pressure",
+      "cortisol",
+      "electrolytes",
+      "meditation"
+    ],
   "answers": "Types of Saunas and Their Health Benefits",
   "body": [
    "Biohacking heat therapy with saunas offers benefits like detox, muscle recovery, weight loss, heart and skin health and more. Learn how to double the effects."
@@ -2430,8 +2674,10 @@
    "recovery"
   ],
   "entities": [
-   "circadian-rhythm"
-  ],
+      "circadian-rhythm",
+      "blood-pressure",
+      "cortisol"
+    ],
   "answers": "What Is Grounding and How Can It Enhance Your Health?",
   "body": [
    "Experience the power of grounding to reduce stress, fight inflammation, improve sleep, and boost energy. See how simple biohacks can enhance well-being."
@@ -2449,10 +2695,13 @@
    "cognition"
   ],
   "entities": [
-   "protein-intake",
-   "omega-3",
-   "cold-exposure"
-  ],
+      "protein-intake",
+      "omega-3",
+      "cold-exposure",
+      "cortisol",
+      "probiotics",
+      "meditation"
+    ],
   "answers": "How Can We Biohack Our Way to Happiness",
   "body": [
    "Dopamine, serotonin, endorphins, oxytocin – hormone biohacking opens up possibilities for enhancing mental health. To boost these hormone levels, you need to."
@@ -2470,8 +2719,10 @@
    "cognition"
   ],
   "entities": [
-   "breathwork"
-  ],
+      "breathwork",
+      "cortisol",
+      "meditation"
+    ],
   "answers": "Biohacking Breathwork: Transform Your Mind, Body, and Life",
   "body": [
    "Transform your mind and body with breathwork. Learn effective biohacking breathing techniques to reduce stress, improve cognitive function, and increase energy"
@@ -2489,8 +2740,10 @@
    "cognition"
   ],
   "entities": [
-   "breathwork"
-  ],
+      "breathwork",
+      "cortisol",
+      "meditation"
+    ],
   "answers": "Biohacking Breathwork: Transform Your Mind, Body, and Life",
   "body": [
    "Transform your mind and body with breathwork. Learn effective biohacking breathing techniques to reduce stress, improve cognitive function, and increase energy."
@@ -2527,8 +2780,9 @@
    "cognition"
   ],
   "entities": [
-   "cold-exposure"
-  ],
+      "cold-exposure",
+      "meditation"
+    ],
   "answers": "How to Wake Up Like a Millionaire",
   "body": [
    "Biohacking habits that optimize your mornings, boost your energy, and set a positive tone. Learn how to create a personalized routine that works for you."
@@ -2545,7 +2799,11 @@
   "topics": [
    "nutrition"
   ],
-  "entities": [],
+  "entities": [
+      "blood-pressure",
+      "cortisol",
+      "intermittent-fasting"
+    ],
   "answers": "How to Biohack Your Coffee Ritual",
   "body": [
    "The truth about brews and how to biohack your energy with clean coffee, biohacking coffee and alternative types. Learn about nootropic-, mushroom- based coffee."
@@ -2563,10 +2821,13 @@
    "cognition"
   ],
   "entities": [
-   "cold-exposure",
-   "breathwork",
-   "hrv"
-  ],
+      "cold-exposure",
+      "breathwork",
+      "hrv",
+      "cortisol",
+      "smart-ring",
+      "meditation"
+    ],
   "answers": "How to Meditate like a Pro with Biohacking",
   "body": [
    "How biohackers use meditation to optimize brain function, reduce stress & anxiety and improve sleep. Learn the best meditation techniques, tools, and apps."
@@ -2603,8 +2864,9 @@
    "tracking"
   ],
   "entities": [
-   "continuous-glucose-monitoring"
-  ],
+      "continuous-glucose-monitoring",
+      "smart-ring"
+    ],
   "answers": "Top Biohacking Companies Revolutionizing Human Optimization",
   "body": [
    "Biohacking companies driving innovation in health, longevity, cognitive function, supplements and human optimization through advanced technology and science."
@@ -2622,12 +2884,17 @@
    "recovery"
   ],
   "entities": [
-   "red-light-therapy",
-   "sauna-heat-therapy",
-   "mitochondria",
-   "cold-exposure",
-   "breathwork"
-  ],
+      "red-light-therapy",
+      "sauna-heat-therapy",
+      "mitochondria",
+      "cold-exposure",
+      "breathwork",
+      "collagen",
+      "methylene-blue",
+      "blue-light",
+      "intermittent-fasting",
+      "meditation"
+    ],
   "answers": "Biohacking With Red Light Therapy",
   "body": [
    "Analysis of red light therapy for health optimization. Benefits for skin, physical performance, mental health, pain relief. Professional and home devices."
@@ -2644,7 +2911,9 @@
   "topics": [
    "tracking"
   ],
-  "entities": [],
+  "entities": [
+      "meditation"
+    ],
   "answers": "Biohacking Apps for Health Optimization",
   "body": [
    "Analysis of free and premium biohacking apps for beginners and advanced. Find the best tools to optimize health, performance, and longevity."
@@ -2659,7 +2928,11 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-11-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-experts-from-pioneers-level-to-modern-innovators",
   "topics": [],
-  "entities": [],
+  "entities": [
+      "intermittent-fasting",
+      "ketogenic-diet",
+      "meditation"
+    ],
   "answers": "Biohacking experts from pioneers level to modern innovators",
   "body": [
    "How biohacking experts can help you master stress relief, improve sleep, and unlock your physical and mental potential with proven strategies."
@@ -2709,12 +2982,16 @@
    "cognition"
   ],
   "entities": [
-   "melatonin",
-   "cold-exposure",
-   "sauna-heat-therapy",
-   "breathwork",
-   "red-light-therapy"
-  ],
+      "melatonin",
+      "cold-exposure",
+      "sauna-heat-therapy",
+      "breathwork",
+      "red-light-therapy",
+      "cortisol",
+      "ashwagandha",
+      "insulin-resistance",
+      "meditation"
+    ],
   "answers": "Biohacks for Stress Relief",
   "body": [
    "Tackle stress head-on with powerful biohacking techniques for stress management, mental health improvement, and cortisol response optimization."
@@ -2731,7 +3008,10 @@
   "topics": [
    "cognition"
   ],
-  "entities": [],
+  "entities": [
+      "cortisol",
+      "blue-light-glasses"
+    ],
   "answers": "Love & Biohacking: How Science Can Strengthen Your Relationship",
   "body": [
    "Looking for tips for dating or want to fall in love again? Use our expert advice for couples to deepen intimacy, emotional connection, and be more romantic ❤️"
@@ -2766,10 +3046,12 @@
    "performance"
   ],
   "entities": [
-   "protein-intake",
-   "creatine",
-   "mitochondria"
-  ],
+      "protein-intake",
+      "creatine",
+      "mitochondria",
+      "electrolytes",
+      "massage-gun"
+    ],
   "answers": "How to strengthen muscle growth using biohacking methods",
   "body": [
    "From smart training plans to recovery hacks, how biohacking can help you boost your strength, reduce fatigue, and build muscle efficientl"
@@ -2787,8 +3069,10 @@
    "longevity"
   ],
   "entities": [
-   "cold-exposure"
-  ],
+      "cold-exposure",
+      "coq10",
+      "meditation"
+    ],
   "answers": "What is Biohacking, and How Can it Reverse Aging",
   "body": [
    "Practical advice on improving skin, brain function, and overall health with biohacking strategies. Biohacking methods that can slow down the aging process."
@@ -2823,9 +3107,10 @@
    "skincare"
   ],
   "entities": [
-   "cold-exposure",
-   "peptides"
-  ],
+      "cold-exposure",
+      "peptides",
+      "collagen"
+    ],
   "answers": "Top-Rated Biohacking Skincare Products",
   "body": [
    "Our experts have selected the most effective biohacking skincare products and skincare methods for beginners and advanced biohackers."
@@ -2843,8 +3128,13 @@
    "metabolic-health"
   ],
   "entities": [
-   "fasting-insulin"
-  ],
+      "fasting-insulin",
+      "triglycerides",
+      "vitamin-b12",
+      "metformin",
+      "semaglutide",
+      "insulin-resistance"
+    ],
   "answers": "How To Use Metformin For Biohacking",
   "body": [
    "Our experts have selected 5 of the most effective metformin products for beginners and advanced biohackers."
@@ -2879,9 +3169,12 @@
    "performance"
   ],
   "entities": [
-   "cold-exposure",
-   "sauna-heat-therapy"
-  ],
+      "cold-exposure",
+      "sauna-heat-therapy",
+      "blood-pressure",
+      "electrolytes",
+      "intermittent-fasting"
+    ],
   "answers": "What Is Biohacking In Fitness",
   "body": [
    "Our experts have analyzed the habits of biohacking athletes and compiled a list of the best biohacking fitness exercises and equipment."
@@ -2934,7 +3227,9 @@
   "topics": [
    "tracking"
   ],
-  "entities": [],
+  "entities": [
+      "smart-ring"
+    ],
   "answers": "The Rise of Personalized Health Tracking: Insights from Biohackers World Conference",
   "body": [
    "The Rise of Personalized Health Tracking: Insights from Biohackers World Conference Making Sense of Health Data The core idea behind Heads Up Health is straightforward: harness objective data to understand and improve health outcomes. The app consolidates diverse metrics into one centralized system, from blood test results to sleep tracking and body composition scans. This makes it easier for users to analyze trends over time and"
@@ -2952,12 +3247,16 @@
    "nutrition"
   ],
   "entities": [
-   "mitochondria",
-   "melatonin",
-   "omega-3",
-   "nad",
-   "vitamin-d"
-  ],
+      "mitochondria",
+      "melatonin",
+      "omega-3",
+      "nad",
+      "vitamin-d",
+      "ashwagandha",
+      "vitamin-b12",
+      "coq10",
+      "blue-light"
+    ],
   "answers": "Top-Rated Biohacking Supplements, Vitamins and Minerals",
   "body": [
    "Our experts have selected 15 of the most effective, common, and useful supplements for beginners and advanced biohackers."
@@ -3009,9 +3308,16 @@
    "nutrition"
   ],
   "entities": [
-   "circadian-rhythm",
-   "breathwork"
-  ],
+      "circadian-rhythm",
+      "breathwork",
+      "ashwagandha",
+      "smart-ring",
+      "blue-light",
+      "genetic-testing",
+      "intermittent-fasting",
+      "meditation",
+      "blue-light-glasses"
+    ],
   "answers": "Biohacking Guide For Beginners",
   "body": [
    "A simple beginner's guide to the easiest principles of biohacking that will improve the quality of life in the coming weeks."
@@ -3046,13 +3352,20 @@
    "sleep"
   ],
   "entities": [
-   "melatonin",
-   "deep-sleep",
-   "circadian-rhythm",
-   "magnesium",
-   "breathwork",
-   "sleep-hygiene-protocol"
-  ],
+      "melatonin",
+      "deep-sleep",
+      "circadian-rhythm",
+      "magnesium",
+      "breathwork",
+      "sleep-hygiene-protocol",
+      "blood-pressure",
+      "cortisol",
+      "ashwagandha",
+      "smart-ring",
+      "blue-light",
+      "air-quality",
+      "meditation"
+    ],
   "answers": "Biohacking For Better Sleep",
   "body": [
    "Our experts have described 8 practical biohacking steps to improve sleep. Using melatonin, evening rituals, and sleep devices."
@@ -3085,9 +3398,15 @@
    "nutrition"
   ],
   "entities": [
-   "protein-intake",
-   "omega-3"
-  ],
+      "protein-intake",
+      "omega-3",
+      "vitamin-b12",
+      "electrolytes",
+      "insulin-resistance",
+      "genetic-testing",
+      "intermittent-fasting",
+      "ketogenic-diet"
+    ],
   "answers": "A Complete Guide To The Biohacking Diet With Examples",
   "body": [
    "The biohacking diet has never been so easy. Our experts have compiled a list of the healthiest foods and created a meal plan for the week."
@@ -3105,13 +3424,24 @@
    "hormones"
   ],
   "entities": [
-   "omega-3",
-   "red-light-therapy",
-   "melatonin",
-   "magnesium",
-   "sauna-heat-therapy",
-   "protein-intake"
-  ],
+      "omega-3",
+      "red-light-therapy",
+      "melatonin",
+      "magnesium",
+      "sauna-heat-therapy",
+      "protein-intake",
+      "triglycerides",
+      "blood-pressure",
+      "cortisol",
+      "ashwagandha",
+      "collagen",
+      "coq10",
+      "smart-ring",
+      "blue-light",
+      "intermittent-fasting",
+      "meditation",
+      "blue-light-glasses"
+    ],
   "answers": "What is Biohacking for Women: Definition, Diet, Tips",
   "body": [
    "The meaning of women's biohacking in the modern world. Our experts provided practical tips of biohacking for women."
@@ -3144,9 +3474,14 @@
    "metabolic-health"
   ],
   "entities": [
-   "cold-exposure",
-   "protein-intake"
-  ],
+      "cold-exposure",
+      "protein-intake",
+      "blood-pressure",
+      "cortisol",
+      "probiotics",
+      "intermittent-fasting",
+      "ketogenic-diet"
+    ],
   "answers": "A Comprehensive 9-point Guide To Biohacking Your Excess Weight",
   "body": [
    "Biohacking to lose weight consists of a set of actions. These include diet, exercise, supplements. Our experts have compiled 9 areas of work into one guide."
@@ -3179,11 +3514,16 @@
    "cognition"
   ],
   "entities": [
-   "cold-exposure",
-   "sauna-heat-therapy",
-   "red-light-therapy",
-   "breathwork"
-  ],
+      "cold-exposure",
+      "sauna-heat-therapy",
+      "red-light-therapy",
+      "breathwork",
+      "cortisol",
+      "ashwagandha",
+      "vitamin-b12",
+      "smart-ring",
+      "meditation"
+    ],
   "answers": "How To Biohack Brain Health",
   "body": [
    "The most popular ways to biohack your brain health are diet and nutritional supplements. Our experts have described all aspects of brain biohacking."
@@ -3200,7 +3540,9 @@
   "topics": [
    "metabolic-health"
   ],
-  "entities": [],
+  "entities": [
+      "ldl-cholesterol"
+    ],
   "answers": "Cholesterol Concerns: Does a High-Fat Diet Impact Your Levels?",
   "body": [
    "Our experts have prepared practical and scientific information about cholesterol. Diet, nutrition, exercise, supplements and other interventions."
@@ -3218,9 +3560,11 @@
    "sleep"
   ],
   "entities": [
-   "circadian-rhythm",
-   "melatonin"
-  ],
+      "circadian-rhythm",
+      "melatonin",
+      "blue-light",
+      "blue-light-glasses"
+    ],
   "answers": "Blue Light Blocking Glasses: Do They Really Work? Exploring the Science and Benefits",
   "body": [
    "Our experts have studied not only the positive but also the negative effects of blue light glasses on human eyes."
@@ -3238,14 +3582,22 @@
    "tracking"
   ],
   "entities": [
-   "hrv",
-   "cold-exposure",
-   "vitamin-d",
-   "sauna-heat-therapy",
-   "omega-3",
-   "mitochondria",
-   "breathwork"
-  ],
+      "hrv",
+      "cold-exposure",
+      "vitamin-d",
+      "sauna-heat-therapy",
+      "omega-3",
+      "mitochondria",
+      "breathwork",
+      "ferritin",
+      "cortisol",
+      "vitamin-b12",
+      "smart-ring",
+      "genetic-testing",
+      "intermittent-fasting",
+      "ketogenic-diet",
+      "meditation"
+    ],
   "answers": "Biohacking: Definition, Examples And Techniques",
   "body": [
    "The meaning of biohacking in the modern world. Our experts provided practical examples of biohacking and shared unpopular secrets."
@@ -3262,7 +3614,11 @@
   "topics": [
    "performance"
   ],
-  "entities": [],
+  "entities": [
+      "blue-light",
+      "intermittent-fasting",
+      "meditation"
+    ],
   "answers": "Mastering Health on the Go: Thriving at Conferences, Networking Events, and Business Trips By Tess Cheng",
   "body": [
    "Mastering Health on the Go: Thriving at Conferences, Networking Events, and Business Trips By Tess Cheng 1. The Travel Dilemma: The Reason Why It Is Tough to Stay on Track The nature of travel itself can be disruptive to a routine. Being away from your comfortable environment, possibly dealing with time zone changes, unfamiliar surroundings, and back-to-back meetings, can wreak havoc in the most disciplined schedule. Traveling can be like trying"
@@ -3279,7 +3635,9 @@
   "topics": [
    "cognition"
   ],
-  "entities": [],
+  "entities": [
+      "meditation"
+    ],
   "answers": "Flow State and Biohacking in the Workplace: Enhancing Productivity and Well-Being",
   "body": [
    "Biohacking offers various strategies to optimize the physical and mental conditions that contribute to achieving a state of flow. Here are the key techniques to apply in the workplace."
@@ -3296,7 +3654,9 @@
   "topics": [
    "nutrition"
   ],
-  "entities": [],
+  "entities": [
+      "vitamin-b12"
+    ],
   "answers": "Veganism in the Biohacking Toolkit",
   "body": [
    "A simple biohacking vegan diet to optimize your health. Our experts have selected a practical list of products for you."
@@ -3376,8 +3736,10 @@
    "nutrition"
   ],
   "entities": [
-   "protein-intake"
-  ],
+      "protein-intake",
+      "electrolytes",
+      "ketogenic-diet"
+    ],
   "answers": "Keto Lifestyle for a Balanced Journey",
   "body": [
    "The ketogenic diet stands out as a leader in optimizing the body and mind, which coincides with the principles of biohacking."
