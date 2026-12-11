@@ -113,7 +113,7 @@ function articleSeo(a: Any): PageSeo {
       author: author ? { '@type': 'Person', name: author } : publisher,
       publisher,
       mainEntityOfPage: absoluteUrl(path),
-      ...(a.categories?.length ? { articleSection: a.categories.filter((c: string) => c !== 'Blog') } : {}),
+      ...(a.topics?.some((t: string) => T[t]) ? { articleSection: a.topics.filter((t: string) => T[t]).map((t: string) => T[t].name) } : {}),
     }, crumbs(['Blog', '/blog'], [clean(a.title), path])],
   })
 }

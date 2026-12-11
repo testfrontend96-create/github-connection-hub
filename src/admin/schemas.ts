@@ -15,8 +15,6 @@ const list = (kind: Kind, label: (x: any) => string): Opt[] =>
 
 export const TOPIC_OPTS = (): Opt[] => list('topic', (t) => t.name)
 export const ENTITY_OPTS = (): Opt[] => list('entity', (e) => e.name)
-export const CATEGORY_OPTS = (): Opt[] =>
-  ['Event Releases', 'Health & Wellness', 'Fitness & Recovery', 'Sleep', 'Longevity & Anti-Aging', 'Skin & Body Care', 'Devices', 'Nutrition', 'Cognitive Enhancement', 'Fitness', 'Regenerative', 'Testing & Monitoring'].map((c) => [c, c])
 // Backlog: evidence indicator hidden until a ranking approach is decided.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const _EVIDENCE: Opt[] = [['Strong', 'Strong'], ['Moderate', 'Moderate'], ['Emerging', 'Emerging']]
@@ -40,7 +38,7 @@ export type KindDef = {
 export const KIND_DEFS: KindDef[] = [
   {
     kind: 'article', label: 'Blog', singular: 'article', star: ['lead', 'blog'],
-    title: (x) => x.title, sub: (x) => { const c: string[] = x.categories || []; return c.length > 2 ? c.slice(0, 2).join(', ') + ' +' + (c.length - 2) : c.join(', ') }, author: (x) => x.detail?.author || null,
+    title: (x) => x.title, sub: (x) => { const names = new Map(TOPIC_OPTS()); const c: string[] = (x.topics || []).map((t: string) => names.get(t) || t); return c.length > 2 ? c.slice(0, 2).join(', ') + ' +' + (c.length - 2) : c.join(', ') }, author: (x) => x.detail?.author || null,
     image: (x) => x.image, date: (x) => x.date, url: (s) => `/articles/${s}`,
     fields: [
       { k: 'title', label: 'Title', type: 'text', wide: true, required: true, ph: 'e.g. How sleep shapes your metabolism', group: { title: 'Basics', sub: 'Headline, publish date and reading time.' } },
@@ -53,7 +51,6 @@ export const KIND_DEFS: KindDef[] = [
       { k: 'detail.highlights', label: 'Key takeaways', type: 'list', min: 3, add: 'Add highlight', bullet: true, wide: true, ph: 'A key takeaway, in one sentence', group: { title: 'Highlights', sub: 'Short bullet points shown in the Highlights box near the top of the article.' } },
       { k: 'detail.blocks', label: 'Article body', type: 'blocks', wide: true, group: { title: 'Article body', sub: 'Write the article as one page: text, headings, images, lists and more.' } },
       { k: 'topics', label: 'Hub topic', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Tags', sub: 'Where the article shows up across the Hub and the Blog filters.' } },
-      { k: 'categories', label: 'Blog categories', type: 'chips', options: CATEGORY_OPTS, custom: true, wide: true },
       { k: 'entities', label: 'Knowledge Base mentions', type: 'chips', options: ENTITY_OPTS, wide: true },
       { k: 'detail.author.image', label: 'Writer photo', type: 'image', cls: 'adm-writer-photo', group: { title: 'Writer', sub: 'Who wrote it and how readers can reach them.' } },
       { k: 'detail.author.name', label: 'Writer name', type: 'text', ph: 'e.g. Jane Smith' },

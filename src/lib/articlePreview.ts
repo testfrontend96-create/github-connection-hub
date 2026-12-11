@@ -13,7 +13,6 @@ export function prepareArticle(data: Record<string, any>, slug: string) {
     ...data, slug,
     sourceUrl: data.sources?.[0] || undefined,
     readTime: data.readTime || Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220)),
-    categories: data.categories?.length ? data.categories : ['Health & Wellness'],
     excerpt: data.excerpt || data.detail?.intro?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 200),
   }
 }

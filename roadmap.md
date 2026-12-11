@@ -79,3 +79,6 @@
 - [x] Give every public page its own title, description, canonical address, share picture and structured data; add robots.txt and a 384-page sitemap; verified on 16 page types.
 - [x] Hold every page out of search engines (noindex on all pages, no sitemap) until the hub address is live.
 - [ ] When https://hub.biohackers.world is live: switch `SITE_ORIGIN`, set `SEARCH_LISTING_OPEN` true, remove the robots tag in index.html, regenerate the sitemap and name it in robots.txt — waits on that domain's DNS.
+
+# Retire Blog categories
+- [x] Blog filters use the Hub topics; remove the category field from the article editor and the category values from all articles; verify Blog and Admin.

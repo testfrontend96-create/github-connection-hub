@@ -24,21 +24,6 @@ import {
 } from '../lib/data'
 
 
-// the blog's own category taxonomy (name + link on the live blog)
-const BLOG_CATEGORIES: [string, string][] = [
-  ['Event Releases', 'https://www.biohackers.world/blog?categories=454'],
-  ['Health & Wellness', 'https://www.biohackers.world/blog?categories=456'],
-  ['Fitness & Recovery', 'https://www.biohackers.world/blog?categories=458'],
-  ['Sleep', 'https://www.biohackers.world/blog?categories=459'],
-  ['Longevity & Anti-Aging', 'https://www.biohackers.world/blog?categories=460'],
-  ['Skin & Body Care', 'https://www.biohackers.world/blog?categories=452'],
-  ['Devices', 'https://www.biohackers.world/blog?categories=444'],
-  ['Nutrition', 'https://www.biohackers.world/blog?categories=445'],
-  ['Cognitive Enhancement', 'https://www.biohackers.world/blog?categories=446'],
-  ['Fitness', 'https://www.biohackers.world/blog?categories=447'],
-  ['Regenerative', 'https://www.biohackers.world/blog?categories=448'],
-  ['Testing & Monitoring', 'https://www.biohackers.world/blog?categories=453'],
-]
 
 
 function Tile({ item, cls }: { item: any; cls: string }) {

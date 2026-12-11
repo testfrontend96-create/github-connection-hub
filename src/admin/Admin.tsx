@@ -418,7 +418,6 @@ function RowDetails({ def, x }: { def: KindDef; x: any }) {
   return (
     <div className="adm-xpanel">
       {desc && <p className="adm-xdesc">{desc}</p>}
-      {list('Blog categories', x.categories)}
       {list('Hub topics', x.topics)}
       <div className="adm-xfacts">
         {def.author && fact('Writer', [x.detail?.author?.name, x.detail?.author?.role].filter(Boolean).join(', ') || 'Not set')}

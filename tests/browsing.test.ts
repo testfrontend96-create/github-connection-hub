@@ -11,10 +11,11 @@ describe('content browsing', () => {
     expect(moreBlogArticles(15)).toBe(30)
     expect(moreBlogArticles(30)).toBe(45)
   })
-  it('combines Blog category and search filters', () => {
-    const items = [{title: 'Sleep study', excerpt: '', categories: ['Sleep']}, {title: 'Sleep and diet', excerpt: '', categories: ['Nutrition']}]
-    expect(filterArticles(items, 'sleep', 'Sleep')).toEqual([items[0]])
-    expect(filterArticles(items, 'diet', 'Sleep')).toEqual([])
+  it('filters Blog articles by Hub topic combined with search, ignoring old Blog categories', () => {
+    const items = [{title: 'Sleep study', excerpt: '', topics: ['sleep']}, {title: 'Sleep and diet', excerpt: '', topics: ['nutrition'], categories: ['Sleep']}]
+    expect(filterArticles(items, 'sleep', 'sleep')).toEqual([items[0]])
+    expect(filterArticles(items, 'diet', 'sleep')).toEqual([])
+    expect(filterArticles(items, '', 'all')).toEqual(items)
   })
   it('includes How To as a Knowledge Base type', () => {
     const items = [{name: 'How to read HRV', summary: '', type: 'howto', topics: ['longevity']}, {name: 'HRV', summary: '', type: 'biomarker', topics: ['longevity']}]

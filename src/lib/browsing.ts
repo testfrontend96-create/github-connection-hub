@@ -10,9 +10,10 @@ export const normalizeSearch = (value: string) => value.toLowerCase().normalize(
 export const matchesSearch = (values: string[], query: string) => normalizeSearch(values.join(' ')).includes(normalizeSearch(query.trim()))
 export const guideUrl = (slug: string) => `/knowledge-base?type=howto#${slug}`
 
-export function filterArticles(items: Content[], query: string, category: string) {
-  return items.filter(item => (category === 'all' || (item.categories || []).includes(category)) &&
-    matchesSearch([item.title, item.excerpt, ...(item.categories || []), ...(item.topics || [])], query))
+/** Blog articles are filtered by Hub topic; there is no separate Blog category list. */
+export function filterArticles(items: Content[], query: string, topic: string) {
+  return items.filter(item => (topic === 'all' || (item.topics || []).includes(topic)) &&
+    matchesSearch([item.title, item.excerpt, ...(item.topics || [])], query))
 }
 
 export function filterKnowledge(items: Content[], query: string, type: string, topic: string) {
@@ -23,7 +24,7 @@ export function filterKnowledge(items: Content[], query: string, type: string, t
 
 export function articleTopic(item: Content, topics: Record<string, Content>) {
   const topic = (item.topics || []).find((slug: string) => topics[slug])
-  return topic ? topics[topic].name : (item.categories || []).find((category: string) => category !== 'Blog') || 'Biohacking'
+  return topic ? topics[topic].name : 'Biohacking'
 }
 export function filterEpisodes(items: Content[], query: string, topic: string) {
   return items.filter(item => (topic === 'all' || (item.topics || []).includes(topic)) &&
