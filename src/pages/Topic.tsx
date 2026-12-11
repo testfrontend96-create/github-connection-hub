@@ -9,10 +9,12 @@ import NotFound from './NotFound'
 const HEADS: Record<string, string> = {
   molecule: 'Supplements', compound: 'Compounds', biomarker: 'What to measure',
   protocol: 'Protocols & practices', concept: 'Core concepts',
+  device: 'Devices', diagnostic: 'Diagnostics', environmental: 'Environmental factors',
 }
 const TITLES: Record<string, string> = {
   molecule: 'Supplements', compound: 'Compounds', biomarker: 'Biomarkers',
   protocol: 'Protocols', concept: 'Concepts',
+  device: 'Devices', diagnostic: 'Diagnostics', environmental: 'Environmental',
 }
 
 export default function Topic() {
@@ -63,7 +65,7 @@ export default function Topic() {
       </div></section>
 
       <section className="section topic-kinds"><div className="wrap">
-        {['concept', 'biomarker', 'molecule', 'compound', 'protocol'].filter((k) => byKind[k]).map((kind) => (
+        {['concept', 'biomarker', 'molecule', 'compound', 'protocol', 'device', 'diagnostic', 'environmental'].filter((k) => byKind[k]).map((kind) => (
           <div key={kind} style={{ marginBottom: 48 }}>
             <div className="section-head">
               <div><p className="eyebrow">{HEADS[kind]}</p><h3 className="display">{TITLES[kind]}</h3></div>

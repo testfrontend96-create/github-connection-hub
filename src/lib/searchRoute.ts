@@ -14,7 +14,7 @@ const AREAS: [RegExp, string][] = [
 const KINDS: [RegExp, string][] = [
   [/^(molecules?|supplements?)$/, 'molecule'], [/^compounds?$/, 'compound'],
   [/^biomarkers?$/, 'biomarker'], [/^protocols?$/, 'protocol'],
-  [/^concepts?$/, 'concept'], [/^(how ?tos?|how-tos?|guides?)$/, 'howto'],
+  [/^concepts?$/, 'concept'], [/^devices?$/, 'device'], [/^diagnostics?$/, 'diagnostic'], [/^environmental$/, 'environmental'], [/^(how ?tos?|how-tos?|guides?)$/, 'howto'],
 ]
 
 export function searchRoute(raw: string): string {

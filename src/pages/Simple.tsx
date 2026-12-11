@@ -49,7 +49,7 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
   }
   // search
   const needle = q.trim().toLowerCase()
-  const TYPE_WORDS: Record<string, string> = { molecule: 'molecule', molecules: 'molecule', supplement: 'molecule', supplements: 'molecule', compound: 'compound', compounds: 'compound', biomarker: 'biomarker', biomarkers: 'biomarker', protocol: 'protocol', protocols: 'protocol', concept: 'concept', concepts: 'concept', entity: '*', entities: '*' }
+  const TYPE_WORDS: Record<string, string> = { molecule: 'molecule', molecules: 'molecule', supplement: 'molecule', supplements: 'molecule', compound: 'compound', compounds: 'compound', biomarker: 'biomarker', biomarkers: 'biomarker', protocol: 'protocol', protocols: 'protocol', concept: 'concept', concepts: 'concept', device: 'device', devices: 'device', diagnostic: 'diagnostic', diagnostics: 'diagnostic', environmental: 'environmental', entity: '*', entities: '*' }
   const typeHit = TYPE_WORDS[needle]
   const has = (...parts: any[]) => parts.flat().filter(Boolean).join(' ').toLowerCase().includes(needle)
   const hits = needle.length < 2 ? [] : [

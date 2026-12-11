@@ -1164,8 +1164,11 @@ a:hover .art img{transform:scale(1.03)}
 .on-dark .kick::before{background:var(--pulse)}
 
 .tag--molecule,.tag--compound,.tag--biomarker,.tag--protocol,.tag--concept,
+.tag--device,.tag--diagnostic,.tag--environmental,
 .tag--article,.tag--episode,.tag--topic{background:rgba(107,108,255,.12);color:var(--deep)}
 .on-dark .tag--molecule,.on-dark .tag--compound,.on-dark .tag--biomarker,.on-dark .tag--protocol,.on-dark .tag--concept,
+.on-dark .tag--device,.on-dark .tag--diagnostic,.on-dark .tag--environmental,
+.slab .tag--device,.slab .tag--diagnostic,.slab .tag--environmental,
 .slab .tag--molecule,.slab .tag--compound,.slab .tag--biomarker,.slab .tag--protocol,.slab .tag--concept,
 .page-head .tag,.hero .tag{background:rgba(107,108,255,.22);color:#B9BAFF}
 

@@ -84,7 +84,7 @@ const collection = (name: string, description: string, path: string) => ({
   isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') },
 })
 
-const ENTITY_TYPE: Record<string, string> = { molecule: 'Supplement', compound: 'Compound', biomarker: 'Biomarker', protocol: 'Protocol', concept: 'Concept' }
+const ENTITY_TYPE: Record<string, string> = { molecule: 'Supplement', compound: 'Compound', biomarker: 'Biomarker', protocol: 'Protocol', concept: 'Concept', device: 'Device', diagnostic: 'Diagnostic', environmental: 'Environmental factor' }
 
 // A published edit's writer wins over the built-in writer list, as on the article page.
 const articleAuthor = (slug: string): string | undefined =>

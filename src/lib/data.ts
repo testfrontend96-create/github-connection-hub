@@ -33,6 +33,7 @@ export const TICKETS_URL = 'https://luma.com/event/evt-LApwCxBD0kyGLyd'
 
 export const KIND_LABEL: Record<string, string> = {
   molecule: 'Supplement', compound: 'Compound', biomarker: 'Biomarker', protocol: 'Protocol', concept: 'Concept',
+  device: 'Device', diagnostic: 'Diagnostic', environmental: 'Environmental',
   howto: 'How To', faq: 'FAQ', topic: 'Topic',
 }
 

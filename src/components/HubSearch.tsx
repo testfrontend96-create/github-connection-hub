@@ -12,7 +12,7 @@ type Area = 'all' | 'blog' | 'podcast' | 'biohackers' | 'knowledge'
 type Hit = { area: Exclude<Area, 'all'>; kind: string; title: string; text: string; to: string; img?: string; meta?: string }
 
 const AREAS: [Area, string][] = [['all', 'Everything'], ['blog', 'Blog posts'], ['podcast', 'Podcast'], ['biohackers', 'Top Biohackers'], ['knowledge', 'Knowledge Base']]
-const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarkers'], ['protocol', 'Protocols'], ['concept', 'Concepts'], ['howto', 'How To']]
+const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarkers'], ['protocol', 'Protocols'], ['concept', 'Concepts'], ['device', 'Devices'], ['diagnostic', 'Diagnostics'], ['environmental', 'Environmental'], ['howto', 'How To']]
 const SUGGEST = ['HRV', 'Magnesium', 'Sleep', 'Fasting', 'Longevity', 'Red light']
 const label = (k: string) => KIND_LABEL[k] || k[0].toUpperCase() + k.slice(1)
 

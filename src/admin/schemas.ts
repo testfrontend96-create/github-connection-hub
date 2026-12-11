@@ -20,7 +20,7 @@ export const CATEGORY_OPTS = (): Opt[] =>
 // Backlog: evidence indicator hidden until a ranking approach is decided.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const _EVIDENCE: Opt[] = [['Strong', 'Strong'], ['Moderate', 'Moderate'], ['Emerging', 'Emerging']]
-const ENTITY_TYPES: Opt[] = [['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarker'], ['protocol', 'Protocol'], ['concept', 'Concept']]
+const ENTITY_TYPES: Opt[] = [['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarker'], ['protocol', 'Protocol'], ['concept', 'Concept'], ['device', 'Device'], ['diagnostic', 'Diagnostic'], ['environmental', 'Environmental']]
 const SOCIALS = ['instagram', 'x', 'linkedin', 'youtube', 'tiktok', 'facebook', 'podcast']
 
 export type KindDef = {

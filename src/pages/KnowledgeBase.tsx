@@ -7,8 +7,8 @@ import { KnowledgePicture as EntryPicture } from '../components/KnowledgePicture
 import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
 import { filterKnowledge } from '../lib/browsing'
 
-const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'howto', 'faq']
-const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'concept', 'howto', 'faq']
+const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'device', 'diagnostic', 'environmental', 'howto', 'faq']
+const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'device', 'diagnostic', 'environmental', 'concept', 'howto', 'faq']
 function faqEntries(): any[] {
   const out: any[] = faqs.map((f: any, i: number) => ({ slug: `faq-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: f.topics || [], entities: f.entities || [] }))
   for (const e of entities) (e.faq || []).forEach((f: any, i: number) =>

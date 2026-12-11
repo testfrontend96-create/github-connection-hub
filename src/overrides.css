@@ -1377,7 +1377,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-counts--rail { display: flex; gap: 3px; }
   .kb-counts--rail .kb-count { flex: 0 0 auto; justify-content: flex-start; padding: 5.7px 6.5px; gap: 3px; font-size: 11px; white-space: nowrap; }
   .kb-counts--rail .kb-count b { font-size: 12px; }
-  .kb-counts--rail .kb-count:is([data-kind="molecule"], [data-kind="compound"], [data-kind="concept"], [data-kind="howto"]) { order: 1; }
+  .kb-counts--rail .kb-count:is([data-kind="molecule"], [data-kind="compound"], [data-kind="device"], [data-kind="diagnostic"], [data-kind="environmental"], [data-kind="concept"], [data-kind="howto"]) { order: 1; }
   .kb-results .erow-sum { -webkit-line-clamp: 2; max-height: 3em; }
 }
 
