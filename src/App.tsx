@@ -1,5 +1,5 @@
 import { useLayoutEffect, lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
+import { Routes, Route, Navigate, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { PlayerProvider } from './components/Player'
 import { TopNav, Footer } from './components/chrome'
 import { useFavicon } from './lib/favicon'
@@ -18,6 +18,7 @@ import Social from './pages/Social'
 import Problem from './pages/Problem'
 import Simple from './pages/Simple'
 import NotFound from './pages/NotFound'
+import './admin/admin.css'
 
 function ScrollToTop() {
   const { pathname, key } = useLocation()
@@ -41,18 +42,40 @@ function LegacyHowTo() {
 
 const Admin = lazy(() => import('./admin/Admin'))
 
-export default function App() {
-  const { pathname, key } = useLocation()
-  useFavicon()
-  if (pathname === '/admin' || pathname.startsWith('/admin/'))
-    return <Suspense fallback={null}><Admin /></Suspense>
+function AdminLoading() {
+  return (
+    <main className="adm adm-center" role="status" aria-live="polite">
+      <div className="adm-access">
+        <span className="adm-example-spinner" aria-hidden="true" />
+        <h1>Loading administration…</h1>
+        <p>One moment.</p>
+      </div>
+    </main>
+  )
+}
+
+function PublicLayout() {
   return (
     <PlayerProvider>
       <ScrollToTop />
       <Seo />
       <TopNav />
       <main id="main">
-        <Routes>
+        <Outlet />
+      </main>
+      <Footer />
+    </PlayerProvider>
+  )
+}
+
+export default function App() {
+  const { key } = useLocation()
+  useFavicon()
+  return (
+    <Routes>
+      <Route path="/admin" element={<Suspense fallback={<AdminLoading />}><Admin /></Suspense>} />
+      <Route path="/admin/*" element={<Suspense fallback={<AdminLoading />}><Admin /></Suspense>} />
+      <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/topics/:slug" element={<Topic />} />
           <Route path="/knowledge-base" element={<KnowledgeBase />} />
@@ -71,9 +94,7 @@ export default function App() {
           <Route path="/about" element={<Simple which="about" />} />
           <Route path="/search" element={<Simple which="search" />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-    </PlayerProvider>
+      </Route>
+    </Routes>
   )
 }

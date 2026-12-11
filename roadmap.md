@@ -18,6 +18,7 @@
 - [x] Verify the latest feed episode and artwork render on the Podcast page.
 
 # Admin refinements
+- [x] Register Admin in the page routes, keep public navigation outside Admin, and verify direct loading with visible feedback; signed-in workspace, reload, nested routes and phone sign-in checked.
 - [x] Keep section example popups with loading feedback, a new-tab fallback for blocked embedding, and an explicit notice for absent optional sections; verified all four editors, every section button, desktop and phone.
 - [x] Add a new-tab article preview beside Cancel / Apply edits; verified unsaved text opens privately, Subscribe sends nothing and Blog stays unchanged.
 - [x] Prefill Start here and edit its problem chips.
