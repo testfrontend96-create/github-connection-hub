@@ -31,6 +31,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Import the latest December 10 acupuncture and holiday-travel Instagram post with its original WebP picture; verify both homepage placements on desktop and phone.
 - [x] Align topic names with Admin, remove the Physical Activity alias, and keep equal topic-button padding without stretching either row; verified desktop/phone names, spacing and topic navigation.
 - [x] Add Performance, Recovery, Tracking and Hormones topic pages with matching artwork, beginner paths and Knowledge Base entries.
 - [x] Import the December 9 sea-buckthorn Instagram post and the missing December 4 Miami longevity post with full WebP artwork; verify desktop and phone.
