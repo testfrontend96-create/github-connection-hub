@@ -1234,6 +1234,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 
 /* Knowledge Base rows: How To guides share the entry row and expand in place */
 .kb-results > a.erow, .kb-results .erow-toggle { padding: 0 20px 0 0; align-items: stretch; }
+.kb-results .erow-toggle:not(:has(.kb-entry-picture)) { padding-left: 20px; }
 .kb-results .erow-main, .kb-results .erow-side { margin-top: 18px; margin-bottom: 18px; }
 .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 3em; overflow: hidden; }
 @media (min-width: 601px) { .kb-results .erow-main { flex: 1 1 0; } .kb-results .erow-side { margin-left: auto; } }
@@ -1244,6 +1245,9 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-entry-picture { width: 64px; min-height: 64px; grid-column: 1; grid-row: 1 / 3; }
   .kb-results .erow-main { grid-column: 2; margin-bottom: 0; }
   .kb-results .erow-side { grid-column: 2; justify-content: space-between; margin-top: 0; }
+  .kb-results .erow-toggle:not(:has(.kb-entry-picture)) { grid-template-columns: minmax(0, 1fr); }
+  .kb-results .erow-toggle:not(:has(.kb-entry-picture)) > .erow-main,
+  .kb-results .erow-toggle:not(:has(.kb-entry-picture)) > .erow-side { grid-column: 1; }
 }
 .erow-side { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .erow .tag { font-size: .8rem; font-weight: 600; padding: 6px 13px; }

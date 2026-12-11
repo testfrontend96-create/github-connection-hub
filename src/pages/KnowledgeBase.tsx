@@ -88,7 +88,7 @@ export default function KnowledgeBase() {
             <article key={e.slug} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
               <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
                 onClick={() => setOpenSlug(openSlug === e.slug ? null : e.slug)}>
-                <EntryPicture entry={e} />
+                {e.type !== 'faq' && <EntryPicture entry={e} />}
                 <div className="erow-main"><div className="erow-name">{e.name}</div>{e.type !== 'faq' && <div className="erow-sum">{e.summary}</div>}</div>
                 <div className="erow-side">
                   <Tag kind={e.type} />
