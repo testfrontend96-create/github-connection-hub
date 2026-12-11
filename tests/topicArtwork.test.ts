@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import topics from '../src/data/topics.json'
-import cognition from '../src/assets/topics/cognition.webp.asset.json'
+import cognition from '../src/assets/topics/cognition-matched.webp.asset.json'
 import { withTopicArtwork } from '../src/lib/topicArtwork'
 import { mergeRows } from '../src/lib/overrides'
 

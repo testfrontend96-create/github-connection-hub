@@ -1,10 +1,10 @@
-import cognition from '../assets/topics/cognition.webp.asset.json'
-import sleep from '../assets/topics/sleep.webp.asset.json'
-import longevity from '../assets/topics/longevity.webp.asset.json'
-import recovery from '../assets/knowledge/webp/zone-2-training.asset.json'
-import metabolic from '../assets/topics/metabolic-health-revised.webp.asset.json'
-import nutrition from '../assets/topics/nutrition-revised.webp.asset.json'
-import skincare from '../assets/topics/skincare-revised.webp.asset.json'
+import cognition from '../assets/topics/cognition-matched.webp.asset.json'
+import sleep from '../assets/topics/sleep-matched.webp.asset.json'
+import longevity from '../assets/topics/longevity-matched.webp.asset.json'
+import recovery from '../assets/topics/recovery-matched.webp.asset.json'
+import metabolic from '../assets/topics/metabolic-health-matched.webp.asset.json'
+import nutrition from '../assets/topics/nutrition-matched.webp.asset.json'
+import skincare from '../assets/topics/skincare-matched.webp.asset.json'
 
 const artwork: Record<string, { url: string; alt: string }> = {
   cognition: { url: cognition.url, alt: 'Human brain with fine neural connections' },

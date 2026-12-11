@@ -54,6 +54,7 @@
 - [ ] Backlog: homepage hero — no dropdown in the hero cards; the Choose button opens a picker with Blog article / Podcast episode tabs
 
 # Detail page headers
+- [x] Match all Topic picture backgrounds and align Knowledge Base previews flush left, filling their boxes vertically; verified desktop and phone.
 - [x] Add more separated supplements to Nutrition and replace Metabolic Health and Skincare artwork; verified lightweight WebP on desktop and phone.
 - [x] Replace Longevity, Metabolic Health, Nutrition, Skincare and Sleep Topic pictures with distinct editorial artwork; verify desktop and phone.
 - [x] Serve all built-in Knowledge Base artwork as optimized WebP and prioritize detail-page pictures; verified all 30 entry pictures and reduced their total size by 66%.
