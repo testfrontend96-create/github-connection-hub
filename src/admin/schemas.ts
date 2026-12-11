@@ -87,12 +87,14 @@ export const KIND_DEFS: KindDef[] = [
   {
     kind: 'entity', label: 'Knowledge Base', singular: 'entry',
     title: (x) => x.name, sub: (x) => [ENTITY_TYPES.find(([v]) => v === x.type)?.[1], ].filter(Boolean).join(' · '),
+    image: (x) => x.image,
     date: (x) => x.updated, url: (s) => `/knowledge/${s}`,
     fields: [
       { k: 'name', label: 'Name', type: 'text', required: true, ph: 'e.g. Heart rate variability', group: { title: 'Basics', sub: 'Entry name, type, aliases and when it was last reviewed.', ex: 'kb-basics' } },
       { k: 'type', label: 'Type', type: 'select', options: () => ENTITY_TYPES, required: true },
       { k: 'updated', label: 'Last updated', type: 'date' },
       { k: 'aka', label: 'Also known as', type: 'list', min: 1, add: 'Add name', wide: true, ph: 'e.g. HRV' },
+      { k: 'image', label: 'Picture', type: 'image', wide: true, help: 'Shown beside the entry and as its preview in the Knowledge Base. Leave empty to keep the built-in picture.', group: { title: 'Picture', sub: 'The picture beside the entry and on its Knowledge Base row.' } },
       { k: 'summary', label: 'Summary', type: 'textarea', wide: true, ph: 'Explain the entry in one short paragraph.', group: { title: 'Summary', sub: 'The one-paragraph answer at the top of the entry.', ex: 'kb-summary' } },
       { k: 'keyFacts', label: 'Key facts', type: 'records', wide: true, group: { title: 'Key facts', sub: 'Label and value pairs shown in the facts table.', ex: 'kb-facts' }, sub: [{ k: 'label', label: 'Label', type: 'text' }, { k: 'value', label: 'Value', type: 'text' }] },
       { k: 'sections', label: 'Sections', type: 'records', wide: true, group: { title: 'Body', sub: 'Headed sections that explain the entry in depth.', ex: 'kb-body' }, sub: [{ k: 'h', label: 'Heading', type: 'text' }, { k: 'body', label: 'Paragraphs (one per line)', type: 'lines' }] },
