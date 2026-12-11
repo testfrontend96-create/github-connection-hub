@@ -26,12 +26,19 @@ test('retains ten popular How To guides and two unreviewed existing guides', () 
 const removedAtCutoff = [
   ['time-restricted-eating', 1000],
   ['vitamin-d-blood', 260],
-  ['rbc-magnesium', 590],
   ['caffeine-l-theanine', 480],
   ['how-to-read-your-hrv-trend', 50],
   ['how-to-run-a-two-week-cgm-experiment', 20],
   ['how-to-fix-a-late-sleep-schedule', 320],
 ] as const
+
+test('restores RBC Magnesium and its Knowledge Base connections', () => {
+  const restored = biomarkers.find(entry => entry.slug === 'rbc-magnesium')
+  expect(restored?.name).toBe('RBC Magnesium')
+  expect(restored?.type).toBe('biomarker')
+  expect(molecules.find(entry => entry.slug === 'magnesium')?.measuredBy).toContain('rbc-magnesium')
+  expect(molecules.find(entry => entry.slug === 'electrolytes')?.related).toContain('rbc-magnesium')
+})
 
 for (const [slug, searches] of removedAtCutoff) {
   test(`${slug} is removed at ${searches} monthly searches (cutoff 1,000)`, () => {

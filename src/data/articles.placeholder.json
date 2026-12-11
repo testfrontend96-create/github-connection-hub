@@ -133,7 +133,7 @@
     "excerpt": "A standard checkup is designed to catch disease. A longevity panel is designed to catch the decade before it.",
     "date": "2026-06-14",
     "readTime": 11,
-    "entities": ["fasting-insulin", "apob", "hs-crp"],
+    "entities": ["fasting-insulin", "apob", "hs-crp", "rbc-magnesium"],
     "topics": ["metabolic-health", "longevity"],
     "answers": "What blood tests should I ask for?",
     "body": [

@@ -96,7 +96,7 @@
       {"h": "Thyroid, anaemia or other medical causes", "p": "A meaningful proportion of chronic fatigue has a specific medical cause that blood work will find. This is a reason to test rather than to experiment."}
     ],
     "topics": ["metabolic-health", "recovery", "nutrition"],
-    "measure": ["fasting-insulin", "hrv", "vo2-max"],
+    "measure": ["fasting-insulin", "rbc-magnesium", "hrv", "vo2-max"],
     "protocols": ["zone-2-training", "sleep-hygiene-protocol"],
     "molecules": ["vitamin-d", "magnesium", "creatine", "protein-intake"],
     "concepts": ["mitochondria", "nad"],

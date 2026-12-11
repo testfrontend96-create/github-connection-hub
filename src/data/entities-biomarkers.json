@@ -605,6 +605,60 @@
 
 
   {
+    "slug": "rbc-magnesium",
+    "name": "RBC Magnesium",
+    "type": "biomarker",
+    "aka": [
+      "Red blood cell magnesium",
+      "Erythrocyte magnesium"
+    ],
+    "topics": [
+      "nutrition",
+      "sleep"
+    ],
+    "evidence": "Moderate",
+    "summary": "RBC magnesium measures magnesium inside red blood cells rather than in serum, giving a better picture of tissue status. Serum magnesium is tightly regulated and stays normal even when body stores are low.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Micronutrient status marker"
+      },
+      {
+        "label": "Why not serum",
+        "value": "Under 1 percent of body magnesium is in serum"
+      },
+      {
+        "label": "Commonly targeted range",
+        "value": "Upper half of the laboratory reference range"
+      },
+      {
+        "label": "Availability",
+        "value": "Widely available, inexpensive, rarely ordered by default"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why the standard test misleads",
+        "body": [
+          "The body defends serum magnesium concentration tightly, pulling from bone and tissue when intake falls. A normal serum magnesium result is therefore compatible with meaningful depletion, which is why it is a poor screening test.",
+          "RBC magnesium reflects intracellular status over the lifespan of a red blood cell — roughly 120 days — making it a better indicator of longer-term intake."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is serum magnesium a good test?",
+        "a": "No. Less than one percent of total body magnesium circulates in serum, and the body holds that concentration steady by drawing on tissue stores. RBC magnesium reflects intracellular status more usefully."
+      }
+    ],
+    "related": [
+      "magnesium",
+      "deep-sleep",
+      "vitamin-d"
+    ],
+    "updated": "2026-08-18"
+  },
+  {
     "slug": "triglycerides",
     "name": "Triglycerides",
     "type": "biomarker",
