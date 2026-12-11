@@ -11,6 +11,7 @@ import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from '../lib/articleDetails'
 import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
 import { FieldInput, Modal } from './fields'
+import { MentionAssist } from './MentionAssist'
 import { I } from './icons'
 import { DraftProvider, useDrafts } from './Drafts'
 import { overlayRows } from './draftState'
@@ -654,7 +655,9 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
           const cell = (f: any) => (
             <div key={f.k} data-field={f.k} className={f.cls ? f.cls : f.wide || ['blocks', 'records', 'chips', 'image'].includes(f.type) ? 'adm-wide' : ''}>
               <span className="adm-label">{f.label}{f.required ? ' *' : ''}</span>
-              <FieldInput f={f} value={getPath(v, f.k)} onChange={(x) => setV((cur: any) => setPath(cur, f.k, x))} folder={def.kind} rich={richBody} />
+              {f.scan
+                ? <MentionAssist f={f} article={v} value={getPath(v, f.k) || []} onChange={(x) => setV((cur: any) => setPath(cur, f.k, x))} />
+                : <FieldInput f={f} value={getPath(v, f.k)} onChange={(x) => setV((cur: any) => setPath(cur, f.k, x))} folder={def.kind} rich={richBody} />}
               {f.help && <small className="adm-help">{f.help}</small>}
             </div>
           )

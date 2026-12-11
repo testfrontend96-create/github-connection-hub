@@ -46,6 +46,7 @@ export const I = {
   refresh: s(<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />),
   shield: s(<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />),
   inbox: s(<><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6Z" /></>),
+  spark: s(<path d="M11 3l1.8 4.9L18 9.5l-5.2 1.6L11 16l-1.8-4.9L4 9.5l5.2-1.6L11 3zM18.5 14l.9 2.4 2.4.8-2.4.8-.9 2.5-.9-2.5-2.4-.8 2.4-.8.9-2.4z" />),
   restore: s(<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />),
   history: s(<><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" /><path d="M12 7v5l3 2" /></>),
   calendar: s(<><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>),

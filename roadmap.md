@@ -90,3 +90,6 @@
 
 # Low-search entry review
 - [x] Remove the seven reviewed entries at 1,000 monthly searches or below, clean their links, and verify public and signed-in Admin lists; 113 tests pass.
+
+# Automatic mention scan
+- [x] Scan article text in the browser when the mentions section is reached (250-word minimum, re-scan only after a significant length change) and add a Scan with AI button; verified signed in with status text, kept removals and a live AI scan.

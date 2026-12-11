@@ -535,3 +535,15 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-rich-page .selectedCell{background:rgba(10,132,255,.18)}
 .adm-rich-embed{border:1px dashed var(--a-line2);border-radius:12px;padding:16px;text-align:center;color:var(--a-muted);font-size:13px;cursor:pointer;user-select:none}
 .adm-rich-embed::before{content:attr(data-label)}
+
+/* Knowledge Base mention scan: status line and scan buttons above the chips. */
+.adm-scan{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;border:1px solid var(--a-line2);border-radius:10px;background:rgba(16,18,32,.03)}
+.adm-scan-status{display:flex;align-items:center;gap:8px;flex:1 1 320px;margin:0;font-size:13px;line-height:1.45;color:rgba(16,18,32,.72)}
+.adm-scan-status svg{flex:none;color:#1a8a4a}
+.adm-scan-status.is-busy,.adm-scan-status.is-done{color:#101220}
+.adm-scan-status.is-error{color:#b3261e}
+.adm-scan-spinner{flex:none;width:14px;height:14px;border:2px solid rgba(10,132,255,.25);border-top-color:#0a84ff;border-radius:50%;animation:adm-example-spin .8s linear infinite}
+.adm-scan-actions{display:flex;gap:8px;flex-wrap:wrap}
+.adm .adm-scan-ai{background:#101220!important;border-color:#101220!important;color:#fff!important}
+.adm .adm-scan-ai:disabled,.adm-scan-actions .adm-pill:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.adm-scan-spinner{animation-duration:2.4s}}

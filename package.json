@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@lovable.dev/ai-gateway": "^0.2.1",
     "@lovable.dev/cloud-auth-js": "^1.1.2",
     "@supabase/supabase-js": "^2.119.0",
     "@tiptap/extension-image": "^3",
