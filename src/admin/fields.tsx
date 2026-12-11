@@ -2,6 +2,7 @@
 import { canEdit } from './role'
 import { useRef, useState, type ReactNode } from 'react'
 import type { Field, Opt } from './schemas'
+import { toggleChip } from './schemas'
 import { uploadImage } from './media'
 import { I } from './icons'
 import { DateField } from './DateField'
@@ -59,24 +60,24 @@ function ImageField({ value, onChange, folder }: { value: string; onChange: (v: 
   )
 }
 
-function Chips({ options, value, onChange, custom }: { options: Opt[]; value: string[]; onChange: (v: string[]) => void; custom?: boolean }) {
+function Chips({ options, value, onChange, custom, single }: { options: Opt[]; value: string[]; onChange: (v: string[]) => void; custom?: boolean; single?: boolean }) {
   const [q, setQ] = useState('')
   const known = new Set(options.map(([v]) => v))
   const extra = value.filter((v) => !known.has(v)).map((v) => [v, v] as Opt)
   const all = [...options, ...extra]
   const shown = all.filter(([v, l]) => value.includes(v) || !q || l.toLowerCase().includes(q.toLowerCase()))
-  const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v])
+  const toggle = (v: string) => onChange(toggleChip(value, v, single))
   return (
     <div>
       {all.length > 12 && <input className="adm-field adm-field--sm" placeholder="Filter…" value={q} onChange={(e) => setQ(e.target.value)} />}
       <div className="adm-chips">
         {shown.map(([v, l]) => (
-          <button type="button" key={v} className={'adm-chip' + (value.includes(v) ? ' is-on' : '')} onClick={() => toggle(v)}>
+          <button type="button" key={v} aria-pressed={value.includes(v)} className={'adm-chip' + (value.includes(v) ? ' is-on' : '')} onClick={() => toggle(v)}>
             {value.includes(v) && I.check}{l}
           </button>
         ))}
         {custom && q && !all.some(([, l]) => l.toLowerCase() === q.toLowerCase()) && (
-          <button type="button" className="adm-chip adm-chip--add" onClick={() => { onChange([...value, q.trim()]); setQ('') }}>{I.plus}Add “{q.trim()}”</button>
+          <button type="button" className="adm-chip adm-chip--add" onClick={() => { onChange(toggleChip(value, q.trim(), single)); setQ('') }}>{I.plus}Add “{q.trim()}”</button>
         )}
       </div>
     </div>
@@ -208,7 +209,7 @@ export function FieldInput({ f, value, onChange, folder, rich }: { f: Field; val
         {f.options().map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
     )
-    case 'chips': return <Chips options={f.options()} value={value || []} onChange={onChange} custom={f.custom} />
+    case 'chips': return <Chips options={f.options()} value={value || []} onChange={onChange} custom={f.custom} single={f.single} />
     case 'records': return <Records f={f} value={value || []} onChange={onChange} />
     case 'dict': return (
       <div className="adm-dict">
