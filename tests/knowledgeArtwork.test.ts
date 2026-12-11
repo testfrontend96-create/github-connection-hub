@@ -11,7 +11,8 @@ test('every built-in Knowledge Base picture has an optimized WebP version', () =
   const optimizedDir = `${originalDir}/webp`
   const originals = readdirSync(originalDir).filter(name => name.endsWith('.asset.json'))
   const optimized = readdirSync(optimizedDir).filter(name => name.endsWith('.asset.json'))
-  expect(optimized.sort()).toEqual(originals.sort())
+  // Pictures added after the conversion exist only as WebP, so the optimized set may be larger.
+  expect(optimized).toEqual(expect.arrayContaining(originals))
 
   let originalBytes = 0
   let optimizedBytes = 0

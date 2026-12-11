@@ -945,5 +945,267 @@
       "red-light-therapy"
     ],
     "updated": "2026-08-09"
+  },
+  {
+    "slug": "smart-ring",
+    "name": "Smart Ring",
+    "type": "device",
+    "aka": [
+      "Sleep tracking ring",
+      "Wearable ring",
+      "Health ring"
+    ],
+    "topics": [
+      "tracking",
+      "sleep",
+      "recovery"
+    ],
+    "evidence": "Moderate",
+    "summary": "A smart ring is a finger-worn sensor that tracks heart rate, heart rate variability, skin temperature and movement around the clock. It is most useful overnight, where it gives a reliable picture of sleep timing and recovery trends — and a less reliable picture of sleep stages.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Finger-worn wearable sensor"
+      },
+      {
+        "label": "What it measures",
+        "value": "Heart rate, HRV, skin temperature, blood oxygen, movement"
+      },
+      {
+        "label": "Most reliable for",
+        "value": "Resting heart rate, overnight HRV, sleep and wake timing"
+      },
+      {
+        "label": "Least reliable for",
+        "value": "Sleep stages, calories burned, daytime exercise heart rate"
+      },
+      {
+        "label": "Battery life",
+        "value": "Typically 4–7 days between charges"
+      }
+    ],
+    "sections": [
+      {
+        "h": "How a smart ring works",
+        "body": [
+          "The ring shines small green, red and infrared lights into the finger and reads how much is reflected back, a technique called photoplethysmography. Each heartbeat changes the blood volume under the sensor, which lets the ring calculate heart rate and the beat-to-beat spacing that makes up heart rate variability.",
+          "The finger is a good place to measure: arteries sit close to the surface and the fit is snug, so overnight signals are usually cleaner than those from a wrist device. A temperature sensor and a motion sensor fill in the rest."
+        ]
+      },
+      {
+        "h": "What the numbers are good for",
+        "body": [
+          "Resting heart rate, overnight HRV and total sleep time agree well with laboratory equipment. Sleep stage estimates are weaker: rings tell sleep from wake accurately, but agree with laboratory staging only around two thirds of the time for deep and REM sleep.",
+          "The value is in trends, not single nights. A resting heart rate that climbs for several days, an HRV that drops below your own baseline, or a skin temperature that rises often shows up before you feel ill, overtrained or under-recovered."
+        ]
+      },
+      {
+        "h": "Getting useful data from it",
+        "list": [
+          "Wear it for two to three weeks before acting on anything, so the ring can learn your personal baseline.",
+          "Compare yourself with your own average, never with other people's numbers.",
+          "Look at weekly trends for HRV and resting heart rate rather than reacting to one poor night.",
+          "Use readiness or recovery scores as a prompt to check how you feel, not as an instruction.",
+          "If the scores start to make you anxious about sleep, take a break from checking them — worry about sleep data is a recognised cause of worse sleep."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are smart rings accurate?",
+        "a": "For resting heart rate, overnight heart rate variability and total sleep time, smart rings agree closely with clinical equipment. Sleep stage estimates and calorie counts are much less accurate and are best treated as rough guides."
+      },
+      {
+        "q": "Is a smart ring better than a smartwatch?",
+        "a": "For sleep and overnight recovery, a ring is usually more comfortable and gives a cleaner signal. For exercise tracking, GPS and daytime heart rate, a watch is the better tool."
+      },
+      {
+        "q": "What should I look at first on a smart ring?",
+        "a": "Start with sleep timing, resting heart rate and overnight HRV, compared with your own baseline over several weeks. These three are the best-validated measurements and the easiest to act on."
+      }
+    ],
+    "related": [
+      "hrv",
+      "deep-sleep",
+      "sleep-hygiene-protocol",
+      "circadian-rhythm",
+      "continuous-glucose-monitoring"
+    ],
+    "updated": "2026-12-10"
+  },
+  {
+    "slug": "dexa-scan",
+    "name": "DEXA Scan",
+    "type": "diagnostic",
+    "aka": [
+      "DXA",
+      "Dual-energy X-ray absorptiometry",
+      "Body composition scan",
+      "Bone density scan"
+    ],
+    "topics": [
+      "tracking",
+      "longevity",
+      "performance"
+    ],
+    "evidence": "Strong",
+    "summary": "A DEXA scan uses two low-dose X-ray beams to measure bone density, fat mass and lean mass across the whole body. It is the reference method for bone density and one of the most precise ways to track body composition, including the visceral fat that scales and mirrors miss.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Low-dose X-ray imaging test"
+      },
+      {
+        "label": "What it measures",
+        "value": "Bone mineral density, fat mass, lean mass, visceral fat"
+      },
+      {
+        "label": "Time needed",
+        "value": "About 10 minutes, lying still and fully clothed"
+      },
+      {
+        "label": "Radiation",
+        "value": "Very low — less than a day of natural background exposure"
+      },
+      {
+        "label": "Sensible frequency",
+        "value": "Every 6–12 months for body composition; every 1–2 years for bone density"
+      }
+    ],
+    "sections": [
+      {
+        "h": "What a DEXA scan shows",
+        "body": [
+          "The scanner passes two X-ray beams of different energies through the body. Bone, fat and lean tissue absorb them differently, which lets the machine separate the three and map them region by region — arms, legs, trunk, left and right.",
+          "For biohackers three results matter most: bone mineral density, which predicts fracture risk decades ahead; appendicular lean mass, the muscle on your arms and legs, which tracks closely with healthy ageing; and visceral fat, the fat around the organs that drives metabolic risk even at a normal weight."
+        ]
+      },
+      {
+        "h": "Reading the report",
+        "body": [
+          "Bone density is reported as a T-score, which compares you with a healthy young adult, and a Z-score, which compares you with people your own age. A T-score of −1.0 or above is considered normal; −2.5 or below indicates osteoporosis.",
+          "Body fat percentage attracts the attention, but it is the least actionable number. Lean mass relative to height and the visceral fat estimate say more about long-term health, and change more meaningfully with training and nutrition."
+        ]
+      },
+      {
+        "h": "Getting a comparable result",
+        "list": [
+          "Use the same machine and the same clinic each time; different scanners can disagree by several percent.",
+          "Scan in the morning, fasted, and normally hydrated — a large meal or dehydration shifts the lean mass reading.",
+          "Avoid hard training the day before, since swollen muscles hold extra water.",
+          "Skip calcium supplements for 24 hours beforehand, as an undissolved tablet can distort the bone reading.",
+          "Do not scan if you are or may be pregnant."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a DEXA scan used for?",
+        "a": "A DEXA scan measures bone mineral density and body composition. It is the standard test for diagnosing osteoporosis and is widely used to track fat mass, lean mass and visceral fat over time."
+      },
+      {
+        "q": "Is a DEXA scan safe?",
+        "a": "Yes. The radiation dose is very low, lower than a day of natural background radiation and far below a standard chest X-ray. The main exception is pregnancy, when the scan should be avoided."
+      },
+      {
+        "q": "How often should I get a DEXA scan?",
+        "a": "For body composition, every six to twelve months is enough to see real change. For bone density, every one to two years is typical, because bone changes slowly."
+      }
+    ],
+    "related": [
+      "protein-intake",
+      "creatine",
+      "vo2-max",
+      "vitamin-d-blood",
+      "biological-age"
+    ],
+    "updated": "2026-12-10"
+  },
+  {
+    "slug": "blue-light",
+    "name": "Blue Light",
+    "type": "environmental",
+    "aka": [
+      "Blue light exposure",
+      "Short-wavelength light",
+      "Screen light"
+    ],
+    "topics": [
+      "sleep",
+      "cognition",
+      "hormones"
+    ],
+    "evidence": "Moderate",
+    "summary": "Blue light is the short-wavelength part of visible light, strongest in daylight and also emitted by screens and LED lighting. It is the main signal that sets the body clock: helpful in the morning, when it raises alertness, and disruptive at night, when it delays melatonin and sleep.",
+    "keyFacts": [
+      {
+        "label": "Type",
+        "value": "Environmental light exposure"
+      },
+      {
+        "label": "Wavelength",
+        "value": "Roughly 450–495 nm; the body clock responds most around 480 nm"
+      },
+      {
+        "label": "Main effect",
+        "value": "Suppresses melatonin and shifts the body clock"
+      },
+      {
+        "label": "Biggest source",
+        "value": "Daylight — far brighter than any screen"
+      },
+      {
+        "label": "Key window",
+        "value": "The two to three hours before bed"
+      }
+    ],
+    "sections": [
+      {
+        "h": "Why blue light matters",
+        "body": [
+          "Specialised cells in the retina contain a pigment called melanopsin that responds most strongly to blue light. They do not help you see; they report brightness directly to the brain's master clock, which uses that signal to decide whether it is day or night.",
+          "In the morning this is exactly what you want: bright, blue-rich light raises alertness and anchors the body clock. In the evening the same signal tells the brain it is still daytime, holding back melatonin and pushing sleep later."
+        ]
+      },
+      {
+        "h": "How big the effect really is",
+        "body": [
+          "Laboratory studies show that evening light can suppress melatonin and delay the body clock. The effect of a phone or laptop on its own is smaller than headlines suggest — studies of evening screen use typically find sleep delayed by around ten minutes.",
+          "Total brightness and timing matter more than colour alone. Bright overhead lighting in the evening and too little daylight in the morning usually do more harm than a screen. The evidence that screen blue light damages the eyes is weak."
+        ]
+      },
+      {
+        "h": "Managing your exposure",
+        "list": [
+          "Get outside within an hour of waking for 10 to 20 minutes, longer on overcast days.",
+          "Dim overhead lights two to three hours before bed and switch to low, warm lamps.",
+          "Turn on night mode and lower screen brightness in the evening.",
+          "Blue-blocking glasses can help in the evening if you cannot control your lighting; wearing them in the daytime works against you.",
+          "Keep the bedroom as dark as possible — even dim light during sleep raises heart rate and impairs next-day glucose control."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is blue light bad for you?",
+        "a": "Not in itself. Blue light in the morning and daytime improves alertness and keeps the body clock on time. It becomes a problem in the evening, when it suppresses melatonin and delays sleep."
+      },
+      {
+        "q": "Do blue light glasses work?",
+        "a": "Amber or orange lenses worn in the evening can reduce melatonin suppression and modestly improve sleep in some people. Clear 'computer' lenses filter very little blue light, and there is no good evidence they reduce eye strain."
+      },
+      {
+        "q": "How long before bed should I avoid screens?",
+        "a": "Reducing bright light of all kinds for two to three hours before bed has the largest effect. If you do use a screen, lowering its brightness and enabling night mode makes more difference than the exact cut-off time."
+      }
+    ],
+    "related": [
+      "circadian-rhythm",
+      "melatonin",
+      "sleep-hygiene-protocol",
+      "deep-sleep",
+      "red-light-therapy"
+    ],
+    "updated": "2026-12-10"
   }
 ]
