@@ -6,7 +6,7 @@ describe('unpublished article previews', () => {
   const now = Date.now()
   const storage = (value: unknown) => ({ getItem: (key: string) => key === 'hub-article-preview:token' ? JSON.stringify(value) : null })
   it('prepares the exact same article defaults for preview and applying edits without mutating the form', () => {
-    expect(prepareArticle(article, 'private-draft')).toEqual({ ...article, slug: 'private-draft', sourceUrl: undefined, readTime: 1, categories: ['Blog'], excerpt: 'Draft introduction' })
+    expect(prepareArticle(article, 'private-draft')).toEqual({ ...article, slug: 'private-draft', sourceUrl: undefined, readTime: 1, categories: ['Health & Wellness'], excerpt: 'Draft introduction' })
     expect(article).not.toHaveProperty('slug')
   })
   it('reads unsaved article text and quote labels from this tab only', () => {
