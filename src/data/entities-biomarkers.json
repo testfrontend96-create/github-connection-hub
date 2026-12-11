@@ -39,17 +39,28 @@
         "value": "During sleep or on waking, consistently"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What HRV actually measures",
-        "body": [
-          "A healthy heart does not beat like a metronome. The interval between beats varies slightly with breathing and with autonomic input. High variability indicates strong parasympathetic — vagal — influence, which is the state associated with rest, digestion and recovery. Low variability indicates sympathetic dominance: stress, illness, poor sleep, alcohol, or accumulated training load.",
-          "The number itself is nearly meaningless across people. A 25 ms RMSSD may be normal for one person and alarming for another. The signal is the deviation from your own rolling baseline."
-        ]
+        "t": "h2",
+        "text": "What HRV actually measures",
+        "id": "what-hrv-actually-measures"
       },
       {
-        "h": "What moves HRV",
-        "list": [
+        "t": "p",
+        "text": "A healthy heart does not beat like a metronome. The interval between beats varies slightly with breathing and with autonomic input. High variability indicates strong parasympathetic — vagal — influence, which is the state associated with rest, digestion and recovery. Low variability indicates sympathetic dominance: stress, illness, poor sleep, alcohol, or accumulated training load."
+      },
+      {
+        "t": "p",
+        "text": "The number itself is nearly meaningless across people. A 25 ms RMSSD may be normal for one person and alarming for another. The signal is the deviation from your own rolling baseline."
+      },
+      {
+        "t": "h2",
+        "text": "What moves HRV",
+        "id": "what-moves-hrv"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Alcohol — the single most reliable HRV suppressor; effects are visible for one to two nights.",
           "Sleep debt and late sleep timing.",
           "Training load, especially high-intensity work in the preceding 24 hours.",
@@ -59,11 +70,17 @@
         ]
       },
       {
-        "h": "How to use it without obsessing",
-        "body": [
-          "Use a seven-day rolling average rather than daily readings. A single low day is noise; three consecutive low days against your baseline is information — usually that the total load across training, sleep, alcohol and stress exceeds what you are recovering from.",
-          "The most common failure mode is anxiety about the number, which itself lowers HRV. Treat it as one input alongside subjective energy and performance, not a verdict."
-        ]
+        "t": "h2",
+        "text": "How to use it without obsessing",
+        "id": "how-to-use-it-without-obsessing"
+      },
+      {
+        "t": "p",
+        "text": "Use a seven-day rolling average rather than daily readings. A single low day is noise; three consecutive low days against your baseline is information — usually that the total load across training, sleep, alcohol and stress exceeds what you are recovering from."
+      },
+      {
+        "t": "p",
+        "text": "The most common failure mode is anxiety about the number, which itself lowers HRV. Treat it as one input alongside subjective energy and performance, not a verdict."
       }
     ],
     "faq": [
@@ -133,17 +150,28 @@
         "value": "Age, alcohol, late eating, elevated evening temperature"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why deep sleep matters",
-        "body": [
-          "During slow-wave sleep the brain shifts into large synchronised waves, growth hormone pulses, and the glymphatic system increases clearance of metabolic byproducts including beta-amyloid. This is the physiological basis for the link between long-term poor sleep and neurodegenerative risk.",
-          "Because deep sleep is concentrated early in the night, going to bed two hours late does not simply shorten sleep evenly — it disproportionately cuts deep sleep, while sleeping in disproportionately preserves REM."
-        ]
+        "t": "h2",
+        "text": "Why deep sleep matters",
+        "id": "why-deep-sleep-matters"
       },
       {
-        "h": "What reduces deep sleep",
-        "list": [
+        "t": "p",
+        "text": "During slow-wave sleep the brain shifts into large synchronised waves, growth hormone pulses, and the glymphatic system increases clearance of metabolic byproducts including beta-amyloid. This is the physiological basis for the link between long-term poor sleep and neurodegenerative risk."
+      },
+      {
+        "t": "p",
+        "text": "Because deep sleep is concentrated early in the night, going to bed two hours late does not simply shorten sleep evenly — it disproportionately cuts deep sleep, while sleeping in disproportionately preserves REM."
+      },
+      {
+        "t": "h2",
+        "text": "What reduces deep sleep",
+        "id": "what-reduces-deep-sleep"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Alcohol — sedates initially, then fragments the second half of the night and suppresses REM.",
           "Late large meals, which keep core temperature and digestive activity elevated.",
           "A warm bedroom; core temperature must fall to initiate and sustain slow-wave sleep.",
@@ -152,11 +180,17 @@
         ]
       },
       {
-        "h": "A note on wearable accuracy",
-        "body": [
-          "Consumer wearables infer sleep stages from heart rate, movement and temperature rather than measuring brain activity. Stage-level accuracy against polysomnography is moderate — good enough to track your own trends, not good enough to treat a single night as a clinical measurement.",
-          "Use the trend line. If your deep sleep average rises over three weeks after you move dinner earlier, that is a usable signal."
-        ]
+        "t": "h2",
+        "text": "A note on wearable accuracy",
+        "id": "a-note-on-wearable-accuracy"
+      },
+      {
+        "t": "p",
+        "text": "Consumer wearables infer sleep stages from heart rate, movement and temperature rather than measuring brain activity. Stage-level accuracy against polysomnography is moderate — good enough to track your own trends, not good enough to treat a single night as a clinical measurement."
+      },
+      {
+        "t": "p",
+        "text": "Use the trend line. If your deep sleep average rises over three weeks after you move dinner earlier, that is a usable signal."
       }
     ],
     "faq": [
@@ -222,17 +256,28 @@
         "value": "Roughly 10 percent per decade if untrained"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why longevity researchers care about it",
-        "body": [
-          "Large cohort studies comparing cardiorespiratory fitness categories find that the gap in mortality risk between the lowest and highest fitness groups exceeds the gap attributable to smoking, diabetes or hypertension. Moving out of the bottom quartile produces the largest single improvement.",
-          "The practical reading: VO2 max is not a competitive metric for athletes. It is a functional reserve measure — how much physiological headroom you have as you age."
-        ]
+        "t": "h2",
+        "text": "Why longevity researchers care about it",
+        "id": "why-longevity-researchers-care-about-it"
       },
       {
-        "h": "How to raise it",
-        "list": [
+        "t": "p",
+        "text": "Large cohort studies comparing cardiorespiratory fitness categories find that the gap in mortality risk between the lowest and highest fitness groups exceeds the gap attributable to smoking, diabetes or hypertension. Moving out of the bottom quartile produces the largest single improvement."
+      },
+      {
+        "t": "p",
+        "text": "The practical reading: VO2 max is not a competitive metric for athletes. It is a functional reserve measure — how much physiological headroom you have as you age."
+      },
+      {
+        "t": "h2",
+        "text": "How to raise it",
+        "id": "how-to-raise-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Build an aerobic base with zone 2 training — three to four hours per week is a common target.",
           "Add one weekly high-intensity session; 4x4 minute intervals at near-maximal effort is the best-studied protocol.",
           "Maintain lean mass; VO2 max is normalised to bodyweight, so body composition affects the number.",
@@ -240,11 +285,17 @@
         ]
       },
       {
-        "h": "Wearable estimates",
-        "body": [
-          "Watch-estimated VO2 max derives from the relationship between pace and heart rate during outdoor runs. It is reasonably good at tracking change in one person over time and considerably less reliable as an absolute number.",
-          "If the absolute value matters to you — for example to compare against age percentile tables — a lab test is worth doing once."
-        ]
+        "t": "h2",
+        "text": "Wearable estimates",
+        "id": "wearable-estimates"
+      },
+      {
+        "t": "p",
+        "text": "Watch-estimated VO2 max derives from the relationship between pace and heart rate during outdoor runs. It is reasonably good at tracking change in one person over time and considerably less reliable as an absolute number."
+      },
+      {
+        "t": "p",
+        "text": "If the absolute value matters to you — for example to compare against age percentile tables — a lab test is worth doing once."
       }
     ],
     "faq": [
@@ -307,17 +358,28 @@
         "value": "Standard annual blood panels — usually must be requested"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "The marker standard panels miss",
-        "body": [
-          "Insulin resistance develops gradually. For years, the pancreas compensates by producing more insulin, and fasting glucose stays in the normal range. By the time glucose rises, considerable beta cell capacity has already been lost.",
-          "Fasting insulin — and HOMA-IR, which combines it with glucose — reveals that compensation. This is why it appears on almost every serious longevity panel and almost no routine one."
-        ]
+        "t": "h2",
+        "text": "The marker standard panels miss",
+        "id": "the-marker-standard-panels-miss"
       },
       {
-        "h": "What moves it",
-        "list": [
+        "t": "p",
+        "text": "Insulin resistance develops gradually. For years, the pancreas compensates by producing more insulin, and fasting glucose stays in the normal range. By the time glucose rises, considerable beta cell capacity has already been lost."
+      },
+      {
+        "t": "p",
+        "text": "Fasting insulin — and HOMA-IR, which combines it with glucose — reveals that compensation. This is why it appears on almost every serious longevity panel and almost no routine one."
+      },
+      {
+        "t": "h2",
+        "text": "What moves it",
+        "id": "what-moves-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Visceral fat reduction — the single largest lever.",
           "Resistance training, which increases glucose disposal into muscle independently of insulin.",
           "Zone 2 aerobic work, improving mitochondrial fat oxidation.",
@@ -326,11 +388,17 @@
         ]
       },
       {
-        "h": "Interpreting it honestly",
-        "body": [
-          "Reference ranges on lab reports are wide because they describe the population, and a large part of that population is metabolically unwell. A result flagged as normal may still be well above optimal.",
-          "Track the trend across at least two measurements taken under the same conditions — same fasting duration, similar activity in the preceding days."
-        ]
+        "t": "h2",
+        "text": "Interpreting it honestly",
+        "id": "interpreting-it-honestly"
+      },
+      {
+        "t": "p",
+        "text": "Reference ranges on lab reports are wide because they describe the population, and a large part of that population is metabolically unwell. A result flagged as normal may still be well above optimal."
+      },
+      {
+        "t": "p",
+        "text": "Track the trend across at least two measurements taken under the same conditions — same fasting duration, similar activity in the preceding days."
       }
     ],
     "faq": [
@@ -391,24 +459,41 @@
         "value": "Inexpensive, widely available, rarely ordered by default"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Particles, not cholesterol",
-        "body": [
-          "Atherosclerosis begins when an apoB-containing particle crosses the arterial wall and is retained. The probability of that happening scales with how many particles are present, not with how much cholesterol each one carries.",
-          "Two people can have identical LDL cholesterol with very different particle counts. The one with more, smaller particles carries higher risk — and only ApoB reveals that."
-        ]
+        "t": "h2",
+        "text": "Particles, not cholesterol",
+        "id": "particles-not-cholesterol"
       },
       {
-        "h": "Why it is the better test",
-        "body": [
-          "In studies where LDL cholesterol and ApoB disagree, ApoB tracks risk. Several major lipid guidelines now recognise it as a preferred or co-primary target, particularly in people with metabolic syndrome, diabetes or high triglycerides — the exact groups where LDL-C is most misleading.",
-          "It costs little more than a standard lipid panel, and unlike LDL-C it does not require fasting for a valid result."
-        ]
+        "t": "p",
+        "text": "Atherosclerosis begins when an apoB-containing particle crosses the arterial wall and is retained. The probability of that happening scales with how many particles are present, not with how much cholesterol each one carries."
       },
       {
-        "h": "What lowers it",
-        "list": [
+        "t": "p",
+        "text": "Two people can have identical LDL cholesterol with very different particle counts. The one with more, smaller particles carries higher risk — and only ApoB reveals that."
+      },
+      {
+        "t": "h2",
+        "text": "Why it is the better test",
+        "id": "why-it-is-the-better-test"
+      },
+      {
+        "t": "p",
+        "text": "In studies where LDL cholesterol and ApoB disagree, ApoB tracks risk. Several major lipid guidelines now recognise it as a preferred or co-primary target, particularly in people with metabolic syndrome, diabetes or high triglycerides — the exact groups where LDL-C is most misleading."
+      },
+      {
+        "t": "p",
+        "text": "It costs little more than a standard lipid panel, and unlike LDL-C it does not require fasting for a valid result."
+      },
+      {
+        "t": "h2",
+        "text": "What lowers it",
+        "id": "what-lowers-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Reducing saturated fat intake and replacing it with unsaturated sources.",
           "Soluble fibre, which increases hepatic clearance of apoB particles.",
           "Weight loss and improved insulin sensitivity, which reduce VLDL production.",
@@ -475,17 +560,28 @@
         "value": "Acute infection or hard training can spike it temporarily"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Acute versus chronic signal",
-        "body": [
-          "CRP rises sharply during infection — values in the tens or hundreds are an acute-phase response, not a longevity signal. The marker of interest here is the persistent low-grade elevation between 1 and 3 mg/L or above, measured when you are well.",
-          "That chronic elevation is what the term inflammaging describes: a slow background inflammatory tone that increases with age and correlates with most age-related disease."
-        ]
+        "t": "h2",
+        "text": "Acute versus chronic signal",
+        "id": "acute-versus-chronic-signal"
       },
       {
-        "h": "Testing correctly",
-        "list": [
+        "t": "p",
+        "text": "CRP rises sharply during infection — values in the tens or hundreds are an acute-phase response, not a longevity signal. The marker of interest here is the persistent low-grade elevation between 1 and 3 mg/L or above, measured when you are well."
+      },
+      {
+        "t": "p",
+        "text": "That chronic elevation is what the term inflammaging describes: a slow background inflammatory tone that increases with age and correlates with most age-related disease."
+      },
+      {
+        "t": "h2",
+        "text": "Testing correctly",
+        "id": "testing-correctly"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Do not test within two weeks of an infection, vaccination or injury.",
           "Avoid testing within 48 hours of an unusually hard training session.",
           "Repeat at least twice, several weeks apart, before drawing conclusions.",
@@ -493,11 +589,17 @@
         ]
       },
       {
-        "h": "What lowers chronic inflammation",
-        "body": [
-          "The interventions that work are unglamorous: reducing visceral fat, sleeping adequately, regular aerobic exercise, adequate omega-3 intake, treating periodontal disease, and moderating alcohol.",
-          "Sauna use has some of the more interesting supporting data, with observational cohorts linking frequent use to lower inflammatory markers and cardiovascular mortality."
-        ]
+        "t": "h2",
+        "text": "What lowers chronic inflammation",
+        "id": "what-lowers-chronic-inflammation"
+      },
+      {
+        "t": "p",
+        "text": "The interventions that work are unglamorous: reducing visceral fat, sleeping adequately, regular aerobic exercise, adequate omega-3 intake, treating periodontal disease, and moderating alcohol."
+      },
+      {
+        "t": "p",
+        "text": "Sauna use has some of the more interesting supporting data, with observational cohorts linking frequent use to lower inflammatory markers and cardiovascular mortality."
       }
     ],
     "faq": [
@@ -556,27 +658,45 @@
         "value": "VO2 max, grip strength, ApoB, hs-CRP, HbA1c"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Not all clocks measure the same thing",
-        "body": [
-          "First-generation clocks were trained to predict chronological age from methylation, which means an accurate clock tells you what you already know. Second-generation clocks such as PhenoAge and GrimAge were trained against mortality and clinical markers, and DunedinPACE estimates the rate at which you are aging right now.",
-          "For anyone testing, the pace-of-aging style output is the more actionable one, because it can respond to changes within a year."
-        ]
+        "t": "h2",
+        "text": "Not all clocks measure the same thing",
+        "id": "not-all-clocks-measure-the-same-thing"
       },
       {
-        "h": "How seriously to take the number",
-        "body": [
-          "Test-retest variability in consumer epigenetic testing can be several years between samples taken close together. A single result that says you are five years younger than your birth certificate should not be treated as a measurement in the way a blood pressure reading is.",
-          "Use it as one data point in a panel, repeated annually under consistent conditions, and give more weight to functional markers you can verify — cardiorespiratory fitness, strength, metabolic panels."
-        ]
+        "t": "p",
+        "text": "First-generation clocks were trained to predict chronological age from methylation, which means an accurate clock tells you what you already know. Second-generation clocks such as PhenoAge and GrimAge were trained against mortality and clinical markers, and DunedinPACE estimates the rate at which you are aging right now."
       },
       {
-        "h": "A practical alternative",
-        "body": [
-          "A composite of VO2 max percentile, grip strength, ApoB, fasting insulin, hs-CRP and sleep consistency gives a picture of biological aging that is cheaper, more reproducible, and directly actionable — each component has a known intervention.",
-          "Epigenetic testing is a legitimate research tool and an interesting personal experiment. It is not yet a dashboard to steer by."
-        ]
+        "t": "p",
+        "text": "For anyone testing, the pace-of-aging style output is the more actionable one, because it can respond to changes within a year."
+      },
+      {
+        "t": "h2",
+        "text": "How seriously to take the number",
+        "id": "how-seriously-to-take-the-number"
+      },
+      {
+        "t": "p",
+        "text": "Test-retest variability in consumer epigenetic testing can be several years between samples taken close together. A single result that says you are five years younger than your birth certificate should not be treated as a measurement in the way a blood pressure reading is."
+      },
+      {
+        "t": "p",
+        "text": "Use it as one data point in a panel, repeated annually under consistent conditions, and give more weight to functional markers you can verify — cardiorespiratory fitness, strength, metabolic panels."
+      },
+      {
+        "t": "h2",
+        "text": "A practical alternative",
+        "id": "a-practical-alternative"
+      },
+      {
+        "t": "p",
+        "text": "A composite of VO2 max percentile, grip strength, ApoB, fasting insulin, hs-CRP and sleep consistency gives a picture of biological aging that is cheaper, more reproducible, and directly actionable — each component has a known intervention."
+      },
+      {
+        "t": "p",
+        "text": "Epigenetic testing is a legitimate research tool and an interesting personal experiment. It is not yet a dashboard to steer by."
       }
     ],
     "faq": [
@@ -634,13 +754,19 @@
         "value": "Widely available, inexpensive, rarely ordered by default"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why the standard test misleads",
-        "body": [
-          "The body defends serum magnesium concentration tightly, pulling from bone and tissue when intake falls. A normal serum magnesium result is therefore compatible with meaningful depletion, which is why it is a poor screening test.",
-          "RBC magnesium reflects intracellular status over the lifespan of a red blood cell — roughly 120 days — making it a better indicator of longer-term intake."
-        ]
+        "t": "h2",
+        "text": "Why the standard test misleads",
+        "id": "why-the-standard-test-misleads"
+      },
+      {
+        "t": "p",
+        "text": "The body defends serum magnesium concentration tightly, pulling from bone and tissue when intake falls. A normal serum magnesium result is therefore compatible with meaningful depletion, which is why it is a poor screening test."
+      },
+      {
+        "t": "p",
+        "text": "RBC magnesium reflects intracellular status over the lifespan of a red blood cell — roughly 120 days — making it a better indicator of longer-term intake."
       }
     ],
     "faq": [
@@ -694,17 +820,28 @@
         "value": "Sugar, refined carbohydrate, alcohol and exercise"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What triglycerides tell you",
-        "body": [
-          "After a meal, fat and surplus carbohydrate are packaged into triglycerides and sent through the blood to be burned or stored. When the level stays high between meals, the liver is usually producing more than the body is clearing — a pattern closely tied to insulin resistance and fatty liver.",
-          "Raised triglycerides are linked with a higher risk of heart disease, and levels of 500 mg/dL or more also raise the risk of pancreatitis. Divided by HDL cholesterol, the result gives a rough, free proxy for insulin resistance: a ratio above about 3 (in mg/dL) is a common warning sign."
-        ]
+        "t": "h2",
+        "text": "What triglycerides tell you",
+        "id": "what-triglycerides-tell-you"
       },
       {
-        "h": "What raises them",
-        "list": [
+        "t": "p",
+        "text": "After a meal, fat and surplus carbohydrate are packaged into triglycerides and sent through the blood to be burned or stored. When the level stays high between meals, the liver is usually producing more than the body is clearing — a pattern closely tied to insulin resistance and fatty liver."
+      },
+      {
+        "t": "p",
+        "text": "Raised triglycerides are linked with a higher risk of heart disease, and levels of 500 mg/dL or more also raise the risk of pancreatitis. Divided by HDL cholesterol, the result gives a rough, free proxy for insulin resistance: a ratio above about 3 (in mg/dL) is a common warning sign."
+      },
+      {
+        "t": "h2",
+        "text": "What raises them",
+        "id": "what-raises-them"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Sugary drinks, sweets and refined starches.",
           "Alcohol, even in moderate amounts in sensitive people.",
           "Excess body fat around the waist and a sedentary routine.",
@@ -713,8 +850,13 @@
         ]
       },
       {
-        "h": "How to lower them",
-        "list": [
+        "t": "h2",
+        "text": "How to lower them",
+        "id": "how-to-lower-them"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Cut back on added sugar, refined carbohydrate and alcohol first — this is where most of the change comes from.",
           "Do regular aerobic exercise; a single session lowers the next day's level.",
           "Losing 5 to 10 percent of body weight typically lowers triglycerides by around 20 percent.",
@@ -784,24 +926,41 @@
         "value": "Transferrin saturation, haemoglobin and hs-CRP"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why ferritin matters",
-        "body": [
-          "Iron carries oxygen in red blood cells and is needed to make energy in every cell. Ferritin falls before haemoglobin does, so stores can be empty — with fatigue, poor exercise tolerance, hair shedding or restless legs — long before a blood count shows anaemia.",
-          "People who menstruate, pregnant women, endurance athletes, frequent blood donors and those eating little or no meat are the groups most often low."
-        ]
+        "t": "h2",
+        "text": "Why ferritin matters",
+        "id": "why-ferritin-matters"
       },
       {
-        "h": "Reading the number",
-        "body": [
-          "A ferritin below about 30 ng/mL makes iron deficiency very likely. A normal or high number does not always rule it out: ferritin rises with inflammation, so a result taken during illness, or alongside a raised hs-CRP, can look falsely reassuring.",
-          "A persistently high ferritin deserves a follow-up rather than a supplement. Common causes are inflammation, alcohol, fatty liver and metabolic problems; a high transferrin saturation alongside it points towards hereditary iron overload."
-        ]
+        "t": "p",
+        "text": "Iron carries oxygen in red blood cells and is needed to make energy in every cell. Ferritin falls before haemoglobin does, so stores can be empty — with fatigue, poor exercise tolerance, hair shedding or restless legs — long before a blood count shows anaemia."
       },
       {
-        "h": "Raising or lowering it",
-        "list": [
+        "t": "p",
+        "text": "People who menstruate, pregnant women, endurance athletes, frequent blood donors and those eating little or no meat are the groups most often low."
+      },
+      {
+        "t": "h2",
+        "text": "Reading the number",
+        "id": "reading-the-number"
+      },
+      {
+        "t": "p",
+        "text": "A ferritin below about 30 ng/mL makes iron deficiency very likely. A normal or high number does not always rule it out: ferritin rises with inflammation, so a result taken during illness, or alongside a raised hs-CRP, can look falsely reassuring."
+      },
+      {
+        "t": "p",
+        "text": "A persistently high ferritin deserves a follow-up rather than a supplement. Common causes are inflammation, alcohol, fatty liver and metabolic problems; a high transferrin saturation alongside it points towards hereditary iron overload."
+      },
+      {
+        "t": "h2",
+        "text": "Raising or lowering it",
+        "id": "raising-or-lowering-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Confirm low iron with a blood test before supplementing — excess iron is harmful.",
           "Iron is absorbed best on an empty stomach with vitamin C, and away from coffee, tea and calcium.",
           "Taking iron every other day is absorbed about as well as daily dosing and is often easier on the stomach.",
@@ -870,17 +1029,28 @@
         "value": "Weight, salt and potassium, exercise, alcohol and sleep"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why it matters",
-        "body": [
-          "Pressure that stays high slowly damages the lining of arteries and makes the heart work harder. Over years this raises the risk of heart attack, stroke, heart failure, kidney disease and dementia. Risk climbs steadily from readings as low as 115/75, which is why prevention-minded clinicians care about the number long before it reaches a treatment threshold.",
-          "US guidelines class 120–129 systolic with a diastolic under 80 as elevated, 130–139 or 80–89 as stage 1 hypertension, and 140/90 or above as stage 2."
-        ]
+        "t": "h2",
+        "text": "Why it matters",
+        "id": "why-it-matters"
       },
       {
-        "h": "Measuring it properly",
-        "list": [
+        "t": "p",
+        "text": "Pressure that stays high slowly damages the lining of arteries and makes the heart work harder. Over years this raises the risk of heart attack, stroke, heart failure, kidney disease and dementia. Risk climbs steadily from readings as low as 115/75, which is why prevention-minded clinicians care about the number long before it reaches a treatment threshold."
+      },
+      {
+        "t": "p",
+        "text": "US guidelines class 120–129 systolic with a diastolic under 80 as elevated, 130–139 or 80–89 as stage 1 hypertension, and 140/90 or above as stage 2."
+      },
+      {
+        "t": "h2",
+        "text": "Measuring it properly",
+        "id": "measuring-it-properly"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Use a validated upper-arm cuff in the right size; wrist and finger devices are less reliable.",
           "Sit with your back supported, feet flat and arm resting at heart level for five minutes first.",
           "Avoid caffeine, exercise and nicotine for 30 minutes beforehand.",
@@ -889,8 +1059,13 @@
         ]
       },
       {
-        "h": "Lowering it without medication",
-        "list": [
+        "t": "h2",
+        "text": "Lowering it without medication",
+        "id": "lowering-it-without-medication"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Losing weight lowers systolic pressure by roughly 1 mmHg per kilogram lost.",
           "Eat less salt and more potassium-rich foods such as vegetables, beans and fruit.",
           "Regular aerobic exercise and isometric holds such as wall sits each lower it by several points.",
@@ -960,17 +1135,28 @@
         "value": "ApoB, which counts the particles themselves"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What LDL cholesterol measures",
-        "body": [
-          "LDL particles carry cholesterol from the liver to the rest of the body. When there are more of them in the blood for longer, more become trapped in artery walls and start the build-up of plaque. Evidence from genetics, long-term population studies and drug trials all points the same way: risk tracks with cumulative exposure.",
-          "The standard result is an estimate of the cholesterol inside those particles, not a count of them. In people with high triglycerides or insulin resistance the estimate can look fine while the particle number, measured as ApoB, is high."
-        ]
+        "t": "h2",
+        "text": "What LDL cholesterol measures",
+        "id": "what-ldl-cholesterol-measures"
       },
       {
-        "h": "What moves it",
-        "list": [
+        "t": "p",
+        "text": "LDL particles carry cholesterol from the liver to the rest of the body. When there are more of them in the blood for longer, more become trapped in artery walls and start the build-up of plaque. Evidence from genetics, long-term population studies and drug trials all points the same way: risk tracks with cumulative exposure."
+      },
+      {
+        "t": "p",
+        "text": "The standard result is an estimate of the cholesterol inside those particles, not a count of them. In people with high triglycerides or insulin resistance the estimate can look fine while the particle number, measured as ApoB, is high."
+      },
+      {
+        "t": "h2",
+        "text": "What moves it",
+        "id": "what-moves-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Genetics set the baseline; very high levels from a young age suggest familial hypercholesterolaemia.",
           "Saturated fat raises it; replacing it with unsaturated fat lowers it.",
           "Soluble fibre from oats, beans and psyllium lowers it modestly.",
@@ -979,11 +1165,17 @@
         ]
       },
       {
-        "h": "Using the number",
-        "body": [
-          "A single result means more alongside the rest of the picture: age, blood pressure, smoking, family history, Lp(a) and ApoB. Targets tighten as overall risk rises.",
-          "When lifestyle changes are not enough, statins, ezetimibe and PCSK9 inhibitors lower LDL substantially and reduce heart attacks and strokes in trials. That decision belongs with a clinician who can weigh your overall risk."
-        ]
+        "t": "h2",
+        "text": "Using the number",
+        "id": "using-the-number"
+      },
+      {
+        "t": "p",
+        "text": "A single result means more alongside the rest of the picture: age, blood pressure, smoking, family history, Lp(a) and ApoB. Targets tighten as overall risk rises."
+      },
+      {
+        "t": "p",
+        "text": "When lifestyle changes are not enough, statins, ezetimibe and PCSK9 inhibitors lower LDL substantially and reduce heart attacks and strokes in trials. That decision belongs with a clinician who can weigh your overall risk."
       }
     ],
     "faq": [
@@ -1046,24 +1238,41 @@
         "value": "Very little"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why it matters",
-        "body": [
-          "A high Lp(a) raises the lifetime risk of heart attack, stroke and narrowing of the aortic valve, independently of LDL cholesterol. It helps explain heart disease in people who are otherwise fit, with normal cholesterol and no obvious risk factors, and in families where heart attacks come early.",
-          "Because the level is inherited, a high result is also a reason for parents, siblings and children to be tested."
-        ]
+        "t": "h2",
+        "text": "Why it matters",
+        "id": "why-it-matters"
       },
       {
-        "h": "What you can and cannot change",
-        "body": [
-          "Diet and exercise have little effect on Lp(a), and statins do not lower it. PCSK9 inhibitors reduce it by around a quarter, and several medicines designed specifically to lower Lp(a) are in late-stage trials; whether lowering it reduces heart attacks is still being tested.",
-          "What you can do today is lower everything else: keep LDL cholesterol or ApoB lower than you otherwise would, control blood pressure, stay active and do not smoke."
-        ]
+        "t": "p",
+        "text": "A high Lp(a) raises the lifetime risk of heart attack, stroke and narrowing of the aortic valve, independently of LDL cholesterol. It helps explain heart disease in people who are otherwise fit, with normal cholesterol and no obvious risk factors, and in families where heart attacks come early."
       },
       {
-        "h": "Getting tested",
-        "list": [
+        "t": "p",
+        "text": "Because the level is inherited, a high result is also a reason for parents, siblings and children to be tested."
+      },
+      {
+        "t": "h2",
+        "text": "What you can and cannot change",
+        "id": "what-you-can-and-cannot-change"
+      },
+      {
+        "t": "p",
+        "text": "Diet and exercise have little effect on Lp(a), and statins do not lower it. PCSK9 inhibitors reduce it by around a quarter, and several medicines designed specifically to lower Lp(a) are in late-stage trials; whether lowering it reduces heart attacks is still being tested."
+      },
+      {
+        "t": "p",
+        "text": "What you can do today is lower everything else: keep LDL cholesterol or ApoB lower than you otherwise would, control blood pressure, stay active and do not smoke."
+      },
+      {
+        "t": "h2",
+        "text": "Getting tested",
+        "id": "getting-tested"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Ask for Lp(a) by name — it is not part of a standard lipid panel.",
           "Results come in mg/dL or nmol/L; the two cannot be converted exactly.",
           "One test is usually enough unless it was taken during illness or around menopause.",
@@ -1133,17 +1342,28 @@
         "value": "Roughly 5–25 µg/dL, depending on the lab"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What cortisol does",
-        "body": [
-          "Cortisol is not a bad hormone. The morning surge gets you out of bed, releases stored energy and sharpens attention; short bursts during exercise or a deadline help you perform. Problems come when it stays raised late in the day, when it should be falling so that melatonin can rise and sleep can begin.",
-          "Because it swings so widely over 24 hours, a blood test at 8 a.m. and one at 4 p.m. can differ several-fold and both be normal. Tests are only meaningful when the time of the sample is known."
-        ]
+        "t": "h2",
+        "text": "What cortisol does",
+        "id": "what-cortisol-does"
       },
       {
-        "h": "What keeps it high",
-        "list": [
+        "t": "p",
+        "text": "Cortisol is not a bad hormone. The morning surge gets you out of bed, releases stored energy and sharpens attention; short bursts during exercise or a deadline help you perform. Problems come when it stays raised late in the day, when it should be falling so that melatonin can rise and sleep can begin."
+      },
+      {
+        "t": "p",
+        "text": "Because it swings so widely over 24 hours, a blood test at 8 a.m. and one at 4 p.m. can differ several-fold and both be normal. Tests are only meaningful when the time of the sample is known."
+      },
+      {
+        "t": "h2",
+        "text": "What keeps it high",
+        "id": "what-keeps-it-high"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Short or irregular sleep and late-night light.",
           "Ongoing psychological stress without recovery.",
           "Large amounts of caffeine, especially later in the day.",
@@ -1153,8 +1373,13 @@
         ]
       },
       {
-        "h": "Supporting a healthy rhythm",
-        "list": [
+        "t": "h2",
+        "text": "Supporting a healthy rhythm",
+        "id": "supporting-a-healthy-rhythm"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Get outdoor light soon after waking and keep a regular wake time.",
           "Keep caffeine to the morning.",
           "Balance hard training days with easy ones and enough food.",
@@ -1225,17 +1450,28 @@
         "value": "Falls by about 1% a year from midlife in men"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What testosterone does",
-        "body": [
-          "In both sexes testosterone helps build and maintain muscle and bone, drives libido, supports red blood cell production and influences mood, motivation and energy. Men make far more of it, but women need it too, and some of it is converted to estrogen in both.",
-          "Most testosterone in blood is bound to proteins, mainly SHBG and albumin; only a small share is free. Total testosterone is the usual first test, and free testosterone or SHBG is added when the total does not match the symptoms."
-        ]
+        "t": "h2",
+        "text": "What testosterone does",
+        "id": "what-testosterone-does"
       },
       {
-        "h": "What lowers it",
-        "list": [
+        "t": "p",
+        "text": "In both sexes testosterone helps build and maintain muscle and bone, drives libido, supports red blood cell production and influences mood, motivation and energy. Men make far more of it, but women need it too, and some of it is converted to estrogen in both."
+      },
+      {
+        "t": "p",
+        "text": "Most testosterone in blood is bound to proteins, mainly SHBG and albumin; only a small share is free. Total testosterone is the usual first test, and free testosterone or SHBG is added when the total does not match the symptoms."
+      },
+      {
+        "t": "h2",
+        "text": "What lowers it",
+        "id": "what-lowers-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Short or broken sleep, including untreated sleep apnea.",
           "Excess body fat, especially around the middle, and type 2 diabetes.",
           "Heavy alcohol use and long-term opioid or steroid medicines.",
@@ -1244,8 +1480,13 @@
         ]
       },
       {
-        "h": "Testing and treatment",
-        "list": [
+        "t": "h2",
+        "text": "Testing and treatment",
+        "id": "testing-and-treatment"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Test in the morning, when levels are highest, and repeat a low result before acting on it.",
           "A diagnosis of low testosterone needs both consistent symptoms and repeatedly low readings.",
           "Sleep, weight loss, strength training and less alcohol can raise levels meaningfully in many men.",
@@ -1316,17 +1557,28 @@
         "value": "Declines steadily from early adulthood"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it does",
-        "body": [
-          "Growth hormone tells the liver to make IGF-1, and together they support tissue repair, muscle protein building and the release of stored fat. It also raises blood sugar by opposing insulin.",
-          "True deficiency in adults, usually from pituitary disease, causes low energy, more body fat and weaker bones, and is treated with prescription growth hormone. Giving it to healthy adults adds a little lean mass but not strength, with frequent side effects."
-        ]
+        "t": "h2",
+        "text": "What it does",
+        "id": "what-it-does"
       },
       {
-        "h": "What supports healthy levels",
-        "list": [
+        "t": "p",
+        "text": "Growth hormone tells the liver to make IGF-1, and together they support tissue repair, muscle protein building and the release of stored fat. It also raises blood sugar by opposing insulin."
+      },
+      {
+        "t": "p",
+        "text": "True deficiency in adults, usually from pituitary disease, causes low energy, more body fat and weaker bones, and is treated with prescription growth hormone. Giving it to healthy adults adds a little lean mass but not strength, with frequent side effects."
+      },
+      {
+        "t": "h2",
+        "text": "What supports healthy levels",
+        "id": "what-supports-healthy-levels"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Enough deep sleep on a regular schedule.",
           "Resistance and high-intensity training.",
           "Keeping body fat, especially around the middle, in a healthy range.",
@@ -1334,8 +1586,13 @@
         ]
       },
       {
-        "h": "Risks of taking it without a deficiency",
-        "list": [
+        "t": "h2",
+        "text": "Risks of taking it without a deficiency",
+        "id": "risks-of-taking-it-without-a-deficiency"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Fluid retention, joint pain and carpal tunnel symptoms.",
           "Higher blood sugar and diabetes risk.",
           "Possible promotion of existing cancers.",
@@ -1405,17 +1662,28 @@
         "value": "Average glucose over about three months"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it is measured",
-        "body": [
-          "A fasting glucose test shows the level after at least eight hours without food. HbA1c measures the share of hemoglobin with glucose attached, giving a three-month average that does not require fasting.",
-          "A continuous glucose monitor shows the pattern through the day, including rises after meals. Rises after eating are normal; the concern is levels that stay high or a fasting level that creeps up over the years."
-        ]
+        "t": "h2",
+        "text": "How it is measured",
+        "id": "how-it-is-measured"
       },
       {
-        "h": "What steadies it",
-        "list": [
+        "t": "p",
+        "text": "A fasting glucose test shows the level after at least eight hours without food. HbA1c measures the share of hemoglobin with glucose attached, giving a three-month average that does not require fasting."
+      },
+      {
+        "t": "p",
+        "text": "A continuous glucose monitor shows the pattern through the day, including rises after meals. Rises after eating are normal; the concern is levels that stay high or a fasting level that creeps up over the years."
+      },
+      {
+        "t": "h2",
+        "text": "What steadies it",
+        "id": "what-steadies-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Fiber, protein and fat with carbohydrate-rich meals.",
           "A 10 to 15 minute walk after eating.",
           "Regular resistance and aerobic exercise.",
@@ -1424,8 +1692,13 @@
         ]
       },
       {
-        "h": "When to act",
-        "list": [
+        "t": "h2",
+        "text": "When to act",
+        "id": "when-to-act"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Ask for fasting glucose and HbA1c at routine check-ups.",
           "Prediabetes is reversible with lifestyle change in many people.",
           "Great thirst, frequent urination and unexplained weight loss need prompt testing.",

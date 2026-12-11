@@ -177,7 +177,7 @@ function ArticleEmbed({ slug }: { slug: string }) {
   )
 }
 
-function Block({ b, start }: { b: any; start?: number }) {
+export function Block({ b, start }: { b: any; start?: number }) {
   if (typeof b.text === 'string' && /^\s*how to start\s*:/i.test(b.text)) {
     return <div className="answer-box art-highlights art-howto"><p className="eyebrow">How to start</p><p><Inline text={b.text.replace(/^\s*how to start\s*:\s*/i, '').replace(/^./, (c: string) => c.toUpperCase())} /></p></div>
   }
@@ -342,7 +342,7 @@ export default function Article() {
 }
 
 // Scraped lists often arrive as one single-item <ol> per section; keep a running number until the next h2.
-function numberBlocks(blocks: any[]): [any, number | undefined][] {
+export function numberBlocks(blocks: any[]): [any, number | undefined][] {
   let n = 0
   return blocks.map(b => {
     if (b.t === 'h2') n = 0

@@ -38,24 +38,41 @@
         "value": "Cardiac conditions, pregnancy, Raynaud phenomenon"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What cold actually does",
-        "body": [
-          "Cold water immersion triggers a large release of noradrenaline — studies report increases of 200 to 300 percent that persist for an hour or more. This underlies the reported improvements in mood, alertness and focus, which are among the most consistently reproduced findings in the area.",
-          "Cold also activates brown adipose tissue and increases non-shivering thermogenesis, which is the basis for the metabolic claims. Effects on body composition in humans are real but small."
-        ]
+        "t": "h2",
+        "text": "What cold actually does",
+        "id": "what-cold-actually-does"
       },
       {
-        "h": "The training timing problem",
-        "body": [
-          "Cold immersion immediately after resistance training reduces the inflammatory signalling that drives muscle adaptation. Multiple trials show attenuated hypertrophy and strength gains when cold is applied within a few hours of lifting.",
-          "This does not make cold useless for athletes — it is still effective for acute recovery between competition rounds or during dense fixture periods, where recovering fast matters more than adapting maximally. It does mean you should separate cold from strength sessions by at least four to six hours if growth is the goal."
-        ]
+        "t": "p",
+        "text": "Cold water immersion triggers a large release of noradrenaline — studies report increases of 200 to 300 percent that persist for an hour or more. This underlies the reported improvements in mood, alertness and focus, which are among the most consistently reproduced findings in the area."
       },
       {
-        "h": "A reasonable starting protocol",
-        "list": [
+        "t": "p",
+        "text": "Cold also activates brown adipose tissue and increases non-shivering thermogenesis, which is the basis for the metabolic claims. Effects on body composition in humans are real but small."
+      },
+      {
+        "t": "h2",
+        "text": "The training timing problem",
+        "id": "the-training-timing-problem"
+      },
+      {
+        "t": "p",
+        "text": "Cold immersion immediately after resistance training reduces the inflammatory signalling that drives muscle adaptation. Multiple trials show attenuated hypertrophy and strength gains when cold is applied within a few hours of lifting."
+      },
+      {
+        "t": "p",
+        "text": "This does not make cold useless for athletes — it is still effective for acute recovery between competition rounds or during dense fixture periods, where recovering fast matters more than adapting maximally. It does mean you should separate cold from strength sessions by at least four to six hours if growth is the goal."
+      },
+      {
+        "t": "h2",
+        "text": "A reasonable starting protocol",
+        "id": "a-reasonable-starting-protocol"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Start with the end of a normal shower at the coldest comfortable setting for 30 to 60 seconds.",
           "Progress to immersion at 10 to 15°C for two to three minutes; colder is not better.",
           "Two to four exposures per week, totalling around 11 minutes, is the commonly cited target from the available literature.",
@@ -125,17 +142,28 @@
         "value": "Dehydration, pregnancy, low blood pressure, alcohol"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "The cohort evidence",
-        "body": [
-          "The Kuopio Ischaemic Heart Disease study followed over two thousand Finnish men for two decades. Those using a sauna four to seven times weekly had substantially lower cardiovascular and all-cause mortality than those using it once a week, with a clear dose-response relationship.",
-          "This is observational data, so confounding cannot be excluded — sauna frequency may track with leisure time, income and health. But the dose-response gradient and plausible mechanisms make it one of the more compelling non-pharmacological findings in longevity research."
-        ]
+        "t": "h2",
+        "text": "The cohort evidence",
+        "id": "the-cohort-evidence"
       },
       {
-        "h": "What heat stress does physiologically",
-        "list": [
+        "t": "p",
+        "text": "The Kuopio Ischaemic Heart Disease study followed over two thousand Finnish men for two decades. Those using a sauna four to seven times weekly had substantially lower cardiovascular and all-cause mortality than those using it once a week, with a clear dose-response relationship."
+      },
+      {
+        "t": "p",
+        "text": "This is observational data, so confounding cannot be excluded — sauna frequency may track with leisure time, income and health. But the dose-response gradient and plausible mechanisms make it one of the more compelling non-pharmacological findings in longevity research."
+      },
+      {
+        "t": "h2",
+        "text": "What heat stress does physiologically",
+        "id": "what-heat-stress-does-physiologically"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Raises core temperature and heart rate to a level comparable with moderate aerobic exercise.",
           "Induces heat shock proteins, which assist protein folding and cellular stress resistance.",
           "Expands plasma volume, an adaptation that also improves endurance performance.",
@@ -144,11 +172,17 @@
         ]
       },
       {
-        "h": "Practical use",
-        "body": [
-          "Fifteen to twenty minutes at traditional sauna temperatures, four or more times per week, matches the protocols in the cohort data. Infrared saunas operate much cooler and have far less outcome evidence, though they are more tolerable for beginners.",
-          "Rehydrate with water and electrolytes. Do not drink alcohol in or before a sauna — this combination accounts for a meaningful share of sauna-related deaths in Finland."
-        ]
+        "t": "h2",
+        "text": "Practical use",
+        "id": "practical-use"
+      },
+      {
+        "t": "p",
+        "text": "Fifteen to twenty minutes at traditional sauna temperatures, four or more times per week, matches the protocols in the cohort data. Infrared saunas operate much cooler and have far less outcome evidence, though they are more tolerable for beginners."
+      },
+      {
+        "t": "p",
+        "text": "Rehydrate with water and electrolytes. Do not drink alcohol in or before a sauna — this combination accounts for a meaningful share of sauna-related deaths in Finland."
       }
     ],
     "faq": [
@@ -213,17 +247,28 @@
         "value": "You can speak full sentences but would rather not"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why low intensity is the point",
-        "body": [
-          "Zone 2 sits at the intensity where type I muscle fibres and mitochondrial fat oxidation do most of the work. Training here increases mitochondrial number and efficiency, raises the lactate threshold, and improves the body ability to use fat as fuel — which spares glycogen and improves metabolic flexibility.",
-          "Going harder feels more productive and produces a different, less specific adaptation. Most recreational athletes train in a grey zone that is too hard to build base and too easy to build top-end capacity."
-        ]
+        "t": "h2",
+        "text": "Why low intensity is the point",
+        "id": "why-low-intensity-is-the-point"
       },
       {
-        "h": "Finding your zone",
-        "list": [
+        "t": "p",
+        "text": "Zone 2 sits at the intensity where type I muscle fibres and mitochondrial fat oxidation do most of the work. Training here increases mitochondrial number and efficiency, raises the lactate threshold, and improves the body ability to use fat as fuel — which spares glycogen and improves metabolic flexibility."
+      },
+      {
+        "t": "p",
+        "text": "Going harder feels more productive and produces a different, less specific adaptation. Most recreational athletes train in a grey zone that is too hard to build base and too easy to build top-end capacity."
+      },
+      {
+        "t": "h2",
+        "text": "Finding your zone",
+        "id": "finding-your-zone"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Talk test — you can hold a conversation in full sentences but would prefer to breathe through your nose.",
           "Nasal breathing — if you must open your mouth to sustain the pace, you are above zone 2.",
           "Heart rate — approximately 60 to 70 percent of maximum, though formulas are unreliable individually.",
@@ -232,11 +277,17 @@
         ]
       },
       {
-        "h": "Why longevity people care",
-        "body": [
-          "Mitochondrial function declines with age and underlies much of the loss in energy, exercise capacity and metabolic control. Zone 2 is the most direct non-pharmacological lever on mitochondrial density available.",
-          "It also pairs efficiently with a weekly high-intensity session: base volume builds the engine, intervals raise the ceiling. That combination produces the largest gains in VO2 max."
-        ]
+        "t": "h2",
+        "text": "Why longevity people care",
+        "id": "why-longevity-people-care"
+      },
+      {
+        "t": "p",
+        "text": "Mitochondrial function declines with age and underlies much of the loss in energy, exercise capacity and metabolic control. Zone 2 is the most direct non-pharmacological lever on mitochondrial density available."
+      },
+      {
+        "t": "p",
+        "text": "It also pairs efficiently with a weekly high-intensity session: base volume builds the engine, intervals raise the ceiling. That combination produces the largest gains in VO2 max."
       }
     ],
     "faq": [
@@ -302,17 +353,28 @@
         "value": "Inconsistent dosing makes trials hard to compare"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "The proposed mechanism",
-        "body": [
-          "Cytochrome c oxidase, the final enzyme in the mitochondrial electron transport chain, absorbs light in the red and near-infrared range. The hypothesis is that this displaces inhibitory nitric oxide from the enzyme, briefly increasing ATP production and triggering a mild signalling cascade.",
-          "The mechanism is plausible and supported by cell work. The gap is between that and a measurable clinical outcome in a healthy person."
-        ]
+        "t": "h2",
+        "text": "The proposed mechanism",
+        "id": "the-proposed-mechanism"
       },
       {
-        "h": "Where the evidence is decent",
-        "list": [
+        "t": "p",
+        "text": "Cytochrome c oxidase, the final enzyme in the mitochondrial electron transport chain, absorbs light in the red and near-infrared range. The hypothesis is that this displaces inhibitory nitric oxide from the enzyme, briefly increasing ATP production and triggering a mild signalling cascade."
+      },
+      {
+        "t": "p",
+        "text": "The mechanism is plausible and supported by cell work. The gap is between that and a measurable clinical outcome in a healthy person."
+      },
+      {
+        "t": "h2",
+        "text": "Where the evidence is decent",
+        "id": "where-the-evidence-is-decent"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Skin — collagen density, wrinkle depth and wound healing show consistent positive results.",
           "Musculoskeletal pain and delayed-onset muscle soreness — moderate support.",
           "Androgenic hair loss — several positive trials with laser devices.",
@@ -321,11 +383,17 @@
         ]
       },
       {
-        "h": "The dosing problem",
-        "body": [
-          "Photobiomodulation follows a biphasic dose response: too little does nothing, and too much can be less effective than an intermediate dose. Because trials report irradiance, duration and distance inconsistently, comparing them is unusually difficult.",
-          "If you buy a device, the number that matters is irradiance at your actual treatment distance, not the sum of the LED wattages on the spec sheet."
-        ]
+        "t": "h2",
+        "text": "The dosing problem",
+        "id": "the-dosing-problem"
+      },
+      {
+        "t": "p",
+        "text": "Photobiomodulation follows a biphasic dose response: too little does nothing, and too much can be less effective than an intermediate dose. Because trials report irradiance, duration and distance inconsistently, comparing them is unusually difficult."
+      },
+      {
+        "t": "p",
+        "text": "If you buy a device, the number that matters is irradiance at your actual treatment distance, not the sum of the LED wattages on the spec sheet."
       }
     ],
     "faq": [
@@ -386,17 +454,28 @@
         "value": "Never practise breath-holding in or near water"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why slow breathing works",
-        "body": [
-          "Breathing at about six breaths per minute synchronises the natural oscillations in heart rate and blood pressure, producing a resonance effect that maximises heart rate variability. This is direct, measurable vagal stimulation, and it is available for free in five minutes.",
-          "Extending the exhale relative to the inhale is the key variable. Exhalation activates parasympathetic output; a longer exhale shifts the balance toward rest."
-        ]
+        "t": "h2",
+        "text": "Why slow breathing works",
+        "id": "why-slow-breathing-works"
       },
       {
-        "h": "Three protocols worth knowing",
-        "list": [
+        "t": "p",
+        "text": "Breathing at about six breaths per minute synchronises the natural oscillations in heart rate and blood pressure, producing a resonance effect that maximises heart rate variability. This is direct, measurable vagal stimulation, and it is available for free in five minutes."
+      },
+      {
+        "t": "p",
+        "text": "Extending the exhale relative to the inhale is the key variable. Exhalation activates parasympathetic output; a longer exhale shifts the balance toward rest."
+      },
+      {
+        "t": "h2",
+        "text": "Three protocols worth knowing",
+        "id": "three-protocols-worth-knowing"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Resonance breathing — inhale 4 seconds, exhale 6 seconds, for 5 to 20 minutes. The best general-purpose practice.",
           "Cyclic sighing — a double inhale through the nose followed by a long exhale. In a controlled trial it outperformed mindfulness meditation for daily mood improvement over one month.",
           "Box breathing — equal counts of inhale, hold, exhale, hold. Widely used for acute stress and pre-performance focus.",
@@ -461,10 +540,15 @@
         "value": "One to three weeks"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Do these first",
-        "list": [
+        "t": "h2",
+        "text": "Do these first",
+        "id": "do-these-first"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Fix your wake time, including weekends. Consistency has a larger effect on sleep quality than duration alone.",
           "Get outdoor light within an hour of waking. Even on an overcast day, outdoor light is many times brighter than indoor lighting and is the strongest circadian signal you have.",
           "Stop caffeine 8 to 10 hours before bed.",
@@ -473,8 +557,13 @@
         ]
       },
       {
-        "h": "Then the environment",
-        "list": [
+        "t": "h2",
+        "text": "Then the environment",
+        "id": "then-the-environment"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Cool the room to 16 to 19°C. Core temperature must fall for sleep to initiate and deepen.",
           "Make it genuinely dark, or use a properly fitted mask.",
           "Dim household lighting after sunset; overhead lights are the main evening melatonin suppressor.",
@@ -482,18 +571,30 @@
         ]
       },
       {
-        "h": "Only then, supplements",
-        "body": [
-          "Magnesium glycinate, glycine, L-theanine and low-dose melatonin all have some supporting evidence, and all of them are small effects compared with the behavioural changes above.",
-          "The common failure pattern is buying the supplement stack while keeping a 1am bedtime, an 8am alarm, evening screens and afternoon coffee. The supplements cannot compete with those inputs."
-        ]
+        "t": "h2",
+        "text": "Only then, supplements",
+        "id": "only-then-supplements"
       },
       {
-        "h": "When to stop self-experimenting",
-        "body": [
-          "Loud snoring, witnessed pauses in breathing, waking unrefreshed after adequate hours, or persistent insomnia lasting more than three months are reasons to see a clinician rather than to buy another device. Sleep apnoea is common, under-diagnosed and treatable.",
-          "CBT-I — cognitive behavioural therapy for insomnia — outperforms sleep medication for chronic insomnia in head-to-head trials and is the appropriate first-line treatment."
-        ]
+        "t": "p",
+        "text": "Magnesium glycinate, glycine, L-theanine and low-dose melatonin all have some supporting evidence, and all of them are small effects compared with the behavioural changes above."
+      },
+      {
+        "t": "p",
+        "text": "The common failure pattern is buying the supplement stack while keeping a 1am bedtime, an 8am alarm, evening screens and afternoon coffee. The supplements cannot compete with those inputs."
+      },
+      {
+        "t": "h2",
+        "text": "When to stop self-experimenting",
+        "id": "when-to-stop-self-experimenting"
+      },
+      {
+        "t": "p",
+        "text": "Loud snoring, witnessed pauses in breathing, waking unrefreshed after adequate hours, or persistent insomnia lasting more than three months are reasons to see a clinician rather than to buy another device. Sleep apnoea is common, under-diagnosed and treatable."
+      },
+      {
+        "t": "p",
+        "text": "CBT-I — cognitive behavioural therapy for insomnia — outperforms sleep medication for chronic insomnia in head-to-head trials and is the appropriate first-line treatment."
       }
     ],
     "faq": [
@@ -556,17 +657,28 @@
         "value": "Non-diabetic reference ranges are not well established"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it is genuinely good for",
-        "body": [
-          "A CGM turns abstract nutrition advice into personal feedback. You learn that your oats spike you but your colleague oats do not, that a ten minute walk after dinner flattens the curve, that a poor night of sleep raises your whole next-day baseline.",
-          "Those are durable lessons. Most people extract them within two weeks and do not need to keep wearing a sensor."
-        ]
+        "t": "h2",
+        "text": "What it is genuinely good for",
+        "id": "what-it-is-genuinely-good-for"
       },
       {
-        "h": "How to run a useful two-week experiment",
-        "list": [
+        "t": "p",
+        "text": "A CGM turns abstract nutrition advice into personal feedback. You learn that your oats spike you but your colleague oats do not, that a ten minute walk after dinner flattens the curve, that a poor night of sleep raises your whole next-day baseline."
+      },
+      {
+        "t": "p",
+        "text": "Those are durable lessons. Most people extract them within two weeks and do not need to keep wearing a sensor."
+      },
+      {
+        "t": "h2",
+        "text": "How to run a useful two-week experiment",
+        "id": "how-to-run-a-useful-two-week-experiment"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Week one: eat normally, change nothing, and simply record. You need a baseline.",
           "Week two: test one variable at a time — meal order, a post-meal walk, an earlier dinner, swapping a specific food.",
           "Log sleep and training alongside, because both shift the whole glucose curve.",
@@ -575,11 +687,17 @@
         ]
       },
       {
-        "h": "The over-interpretation trap",
-        "body": [
-          "Healthy people have glucose excursions. A rise after a meal is normal physiology, not damage. There is no agreed evidence base defining optimal non-diabetic CGM ranges, which means much of the advice built on them is extrapolation.",
-          "Avoiding every spike can push people toward unnecessarily restrictive eating. Judge by trends, and by whether the underlying blood markers improve."
-        ]
+        "t": "h2",
+        "text": "The over-interpretation trap",
+        "id": "the-over-interpretation-trap"
+      },
+      {
+        "t": "p",
+        "text": "Healthy people have glucose excursions. A rise after a meal is normal physiology, not damage. There is no agreed evidence base defining optimal non-diabetic CGM ranges, which means much of the advice built on them is extrapolation."
+      },
+      {
+        "t": "p",
+        "text": "Avoiding every spike can push people toward unnecessarily restrictive eating. Judge by trends, and by whether the underlying blood markers improve."
       }
     ],
     "faq": [
@@ -639,17 +757,28 @@
         "value": "Impaired glucose control, mood, and sleep quality"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "One master clock, many local clocks",
-        "body": [
-          "The suprachiasmatic nucleus keeps time using light signals from specialised retinal cells that respond to blue-weighted wavelengths. It then coordinates clocks in nearly every tissue — liver, pancreas, gut, muscle, immune cells.",
-          "Those peripheral clocks are also entrained by feeding. Eat at a time that contradicts the light signal — a large meal at midnight — and the central and peripheral clocks fall out of phase. This internal desynchrony is a plausible mechanism behind the metabolic problems seen in shift workers."
-        ]
+        "t": "h2",
+        "text": "One master clock, many local clocks",
+        "id": "one-master-clock-many-local-clocks"
       },
       {
-        "h": "Why light timing dominates",
-        "list": [
+        "t": "p",
+        "text": "The suprachiasmatic nucleus keeps time using light signals from specialised retinal cells that respond to blue-weighted wavelengths. It then coordinates clocks in nearly every tissue — liver, pancreas, gut, muscle, immune cells."
+      },
+      {
+        "t": "p",
+        "text": "Those peripheral clocks are also entrained by feeding. Eat at a time that contradicts the light signal — a large meal at midnight — and the central and peripheral clocks fall out of phase. This internal desynchrony is a plausible mechanism behind the metabolic problems seen in shift workers."
+      },
+      {
+        "t": "h2",
+        "text": "Why light timing dominates",
+        "id": "why-light-timing-dominates"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Morning outdoor light advances the clock and sets melatonin onset roughly 14 to 16 hours later.",
           "Evening bright light delays the clock and suppresses melatonin.",
           "Indoor lighting is dim by biological standards — often 100 to 500 lux against 10,000 or more outdoors.",
@@ -657,11 +786,17 @@
         ]
       },
       {
-        "h": "Chronotype is real, but flexible",
-        "body": [
-          "Genuine chronotype variation exists and is partly genetic. Forcing a late chronotype into an early schedule produces social jetlag with real metabolic and mood consequences.",
-          "That said, most self-described night owls are dealing with a delayed phase driven by bright evenings and dark mornings — which is reversible with light timing rather than fixed by genetics."
-        ]
+        "t": "h2",
+        "text": "Chronotype is real, but flexible",
+        "id": "chronotype-is-real-but-flexible"
+      },
+      {
+        "t": "p",
+        "text": "Genuine chronotype variation exists and is partly genetic. Forcing a late chronotype into an early schedule produces social jetlag with real metabolic and mood consequences."
+      },
+      {
+        "t": "p",
+        "text": "That said, most self-described night owls are dealing with a delayed phase driven by bright evenings and dark mornings — which is reversible with light timing rather than fixed by genetics."
       }
     ],
     "faq": [
@@ -723,24 +858,41 @@
         "value": "Very difficult; no reliable consumer test exists"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it does",
-        "body": [
-          "Cells accumulate damaged proteins and worn-out organelles. Autophagy tags and delivers them to lysosomes for breakdown, and the components are reused. Mitophagy, the selective version for mitochondria, is particularly relevant to aging because damaged mitochondria leak reactive oxygen species.",
-          "In yeast, worms and mice, enhancing autophagy extends lifespan. That is a robust finding and the reason the field matters."
-        ]
+        "t": "h2",
+        "text": "What it does",
+        "id": "what-it-does"
       },
       {
-        "h": "The claim that runs ahead of the evidence",
-        "body": [
-          "You will frequently read that autophagy switches on at a specific number of fasting hours. That number does not come from human data. Most of the timing claims are extrapolated from rodents, whose metabolic rate is several times higher — a mouse fasting 24 hours is not equivalent to a human fasting 24 hours.",
-          "Measuring autophagy in a living human is genuinely hard. It requires tissue biopsy and markers that are difficult to interpret. Anyone giving you a precise hour count is going beyond what is known."
-        ]
+        "t": "p",
+        "text": "Cells accumulate damaged proteins and worn-out organelles. Autophagy tags and delivers them to lysosomes for breakdown, and the components are reused. Mitophagy, the selective version for mitochondria, is particularly relevant to aging because damaged mitochondria leak reactive oxygen species."
       },
       {
-        "h": "What reliably increases it",
-        "list": [
+        "t": "p",
+        "text": "In yeast, worms and mice, enhancing autophagy extends lifespan. That is a robust finding and the reason the field matters."
+      },
+      {
+        "t": "h2",
+        "text": "The claim that runs ahead of the evidence",
+        "id": "the-claim-that-runs-ahead-of-the-evidence"
+      },
+      {
+        "t": "p",
+        "text": "You will frequently read that autophagy switches on at a specific number of fasting hours. That number does not come from human data. Most of the timing claims are extrapolated from rodents, whose metabolic rate is several times higher — a mouse fasting 24 hours is not equivalent to a human fasting 24 hours."
+      },
+      {
+        "t": "p",
+        "text": "Measuring autophagy in a living human is genuinely hard. It requires tissue biopsy and markers that are difficult to interpret. Anyone giving you a precise hour count is going beyond what is known."
+      },
+      {
+        "t": "h2",
+        "text": "What reliably increases it",
+        "id": "what-reliably-increases-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Exercise — one of the best-documented autophagy stimuli in human tissue.",
           "Energy restriction over days, rather than a specific fasting hour.",
           "Sleep, during which brain clearance processes are most active.",
@@ -808,24 +960,41 @@
         "value": "Mitochondrial DNA, inherited maternally"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why mitochondria sit under everything",
-        "body": [
-          "Fatigue, poor endurance, difficulty using fat as fuel and reduced metabolic flexibility all trace back to mitochondrial capacity. This is why the same interventions keep appearing across unrelated goals — they are working on the same substrate.",
-          "Mitochondria also generate reactive oxygen species as a byproduct. In moderation these act as signalling molecules that drive adaptation; in excess, when quality control fails, they contribute to damage."
-        ]
+        "t": "h2",
+        "text": "Why mitochondria sit under everything",
+        "id": "why-mitochondria-sit-under-everything"
       },
       {
-        "h": "Quality control matters as much as quantity",
-        "body": [
-          "Mitochondria constantly fuse, divide and are recycled through mitophagy. A healthy system removes damaged units and replaces them. With age this turnover becomes less efficient, and damaged mitochondria accumulate.",
-          "That is why exercise, which stimulates both biogenesis and mitophagy, does more for mitochondrial health than any supplement marketed for it."
-        ]
+        "t": "p",
+        "text": "Fatigue, poor endurance, difficulty using fat as fuel and reduced metabolic flexibility all trace back to mitochondrial capacity. This is why the same interventions keep appearing across unrelated goals — they are working on the same substrate."
       },
       {
-        "h": "What actually improves them",
-        "list": [
+        "t": "p",
+        "text": "Mitochondria also generate reactive oxygen species as a byproduct. In moderation these act as signalling molecules that drive adaptation; in excess, when quality control fails, they contribute to damage."
+      },
+      {
+        "t": "h2",
+        "text": "Quality control matters as much as quantity",
+        "id": "quality-control-matters-as-much-as-quantity"
+      },
+      {
+        "t": "p",
+        "text": "Mitochondria constantly fuse, divide and are recycled through mitophagy. A healthy system removes damaged units and replaces them. With age this turnover becomes less efficient, and damaged mitochondria accumulate."
+      },
+      {
+        "t": "p",
+        "text": "That is why exercise, which stimulates both biogenesis and mitophagy, does more for mitochondrial health than any supplement marketed for it."
+      },
+      {
+        "t": "h2",
+        "text": "What actually improves them",
+        "id": "what-actually-improves-them"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Zone 2 training — the strongest and best-documented stimulus for mitochondrial biogenesis.",
           "High-intensity intervals — complementary, improving mitochondrial function as well as density.",
           "Energy restriction and time-restricted eating, via AMPK signalling.",
@@ -891,24 +1060,41 @@
         "value": "Typically 4–7 days between charges"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How a smart ring works",
-        "body": [
-          "The ring shines small green, red and infrared lights into the finger and reads how much is reflected back, a technique called photoplethysmography. Each heartbeat changes the blood volume under the sensor, which lets the ring calculate heart rate and the beat-to-beat spacing that makes up heart rate variability.",
-          "The finger is a good place to measure: arteries sit close to the surface and the fit is snug, so overnight signals are usually cleaner than those from a wrist device. A temperature sensor and a motion sensor fill in the rest."
-        ]
+        "t": "h2",
+        "text": "How a smart ring works",
+        "id": "how-a-smart-ring-works"
       },
       {
-        "h": "What the numbers are good for",
-        "body": [
-          "Resting heart rate, overnight HRV and total sleep time agree well with laboratory equipment. Sleep stage estimates are weaker: rings tell sleep from wake accurately, but agree with laboratory staging only around two thirds of the time for deep and REM sleep.",
-          "The value is in trends, not single nights. A resting heart rate that climbs for several days, an HRV that drops below your own baseline, or a skin temperature that rises often shows up before you feel ill, overtrained or under-recovered."
-        ]
+        "t": "p",
+        "text": "The ring shines small green, red and infrared lights into the finger and reads how much is reflected back, a technique called photoplethysmography. Each heartbeat changes the blood volume under the sensor, which lets the ring calculate heart rate and the beat-to-beat spacing that makes up heart rate variability."
       },
       {
-        "h": "Getting useful data from it",
-        "list": [
+        "t": "p",
+        "text": "The finger is a good place to measure: arteries sit close to the surface and the fit is snug, so overnight signals are usually cleaner than those from a wrist device. A temperature sensor and a motion sensor fill in the rest."
+      },
+      {
+        "t": "h2",
+        "text": "What the numbers are good for",
+        "id": "what-the-numbers-are-good-for"
+      },
+      {
+        "t": "p",
+        "text": "Resting heart rate, overnight HRV and total sleep time agree well with laboratory equipment. Sleep stage estimates are weaker: rings tell sleep from wake accurately, but agree with laboratory staging only around two thirds of the time for deep and REM sleep."
+      },
+      {
+        "t": "p",
+        "text": "The value is in trends, not single nights. A resting heart rate that climbs for several days, an HRV that drops below your own baseline, or a skin temperature that rises often shows up before you feel ill, overtrained or under-recovered."
+      },
+      {
+        "t": "h2",
+        "text": "Getting useful data from it",
+        "id": "getting-useful-data-from-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Wear it for two to three weeks before acting on anything, so the ring can learn your personal baseline.",
           "Compare yourself with your own average, never with other people's numbers.",
           "Look at weekly trends for HRV and resting heart rate rather than reacting to one poor night.",
@@ -979,24 +1165,41 @@
         "value": "Every 6–12 months for body composition; every 1–2 years for bone density"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What a DEXA scan shows",
-        "body": [
-          "The scanner passes two X-ray beams of different energies through the body. Bone, fat and lean tissue absorb them differently, which lets the machine separate the three and map them region by region — arms, legs, trunk, left and right.",
-          "For biohackers three results matter most: bone mineral density, which predicts fracture risk decades ahead; appendicular lean mass, the muscle on your arms and legs, which tracks closely with healthy ageing; and visceral fat, the fat around the organs that drives metabolic risk even at a normal weight."
-        ]
+        "t": "h2",
+        "text": "What a DEXA scan shows",
+        "id": "what-a-dexa-scan-shows"
       },
       {
-        "h": "Reading the report",
-        "body": [
-          "Bone density is reported as a T-score, which compares you with a healthy young adult, and a Z-score, which compares you with people your own age. A T-score of −1.0 or above is considered normal; −2.5 or below indicates osteoporosis.",
-          "Body fat percentage attracts the attention, but it is the least actionable number. Lean mass relative to height and the visceral fat estimate say more about long-term health, and change more meaningfully with training and nutrition."
-        ]
+        "t": "p",
+        "text": "The scanner passes two X-ray beams of different energies through the body. Bone, fat and lean tissue absorb them differently, which lets the machine separate the three and map them region by region — arms, legs, trunk, left and right."
       },
       {
-        "h": "Getting a comparable result",
-        "list": [
+        "t": "p",
+        "text": "For biohackers three results matter most: bone mineral density, which predicts fracture risk decades ahead; appendicular lean mass, the muscle on your arms and legs, which tracks closely with healthy ageing; and visceral fat, the fat around the organs that drives metabolic risk even at a normal weight."
+      },
+      {
+        "t": "h2",
+        "text": "Reading the report",
+        "id": "reading-the-report"
+      },
+      {
+        "t": "p",
+        "text": "Bone density is reported as a T-score, which compares you with a healthy young adult, and a Z-score, which compares you with people your own age. A T-score of −1.0 or above is considered normal; −2.5 or below indicates osteoporosis."
+      },
+      {
+        "t": "p",
+        "text": "Body fat percentage attracts the attention, but it is the least actionable number. Lean mass relative to height and the visceral fat estimate say more about long-term health, and change more meaningfully with training and nutrition."
+      },
+      {
+        "t": "h2",
+        "text": "Getting a comparable result",
+        "id": "getting-a-comparable-result"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Use the same machine and the same clinic each time; different scanners can disagree by several percent.",
           "Scan in the morning, fasted, and normally hydrated — a large meal or dehydration shifts the lean mass reading.",
           "Avoid hard training the day before, since swollen muscles hold extra water.",
@@ -1065,24 +1268,41 @@
         "value": "The two to three hours before bed"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why blue light matters",
-        "body": [
-          "Specialised cells in the retina contain a pigment called melanopsin that responds most strongly to blue light. They do not help you see; they report brightness directly to the brain's master clock, which uses that signal to decide whether it is day or night.",
-          "In the morning this is exactly what you want: bright, blue-rich light raises alertness and anchors the body clock. In the evening the same signal tells the brain it is still daytime, holding back melatonin and pushing sleep later."
-        ]
+        "t": "h2",
+        "text": "Why blue light matters",
+        "id": "why-blue-light-matters"
       },
       {
-        "h": "How big the effect really is",
-        "body": [
-          "Laboratory studies show that evening light can suppress melatonin and delay the body clock. The effect of a phone or laptop on its own is smaller than headlines suggest — studies of evening screen use typically find sleep delayed by around ten minutes.",
-          "Total brightness and timing matter more than colour alone. Bright overhead lighting in the evening and too little daylight in the morning usually do more harm than a screen. The evidence that screen blue light damages the eyes is weak."
-        ]
+        "t": "p",
+        "text": "Specialised cells in the retina contain a pigment called melanopsin that responds most strongly to blue light. They do not help you see; they report brightness directly to the brain's master clock, which uses that signal to decide whether it is day or night."
       },
       {
-        "h": "Managing your exposure",
-        "list": [
+        "t": "p",
+        "text": "In the morning this is exactly what you want: bright, blue-rich light raises alertness and anchors the body clock. In the evening the same signal tells the brain it is still daytime, holding back melatonin and pushing sleep later."
+      },
+      {
+        "t": "h2",
+        "text": "How big the effect really is",
+        "id": "how-big-the-effect-really-is"
+      },
+      {
+        "t": "p",
+        "text": "Laboratory studies show that evening light can suppress melatonin and delay the body clock. The effect of a phone or laptop on its own is smaller than headlines suggest — studies of evening screen use typically find sleep delayed by around ten minutes."
+      },
+      {
+        "t": "p",
+        "text": "Total brightness and timing matter more than colour alone. Bright overhead lighting in the evening and too little daylight in the morning usually do more harm than a screen. The evidence that screen blue light damages the eyes is weak."
+      },
+      {
+        "t": "h2",
+        "text": "Managing your exposure",
+        "id": "managing-your-exposure"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Get outside within an hour of waking for 10 to 20 minutes, longer on overcast days.",
           "Dim overhead lights two to three hours before bed and switch to low, warm lamps.",
           "Turn on night mode and lower screen brightness in the evening.",
@@ -1152,17 +1372,28 @@
         "value": "Often, especially when caught early"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it develops",
-        "body": [
-          "Insulin's job is to move glucose out of the blood and into cells. When cells — particularly in muscle and liver — are overfilled with energy, they stop responding as well. The pancreas compensates by producing more insulin, which keeps blood sugar looking normal for years.",
-          "Eventually the pancreas cannot keep up and glucose begins to climb: first prediabetes, then type 2 diabetes. By then the high insulin has already been promoting fat storage, raising triglycerides and blood pressure, and stressing the arteries."
-        ]
+        "t": "h2",
+        "text": "How it develops",
+        "id": "how-it-develops"
       },
       {
-        "h": "How to spot it early",
-        "list": [
+        "t": "p",
+        "text": "Insulin's job is to move glucose out of the blood and into cells. When cells — particularly in muscle and liver — are overfilled with energy, they stop responding as well. The pancreas compensates by producing more insulin, which keeps blood sugar looking normal for years."
+      },
+      {
+        "t": "p",
+        "text": "Eventually the pancreas cannot keep up and glucose begins to climb: first prediabetes, then type 2 diabetes. By then the high insulin has already been promoting fat storage, raising triglycerides and blood pressure, and stressing the arteries."
+      },
+      {
+        "t": "h2",
+        "text": "How to spot it early",
+        "id": "how-to-spot-it-early"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Fasting insulin, and HOMA-IR calculated from it, rise before glucose does.",
           "A triglyceride-to-HDL ratio above about 3 (in mg/dL) is a useful free clue.",
           "HbA1c of 5.7 to 6.4 percent indicates prediabetes.",
@@ -1171,8 +1402,13 @@
         ]
       },
       {
-        "h": "What improves it",
-        "list": [
+        "t": "h2",
+        "text": "What improves it",
+        "id": "what-improves-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Exercise is the most powerful tool: muscle takes up glucose without needing insulin, and both strength and aerobic training help.",
           "Losing 5 to 10 percent of body weight, especially from the waist, markedly improves sensitivity.",
           "Walk for 10 to 15 minutes after meals.",
@@ -1242,24 +1478,41 @@
         "value": "Privacy, and effects on life or disability insurance"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What a test can tell you",
-        "body": [
-          "Tests fall into three broad kinds. Consumer genotyping kits look at several hundred thousand common variants. Clinical panels sequence specific genes in full to find rare, high-impact changes. Whole genome sequencing reads almost everything, and produces the most data and the most uncertain findings.",
-          "The strongest results are single-gene findings that change medical care: inherited cancer risk, inherited high cholesterol, and how you process certain medicines. Variants such as APOE4 shift the odds of Alzheimer's disease without deciding the outcome."
-        ]
+        "t": "h2",
+        "text": "What a test can tell you",
+        "id": "what-a-test-can-tell-you"
       },
       {
-        "h": "Where the limits are",
-        "body": [
-          "Most common conditions — heart disease, diabetes, obesity — are shaped by thousands of small genetic effects plus how you live. Polygenic risk scores add these up, but for most people they move the estimate only modestly, and they are less accurate for people of non-European ancestry.",
-          "Diet, supplement and training plans sold on the basis of a handful of genes, including MTHFR, are not supported by good evidence. A consumer kit that reports a serious variant should always be confirmed by a clinical laboratory before anyone acts on it."
-        ]
+        "t": "p",
+        "text": "Tests fall into three broad kinds. Consumer genotyping kits look at several hundred thousand common variants. Clinical panels sequence specific genes in full to find rare, high-impact changes. Whole genome sequencing reads almost everything, and produces the most data and the most uncertain findings."
       },
       {
-        "h": "Before you test",
-        "list": [
+        "t": "p",
+        "text": "The strongest results are single-gene findings that change medical care: inherited cancer risk, inherited high cholesterol, and how you process certain medicines. Variants such as APOE4 shift the odds of Alzheimer's disease without deciding the outcome."
+      },
+      {
+        "t": "h2",
+        "text": "Where the limits are",
+        "id": "where-the-limits-are"
+      },
+      {
+        "t": "p",
+        "text": "Most common conditions — heart disease, diabetes, obesity — are shaped by thousands of small genetic effects plus how you live. Polygenic risk scores add these up, but for most people they move the estimate only modestly, and they are less accurate for people of non-European ancestry."
+      },
+      {
+        "t": "p",
+        "text": "Diet, supplement and training plans sold on the basis of a handful of genes, including MTHFR, are not supported by good evidence. A consumer kit that reports a serious variant should always be confirmed by a clinical laboratory before anyone acts on it."
+      },
+      {
+        "t": "h2",
+        "text": "Before you test",
+        "id": "before-you-test"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Decide what you want to learn; a targeted clinical test often answers it better than a broad kit.",
           "Read how the company stores, shares and deletes your data.",
           "In the US, the law protects against genetic discrimination in health insurance and employment, but not in life, disability or long-term-care insurance.",
@@ -1328,17 +1581,28 @@
         "value": "You snore loudly, stop breathing in sleep or wake unrefreshed"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it measures",
-        "body": [
-          "A home test uses a finger sensor, a small nasal tube and a chest belt to record breathing, oxygen and heart rate in your own bed. It is designed to detect obstructive sleep apnoea and is usually the first step for adults with typical symptoms.",
-          "An in-lab study adds sensors on the scalp, face and legs to record sleep stages, limb movements and heart rhythm. It is used when a home test is unclear, or when the question is about something other than apnoea, such as narcolepsy, unusual night-time behaviour or periodic limb movements."
-        ]
+        "t": "h2",
+        "text": "What it measures",
+        "id": "what-it-measures"
       },
       {
-        "h": "Who should consider one",
-        "list": [
+        "t": "p",
+        "text": "A home test uses a finger sensor, a small nasal tube and a chest belt to record breathing, oxygen and heart rate in your own bed. It is designed to detect obstructive sleep apnoea and is usually the first step for adults with typical symptoms."
+      },
+      {
+        "t": "p",
+        "text": "An in-lab study adds sensors on the scalp, face and legs to record sleep stages, limb movements and heart rhythm. It is used when a home test is unclear, or when the question is about something other than apnoea, such as narcolepsy, unusual night-time behaviour or periodic limb movements."
+      },
+      {
+        "t": "h2",
+        "text": "Who should consider one",
+        "id": "who-should-consider-one"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Loud, regular snoring, or pauses in breathing noticed by a partner.",
           "Waking up choking, gasping or with a dry mouth and headache.",
           "Daytime sleepiness despite enough hours in bed.",
@@ -1347,11 +1611,17 @@
         ]
       },
       {
-        "h": "Why it is worth doing",
-        "body": [
-          "Sleep apnoea is common and mostly undiagnosed. Untreated, it fragments sleep and is linked with high blood pressure, heart rhythm problems, stroke, insulin resistance and accidents caused by sleepiness.",
-          "It is also very treatable: CPAP, oral appliances, weight loss, positional therapy and in some cases surgery or medication can restore normal breathing and dramatically improve how people feel."
-        ]
+        "t": "h2",
+        "text": "Why it is worth doing",
+        "id": "why-it-is-worth-doing"
+      },
+      {
+        "t": "p",
+        "text": "Sleep apnoea is common and mostly undiagnosed. Untreated, it fragments sleep and is linked with high blood pressure, heart rhythm problems, stroke, insulin resistance and accidents caused by sleepiness."
+      },
+      {
+        "t": "p",
+        "text": "It is also very treatable: CPAP, oral appliances, weight loss, positional therapy and in some cases surgery or medication can restore normal breathing and dramatically improve how people feel."
       }
     ],
     "faq": [
@@ -1415,17 +1685,28 @@
         "value": "Carbon dioxide below about 1,000 ppm"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why it matters",
-        "body": [
-          "Air pollution is one of the largest environmental causes of early death worldwide. Fine particles from traffic, wildfire smoke, wood burning and cooking trigger inflammation and are linked with heart attack, stroke, asthma, lung cancer and faster cognitive decline.",
-          "Indoors, the main sources are cooking — especially frying and gas hobs — candles and incense, wood stoves, tobacco, and gases released by new furniture, paint and cleaning products. In stuffy rooms, rising carbon dioxide is a sign of poor ventilation and is associated with poorer concentration and sleep."
-        ]
+        "t": "h2",
+        "text": "Why it matters",
+        "id": "why-it-matters"
       },
       {
-        "h": "How to measure it",
-        "list": [
+        "t": "p",
+        "text": "Air pollution is one of the largest environmental causes of early death worldwide. Fine particles from traffic, wildfire smoke, wood burning and cooking trigger inflammation and are linked with heart attack, stroke, asthma, lung cancer and faster cognitive decline."
+      },
+      {
+        "t": "p",
+        "text": "Indoors, the main sources are cooking — especially frying and gas hobs — candles and incense, wood stoves, tobacco, and gases released by new furniture, paint and cleaning products. In stuffy rooms, rising carbon dioxide is a sign of poor ventilation and is associated with poorer concentration and sleep."
+      },
+      {
+        "t": "h2",
+        "text": "How to measure it",
+        "id": "how-to-measure-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Check the outdoor AQI in a weather or air-quality app before exercising outside.",
           "An indoor monitor that shows PM2.5 and carbon dioxide reveals what cooking and closed windows do to your air.",
           "Low-cost monitors are good for spotting trends, less so for exact numbers.",
@@ -1434,8 +1715,13 @@
         ]
       },
       {
-        "h": "How to improve it",
-        "list": [
+        "t": "h2",
+        "text": "How to improve it",
+        "id": "how-to-improve-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Use an extractor fan that vents outdoors whenever you cook.",
           "Open windows when outdoor air is clean; keep them shut during smoke or heavy traffic.",
           "Run a HEPA air purifier sized for the room, especially in the bedroom.",
@@ -1505,17 +1791,28 @@
         "value": "Reverse osmosis and activated carbon"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "The best-studied PFAS, PFOA and PFOS, stay in the body for years. Higher exposure has been linked with raised cholesterol, a weaker antibody response to vaccines, changes in liver enzymes, lower birth weight and pregnancy-related high blood pressure, and with kidney and testicular cancer. The World Health Organization's cancer agency classifies PFOA as carcinogenic to humans.",
-          "Most of this evidence comes from observational studies, and effects at the low levels typical of the general population are smaller and less certain than in heavily exposed communities. Many newer PFAS have been studied far less."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "Where exposure comes from",
-        "list": [
+        "t": "p",
+        "text": "The best-studied PFAS, PFOA and PFOS, stay in the body for years. Higher exposure has been linked with raised cholesterol, a weaker antibody response to vaccines, changes in liver enzymes, lower birth weight and pregnancy-related high blood pressure, and with kidney and testicular cancer. The World Health Organization's cancer agency classifies PFOA as carcinogenic to humans."
+      },
+      {
+        "t": "p",
+        "text": "Most of this evidence comes from observational studies, and effects at the low levels typical of the general population are smaller and less certain than in heavily exposed communities. Many newer PFAS have been studied far less."
+      },
+      {
+        "t": "h2",
+        "text": "Where exposure comes from",
+        "id": "where-exposure-comes-from"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Drinking water, particularly near industrial sites, airports and military bases.",
           "Food, through contaminated water and soil, and some freshwater fish.",
           "Grease-proof wrappers, takeaway containers and microwave popcorn bags.",
@@ -1525,8 +1822,13 @@
         ]
       },
       {
-        "h": "How to lower your exposure",
-        "list": [
+        "t": "h2",
+        "text": "How to lower your exposure",
+        "id": "how-to-lower-your-exposure"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Check your water supplier's report, or have a private well tested.",
           "Use a reverse osmosis or activated carbon filter certified for PFAS, and change cartridges on schedule.",
           "Skip optional stain-resistant and water-repellent treatments.",
@@ -1596,17 +1898,28 @@
         "value": "Pregnancy, a history of eating disorders, or diabetes treated with insulin unless medically supervised"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "After about 12 hours without food, liver glycogen runs low and the body shifts towards burning fat and producing ketones. Insulin falls, and cell-repair processes such as autophagy increase. Most of this has been shown in animals; how much happens in people on everyday fasting schedules is less clear.",
-          "In practice the main effect is simpler: fewer hours of eating usually means fewer calories. When trials match calories, intermittent fasting and conventional dieting give similar results for weight, blood sugar, blood pressure and cholesterol."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "The main approaches",
-        "list": [
+        "t": "p",
+        "text": "After about 12 hours without food, liver glycogen runs low and the body shifts towards burning fat and producing ketones. Insulin falls, and cell-repair processes such as autophagy increase. Most of this has been shown in animals; how much happens in people on everyday fasting schedules is less clear."
+      },
+      {
+        "t": "p",
+        "text": "In practice the main effect is simpler: fewer hours of eating usually means fewer calories. When trials match calories, intermittent fasting and conventional dieting give similar results for weight, blood sugar, blood pressure and cholesterol."
+      },
+      {
+        "t": "h2",
+        "text": "The main approaches",
+        "id": "the-main-approaches"
+      },
+      {
+        "t": "ul",
+        "items": [
           "16:8 — eat within an eight-hour window each day and fast for sixteen. This is a form of time-restricted eating.",
           "5:2 — eat normally five days a week and about 500 to 600 calories on two non-consecutive days.",
           "Alternate-day fasting — a very low-calorie day followed by a normal day.",
@@ -1615,8 +1928,13 @@
         ]
       },
       {
-        "h": "Doing it well",
-        "list": [
+        "t": "h2",
+        "text": "Doing it well",
+        "id": "doing-it-well"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Start with a 12-hour overnight fast and lengthen it gradually.",
           "Keep protein high and do resistance training so that the weight lost is fat, not muscle.",
           "Drink plenty of water; add electrolytes on longer fasts.",
@@ -1685,17 +2003,28 @@
         "value": "About 30 percent fewer major cardiovascular events"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "In the large Spanish PREDIMED trial, people at high cardiovascular risk who followed a Mediterranean diet with extra olive oil or nuts had about 30 percent fewer heart attacks, strokes and cardiovascular deaths than those advised to eat a low-fat diet.",
-          "Long-term studies also link the pattern with lower rates of type 2 diabetes, some cancers, depression and cognitive decline, and with longer life. The benefit appears to come from the whole pattern — fibre, unsaturated fat, polyphenols and very little ultra-processed food — rather than any single ingredient."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "What to eat",
-        "list": [
+        "t": "p",
+        "text": "In the large Spanish PREDIMED trial, people at high cardiovascular risk who followed a Mediterranean diet with extra olive oil or nuts had about 30 percent fewer heart attacks, strokes and cardiovascular deaths than those advised to eat a low-fat diet."
+      },
+      {
+        "t": "p",
+        "text": "Long-term studies also link the pattern with lower rates of type 2 diabetes, some cancers, depression and cognitive decline, and with longer life. The benefit appears to come from the whole pattern — fibre, unsaturated fat, polyphenols and very little ultra-processed food — rather than any single ingredient."
+      },
+      {
+        "t": "h2",
+        "text": "What to eat",
+        "id": "what-to-eat"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Vegetables at most meals, and fruit instead of dessert.",
           "Extra-virgin olive oil as the main cooking and dressing fat.",
           "Beans, lentils or chickpeas several times a week.",
@@ -1706,11 +2035,17 @@
         ]
       },
       {
-        "h": "Getting started",
-        "body": [
-          "It is one of the easiest patterns to adopt because nothing is forbidden and it can be built up one swap at a time: olive oil for butter, beans for some of the meat, fruit and nuts for snacks, fish twice a week.",
-          "Wine is traditional but optional; nobody is advised to start drinking for their health. People who want more protein for muscle can add extra fish, yoghurt, eggs and legumes without leaving the pattern."
-        ]
+        "t": "h2",
+        "text": "Getting started",
+        "id": "getting-started"
+      },
+      {
+        "t": "p",
+        "text": "It is one of the easiest patterns to adopt because nothing is forbidden and it can be built up one swap at a time: olive oil for butter, beans for some of the meat, fruit and nuts for snacks, fish twice a week."
+      },
+      {
+        "t": "p",
+        "text": "Wine is traditional but optional; nobody is advised to start drinking for their health. People who want more protein for muscle can add extra fish, yoghurt, eggs and legumes without leaving the pattern."
       }
     ],
     "faq": [
@@ -1775,17 +2110,28 @@
         "value": "LDL cholesterol and ApoB, which rise sharply in some people"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "With carbohydrate held very low, insulin falls and the liver converts fat into ketones, which the brain and muscles can use for energy. Appetite often drops, which is a large part of why people eat less on it.",
-          "Weight falls quickly in the first weeks, partly from water. Over a year, weight loss is similar to other diets that people manage to stick to. Blood sugar, triglycerides and the need for diabetes medication often improve substantially."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "What to eat",
-        "list": [
+        "t": "p",
+        "text": "With carbohydrate held very low, insulin falls and the liver converts fat into ketones, which the brain and muscles can use for energy. Appetite often drops, which is a large part of why people eat less on it."
+      },
+      {
+        "t": "p",
+        "text": "Weight falls quickly in the first weeks, partly from water. Over a year, weight loss is similar to other diets that people manage to stick to. Blood sugar, triglycerides and the need for diabetes medication often improve substantially."
+      },
+      {
+        "t": "h2",
+        "text": "What to eat",
+        "id": "what-to-eat"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Meat, fish, eggs and full-fat dairy.",
           "Non-starchy vegetables: leafy greens, broccoli, courgette, peppers.",
           "Olive oil, avocado, nuts and seeds.",
@@ -1795,8 +2141,13 @@
         ]
       },
       {
-        "h": "Side effects and cautions",
-        "list": [
+        "t": "h2",
+        "text": "Side effects and cautions",
+        "id": "side-effects-and-cautions"
+      },
+      {
+        "t": "ul",
+        "items": [
           "The first week often brings headache, tiredness and cramps — the keto flu — eased by extra fluid, salt, potassium and magnesium.",
           "Constipation is common; keep fibre up with vegetables and seeds.",
           "Have a lipid panel checked after two to three months.",
@@ -1866,17 +2217,28 @@
         "value": "None"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "A large review of trials found that mindfulness programmes produce small to moderate improvements in anxiety, depression and pain, comparable to other active treatments. Mindfulness-based cognitive therapy is recommended in several countries for preventing relapse of depression.",
-          "Evidence for better sleep, lower blood pressure and sharper attention is promising but weaker, and claims about reshaping the brain or slowing ageing rest mostly on small studies. It is a useful skill, not a cure-all."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "How to start",
-        "list": [
+        "t": "p",
+        "text": "A large review of trials found that mindfulness programmes produce small to moderate improvements in anxiety, depression and pain, comparable to other active treatments. Mindfulness-based cognitive therapy is recommended in several countries for preventing relapse of depression."
+      },
+      {
+        "t": "p",
+        "text": "Evidence for better sleep, lower blood pressure and sharper attention is promising but weaker, and claims about reshaping the brain or slowing ageing rest mostly on small studies. It is a useful skill, not a cure-all."
+      },
+      {
+        "t": "h2",
+        "text": "How to start",
+        "id": "how-to-start"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Sit comfortably, set a timer for five to ten minutes, and close or lower your eyes.",
           "Rest your attention on the feeling of breathing.",
           "When you notice you are thinking, gently return to the breath — that return is the exercise.",
@@ -1886,11 +2248,17 @@
         ]
       },
       {
-        "h": "Things to know",
-        "body": [
-          "A busy mind is normal and does not mean it is not working. Benefits build over weeks, much like physical training.",
-          "A minority of people find that intensive practice brings up difficult emotions or anxiety. Anyone with a history of trauma or serious mental illness may do better with a qualified teacher than alone."
-        ]
+        "t": "h2",
+        "text": "Things to know",
+        "id": "things-to-know"
+      },
+      {
+        "t": "p",
+        "text": "A busy mind is normal and does not mean it is not working. Benefits build over weeks, much like physical training."
+      },
+      {
+        "t": "p",
+        "text": "A minority of people find that intensive practice brings up difficult emotions or anxiety. Anyone with a history of trauma or serious mental illness may do better with a qualified teacher than alone."
       }
     ],
     "faq": [
@@ -1953,17 +2321,28 @@
         "value": "Ozone generators and ionisers that produce ozone"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it does and does not do",
-        "body": [
-          "HEPA filters trap the fine particles (PM2.5) most strongly linked with heart and lung disease, along with pollen, mould spores and pet dander. Trials in homes show indoor particle levels falling by around half or more, with small improvements in blood pressure and allergy and asthma symptoms.",
-          "A particle filter does not remove gases. Odours and chemical vapours need a substantial activated carbon filter, and carbon dioxide and radon need ventilation. A purifier adds to opening windows and using an extractor fan; it does not replace them."
-        ]
+        "t": "h2",
+        "text": "What it does and does not do",
+        "id": "what-it-does-and-does-not-do"
       },
       {
-        "h": "Choosing one",
-        "list": [
+        "t": "p",
+        "text": "HEPA filters trap the fine particles (PM2.5) most strongly linked with heart and lung disease, along with pollen, mould spores and pet dander. Trials in homes show indoor particle levels falling by around half or more, with small improvements in blood pressure and allergy and asthma symptoms."
+      },
+      {
+        "t": "p",
+        "text": "A particle filter does not remove gases. Odours and chemical vapours need a substantial activated carbon filter, and carbon dioxide and radon need ventilation. A purifier adds to opening windows and using an extractor fan; it does not replace them."
+      },
+      {
+        "t": "h2",
+        "text": "Choosing one",
+        "id": "choosing-one"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Match the CADR to the room: for a 300 square foot room, look for a smoke CADR of about 200 or more.",
           "Choose a simple mechanical HEPA filter over models that rely on ionisation, UV or 'plasma'.",
           "Check noise at the setting you will actually use, especially for a bedroom.",
@@ -1972,8 +2351,13 @@
         ]
       },
       {
-        "h": "Getting the most from it",
-        "list": [
+        "t": "h2",
+        "text": "Getting the most from it",
+        "id": "getting-the-most-from-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Put it in the room where you spend the most time — for most people, the bedroom.",
           "Keep doors and windows closed while it runs.",
           "Run it continuously on a low or automatic setting rather than in short bursts.",
@@ -2042,17 +2426,28 @@
         "value": "Dimmer, warmer lighting and night mode on devices"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "Blue-rich light in the evening tells the brain it is still daytime and delays melatonin. Small trials find that amber lenses, which block most blue light, can improve sleep in people with insomnia and in shift workers, and help those with a delayed body clock. Results in good sleepers are mixed.",
-          "For eye comfort the picture is different. A Cochrane review of trials concluded that blue-light-filtering lenses probably make no difference to eye strain from computer use compared with ordinary lenses. Screen-related eye strain is caused mainly by reduced blinking and long periods of close focus."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "Choosing a pair",
-        "list": [
+        "t": "p",
+        "text": "Blue-rich light in the evening tells the brain it is still daytime and delays melatonin. Small trials find that amber lenses, which block most blue light, can improve sleep in people with insomnia and in shift workers, and help those with a delayed body clock. Results in good sleepers are mixed."
+      },
+      {
+        "t": "p",
+        "text": "For eye comfort the picture is different. A Cochrane review of trials concluded that blue-light-filtering lenses probably make no difference to eye strain from computer use compared with ordinary lenses. Screen-related eye strain is caused mainly by reduced blinking and long periods of close focus."
+      },
+      {
+        "t": "h2",
+        "text": "Choosing a pair",
+        "id": "choosing-a-pair"
+      },
+      {
+        "t": "ul",
+        "items": [
           "For sleep, choose amber or orange lenses that block most light below about 500 nanometres.",
           "Clear lenses typically filter only 10 to 20 percent of blue light — too little to affect the body clock.",
           "Look for a published transmission chart, not just a marketing claim.",
@@ -2061,8 +2456,13 @@
         ]
       },
       {
-        "h": "Using them well",
-        "list": [
+        "t": "h2",
+        "text": "Using them well",
+        "id": "using-them-well"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Put them on two to three hours before bed, not during the day — daytime blue light keeps you alert and your body clock on time.",
           "Dim overhead lights as well; total brightness matters as much as colour.",
           "Do not wear tinted lenses while driving at night.",
@@ -2131,17 +2531,28 @@
         "value": "Bones, joints, the front of the neck, injuries and areas of numbness"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "Studies consistently find that a few minutes of percussive massage increases range of motion for a short time without reducing strength, which makes it a reasonable part of a warm-up. It also lowers how sore muscles feel in the days after hard exercise.",
-          "The effects appear to work through the nervous system — reduced muscle tone and pain sensitivity — rather than by breaking up tissue or flushing out lactate. Research is still limited, with small studies and varied methods, and no clear benefit for performance or objective recovery has been shown."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "How to use one",
-        "list": [
+        "t": "p",
+        "text": "Studies consistently find that a few minutes of percussive massage increases range of motion for a short time without reducing strength, which makes it a reasonable part of a warm-up. It also lowers how sore muscles feel in the days after hard exercise."
+      },
+      {
+        "t": "p",
+        "text": "The effects appear to work through the nervous system — reduced muscle tone and pain sensitivity — rather than by breaking up tissue or flushing out lactate. Research is still limited, with small studies and varied methods, and no clear benefit for performance or objective recovery has been shown."
+      },
+      {
+        "t": "h2",
+        "text": "How to use one",
+        "id": "how-to-use-one"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Before training: 30 to 60 seconds per muscle at moderate speed to loosen up.",
           "After training or in the evening: one to two minutes per muscle at low speed.",
           "Let the head float over the muscle and move slowly; there is no need to press hard.",
@@ -2150,8 +2561,13 @@
         ]
       },
       {
-        "h": "When not to use it",
-        "list": [
+        "t": "h2",
+        "text": "When not to use it",
+        "id": "when-not-to-use-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Over fresh injuries, bruises, sprains or inflamed areas.",
           "On the front or sides of the neck, the spine or the abdomen.",
           "If you have, or may have, a blood clot, or take blood thinners.",
@@ -2222,17 +2638,28 @@
         "value": "High-dose biotin supplements taken in the days before the test"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the panel measures",
-        "body": [
-          "TSH is made by the pituitary gland and rises when the body senses too little thyroid hormone and falls when there is too much, which makes it the most sensitive single screening marker. Free T4 is the main hormone the thyroid releases, and Free T3 is the active form made from it in the tissues.",
-          "Thyroid peroxidase (TPO) antibodies show whether the immune system is attacking the gland. That is the usual cause of an underactive thyroid in countries where iodine intake is adequate."
-        ]
+        "t": "h2",
+        "text": "What the panel measures",
+        "id": "what-the-panel-measures"
       },
       {
-        "h": "Reading the pattern",
-        "list": [
+        "t": "p",
+        "text": "TSH is made by the pituitary gland and rises when the body senses too little thyroid hormone and falls when there is too much, which makes it the most sensitive single screening marker. Free T4 is the main hormone the thyroid releases, and Free T3 is the active form made from it in the tissues."
+      },
+      {
+        "t": "p",
+        "text": "Thyroid peroxidase (TPO) antibodies show whether the immune system is attacking the gland. That is the usual cause of an underactive thyroid in countries where iodine intake is adequate."
+      },
+      {
+        "t": "h2",
+        "text": "Reading the pattern",
+        "id": "reading-the-pattern"
+      },
+      {
+        "t": "ul",
+        "items": [
           "High TSH with low Free T4: an underactive thyroid (hypothyroidism).",
           "High TSH with normal Free T4: subclinical hypothyroidism, often simply rechecked after a few months.",
           "Low TSH with high Free T4 or Free T3: an overactive thyroid (hyperthyroidism).",
@@ -2241,8 +2668,13 @@
         ]
       },
       {
-        "h": "Getting a reliable result",
-        "list": [
+        "t": "h2",
+        "text": "Getting a reliable result",
+        "id": "getting-a-reliable-result"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Stop biotin supplements for at least two to three days before the test, as they can falsely alter results.",
           "Test at a similar time of day when comparing results, since TSH varies over 24 hours.",
           "If you take thyroid medicine, ask whether to take it before or after the blood draw and keep that consistent.",
@@ -2312,17 +2744,28 @@
         "value": "Blood clots and stroke with oral estrogen; a small rise in breast cancer risk with long-term combined therapy"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "Around menopause the ovaries make much less estrogen and progesterone, which causes hot flashes, night sweats, poor sleep, vaginal dryness and faster bone loss. Replacing estrogen is the most effective treatment for those symptoms. Women with a uterus also take a progestogen to protect its lining.",
-          "In men, testosterone therapy is used when symptoms and repeated morning blood tests both point to low testosterone. It is a medical treatment for a diagnosed deficiency, not a general anti-ageing therapy."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "Benefits and risks",
-        "list": [
+        "t": "p",
+        "text": "Around menopause the ovaries make much less estrogen and progesterone, which causes hot flashes, night sweats, poor sleep, vaginal dryness and faster bone loss. Replacing estrogen is the most effective treatment for those symptoms. Women with a uterus also take a progestogen to protect its lining."
+      },
+      {
+        "t": "p",
+        "text": "In men, testosterone therapy is used when symptoms and repeated morning blood tests both point to low testosterone. It is a medical treatment for a diagnosed deficiency, not a general anti-ageing therapy."
+      },
+      {
+        "t": "h2",
+        "text": "Benefits and risks",
+        "id": "benefits-and-risks"
+      },
+      {
+        "t": "ul",
+        "items": [
           "For most healthy women under 60, or within ten years of menopause, the benefits of treating troublesome symptoms outweigh the risks.",
           "Estrogen through the skin (patch or gel) carries a lower risk of blood clots than tablets.",
           "Combined estrogen and progestogen therapy slightly raises breast cancer risk with longer use.",
@@ -2331,8 +2774,13 @@
         ]
       },
       {
-        "h": "Starting and monitoring",
-        "list": [
+        "t": "h2",
+        "text": "Starting and monitoring",
+        "id": "starting-and-monitoring"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Start with a clinician who reviews your symptoms, medical history and personal risk factors.",
           "Use the lowest dose that controls symptoms and review it at least once a year.",
           "Keep up with routine screening, such as mammograms, while on treatment.",
@@ -2403,17 +2851,28 @@
         "value": "Legumes, oats, whole grains, vegetables, fruit, nuts and seeds"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why it matters",
-        "body": [
-          "Higher fiber intake is consistently linked with lower rates of heart disease, type 2 diabetes, bowel cancer and early death. Part of the effect is direct: slower glucose absorption, lower cholesterol and greater fullness after meals.",
-          "The rest comes through the microbiome. Fermentable fibers feed beneficial bacteria, which produce short-chain fatty acids such as butyrate that nourish the cells of the colon."
-        ]
+        "t": "h2",
+        "text": "Why it matters",
+        "id": "why-it-matters"
       },
       {
-        "h": "Easy ways to get more",
-        "list": [
+        "t": "p",
+        "text": "Higher fiber intake is consistently linked with lower rates of heart disease, type 2 diabetes, bowel cancer and early death. Part of the effect is direct: slower glucose absorption, lower cholesterol and greater fullness after meals."
+      },
+      {
+        "t": "p",
+        "text": "The rest comes through the microbiome. Fermentable fibers feed beneficial bacteria, which produce short-chain fatty acids such as butyrate that nourish the cells of the colon."
+      },
+      {
+        "t": "h2",
+        "text": "Easy ways to get more",
+        "id": "easy-ways-to-get-more"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Start the day with oats or another whole grain.",
           "Add beans or lentils to one meal a day.",
           "Eat whole fruit instead of juice.",
@@ -2422,8 +2881,13 @@
         ]
       },
       {
-        "h": "Practical notes",
-        "list": [
+        "t": "h2",
+        "text": "Practical notes",
+        "id": "practical-notes"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Increase gradually over a few weeks to limit gas and bloating.",
           "Drink more water as intake rises.",
           "Psyllium is a well-studied supplement when food falls short.",
@@ -2491,17 +2955,28 @@
         "value": "Diagnosis or treatment by a licensed clinician"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What a coach does",
-        "body": [
-          "Most people know what would improve their health; the hard part is doing it consistently. Coaching uses goal-setting, motivational interviewing and regular check-ins to turn intentions into routines.",
-          "Trials show modest improvements in weight, HbA1c and physical activity, especially in people with chronic conditions. A biohacking-focused coach adds interpretation of wearable and lab data, which makes their training and scope of practice especially important."
-        ]
+        "t": "h2",
+        "text": "What a coach does",
+        "id": "what-a-coach-does"
       },
       {
-        "h": "How to choose one",
-        "list": [
+        "t": "p",
+        "text": "Most people know what would improve their health; the hard part is doing it consistently. Coaching uses goal-setting, motivational interviewing and regular check-ins to turn intentions into routines."
+      },
+      {
+        "t": "p",
+        "text": "Trials show modest improvements in weight, HbA1c and physical activity, especially in people with chronic conditions. A biohacking-focused coach adds interpretation of wearable and lab data, which makes their training and scope of practice especially important."
+      },
+      {
+        "t": "h2",
+        "text": "How to choose one",
+        "id": "how-to-choose-one"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Check for an accredited certification and relevant education.",
           "Ask how they use data and when they refer to a doctor.",
           "Look for a clear program length, price and measure of progress.",
@@ -2509,8 +2984,13 @@
         ]
       },
       {
-        "h": "Red flags",
-        "list": [
+        "t": "h2",
+        "text": "Red flags",
+        "id": "red-flags"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Diagnosing conditions or changing prescription medicines.",
           "Selling large supplement bundles as part of the program.",
           "Guaranteed results or one protocol for everyone.",
@@ -2577,17 +3057,28 @@
         "value": "Small studies; less than for red or blue light"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it is used for",
-        "body": [
-          "Yellow, or amber, light is absorbed in the superficial skin, where it is thought to reduce redness and support circulation. A few small studies report improvements in skin texture and faster settling of redness after laser treatment.",
-          "Red light penetrates deeper and has stronger evidence for collagen and wrinkles, while blue light targets acne bacteria. Many masks combine several colours for this reason."
-        ]
+        "t": "h2",
+        "text": "What it is used for",
+        "id": "what-it-is-used-for"
       },
       {
-        "h": "Using it at home",
-        "list": [
+        "t": "p",
+        "text": "Yellow, or amber, light is absorbed in the superficial skin, where it is thought to reduce redness and support circulation. A few small studies report improvements in skin texture and faster settling of redness after laser treatment."
+      },
+      {
+        "t": "p",
+        "text": "Red light penetrates deeper and has stronger evidence for collagen and wrinkles, while blue light targets acne bacteria. Many masks combine several colours for this reason."
+      },
+      {
+        "t": "h2",
+        "text": "Using it at home",
+        "id": "using-it-at-home"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Start with clean, dry skin free of products.",
           "Follow the device's timing; more is not better.",
           "Use the eye protection supplied.",
@@ -2595,8 +3086,13 @@
         ]
       },
       {
-        "h": "Safety",
-        "list": [
+        "t": "h2",
+        "text": "Safety",
+        "id": "safety"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Generally well tolerated; it does not contain UV.",
           "Avoid if you take medicines that make skin light-sensitive.",
           "Check with a doctor if you have epilepsy, an eye condition or melasma.",
@@ -2662,17 +3158,28 @@
         "value": "Stated wavelengths, light output and FDA clearance"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "Controlled studies of red and near-infrared LED treatment show modest improvements in wrinkles, skin roughness and collagen density. Blue light reduces mild to moderate inflammatory acne for as long as treatment continues.",
-          "Most trials used clinic-strength devices. Home masks deliver less energy, so benefits tend to be smaller and slower, and quality varies widely between brands."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "Using one well",
-        "list": [
+        "t": "p",
+        "text": "Controlled studies of red and near-infrared LED treatment show modest improvements in wrinkles, skin roughness and collagen density. Blue light reduces mild to moderate inflammatory acne for as long as treatment continues."
+      },
+      {
+        "t": "p",
+        "text": "Most trials used clinic-strength devices. Home masks deliver less energy, so benefits tend to be smaller and slower, and quality varies widely between brands."
+      },
+      {
+        "t": "h2",
+        "text": "Using one well",
+        "id": "using-one-well"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Cleanse first and use on dry, product-free skin.",
           "Stick to the recommended session length.",
           "Be consistent for at least two months before judging it.",
@@ -2680,8 +3187,13 @@
         ]
       },
       {
-        "h": "Safety",
-        "list": [
+        "t": "h2",
+        "text": "Safety",
+        "id": "safety"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Use built-in eye shields or goggles.",
           "Avoid with photosensitising medicines such as isotretinoin or some antibiotics.",
           "Check with a doctor if you have epilepsy, migraine triggered by light or an eye condition.",
@@ -2748,17 +3260,28 @@
         "value": "Slouching alone is not proven to cause it"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence says",
-        "body": [
-          "Research has not found a clear link between a particular sitting or standing shape and back or neck pain. Long periods without moving, low overall activity, stress and poor sleep are more consistent contributors.",
-          "Posture still matters for function. An upright chest lets the diaphragm move fully, which supports steadier breathing and a stronger voice, and open body language changes how others read you."
-        ]
+        "t": "h2",
+        "text": "What the evidence says",
+        "id": "what-the-evidence-says"
       },
       {
-        "h": "Habits that help",
-        "list": [
+        "t": "p",
+        "text": "Research has not found a clear link between a particular sitting or standing shape and back or neck pain. Long periods without moving, low overall activity, stress and poor sleep are more consistent contributors."
+      },
+      {
+        "t": "p",
+        "text": "Posture still matters for function. An upright chest lets the diaphragm move fully, which supports steadier breathing and a stronger voice, and open body language changes how others read you."
+      },
+      {
+        "t": "h2",
+        "text": "Habits that help",
+        "id": "habits-that-help"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Change position regularly and take short movement breaks.",
           "Set the screen at eye level and keep feet supported.",
           "Strengthen the upper back, glutes and core two or three times a week.",
@@ -2766,8 +3289,13 @@
         ]
       },
       {
-        "h": "When to get help",
-        "list": [
+        "t": "h2",
+        "text": "When to get help",
+        "id": "when-to-get-help"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Pain that lasts more than a few weeks.",
           "Numbness, tingling or weakness in an arm or leg.",
           "Pain after a fall or injury.",
@@ -2833,17 +3361,28 @@
         "value": "Immune reactions, very high cost and uncertain durability"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "Many inherited diseases come from one faulty gene. Gene therapy delivers a correct copy to the affected cells, or silences a harmful one, so the cells can make the protein they were missing.",
-          "Treatment can be given directly into the body or to cells removed, modified in a lab and returned. Early setbacks in the field led to stricter safety monitoring, and approved therapies now follow patients for many years."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "Where it is used today",
-        "list": [
+        "t": "p",
+        "text": "Many inherited diseases come from one faulty gene. Gene therapy delivers a correct copy to the affected cells, or silences a harmful one, so the cells can make the protein they were missing."
+      },
+      {
+        "t": "p",
+        "text": "Treatment can be given directly into the body or to cells removed, modified in a lab and returned. Early setbacks in the field led to stricter safety monitoring, and approved therapies now follow patients for many years."
+      },
+      {
+        "t": "h2",
+        "text": "Where it is used today",
+        "id": "where-it-is-used-today"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Inherited retinal disease and spinal muscular atrophy.",
           "Hemophilia A and B.",
           "Sickle cell disease and beta thalassemia.",
@@ -2851,8 +3390,13 @@
         ]
       },
       {
-        "h": "What to be wary of",
-        "list": [
+        "t": "h2",
+        "text": "What to be wary of",
+        "id": "what-to-be-wary-of"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Clinics offering gene therapy for anti-ageing or performance outside clinical trials.",
           "Treatments without regulatory approval or published human data.",
           "Germline editing, which would pass changes to children and is banned in most countries.",
@@ -2919,17 +3463,28 @@
         "value": "Off-target edits elsewhere in the genome"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "The guide RNA is written to match one stretch of DNA. Cas9 follows it, cuts both strands at that spot, and the cell's own repair machinery either disables the gene or inserts a supplied template.",
-          "Base editing and prime editing are refinements that change individual letters with fewer unintended breaks. Trials are testing one-time edits to lower LDL cholesterol and to treat inherited blindness and some cancers."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "Where it is being used",
-        "list": [
+        "t": "p",
+        "text": "The guide RNA is written to match one stretch of DNA. Cas9 follows it, cuts both strands at that spot, and the cell's own repair machinery either disables the gene or inserts a supplied template."
+      },
+      {
+        "t": "p",
+        "text": "Base editing and prime editing are refinements that change individual letters with fewer unintended breaks. Trials are testing one-time edits to lower LDL cholesterol and to treat inherited blindness and some cancers."
+      },
+      {
+        "t": "h2",
+        "text": "Where it is being used",
+        "id": "where-it-is-being-used"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Blood disorders, by editing a patient's own stem cells.",
           "Engineered immune cells for cancer.",
           "Experimental one-time treatments for inherited high cholesterol.",
@@ -2937,8 +3492,13 @@
         ]
       },
       {
-        "h": "Limits and ethics",
-        "list": [
+        "t": "h2",
+        "text": "Limits and ethics",
+        "id": "limits-and-ethics"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Edits in the wrong place could cause harm, so long follow-up is required.",
           "Delivering the editor to the right tissue remains difficult.",
           "Editing embryos or reproductive cells is prohibited in most countries.",
@@ -3006,17 +3566,28 @@
         "value": "Most clinic stem cell treatments are not approved by regulators"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "In a bone marrow transplant, healthy blood-forming stem cells rebuild a patient's blood and immune system. In CAR-T therapy, a patient's T cells are removed, engineered to recognise cancer cells, multiplied and returned.",
-          "Mesenchymal stromal cells from bone marrow or fat are widely studied for joints and inflammation, but trials have given mixed results, and there is little evidence that they turn into new tissue."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "Questions to ask a clinic",
-        "list": [
+        "t": "p",
+        "text": "In a bone marrow transplant, healthy blood-forming stem cells rebuild a patient's blood and immune system. In CAR-T therapy, a patient's T cells are removed, engineered to recognise cancer cells, multiplied and returned."
+      },
+      {
+        "t": "p",
+        "text": "Mesenchymal stromal cells from bone marrow or fat are widely studied for joints and inflammation, but trials have given mixed results, and there is little evidence that they turn into new tissue."
+      },
+      {
+        "t": "h2",
+        "text": "Questions to ask a clinic",
+        "id": "questions-to-ask-a-clinic"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Is this specific product approved for my condition?",
           "Is it part of a registered clinical trial?",
           "What published human results support it?",
@@ -3024,8 +3595,13 @@
         ]
       },
       {
-        "h": "Known risks of unregulated treatments",
-        "list": [
+        "t": "h2",
+        "text": "Known risks of unregulated treatments",
+        "id": "known-risks-of-unregulated-treatments"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Serious infections from contaminated products.",
           "Blindness after injections into the eye.",
           "Tumour growth and blood clots.",
@@ -3092,17 +3668,28 @@
         "value": "Does not undo progress"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How habits form",
-        "body": [
-          "Each time you repeat an action in response to the same cue, the brain links the two more tightly until the cue triggers the action with little thought. Consistency of context matters more than motivation or willpower.",
-          "Simple actions become automatic faster than complex ones. This is why starting with a small version of a habit, and attaching it to something you already do, works better than a complete overhaul."
-        ]
+        "t": "h2",
+        "text": "How habits form",
+        "id": "how-habits-form"
       },
       {
-        "h": "Building a new habit",
-        "list": [
+        "t": "p",
+        "text": "Each time you repeat an action in response to the same cue, the brain links the two more tightly until the cue triggers the action with little thought. Consistency of context matters more than motivation or willpower."
+      },
+      {
+        "t": "p",
+        "text": "Simple actions become automatic faster than complex ones. This is why starting with a small version of a habit, and attaching it to something you already do, works better than a complete overhaul."
+      },
+      {
+        "t": "h2",
+        "text": "Building a new habit",
+        "id": "building-a-new-habit"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Pick one small action and a specific cue: after I pour my coffee, I take my supplements.",
           "Make it easy by preparing the environment in advance.",
           "Track it visibly for the first two months.",
@@ -3110,8 +3697,13 @@
         ]
       },
       {
-        "h": "Keeping it going",
-        "list": [
+        "t": "h2",
+        "text": "Keeping it going",
+        "id": "keeping-it-going"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Plan for obstacles with a fallback version.",
           "If you miss a day, restart the next day.",
           "Link the habit to a reason you care about.",
@@ -3179,17 +3771,28 @@
         "value": "Health findings should be confirmed in a clinical lab"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "Why it matters",
-        "body": [
-          "A genetic result is a probability, not a verdict. Most common conditions depend on many genes plus lifestyle, while a few single-gene variants, such as BRCA1 and BRCA2, change risk substantially and call for specific screening.",
-          "Consumer DNA tests check only a limited set of variants and can produce false positives. A counselor puts results into the context of personal and family history and arranges confirmatory testing when needed."
-        ]
+        "t": "h2",
+        "text": "Why it matters",
+        "id": "why-it-matters"
       },
       {
-        "h": "When to consider it",
-        "list": [
+        "t": "p",
+        "text": "A genetic result is a probability, not a verdict. Most common conditions depend on many genes plus lifestyle, while a few single-gene variants, such as BRCA1 and BRCA2, change risk substantially and call for specific screening."
+      },
+      {
+        "t": "p",
+        "text": "Consumer DNA tests check only a limited set of variants and can produce false positives. A counselor puts results into the context of personal and family history and arranges confirmatory testing when needed."
+      },
+      {
+        "t": "h2",
+        "text": "When to consider it",
+        "id": "when-to-consider-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Several relatives with the same cancer, or cancer at a young age.",
           "Early heart disease or sudden death in the family.",
           "Before or during pregnancy, to discuss carrier screening.",
@@ -3197,8 +3800,13 @@
         ]
       },
       {
-        "h": "How to prepare",
-        "list": [
+        "t": "h2",
+        "text": "How to prepare",
+        "id": "how-to-prepare"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Collect health details for three generations of relatives where possible.",
           "Bring any previous genetic reports.",
           "Write down what you want to learn and how results might change your choices.",
@@ -3265,17 +3873,28 @@
         "value": "Modest and inconsistent across studies"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "Fullness hormones rise gradually over a meal, so eating quickly makes it easy to overshoot before the signal arrives. Eating while distracted also reduces memory of the meal, which leads to more snacking later.",
-          "Mindful eating applies the attention skills of mindfulness to meals. It is not a diet and sets no food rules; the aim is to respond to physical hunger instead of stress, boredom or habit."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "How to practise",
-        "list": [
+        "t": "p",
+        "text": "Fullness hormones rise gradually over a meal, so eating quickly makes it easy to overshoot before the signal arrives. Eating while distracted also reduces memory of the meal, which leads to more snacking later."
+      },
+      {
+        "t": "p",
+        "text": "Mindful eating applies the attention skills of mindfulness to meals. It is not a diet and sets no food rules; the aim is to respond to physical hunger instead of stress, boredom or habit."
+      },
+      {
+        "t": "h2",
+        "text": "How to practise",
+        "id": "how-to-practise"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Sit down to eat and put the phone away.",
           "Rate your hunger before starting and halfway through.",
           "Take smaller bites and put the fork down between them.",
@@ -3284,8 +3903,13 @@
         ]
       },
       {
-        "h": "Common obstacles",
-        "list": [
+        "t": "h2",
+        "text": "Common obstacles",
+        "id": "common-obstacles"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Rushed meals: start with one unhurried meal a day.",
           "Emotional eating: pause and name the feeling first.",
           "Skipping meals, which leads to fast, heavy eating later.",
@@ -3352,17 +3976,28 @@
         "value": "Upward and outward, with light pressure"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it can and cannot do",
-        "body": [
-          "Massage increases skin blood flow for a short time and helps move fluid, which is why the face looks less puffy and more toned straight afterwards. It also eases tension in the jaw and forehead.",
-          "A small trial of daily facial exercises over 20 weeks found fuller upper cheeks and a slightly younger rated appearance in middle-aged women. Claims of lifting, collagen building or removing wrinkles go beyond what has been shown."
-        ]
+        "t": "h2",
+        "text": "What it can and cannot do",
+        "id": "what-it-can-and-cannot-do"
       },
       {
-        "h": "A simple routine",
-        "list": [
+        "t": "p",
+        "text": "Massage increases skin blood flow for a short time and helps move fluid, which is why the face looks less puffy and more toned straight afterwards. It also eases tension in the jaw and forehead."
+      },
+      {
+        "t": "p",
+        "text": "A small trial of daily facial exercises over 20 weeks found fuller upper cheeks and a slightly younger rated appearance in middle-aged women. Claims of lifting, collagen building or removing wrinkles go beyond what has been shown."
+      },
+      {
+        "t": "h2",
+        "text": "A simple routine",
+        "id": "a-simple-routine"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Cleanse, then apply a few drops of oil.",
           "Stroke from the centre of the face outward and up toward the temples.",
           "Sweep along the jawline from chin to ear.",
@@ -3370,8 +4005,13 @@
         ]
       },
       {
-        "h": "When to avoid it",
-        "list": [
+        "t": "h2",
+        "text": "When to avoid it",
+        "id": "when-to-avoid-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Active acne, rosacea flares, eczema or infection.",
           "Sunburn or broken skin.",
           "Within two weeks of fillers or botulinum toxin unless your practitioner agrees.",
@@ -3439,17 +4079,28 @@
         "value": "Detoxification or weight loss"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How the lymphatic system works",
-        "body": [
-          "The lymphatic system collects fluid that leaks out of blood vessels, filters it through lymph nodes and returns it to the bloodstream. It also carries immune cells. Unlike the blood circulation, it relies on body movement to keep fluid flowing.",
-          "In lymphedema, trained therapists use manual drainage alongside compression and exercise. In cosmetic use, light strokes along the face and neck shift fluid for a few hours, which explains the less puffy look."
-        ]
+        "t": "h2",
+        "text": "How the lymphatic system works",
+        "id": "how-the-lymphatic-system-works"
       },
       {
-        "h": "Ways to support lymph flow",
-        "list": [
+        "t": "p",
+        "text": "The lymphatic system collects fluid that leaks out of blood vessels, filters it through lymph nodes and returns it to the bloodstream. It also carries immune cells. Unlike the blood circulation, it relies on body movement to keep fluid flowing."
+      },
+      {
+        "t": "p",
+        "text": "In lymphedema, trained therapists use manual drainage alongside compression and exercise. In cosmetic use, light strokes along the face and neck shift fluid for a few hours, which explains the less puffy look."
+      },
+      {
+        "t": "h2",
+        "text": "Ways to support lymph flow",
+        "id": "ways-to-support-lymph-flow"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Walk and move regularly through the day.",
           "Practise slow, deep diaphragmatic breathing.",
           "Use light strokes toward the collarbones, armpits or groin.",
@@ -3457,8 +4108,13 @@
         ]
       },
       {
-        "h": "When to take medical advice first",
-        "list": [
+        "t": "h2",
+        "text": "When to take medical advice first",
+        "id": "when-to-take-medical-advice-first"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Sudden swelling in one limb, which can signal a blood clot.",
           "Heart failure or kidney disease.",
           "Active infection or cellulitis.",
@@ -3526,17 +4182,28 @@
         "value": "Lasting lifting or wrinkle reduction"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "Small studies of body gua sha found a several-fold increase in surface blood flow for a short time and short-term improvement in chronic neck and low back pain. The red marks are small vessels leaking under the skin and fade within days.",
-          "Facial gua sha has almost no controlled research. Its visible effects, less puffiness and a temporary glow, are consistent with moving fluid and increasing circulation, and they last hours, not weeks."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "How to do facial gua sha",
-        "list": [
+        "t": "p",
+        "text": "Small studies of body gua sha found a several-fold increase in surface blood flow for a short time and short-term improvement in chronic neck and low back pain. The red marks are small vessels leaking under the skin and fade within days."
+      },
+      {
+        "t": "p",
+        "text": "Facial gua sha has almost no controlled research. Its visible effects, less puffiness and a temporary glow, are consistent with moving fluid and increasing circulation, and they last hours, not weeks."
+      },
+      {
+        "t": "h2",
+        "text": "How to do facial gua sha",
+        "id": "how-to-do-facial-gua-sha"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Apply facial oil so the tool glides.",
           "Hold the tool almost flat against the skin.",
           "Stroke from the centre of the face outward, and from jaw to ear.",
@@ -3545,8 +4212,13 @@
         ]
       },
       {
-        "h": "Avoid it if",
-        "list": [
+        "t": "h2",
+        "text": "Avoid it if",
+        "id": "avoid-it-if"
+      },
+      {
+        "t": "ul",
+        "items": [
           "You have active acne, rosacea, sunburn or broken skin.",
           "You take blood thinners or bruise easily.",
           "You have had recent fillers or botulinum toxin.",
@@ -3614,17 +4286,28 @@
         "value": "No whole-body device is FDA-cleared to treat a medical condition"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it does",
-        "body": [
-          "The intense cold narrows blood vessels in the skin, lowers skin temperature within seconds and triggers a surge of noradrenaline and endorphins, which is why people report feeling alert and elated afterwards.",
-          "Reviews find small, inconsistent reductions in soreness after training and little evidence for faster objective recovery. Because air cools the body less efficiently than water, tissue temperature drops less than in an ice bath. Local cryotherapy, as used by dermatologists to freeze skin lesions, is a separate, established treatment."
-        ]
+        "t": "h2",
+        "text": "What it does",
+        "id": "what-it-does"
       },
       {
-        "h": "Safety rules",
-        "list": [
+        "t": "p",
+        "text": "The intense cold narrows blood vessels in the skin, lowers skin temperature within seconds and triggers a surge of noradrenaline and endorphins, which is why people report feeling alert and elated afterwards."
+      },
+      {
+        "t": "p",
+        "text": "Reviews find small, inconsistent reductions in soreness after training and little evidence for faster objective recovery. Because air cools the body less efficiently than water, tissue temperature drops less than in an ice bath. Local cryotherapy, as used by dermatologists to freeze skin lesions, is a separate, established treatment."
+      },
+      {
+        "t": "h2",
+        "text": "Safety rules",
+        "id": "safety-rules"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Skin and clothing must be completely dry.",
           "Wear gloves, socks, footwear and ear and face protection.",
           "Never exceed the set time, and never use a chamber unsupervised.",
@@ -3632,8 +4315,13 @@
         ]
       },
       {
-        "h": "Who should avoid it",
-        "list": [
+        "t": "h2",
+        "text": "Who should avoid it",
+        "id": "who-should-avoid-it"
+      },
+      {
+        "t": "ul",
+        "items": [
           "People with uncontrolled high blood pressure or heart disease.",
           "Raynaud's disease or cold allergy.",
           "Pregnancy.",
@@ -3700,17 +4388,28 @@
         "value": "Pacemakers and other implanted electronic devices"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "Pulsed fields induce tiny electrical currents in tissue, which in bone appear to stimulate the cells that lay down new tissue. This is the basis for bone growth stimulators prescribed after fractures that have not healed.",
-          "For knee osteoarthritis, reviews report small to moderate improvements in pain and function. Home wellness mats use far lower intensities than medical devices, and the settings vary so much that results from one device cannot be assumed for another."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "Choosing a device",
-        "list": [
+        "t": "p",
+        "text": "Pulsed fields induce tiny electrical currents in tissue, which in bone appear to stimulate the cells that lay down new tissue. This is the basis for bone growth stimulators prescribed after fractures that have not healed."
+      },
+      {
+        "t": "p",
+        "text": "For knee osteoarthritis, reviews report small to moderate improvements in pain and function. Home wellness mats use far lower intensities than medical devices, and the settings vary so much that results from one device cannot be assumed for another."
+      },
+      {
+        "t": "h2",
+        "text": "Choosing a device",
+        "id": "choosing-a-device"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Check which condition, if any, the device is cleared for.",
           "Look for published intensity and frequency settings.",
           "Be sceptical of claims to treat many unrelated conditions.",
@@ -3718,8 +4417,13 @@
         ]
       },
       {
-        "h": "Safety",
-        "list": [
+        "t": "h2",
+        "text": "Safety",
+        "id": "safety"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Generally well tolerated, with few reported side effects.",
           "Do not use with a pacemaker, cochlear implant or insulin pump.",
           "Avoid during pregnancy, as safety has not been studied.",
@@ -3786,17 +4490,28 @@
         "value": "A sleep study (polysomnography)"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What trackers can tell you",
-        "body": [
-          "Consumer devices infer sleep from movement and heart signals, not from brain activity. Compared with laboratory sleep studies, the better wearables detect sleep versus wake well but tend to miss quiet wakefulness and misjudge stages.",
-          "That is enough to answer useful questions: how regular your schedule is, how much time you actually spend asleep, and whether late caffeine, alcohol or evening exercise change your nights. Phone-only apps that rely on the microphone or mattress movement are the least accurate."
-        ]
+        "t": "h2",
+        "text": "What trackers can tell you",
+        "id": "what-trackers-can-tell-you"
       },
       {
-        "h": "Using the data well",
-        "list": [
+        "t": "p",
+        "text": "Consumer devices infer sleep from movement and heart signals, not from brain activity. Compared with laboratory sleep studies, the better wearables detect sleep versus wake well but tend to miss quiet wakefulness and misjudge stages."
+      },
+      {
+        "t": "p",
+        "text": "That is enough to answer useful questions: how regular your schedule is, how much time you actually spend asleep, and whether late caffeine, alcohol or evening exercise change your nights. Phone-only apps that rely on the microphone or mattress movement are the least accurate."
+      },
+      {
+        "t": "h2",
+        "text": "Using the data well",
+        "id": "using-the-data-well"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Watch weekly averages, not single nights.",
           "Track sleep duration and consistency before worrying about stages.",
           "Test one change at a time for a week or two.",
@@ -3804,8 +4519,13 @@
         ]
       },
       {
-        "h": "Limits to keep in mind",
-        "list": [
+        "t": "h2",
+        "text": "Limits to keep in mind",
+        "id": "limits-to-keep-in-mind"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Worrying about scores can itself worsen sleep, sometimes called orthosomnia.",
           "Trackers cannot diagnose sleep apnea or insomnia.",
           "Loud snoring, gasping or persistent daytime sleepiness needs a medical assessment.",
@@ -3873,17 +4593,28 @@
         "value": "Blood or saliva"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How it works",
-        "body": [
-          "Every cell carries the same DNA, yet a nerve cell and a liver cell behave differently because different genes are active. Epigenetic marks are part of how that is controlled: methyl groups attached to DNA generally silence nearby genes.",
-          "Epigenetic clocks use methylation at selected sites to estimate biological age or the pace of ageing. Newer clocks predict disease and death risk better than calendar age in large groups, but results for one person can shift between tests and labs."
-        ]
+        "t": "h2",
+        "text": "How it works",
+        "id": "how-it-works"
       },
       {
-        "h": "What is linked to a younger epigenetic age",
-        "list": [
+        "t": "p",
+        "text": "Every cell carries the same DNA, yet a nerve cell and a liver cell behave differently because different genes are active. Epigenetic marks are part of how that is controlled: methyl groups attached to DNA generally silence nearby genes."
+      },
+      {
+        "t": "p",
+        "text": "Epigenetic clocks use methylation at selected sites to estimate biological age or the pace of ageing. Newer clocks predict disease and death risk better than calendar age in large groups, but results for one person can shift between tests and labs."
+      },
+      {
+        "t": "h2",
+        "text": "What is linked to a younger epigenetic age",
+        "id": "what-is-linked-to-a-younger-epigenetic-age"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Not smoking.",
           "Regular physical activity.",
           "A diet rich in vegetables, fish and whole foods.",
@@ -3891,8 +4622,13 @@
         ]
       },
       {
-        "h": "Using epigenetic tests sensibly",
-        "list": [
+        "t": "h2",
+        "text": "Using epigenetic tests sensibly",
+        "id": "using-epigenetic-tests-sensibly"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Treat a result as one data point, not a diagnosis.",
           "Repeat with the same company and method to follow a trend.",
           "Expect normal variation of a year or more between tests.",
@@ -3962,17 +4698,28 @@
         "value": "Yearly for most healthy adults"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What it shows",
-        "body": [
-          "A complete blood count looks at red and white cells and platelets. A metabolic panel covers electrolytes, kidney function, liver enzymes and glucose, and a lipid panel measures cholesterol and triglycerides.",
-          "Reference ranges describe the middle 95% of a tested population, so a small proportion of results in healthy people fall outside them by chance. The direction of change across several tests, read alongside symptoms and history, is more informative than one flagged value."
-        ]
+        "t": "h2",
+        "text": "What it shows",
+        "id": "what-it-shows"
       },
       {
-        "h": "Getting a reliable result",
-        "list": [
+        "t": "p",
+        "text": "A complete blood count looks at red and white cells and platelets. A metabolic panel covers electrolytes, kidney function, liver enzymes and glucose, and a lipid panel measures cholesterol and triglycerides."
+      },
+      {
+        "t": "p",
+        "text": "Reference ranges describe the middle 95% of a tested population, so a small proportion of results in healthy people fall outside them by chance. The direction of change across several tests, read alongside symptoms and history, is more informative than one flagged value."
+      },
+      {
+        "t": "h2",
+        "text": "Getting a reliable result",
+        "id": "getting-a-reliable-result"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Test at a similar time of day, ideally in the morning.",
           "Fast if asked, and drink water.",
           "Avoid hard exercise and alcohol for 24 hours beforehand.",
@@ -3980,8 +4727,13 @@
         ]
       },
       {
-        "h": "Using results well",
-        "list": [
+        "t": "h2",
+        "text": "Using results well",
+        "id": "using-results-well"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Compare with your own previous results.",
           "Recheck an unexpected value before acting on it.",
           "Review results with a clinician who knows your history.",
@@ -4049,17 +4801,28 @@
         "value": "Interruptions, multitasking and fatigue"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "How flow happens",
-        "body": [
-          "Flow tends to appear when a task is hard enough to demand full attention but not so hard that it causes anxiety. Clear goals and quick feedback let you adjust continuously without stopping to evaluate yourself.",
-          "It cannot be forced, but its conditions can be arranged. Research links regular flow experiences with higher productivity, creativity and wellbeing, though much of the evidence relies on self-report."
-        ]
+        "t": "h2",
+        "text": "How flow happens",
+        "id": "how-flow-happens"
       },
       {
-        "h": "Setting up for flow",
-        "list": [
+        "t": "p",
+        "text": "Flow tends to appear when a task is hard enough to demand full attention but not so hard that it causes anxiety. Clear goals and quick feedback let you adjust continuously without stopping to evaluate yourself."
+      },
+      {
+        "t": "p",
+        "text": "It cannot be forced, but its conditions can be arranged. Research links regular flow experiences with higher productivity, creativity and wellbeing, though much of the evidence relies on self-report."
+      },
+      {
+        "t": "h2",
+        "text": "Setting up for flow",
+        "id": "setting-up-for-flow"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Choose one clearly defined task with a visible end point.",
           "Block 60 to 90 minutes and silence notifications.",
           "Pick a difficulty slightly above your comfort level.",
@@ -4067,8 +4830,13 @@
         ]
       },
       {
-        "h": "Foundations that make it easier",
-        "list": [
+        "t": "h2",
+        "text": "Foundations that make it easier",
+        "id": "foundations-that-make-it-easier"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Enough sleep the night before.",
           "Regular exercise, which improves attention.",
           "Moderate caffeine, taken early.",
@@ -4137,17 +4905,28 @@
         "value": "Legumes, tofu, tempeh, seitan, soy milk, nuts and seeds"
       }
     ],
-    "sections": [
+    "blocks": [
       {
-        "h": "What the evidence shows",
-        "body": [
-          "Trials and large cohort studies link vegan and other plant-based diets with lower LDL cholesterol, lower blood pressure, lower body weight and a reduced risk of type 2 diabetes. Much of the benefit comes from eating more fiber and less saturated fat.",
-          "Vegan does not automatically mean healthy; diets built on refined and ultra-processed plant foods lose these advantages. Some studies also find lower bone density and more fractures in vegans with low calcium and protein intake."
-        ]
+        "t": "h2",
+        "text": "What the evidence shows",
+        "id": "what-the-evidence-shows"
       },
       {
-        "h": "Covering the gaps",
-        "list": [
+        "t": "p",
+        "text": "Trials and large cohort studies link vegan and other plant-based diets with lower LDL cholesterol, lower blood pressure, lower body weight and a reduced risk of type 2 diabetes. Much of the benefit comes from eating more fiber and less saturated fat."
+      },
+      {
+        "t": "p",
+        "text": "Vegan does not automatically mean healthy; diets built on refined and ultra-processed plant foods lose these advantages. Some studies also find lower bone density and more fractures in vegans with low calcium and protein intake."
+      },
+      {
+        "t": "h2",
+        "text": "Covering the gaps",
+        "id": "covering-the-gaps"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Take a B12 supplement or eat B12-fortified foods daily.",
           "Eat iron-rich legumes and greens with a source of vitamin C.",
           "Use iodised salt or a modest iodine supplement.",
@@ -4156,8 +4935,13 @@
         ]
       },
       {
-        "h": "Getting enough protein",
-        "list": [
+        "t": "h2",
+        "text": "Getting enough protein",
+        "id": "getting-enough-protein"
+      },
+      {
+        "t": "ul",
+        "items": [
           "Include legumes or soy at most meals.",
           "Combine different plant proteins across the day.",
           "Aim a little higher than standard targets, as plant protein is slightly less digestible.",

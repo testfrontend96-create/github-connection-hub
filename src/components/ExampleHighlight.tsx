@@ -18,7 +18,7 @@ const MAP: Record<string, [string, string][]> = {
   'kb-basics': [['.page-head h1', 'Name'], ['.knowledge-item-meta', 'Type'], ['.page-head .lede', 'Also known as']],
   'kb-summary': [['.entity-layout .answer-box', 'Summary']],
   'kb-facts': [['.entity-layout .facts', 'Key facts']],
-  'kb-body': [['.entity-layout .prose > :not(.faq-item)', 'Sections']],
+  'kb-body': [['.entity-layout .entry-body', 'Sections']],
   'kb-faq': [['.entity-layout .faq-item', 'FAQ']],
   'kb-links': [['.entity-layout .side', 'Topics and related entries']],
   'bh-profile': [['.prof-id', 'Name and role'], ['.prof-aside-photo', 'Photo']],

@@ -105,7 +105,8 @@ const ASK = {
 }
 const videoId = (v: string) => v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] || (/^[\w-]{11}$/.test(v.trim()) ? v.trim() : '')
 
-export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[]) => void }) {
+/** `entry` is a Knowledge Base entry: the same editor without the Blog-only promo boxes. */
+export function RichBody({ value, onChange, entry }: { value: any[]; onChange: (v: any[]) => void; entry?: boolean }) {
   const file = useRef<HTMLInputElement>(null)
   const [ask, setAsk] = useState<null | { kind: 'link' | 'video' | 'article'; text: string }>(null)
   const [busy, setBusy] = useState(false)
@@ -120,7 +121,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
     ],
     content: blocksToDoc(value),
     editorProps: {
-      attributes: { class: 'adm-rich-page', 'aria-label': 'Article body' },
+      attributes: { class: 'adm-rich-page', 'aria-label': entry ? 'Entry body' : 'Article body' },
       handlePaste: (_v, e) => takeFiles(e.clipboardData?.files),
       handleDrop: (_v, e) => takeFiles((e as DragEvent).dataTransfer?.files),
     },
@@ -129,7 +130,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
 
   const addImages = async (files: File[]) => {
     setBusy(true); setErr('')
-    try { for (const f of files) editor?.chain().focus().setImage({ src: await uploadImage(f, 'articles'), alt: '' }).run() } catch (e: any) { setErr(e.message || 'Upload failed') }
+    try { for (const f of files) editor?.chain().focus().setImage({ src: await uploadImage(f, entry ? 'entity' : 'articles'), alt: '' }).run() } catch (e: any) { setErr(e.message || 'Upload failed') }
     setBusy(false)
   }
   function takeFiles(list?: FileList | null) {
@@ -185,7 +186,7 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
     <div className="adm-rich">
       <div className="adm-rich-bar" role="toolbar" aria-label="Formatting">
         <Btn label="Text" tip="Normal paragraph" active={on('paragraph') && !on('blockquote') && !on('bulletList') && !on('orderedList')} run={() => c().setParagraph().run()} />
-        <Btn label="Heading" tip="Section heading — also listed in the article's contents" active={on('heading', { level: 2 })} run={() => c().toggleHeading({ level: 2 }).run()} />
+        <Btn label="Heading" tip={entry ? 'Section heading' : "Section heading — also listed in the article's contents"} active={on('heading', { level: 2 })} run={() => c().toggleHeading({ level: 2 }).run()} />
         <Btn label="Sub-heading" tip="Smaller heading inside a section" active={on('heading', { level: 3 })} run={() => c().toggleHeading({ level: 3 }).run()} />
         <i />
         <Btn label="Bold" tip="Bold" active={on('bold')} run={() => c().toggleBold().run()}><span className="sr-only">Bold</span></Btn>
@@ -199,10 +200,10 @@ export function RichBody({ value, onChange }: { value: any[]; onChange: (v: any[
         <Btn label="Table" tip="Insert a table" run={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
         <i />
         <Btn label="Video" tip="Place a YouTube video" run={() => setAsk({ kind: 'video', text: '' })} />
-        <Btn label="Article card" tip="Feature another article with its picture, title and summary" run={() => setAsk({ kind: 'article', text: '' })} />
-        <Btn label="Subscribe box" tip="Place the subscribe box here instead of under the opening paragraph" run={() => place({ t: 'newsletter' })} />
+        <Btn label="Article card" tip="Feature an article with its picture, title and summary" run={() => setAsk({ kind: 'article', text: '' })} />
+        {!entry && <><Btn label="Subscribe box" tip="Place the subscribe box here instead of under the opening paragraph" run={() => place({ t: 'newsletter' })} />
         <Btn label="Events promo" tip="Place the Upcoming events promo" run={() => place({ t: 'events' })} />
-        <Btn label="Academy promo" tip="Place the Longevity Science Academy promo" run={() => place({ t: 'academy' })} />
+        <Btn label="Academy promo" tip="Place the Longevity Science Academy promo" run={() => place({ t: 'academy' })} /></>}
         <span className="adm-grow" />
         <Btn label="Undo" tip="Undo" run={() => c().undo().run()}><span className="sr-only">Undo</span></Btn>
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { takeFiles(e.target.files); e.target.value = '' }} />

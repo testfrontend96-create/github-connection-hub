@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../integrations/supabase/client'
 import { lovable } from '../integrations/lovable/index'
-import { KINDS, type Kind } from '../lib/contentKinds'
+import { KINDS, upgradeRows, type Kind } from '../lib/contentKinds'
 import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from '../lib/articleDetails'
@@ -464,7 +464,7 @@ function ContentManager({ def }: { def: KindDef }) {
 
   const items = useMemo(() => {
     if (!rows) return []
-    const all = mergeRows(KINDS[def.kind].base(), rows, KINDS[def.kind].key, true)
+    const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true)
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
     return sorted
   }, [rows, def])
@@ -651,7 +651,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
           </label>
         )}
         {(() => {
-          const richBody = def.kind === 'article'
+          const richBody = def.kind === 'article' || def.kind === 'entity'
           const cell = (f: any) => (
             <div key={f.k} data-field={f.k} className={f.cls ? f.cls : f.wide || ['blocks', 'records', 'chips', 'image'].includes(f.type) ? 'adm-wide' : ''}>
               <span className="adm-label">{f.label}{f.required ? ' *' : ''}</span>
@@ -667,7 +667,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
             <section key={i} className="adm-sec adm-wide" data-section={gr.fs[0]?.k}>
               <div className="adm-sec-head"><div>
                 <h3 className="adm-sec-title">{gr.g.title}</h3>
-                <p className="adm-sec-sub">{richBody && gr.fs.some((f) => f.type === 'blocks') ? 'Write and format the whole article on one page — headings, lists, links, images and more.' : gr.g.sub}</p>
+                <p className="adm-sec-sub">{richBody && gr.fs.some((f) => f.type === 'blocks') ? `Write and format the whole ${def.singular} on one page — headings, lists, links, images and more.` : gr.g.sub}</p>
               </div>{EX_PAGE[def.kind] && (gr.g.ex || (def.kind === 'article' && EX_KEY[gr.g.title])) && (
                 <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g?.ex || EX_KEY[gr.g?.title || ''])}>{I.expand}</button>
               )}</div>

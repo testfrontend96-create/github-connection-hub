@@ -17,6 +17,7 @@ import { keyOf } from './overrides'
 import { feedEpisodes } from './remote'
 import { mergeEpisodeFeed } from './podcastFeed'
 import { withTopicArtwork } from './topicArtwork'
+import { upgradeEntry } from './entryBody'
 
 type Any = Record<string, any>
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
@@ -42,3 +43,7 @@ export const KINDS = {
 } as const
 
 export type Kind = keyof typeof KINDS
+
+/** Saved rows in an older shape are read in today's shape before they are merged over the built-in content. */
+export const upgradeRows = <R extends { data: any }>(kind: Kind, rows: R[]): R[] =>
+  kind === 'entity' ? rows.map((r) => ({ ...r, data: upgradeEntry(r.data) })) : rows

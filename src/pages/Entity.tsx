@@ -1,8 +1,11 @@
+import { Fragment } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { PageHead } from '../components/chrome'
 import { Tag, ArticleCard, EpisodeCard } from '../components/ui'
 import { E, T, PR, BRAND_URL, ACADEMY_URL, pretty } from '../lib/data'
 import NotFound from './NotFound'
+import { Block, numberBlocks } from './Article'
+import { entryBlocks } from '../lib/entryBody'
 import ExampleHighlight from '../components/ExampleHighlight'
 import { Img } from '../components/Img'
 
@@ -38,13 +41,9 @@ export default function Entity() {
             <div className="answer-box"><p className="eyebrow">In one paragraph</p><p>{e.summary}</p></div>
             <div className="facts">{(e.keyFacts || []).map((f: any, i: number) => <div key={i}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</div>
             <div className="prose">
-              {(e.sections || []).map((s: any, i: number) => (
-                <div key={i}>
-                  <h2>{s.h}</h2>
-                  {(s.body || []).map((p: string, j: number) => <p key={j}>{p}</p>)}
-                  {s.list && <ul>{s.list.map((li: string, j: number) => <li key={j}>{li}</li>)}</ul>}
-                </div>
-              ))}
+              <div className="entry-body">
+                {numberBlocks(entryBlocks(e)).map(([b, start], i) => b.t === 'h2' ? <h2 key={i} id={b.id}>{b.text}</h2> : <Fragment key={i}><Block b={b} start={start} /></Fragment>)}
+              </div>
               {e.faq?.length > 0 && (<>
                 <h2>Common questions</h2>
                 {e.faq.map((f: any, i: number) => <div key={i} className="faq-item"><p className="faq-q">{f.q}</p><p className="faq-a">{f.a}</p></div>)}

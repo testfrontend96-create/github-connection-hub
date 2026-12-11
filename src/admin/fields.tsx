@@ -219,7 +219,7 @@ export function FieldInput({ f, value, onChange, folder, rich }: { f: Field; val
         ))}
       </div>
     )
-    case 'blocks': return rich ? <RichBody value={value || []} onChange={onChange} /> : <Blocks value={value || []} onChange={onChange} />
+    case 'blocks': return rich ? <RichBody value={value || []} onChange={onChange} entry={folder === 'entity'} /> : <Blocks value={value || []} onChange={onChange} />
     default: return <input className="adm-field" value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={ph} />
   }
 }

@@ -18,7 +18,7 @@ import instagramPeptidesSlideTwo from '../assets/instagram/peptides-slide-two.we
 import instagramNovember11 from '../assets/instagram/Dfnqi_XjTgW.webp.asset.json'
 import instagramNovember10 from '../assets/instagram/DflFz4MjWeH.webp.asset.json'
 import instagramNovember9 from '../assets/instagram/DfihBiqDfu5.webp.asset.json'
-import { KINDS, type Kind } from './contentKinds'
+import { KINDS, upgradeRows, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
 import { guideUrl } from './browsing'
@@ -46,7 +46,7 @@ const RETIRED = new Set<string>()
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 // Admin edits (Lovable Cloud) merged over the built-in JSON.
-const live = (kind: Kind): Any[] => mergeRows(KINDS[kind].base(), remoteRows(kind), KINDS[kind].key).map(strip)
+const live = (kind: Kind): Any[] => mergeRows(KINDS[kind].base(), upgradeRows(kind, remoteRows(kind)), KINDS[kind].key).map(strip)
 const byDateDesc = (a: Any, b: Any) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)
 
 export const topics: Any[] = live('topic').filter((t: Any) => !RETIRED.has(t.slug))
