@@ -10,7 +10,7 @@ import { FaqList } from '../components/FaqList'
 import { BalancedStoryGrid } from '../components/BalancedStoryGrid'
 import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
-import { resolveHero, startHereValue } from '../lib/homeSelection'
+import { resolveHero, resolveSocialHero, startHereValue } from '../lib/homeSelection'
 import { selectHomePeople } from '../lib/homePeople'
 import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
 import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
@@ -82,7 +82,7 @@ export default function Home() {
   const startHere = startHereValue(siteSetting('start_here'), problems.map(p => p.slug))
   const brief = take((i) => i.k !== 'entity', 5)
   const latest = [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((a) => !used.has(`/articles/${a.slug}`)).slice(0, 2)
-  const instagramPost = instagramTop(1)[0]
+  const instagramPost = resolveSocialHero(instagram.posts, siteSetting('social_hero'))
 
   // explainers: Term of the month (peptides) + three
   const feat = E['peptides']

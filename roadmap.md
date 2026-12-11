@@ -18,6 +18,7 @@
 - [x] Verify the latest feed episode and artwork render on the Podcast page.
 
 # Admin refinements
+- [x] Add the social media hero card with an Instagram post picker and staged latest/selected choice shared with the homepage.
 - [x] Keep the article editor background visible and stationary, and compact Basics, Cover and summary, and Writer fields; verified independent scrolling, Cancel, and layouts at 390, 768, 1217, 1366 and 1920px.
 - [x] Register Admin in the page routes, keep public navigation outside Admin, and verify direct loading with visible feedback; signed-in workspace, reload, nested routes and phone sign-in checked.
 - [x] Keep section example popups with loading feedback, a new-tab fallback for blocked embedding, and an explicit notice for absent optional sections; verified all four editors, every section button, desktop and phone.

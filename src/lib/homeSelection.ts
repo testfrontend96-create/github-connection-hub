@@ -3,6 +3,11 @@ export const START_HERE_DEFAULTS = {
   body: '',
 }
 export type StartHere = { title: string; body: string; chips: string[] }
+export type SocialHeroSelection = { mode: 'latest' | 'pinned'; postId?: string }
+export function resolveSocialHero<T extends { id: string; timestamp: string; image?: string; alt?: string; permalink?: string }>(posts: T[], selection?: SocialHeroSelection): T | undefined {
+  return (selection?.mode === 'pinned' ? posts.find(post => post.id === selection.postId) : undefined)
+    || [...posts].sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0]
+}
 export function startHereValue(value: Partial<StartHere> | undefined, problemSlugs: string[]): StartHere {
   return { ...START_HERE_DEFAULTS, ...value, chips: value?.chips ?? problemSlugs }
 }

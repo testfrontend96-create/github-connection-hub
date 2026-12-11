@@ -17,12 +17,12 @@ import { DraftProvider, useDrafts } from './Drafts'
 import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { askDelete, ConfirmHost } from './Confirm'
-import { resolveHero, startHereValue, type StartHere } from '../lib/homeSelection'
+import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
 import { setAdminRole, adminRole, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
-import { H } from '../lib/data'
+import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
 const OWNER = 'mykyta.b@biohackers.world'
@@ -303,7 +303,7 @@ function useFeatures() {
   return { features, set, reload }
 }
 
-const SLOT_LABEL: Record<string, string> = { lead: 'Lead story', blog: 'Blog card', podcast: 'Podcast card' }
+const SLOT_LABEL: Record<string, string> = { lead: 'Lead story', blog: 'Blog card', podcast: 'Podcast card', social: 'Social media card' }
 
 /* ---------------- content manager ---------------- */
 
@@ -701,6 +701,11 @@ function HomepageManager() {
   const [popKind, setPopKind] = useState<'both' | 'article' | 'episode'>('both')
   const [popAll, setPopAll] = useState(false)
   const [startBase, setStartBase] = useState<Partial<StartHere> | undefined>()
+  const [socialBase, setSocialBase] = useState<SocialHeroSelection | undefined>()
+  const socialRow = changes.find(c => c.table === 'site_settings' && c.key === 'social_hero')
+  const socialSelection: SocialHeroSelection = (socialRow ? socialRow.operation === 'delete' ? undefined : socialRow.value : socialBase) || { mode: 'latest' }
+  const socialPost = resolveSocialHero(instagram.posts, socialSelection)
+  const setSocial = (value: SocialHeroSelection) => stage({ table: 'site_settings', key: 'social_hero', operation: 'upsert', value })
   const startRow = changes.find(c => c.table === 'site_settings' && c.key === 'start_here')
   const start = startHereValue(startRow ? startRow.operation === 'delete' ? undefined : startRow.value : startBase, problemList.map(p => p._slug))
   const setStart = (value: StartHere) => stage({ table: 'site_settings', key: 'start_here', operation: 'upsert', value })
@@ -708,6 +713,7 @@ function HomepageManager() {
     Promise.all([supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 })])
       .then(([a, e]) => setPop({ article: (a.data as any) || [], episode: (e.data as any) || [] }))
     supabase.from('site_settings').select('value').eq('key', 'start_here').maybeSingle().then(({ data }) => setStartBase(data?.value as any))
+    supabase.from('site_settings').select('value').eq('key', 'social_hero').maybeSingle().then(({ data }) => setSocialBase(data?.value as SocialHeroSelection | undefined))
   }, [revision])
   const lists = useMemo(() => ({
     article: aRows ? mergeRows(KINDS.article.base(), aRows, KINDS.article.key).sort((a: any, b: any) => (a.date < b.date ? 1 : -1)) : [],
@@ -715,6 +721,15 @@ function HomepageManager() {
   }), [aRows, eRows])
 
   const resolved = useMemo(() => resolveHero(features, lists, Object.fromEntries(Object.entries(pop).map(([k, v]) => [k, v.map(x => x.slug)]))), [features, lists, pop])
+
+  if (chooser === 'social') return <section className="adm-card">
+    <div className="adm-card-head"><div><h2>Choose content · Social media card</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Homepage</button></div>
+    <div className="adm-toolbar"><input className="adm-field adm-search" aria-label="Search social media posts" placeholder="Search Instagram posts…" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
+    <ul className="adm-list">{instagramTop(instagram.posts.length).filter(post => [post.alt, post.timestamp].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(post => <li className="adm-row" key={post.id}>
+      <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span><div className="adm-row-main adm-row-static"><b>{post.alt || `Post from @${instagram.account.handle}`}</b><span>Instagram · {post.timestamp.slice(0, 10)}</span></div>
+      <button type="button" className="adm-pill" onClick={() => { setSocial({ mode: 'pinned', postId: post.id }); setChooser(null) }}>Select</button>
+    </li>)}</ul>
+  </section>
 
   if (chooser) return <section className="adm-card">
     <div className="adm-card-head"><div><h2>Choose content · {SLOT_LABEL[chooser]}</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Homepage</button></div>
@@ -756,6 +771,18 @@ function HomepageManager() {
               </div>
             )
           })}
+          <div className="adm-slot adm-slot--social">
+            <span className="adm-kicker">Social media card</span>
+            <div className="adm-slot-art">{socialPost?.image ? <Img src={socialPost.image} maxW={800} alt="" /> : I.image}</div>
+            <b className="adm-slot-title">{socialPost?.alt || '—'}</b>
+            <span className="adm-hint adm-slot-date">{socialPost?.timestamp.slice(0, 10) || ''}</span>
+            <div className="adm-seg adm-seg--sm adm-seg--fill" role="group" aria-label="Social media card selection">
+              <button type="button" className={socialSelection.mode === 'latest' ? 'is-on' : ''} onClick={() => setSocial({ mode: 'latest' })}>Latest</button>
+              <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Selected post</button>
+            </div>
+            <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooser('social'); setChooseQuery('') }}>Choose what to feature{I.right}</button></div>
+            <small className="adm-help adm-slot-help">{socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
+          </div>
         </div>
       </section>
       <section className="adm-card">
