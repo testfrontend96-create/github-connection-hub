@@ -4,7 +4,7 @@ import { HubSectionNav, PageHead } from '../components/chrome'
 import { Tag, Mention } from '../components/ui'
 import { SearchField } from '../components/controls'
 import { Img } from '../components/Img'
-import { entities, howtos, faqs, topics, E, T, KIND_LABEL, clip, pretty } from '../lib/data'
+import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
 import { filterKnowledge } from '../lib/browsing'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'howto', 'faq']
@@ -91,7 +91,7 @@ export default function KnowledgeBase() {
               <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
                 onClick={() => setOpenSlug(openSlug === e.slug ? null : e.slug)}>
                 <EntryPicture entry={e} />
-                <div className="erow-main"><div className="erow-name">{e.name}</div>{e.type !== 'faq' && <div className="erow-sum">{clip(e.summary, 150)}</div>}</div>
+                <div className="erow-main"><div className="erow-name">{e.name}</div>{e.type !== 'faq' && <div className="erow-sum">{e.summary}</div>}</div>
                 <div className="erow-side">
                   <Tag kind={e.type} />
                   <svg className="erow-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -106,7 +106,7 @@ export default function KnowledgeBase() {
           ) : (
             <Link key={e.slug} className="erow" to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
               <EntryPicture entry={e} />
-              <div className="erow-main"><div className="erow-name">{e.name}</div><div className="erow-sum">{clip(e.summary, 150)}</div></div>
+              <div className="erow-main"><div className="erow-name">{e.name}</div><div className="erow-sum">{e.summary}</div></div>
               <div className="erow-side">
                 <Tag kind={e.type} />
               </div>

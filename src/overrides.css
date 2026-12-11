@@ -1235,6 +1235,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 /* Knowledge Base rows: How To guides share the entry row and expand in place */
 .kb-results > a.erow, .kb-results .erow-toggle { padding: 0 20px 0 0; align-items: stretch; }
 .kb-results .erow-main, .kb-results .erow-side { margin-top: 18px; margin-bottom: 18px; }
+.kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 3em; overflow: hidden; }
+@media (min-width: 601px) { .kb-results .erow-main { flex: 0 1 66%; } .kb-results .erow-side { margin-left: auto; } }
 .kb-entry-picture { position: relative; display: block; flex: 0 0 88px; width: 88px; min-height: 88px; align-self: stretch; overflow: hidden; border-radius: 8px 0 0 8px; background: var(--surface); }
 .kb-entry-picture img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 @media (max-width: 600px) {
@@ -1364,7 +1366,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-counts--rail .kb-count { flex: 0 0 auto; justify-content: flex-start; padding: 5.7px 6.5px; gap: 3px; font-size: 11px; white-space: nowrap; }
   .kb-counts--rail .kb-count b { font-size: 12px; }
   .kb-counts--rail .kb-count:is([data-kind="molecule"], [data-kind="compound"], [data-kind="concept"], [data-kind="howto"]) { order: 1; }
-  .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-height: 3lh; overflow: hidden; }
+  .kb-results .erow-sum { -webkit-line-clamp: 2; max-height: 3em; }
 }
 
 /* Episode v2: title block rides down beside the cover until the Play row; description lives in the right column with Listen on */
