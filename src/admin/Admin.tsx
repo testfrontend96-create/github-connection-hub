@@ -630,7 +630,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
   }
 
   return (
-    <Modal wide fullScreen={def.kind === 'article'} title={_new ? `New ${def.singular}` : `Edit ${def.singular}`} onClose={onClose}
+    <Modal wide fullScreen={def.kind === 'article'} className={def.kind === 'entity' ? 'adm-modal--entry' : ''} title={_new ? `New ${def.singular}` : `Edit ${def.singular}`} onClose={onClose}
       footer={<>
         {err && <p className="adm-err adm-grow">{err}</p>}
         {!err && <span className="adm-grow adm-hint">{_origin === 'edited' ? 'This item has edits saved over the original.' : _new ? 'New items stay unpublished until Save changes.' : 'Apply edits, then publish with Save changes.'}</span>}
