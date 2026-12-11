@@ -1,6 +1,7 @@
 import articlePlaceholder from '../assets/placeholder-article.webp'
 import episodePlaceholder from '../assets/placeholder-episode.webp'
 import { Img } from './Img'
+import { knowledgePicture } from './KnowledgePicture'
 // Shared presentational primitives, ported from build.py render helpers so the
 // existing hub.css classes style them unchanged.
 import { useState } from 'react'
@@ -58,9 +59,10 @@ export const Motif = ({ kind }: { kind: string }) => {
 
 export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string; duration?: string }) => {
   const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
+  const image = item.img || (item.k === 'entity' || item.k === 'howto' ? knowledgePicture({ ...item, slug: item.u?.split('/').pop() }) : undefined)
   return (
-    <div className={`art ${extra}${item.img ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
-      {item.img && <Img src={item.img} maxW={1000} alt="" loading="lazy" decoding="async" />}
+    <div className={`art ${extra}${image ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
+      {image && <Img src={image} maxW={1000} alt="" loading="lazy" decoding="async" />}
       {item.audio && <PlayButton track={{ src: item.audio, title: item.t, img: item.img, url: item.listen }} />}
       {duration && <span className="story-episode-duration">{duration}</span>}
     </div>

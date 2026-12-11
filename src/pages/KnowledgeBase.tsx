@@ -3,23 +3,12 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { Tag, Mention } from '../components/ui'
 import { SearchField } from '../components/controls'
-import { Img } from '../components/Img'
+import { KnowledgePicture as EntryPicture } from '../components/KnowledgePicture'
 import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
 import { filterKnowledge } from '../lib/browsing'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'howto', 'faq']
 const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'concept', 'howto', 'faq']
-const PICS = import.meta.glob('../assets/knowledge/webp/*.asset.json', { eager: true, import: 'default' }) as Record<string, { url: string }>
-const entryPicture = (e: any): string | undefined => e.image || PICS[`../assets/knowledge/webp/${e.slug}.asset.json`]?.url
-  || (e.entities || []).map((slug: string) => E[slug]?.image || PICS[`../assets/knowledge/webp/${slug}.asset.json`]?.url).find(Boolean)
-  || (e.topics || []).map((slug: string) => T[slug]?.image).find(Boolean)
-  || T['metabolic-health']?.image
-
-function EntryPicture({ entry }: { entry: any }) {
-  const image = entryPicture(entry)
-  return image ? <span className="kb-entry-picture"><Img src={image} alt="" maxW={240} loading="lazy" decoding="async" /></span> : null
-}
-
 function faqEntries(): any[] {
   const out: any[] = faqs.map((f: any, i: number) => ({ slug: `faq-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: f.topics || [], entities: f.entities || [] }))
   for (const e of entities) (e.faq || []).forEach((f: any, i: number) =>

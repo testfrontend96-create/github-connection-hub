@@ -1238,6 +1238,12 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .kb-results .erow-main, .kb-results .erow-side { margin-top: 18px; margin-bottom: 18px; }
 .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 3em; overflow: hidden; }
 @media (min-width: 601px) { .kb-results .erow-main { flex: 1 1 0; } .kb-results .erow-side { margin-left: auto; } }
+.home :is(.explainer, .howto):has(.home-entry-picture) { padding: 0; overflow: hidden; }
+.home-entry-picture { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); }
+.home-entry-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-entry-copy { padding: 18px 20px; }
+.home .explainer--feature:has(.home-entry-picture) .term { padding-right: 0; }
+.home .explainer--feature:has(.home-entry-picture) .tag { position: static; }
 .kb-entry-picture { position: relative; display: block; flex: 0 0 88px; width: 88px; min-height: 88px; align-self: stretch; overflow: hidden; border-radius: 8px 0 0 8px; background: var(--surface); }
 .kb-entry-picture img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 @media (max-width: 600px) {

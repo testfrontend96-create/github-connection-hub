@@ -17,6 +17,7 @@ import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
 import blogTileMobile from '../assets/home/blog-tile-mobile.png.asset.json'
 import podcastTileMobile from '../assets/home/podcast-tile-mobile.png.asset.json'
 import { Img } from '../components/Img'
+import { KnowledgePicture } from '../components/KnowledgePicture'
 import {
   feed, problems, FRONT_PILLARS, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip, pretty,
@@ -189,13 +190,19 @@ export default function Home() {
         <div className="explainers">
           {feat && (
             <Link className="explainer explainer--feature" to={`/knowledge/${feat.slug}`}>
+              <KnowledgePicture entry={feat} className="home-entry-picture" />
+              <div className="home-entry-copy">
               <span className="kick" data-k="entity">Term of the month</span>
               <span className="term"><span className="term-name">{feat.name}</span><Tag kind={feat.type} /></span><p>{feat.summary}</p>
+              </div>
             </Link>
           )}
           {moreTerms.map((e) => (
             <Link key={e.slug} className="explainer" to={`/knowledge/${e.slug}`}>
+              <KnowledgePicture entry={e} className="home-entry-picture" />
+              <div className="home-entry-copy">
               <span className="term"><span className="term-name">{e.name}</span><Tag kind={e.type} /></span><p>{clip(e.summary, 105)}</p>
+              </div>
             </Link>
           ))}
         </div>
@@ -254,7 +261,10 @@ export default function Home() {
           <div className="howtos" style={{ paddingBottom: 30 }}>
             {howtos.slice(0, 4).map((h) => (
               <Link key={h.slug} className="howto" to={guideUrl(h.slug)}>
+                <KnowledgePicture entry={h} className="home-entry-picture" />
+                <div className="home-entry-copy">
                 <span className="n">{h.steps}<small>{h.steps === 1 ? 'step' : 'steps'}</small></span><h3>{h.title}</h3><p>{clip(h.excerpt, 90)}</p><div className="meta">{h.time}</div>
+                </div>
               </Link>
             ))}
           </div>
