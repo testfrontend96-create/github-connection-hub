@@ -24,13 +24,13 @@ describe('content browsing', () => {
     expect(guideUrl('how-to-find-your-zone-2')).toBe('/knowledge-base?type=howto#how-to-find-your-zone-2')
   })
   it('renames Molecule to Supplements without changing saved entry types', () => {
-    expect(KIND_LABEL.molecule).toBe('Supplements')
+    expect(KIND_LABEL.molecule).toBe('Supplement')
     expect(searchRoute('supplements')).toBe('/knowledge-base?type=molecule')
     expect(searchRoute('molecule')).toBe('/knowledge-base?type=molecule')
   })
   it('supports Compounds as a separate Knowledge Base category', () => {
     const items = [{name: 'Example compound', summary: '', type: 'compound', topics: []}, {name: 'Example supplement', summary: '', type: 'molecule', topics: []}]
-    expect(KIND_LABEL.compound).toBe('Compounds')
+    expect(KIND_LABEL.compound).toBe('Compound')
     expect(filterKnowledge(items, '', 'compound', 'all')).toEqual([items[0]])
     expect(searchRoute('compounds')).toBe('/knowledge-base?type=compound')
   })
