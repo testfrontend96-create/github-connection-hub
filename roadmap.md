@@ -29,6 +29,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Add Performance, Recovery, Tracking and Hormones topic pages with matching artwork, beginner paths and Knowledge Base entries.
 - [x] Import the December 9 sea-buckthorn Instagram post and the missing December 4 Miami longevity post with full WebP artwork; verify desktop and phone.
 - [x] Make the white navigation pill 30% thicker without changing its height or matched gaps; verified desktop and phone.
 - [x] Import the December 8 hearing-health Instagram post with its original full WebP picture and exact post link; verify the homepage on desktop and phone.

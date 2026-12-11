@@ -13,7 +13,7 @@
    "sleep",
    "recovery",
    "nutrition"
-  ],
+ ],
   "evidence": "Strong",
   "summary": "Magnesium is an essential mineral involved in more than 300 enzymatic reactions, including energy production, muscle relaxation, nerve signalling and the regulation of the nervous system during sleep.",
   "keyFacts": [
@@ -111,7 +111,7 @@
   ],
   "topics": [
    "longevity"
-  ],
+ ],
   "evidence": "Emerging",
   "summary": "NMN (nicotinamide mononucleotide) is a precursor molecule the body converts into NAD+, a coenzyme central to cellular energy production that declines with age. It is one of the most discussed longevity supplements and one of the least settled.",
   "keyFacts": [
@@ -208,7 +208,7 @@
   "topics": [
    "longevity",
    "metabolic-health"
-  ],
+ ],
   "evidence": "Strong",
   "summary": "NAD+ is a coenzyme present in every living cell that carries electrons in energy metabolism and acts as a required substrate for DNA repair enzymes and sirtuins. Its decline with age is one of the best-documented biochemical features of aging.",
   "keyFacts": [
@@ -292,8 +292,9 @@
   "topics": [
    "recovery",
    "cognition",
-   "nutrition"
-  ],
+   "nutrition",
+   "performance"
+ ],
   "evidence": "Strong",
   "summary": "Creatine is a compound stored in muscle and brain tissue that regenerates ATP during short, intense effort. It is the most studied sports supplement in existence, and increasingly studied for cognition and mood.",
   "keyFacts": [
@@ -381,7 +382,7 @@
    "nutrition",
    "recovery",
    "skincare"
-  ],
+ ],
   "evidence": "Strong",
   "summary": "Omega-3 fatty acids — principally EPA and DHA — are structural components of cell membranes and precursors to the molecules that resolve inflammation. DHA is a major structural fat in the brain and retina.",
   "keyFacts": [
@@ -470,8 +471,9 @@
    "nutrition",
    "longevity",
    "sleep",
-   "skincare"
-  ],
+   "skincare",
+   "hormones"
+ ],
   "evidence": "Strong",
   "summary": "Vitamin D is a hormone precursor synthesised in skin from UVB exposure and obtained in smaller amounts from food. It regulates calcium handling, immune function and the expression of hundreds of genes.",
   "keyFacts": [
@@ -555,8 +557,9 @@
   ],
   "topics": [
    "sleep",
-   "longevity"
-  ],
+   "longevity",
+   "hormones"
+ ],
   "evidence": "Strong",
   "summary": "Melatonin is the hormone the pineal gland releases in darkness to signal biological night. It is a timing signal rather than a sedative — which explains why dose and timing matter more than most people assume.",
   "keyFacts": [
@@ -640,7 +643,7 @@
   "topics": [
    "cognition",
    "sleep"
-  ],
+ ],
   "evidence": "Moderate",
   "summary": "The combination of caffeine with L-theanine, an amino acid from tea leaves, is the most reliably reproduced nootropic stack: caffeine supplies alertness while theanine reduces the associated jitteriness and blood pressure response.",
   "keyFacts": [
@@ -712,8 +715,9 @@
   "topics": [
    "nutrition",
    "recovery",
-   "longevity"
-  ],
+   "longevity",
+   "performance"
+ ],
   "evidence": "Strong",
   "summary": "Protein intake is the single most consequential dietary variable for body composition, recovery and the preservation of muscle with age. Requirements for an active or aging person are substantially higher than the minimum RDA.",
   "keyFacts": [
@@ -792,7 +796,7 @@
   "topics": [
    "longevity",
    "nutrition"
-  ],
+ ],
   "evidence": "Emerging",
   "summary": "Peptides are short chains of amino acids — smaller than proteins — that act as signalling molecules in the body. A handful are well-established drugs; most of the peptides marketed to biohackers for recovery, fat loss and anti-aging are far less proven.",
   "keyFacts": [

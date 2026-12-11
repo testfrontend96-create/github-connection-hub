@@ -4,7 +4,7 @@
     "name": "HRV",
     "type": "biomarker",
     "aka": ["Heart rate variability", "RMSSD", "Vagal tone"],
-    "topics": ["recovery", "sleep", "cognition"],
+    "topics": ["recovery", "sleep", "cognition", "performance", "tracking"],
     "evidence": "Strong",
     "summary": "Heart rate variability is the variation in time between consecutive heartbeats. It reflects the balance between the sympathetic and parasympathetic branches of the autonomic nervous system, and is the most widely used recovery marker in biohacking.",
     "keyFacts": [
@@ -55,7 +55,7 @@
     "name": "Deep Sleep",
     "type": "biomarker",
     "aka": ["Slow-wave sleep", "SWS", "N3"],
-    "topics": ["sleep", "recovery", "longevity"],
+    "topics": ["sleep", "recovery", "longevity", "tracking", "hormones"],
     "evidence": "Strong",
     "summary": "Deep sleep, or slow-wave sleep, is the stage in which growth hormone is released, the glymphatic system clears metabolic waste from the brain, and physical restoration is concentrated. It is front-loaded into the first half of the night.",
     "keyFacts": [
@@ -104,7 +104,7 @@
     "name": "VO2 Max",
     "type": "biomarker",
     "aka": ["Maximal oxygen uptake", "Cardiorespiratory fitness", "CRF"],
-    "topics": ["longevity", "recovery", "metabolic-health"],
+    "topics": ["longevity", "recovery", "metabolic-health", "performance", "tracking"],
     "evidence": "Strong",
     "summary": "VO2 max is the maximum rate at which your body can take in and use oxygen during intense exercise. Among all measurable markers, it has one of the strongest associations with all-cause mortality.",
     "keyFacts": [
@@ -152,7 +152,7 @@
     "name": "Fasting Insulin",
     "type": "biomarker",
     "aka": ["Insulin", "HOMA-IR"],
-    "topics": ["metabolic-health", "longevity"],
+    "topics": ["metabolic-health", "longevity", "hormones"],
     "evidence": "Strong",
     "summary": "Fasting insulin measures how much insulin your pancreas needs to secrete to keep blood glucose normal while fasted. It rises years before fasting glucose does, making it an early warning marker for insulin resistance.",
     "keyFacts": [
@@ -296,7 +296,7 @@
     "name": "Biological Age",
     "type": "biomarker",
     "aka": ["Epigenetic age", "DNA methylation age", "Pace of aging"],
-    "topics": ["longevity"],
+    "topics": ["longevity", "tracking"],
     "evidence": "Emerging",
     "summary": "Biological age estimates how old your body appears physiologically, most often from DNA methylation patterns. Second-generation clocks that predict pace of aging are more useful than first-generation clocks that predict chronological age.",
     "keyFacts": [

@@ -37,7 +37,7 @@ export const KIND_LABEL: Record<string, string> = {
 }
 
 // Topics withdrawn from the Hub (data keeps their tags; the app drops them).
-const RETIRED = new Set(['recovery'])
+const RETIRED = new Set<string>()
 
 // ---- load & normalise -----------------------------------------------------
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
@@ -144,7 +144,7 @@ for (const h of howtos) {
   for (const x of h.entities) E[x]._howtos.push(h.slug)
 }
 for (const t of topics) {
-  t._entities = entities.filter((e) => (e.topics || []).includes(t.slug)).map((e) => e.slug)
+  t._entities = entities.filter((e) => (e.topics || []).includes(t.slug) || (t.beginnerPath || []).includes(e.slug)).map((e) => e.slug)
   t._articles = articles.filter((a) => (a.topics || []).includes(t.slug)).map((a) => a.slug)
   t._episodes = episodes.filter((p) => (p.topics || []).includes(t.slug)).map((p) => p.slug)
   t._count = t._entities.length + t._articles.length + t._episodes.length
@@ -178,7 +178,7 @@ export const SUB_CHANNELS: [string, string][] = [
 ]
 export const PILLARS: [string, string][] = ([
   ['longevity', 'Longevity'], ['sleep', 'Sleep'], ['nutrition', 'Nutrition'],
-  ['recovery', 'Physical Activity'], ['cognition', 'Cognitive Performance'],
+  ['performance', 'Performance'], ['recovery', 'Recovery'], ['tracking', 'Tracking'], ['hormones', 'Hormones'], ['cognition', 'Cognitive Performance'],
   ['metabolic-health', 'Metabolic Health'], ['skincare', 'Skincare'],
 ] as [string, string][]).filter(([s]) => !RETIRED.has(s))
 export const FRONT_PILLARS = PILLARS.filter(([s]) => s !== 'metabolic-health')

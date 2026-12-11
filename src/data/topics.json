@@ -4,10 +4,10 @@
     "name": "Sleep",
     "tagline": "Recovery starts at night",
     "question": "How can I improve my sleep?",
-    "summary": "Sleep is the highest-leverage intervention in biohacking. Almost every other marker — cognition, glucose control, heart rate variability, hormones, mood — degrades when sleep quality or duration falls short.",
+    "summary": "Sleep is the highest-leverage intervention in biohacking. Almost every other marker \u2014 cognition, glucose control, heart rate variability, hormones, mood \u2014 degrades when sleep quality or duration falls short.",
     "intro": [
       "Most people looking into biohacking arrive with a sleep problem: they fall asleep late, wake at 3am, or sleep eight hours and still feel flat. Sleep is where the science is strongest and where changes are felt fastest, which is why it is usually the first place to work.",
-      "The Hub organises sleep into the things you can measure (biomarkers), the things you can take (molecules) and the things you can do (protocols). Start with any one of them and follow the links — they all connect back."
+      "The Hub organises sleep into the things you can measure (biomarkers), the things you can take (molecules) and the things you can do (protocols). Start with any one of them and follow the links \u2014 they all connect back."
     ],
     "beginnerPath": [
       "circadian-rhythm",
@@ -24,7 +24,7 @@
     "name": "Longevity & Aging",
     "tagline": "Adding life to years",
     "question": "What actually slows biological aging?",
-    "summary": "Longevity biohacking looks at the biology of aging — cellular energy, senescence, inflammation, autophagy — and at the measurable markers that track how fast a body is aging relative to the calendar.",
+    "summary": "Longevity biohacking looks at the biology of aging \u2014 cellular energy, senescence, inflammation, autophagy \u2014 and at the measurable markers that track how fast a body is aging relative to the calendar.",
     "intro": [
       "Longevity is the most crowded and most over-claimed corner of biohacking. The Hub separates what has human outcome data (exercise capacity, metabolic health, sleep) from what is promising but still early (NAD+ precursors, senolytics, rapamycin).",
       "Where evidence is thin, we say so. Every molecule page states plainly what is not yet known."
@@ -41,20 +41,20 @@
   },
   {
     "slug": "recovery",
-    "name": "Physical Activity",
-    "tagline": "Train, recover, adapt",
+    "name": "Recovery",
+    "tagline": "Rest, repair and adapt",
     "question": "How do I train and recover better?",
-    "summary": "Recovery is the measurable balance between the stress you apply and the adaptation your body makes. The tools here are heat, cold, load management, protein and sleep — tracked with autonomic markers.",
+    "summary": "Recovery is the measurable balance between the stress you apply and the adaptation your body makes. The tools here are heat, cold, load management, protein and sleep \u2014 tracked with autonomic markers.",
     "intro": [
       "Performance gains do not come from training. They come from recovering from training. That is why HRV, resting heart rate and sleep depth became the core biohacking dashboard.",
-      "This topic connects the classic recovery protocols — sauna, cold exposure, zone 2, breathwork — to the markers that tell you whether they are working for you specifically."
+      "This topic connects the classic recovery protocols \u2014 sauna, cold exposure, zone 2, breathwork \u2014 to the markers that tell you whether they are working for you specifically."
     ],
     "beginnerPath": [
       "hrv",
-      "zone-2-training",
-      "sauna-heat-therapy",
-      "cold-exposure",
-      "creatine"
+      "deep-sleep",
+      "sleep-hygiene-protocol",
+      "breathwork",
+      "protein-intake"
     ],
     "color": "#4D4DC4",
     "icon": "bolt"
@@ -64,7 +64,7 @@
     "name": "Cognitive Function",
     "tagline": "Focus, memory, clarity",
     "question": "What improves focus and mental clarity?",
-    "summary": "Cognitive biohacking covers nootropics, brain energy metabolism, neuroinflammation and the lifestyle inputs — sleep, exercise, light, blood sugar — that determine how well a brain performs day to day.",
+    "summary": "Cognitive biohacking covers nootropics, brain energy metabolism, neuroinflammation and the lifestyle inputs \u2014 sleep, exercise, light, blood sugar \u2014 that determine how well a brain performs day to day.",
     "intro": [
       "Nootropics get the attention, but the largest measured effects on cognition come from sleep quality, cardiovascular fitness and stable blood glucose. The Hub puts those first and treats supplements as an addition, not a substitute.",
       "Each molecule page here states the size of the effect, who it was measured in, and whether it holds up in healthy people rather than only in clinical populations."
@@ -84,7 +84,7 @@
     "name": "Metabolic Health",
     "tagline": "The engine underneath everything",
     "question": "How do I know if my metabolism is healthy?",
-    "summary": "Metabolic health is how efficiently your body handles fuel. It underpins energy, body composition, cardiovascular risk and — through insulin signalling — much of the longevity conversation.",
+    "summary": "Metabolic health is how efficiently your body handles fuel. It underpins energy, body composition, cardiovascular risk and \u2014 through insulin signalling \u2014 much of the longevity conversation.",
     "intro": [
       "You can be a normal weight and metabolically unhealthy. Standard annual bloodwork often misses it, because fasting glucose is the last marker to move. Fasting insulin, triglyceride-to-HDL ratio and ApoB move much earlier.",
       "This topic is the clearest example of why the Hub is organised around entities: one biomarker, fasting insulin, connects nutrition, exercise, sleep and supplementation into a single picture."
@@ -106,7 +106,7 @@
     "question": "What supplements are actually worth taking?",
     "summary": "Nutrition covers dietary patterns, protein and micronutrient adequacy, and the small set of supplements with enough evidence to be worth the money for most people.",
     "intro": [
-      "The honest answer to what supplements should I take is: fewer than the internet suggests. A short list — vitamin D where deficient, omega-3, magnesium, creatine, protein adequacy — covers most of the measurable benefit for most people.",
+      "The honest answer to what supplements should I take is: fewer than the internet suggests. A short list \u2014 vitamin D where deficient, omega-3, magnesium, creatine, protein adequacy \u2014 covers most of the measurable benefit for most people.",
       "Every molecule page in the Hub gives a dose range, a form comparison, interactions and the tests that tell you whether you actually need it."
     ],
     "beginnerPath": [
@@ -124,7 +124,7 @@
     "name": "Skincare",
     "tagline": "Skin is an organ, treat it like one",
     "question": "What actually improves skin health?",
-    "summary": "Skin reflects sleep, inflammation, sun exposure and nutrition before anything else does. The evidence base is strongest for photoprotection, retinoids and — among biohacking tools — red light therapy.",
+    "summary": "Skin reflects sleep, inflammation, sun exposure and nutrition before anything else does. The evidence base is strongest for photoprotection, retinoids and \u2014 among biohacking tools \u2014 red light therapy.",
     "intro": [
       "Skincare is where biohacking overlaps with dermatology, and where marketing outruns evidence more than anywhere else. The Hub covers the small set of interventions with human data: sun protection, red and near-infrared light, adequate omega-3 and vitamin D status, and sleep.",
       "Collagen density and wound healing have the strongest photobiomodulation data of any application, which is why red light therapy sits at the centre of this pillar."
@@ -138,5 +138,62 @@
     ],
     "color": "#6B6CFF",
     "icon": "sun"
+  },
+  {
+    "slug": "performance",
+    "name": "Performance",
+    "tagline": "Build strength, endurance and capacity",
+    "question": "How can I improve physical performance sustainably?",
+    "summary": "Performance brings together aerobic fitness, strength, nutrition and recovery. Focus on consistent training and measurable progress before adding supplements or more demanding routines.",
+    "intro": [
+      "Cardiorespiratory fitness and strength support both everyday energy and long-term health. A mix of aerobic training and progressive resistance exercise is a practical foundation; increase the load gradually rather than chasing maximal effort every day.",
+      "Track changes in exercise capacity alongside sleep and recovery. Creatine and adequate protein can support training, but neither replaces a consistent programme or appropriate medical advice when symptoms limit exercise."
+    ],
+    "beginnerPath": [
+      "vo2-max",
+      "zone-2-training",
+      "protein-intake",
+      "creatine",
+      "hrv"
+    ],
+    "icon": "bolt"
+  },
+  {
+    "slug": "tracking",
+    "name": "Tracking",
+    "tagline": "Measure what matters",
+    "question": "Which health metrics are worth tracking?",
+    "summary": "Health tracking combines symptoms, habits, wearable trends and selected lab tests. The aim is to spot useful patterns and support decisions, not to optimise every number or treat a device reading as a diagnosis.",
+    "intro": [
+      "Start with a clear question: whether you are sleeping better, adapting to training or improving metabolic health. Consistent measurements under similar conditions are usually more useful than a single unusual reading.",
+      "Wearables estimate many metrics and can be affected by movement, illness and device fit. Interpret trends alongside how you feel, and discuss persistent changes or abnormal lab results with a qualified clinician."
+    ],
+    "beginnerPath": [
+      "hrv",
+      "deep-sleep",
+      "vo2-max",
+      "continuous-glucose-monitoring",
+      "biological-age"
+    ],
+    "icon": "chart"
+  },
+  {
+    "slug": "hormones",
+    "name": "Hormones",
+    "tagline": "Understand the signals behind your health",
+    "question": "How do sleep, nutrition and metabolism affect hormones?",
+    "summary": "Hormones coordinate energy use, sleep, stress and many other body functions. This topic focuses on everyday habits and relevant markers, while separating general wellness guidance from conditions that need clinical assessment.",
+    "intro": [
+      "Insulin and melatonin connect metabolic health and circadian timing. Regular sleep, appropriate nutrition and physical activity support these systems; symptoms alone cannot identify a hormone deficiency or excess.",
+      "Hormone results depend on the test, timing, medications and individual context. Persistent fatigue, menstrual changes or other concerning symptoms deserve medical assessment rather than self-prescribed hormone treatment or a supplement stack."
+    ],
+    "beginnerPath": [
+      "fasting-insulin",
+      "circadian-rhythm",
+      "deep-sleep",
+      "melatonin",
+      "time-restricted-eating"
+    ],
+    "icon": "flame"
   }
 ]

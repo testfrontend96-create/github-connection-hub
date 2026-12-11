@@ -186,7 +186,8 @@
     "topics": [
       "longevity",
       "metabolic-health",
-      "recovery"
+      "recovery",
+      "performance"
     ],
     "evidence": "Strong",
     "summary": "Zone 2 is sustained aerobic exercise at an intensity you could hold for hours — just below the point where lactate begins to accumulate. It is the primary stimulus for building mitochondrial density and fat oxidation capacity.",
@@ -274,7 +275,8 @@
     "topics": [
       "metabolic-health",
       "longevity",
-      "nutrition"
+      "nutrition",
+      "hormones"
     ],
     "evidence": "Moderate",
     "summary": "Time-restricted eating confines food intake to a consistent daily window, most commonly eight to ten hours. Benefits appear to come from both circadian alignment and, in practice, reduced total intake.",
@@ -617,7 +619,8 @@
     ],
     "topics": [
       "metabolic-health",
-      "nutrition"
+      "nutrition",
+      "tracking"
     ],
     "evidence": "Moderate",
     "summary": "A continuous glucose monitor is a small sensor worn on the arm that reports interstitial glucose every few minutes. For people without diabetes it is best used as a two-week learning tool rather than a permanent dashboard.",
@@ -700,7 +703,8 @@
     "topics": [
       "sleep",
       "metabolic-health",
-      "cognition"
+      "cognition",
+      "hormones"
     ],
     "evidence": "Strong",
     "summary": "The circadian rhythm is the roughly 24-hour internal clock that governs sleep timing, hormone release, body temperature, digestion and cognitive performance. Light is its primary input.",
