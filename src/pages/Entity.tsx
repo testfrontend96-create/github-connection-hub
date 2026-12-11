@@ -60,7 +60,7 @@ export default function Entity() {
             {e._problems.length > 0 && <div className="side-block" style={{ background: 'var(--surface)', border: 0 }}><h4>Helps with</h4>{e._problems.map((s: string) => <Link key={s} className="side-link" to={`/problems/${s}`} style={{ borderColor: 'rgba(0,0,0,.07)' }}><span className="t">{PR[s].name}</span><span>→</span></Link>)}</div>}
             <div className="side-block"><h4>Entry details</h4>
               <a className="side-link" style={{ cursor: 'default' }}><span className="t">Type</span><Tag kind={e.type} /></a>
-              <a className="side-link" style={{ cursor: 'default' }}><span className="t">Updated</span><span>{pretty(e.updated)}</span></a>
+              {pretty(e.updated) && <a className="side-link" style={{ cursor: 'default' }}><span className="t">Updated</span><span>{pretty(e.updated)}</span></a>}
             </div>
           </aside>
         </div>

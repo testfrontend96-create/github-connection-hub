@@ -49,6 +49,11 @@ const byDateDesc = (a: Any, b: Any) => (a.date < b.date ? 1 : a.date > b.date ? 
 
 export const topics: Any[] = live('topic').filter((t: Any) => !RETIRED.has(t.slug))
 export const entities: Any[] = live('entity')
+// An entry added in Admin without a "Last updated" date takes the day it was saved, so date lines never break.
+{
+  const saved = new Map(remoteRows('entity').map((r: Any) => [r.slug, String(r.updated_at || '').slice(0, 10)]))
+  for (const e of entities) if (!e.updated) e.updated = saved.get(e.slug) || ''
+}
 export const articles: Any[] = live('article').sort(byDateDesc)
 export const episodes: Any[] = live('episode').sort(byDateDesc)
 // Every card needs artwork: fall back to the first body image, then a shared placeholder.
@@ -190,8 +195,9 @@ export const clip = (s: string, n: number) => {
   return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'
 }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-export const pretty = (iso: string) => {
-  const [y, m, d] = iso.split('-')
+export const pretty = (iso?: string | null) => {
+  const [y, m, d] = String(iso || '').slice(0, 10).split('-')
+  if (!y || !MONTHS[+m - 1] || !+d) return ''
   return `${MONTHS[+m - 1]} ${+d}, ${y}`
 }
 export const firstName = (name: string) => name.replace(/^(Dr|Prof)\.?\s+/, '').split(' ')[0]
