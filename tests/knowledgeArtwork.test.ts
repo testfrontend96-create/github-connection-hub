@@ -28,13 +28,15 @@ test('every built-in Knowledge Base picture has an optimized WebP version', () =
 })
 
 test('every built-in Topic picture is a small WebP', () => {
+  const pointers = readdirSync('src/assets/topics')
+    .filter(name => name.endsWith('.asset.json'))
+    .map(name => readPointer(`src/assets/topics/${name}`))
+  pointers.push(readPointer('src/assets/knowledge/webp/zone-2-training.asset.json'))
   for (const topic of topics) {
     const image = withTopicArtwork(topic).image
     expect(image).toMatch(/\.webp$/)
-    const pointer = topic.slug === 'recovery'
-      ? `src/assets/knowledge/webp/${topic.slug === 'recovery' ? 'zone-2-training' : topic.slug}.asset.json`
-      : `src/assets/topics/${topic.slug}.webp.asset.json`
-    const artwork = readPointer(pointer)
+    const artwork = pointers.find(pointer => pointer.url === image)
+    if (!artwork) throw new Error(`Missing artwork pointer for ${topic.slug}`)
     expect(artwork.content_type).toBe('image/webp')
     expect(artwork.size).toBeLessThan(150_000)
   }
