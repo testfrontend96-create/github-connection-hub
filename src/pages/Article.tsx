@@ -293,6 +293,7 @@ export default function Article() {
           <div><b>{a.date ? pretty(a.date) : '—'}</b><span>Published</span></div>
           <div><b>{a.readTime} min read</b><span>{toc.length ? `${toc.length} sections` : 'Reading time'}</span></div>
         </div>
+        {ents.length > 0 && <nav className="mentions" aria-label="Knowledge Base entries">{ents.map((s: string) => <Mention key={s} slug={s} />)}</nav>}
       </div></section>
 
       <section className="section art-body"><div className="wrap">
