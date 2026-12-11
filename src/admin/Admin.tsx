@@ -493,7 +493,7 @@ function ContentManager({ def }: { def: KindDef }) {
   }
   const restore = async (slug: string) => {
     if (!confirm('Discard all edits and return to the original version?')) return
-    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'delete' }); setEditing(null)
+    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'delete' }); closeEditor()
   }
 
   const starredSlots = (slug: string) => (def.star || []).filter((s) => { const f = features.find((x) => x.slot === s); return f?.mode === 'pinned' && f.item_slug === slug })
@@ -502,6 +502,18 @@ function ContentManager({ def }: { def: KindDef }) {
     await setFeature(slot, on ? { mode: 'latest', item_kind: null, item_slug: null } : { mode: 'pinned', item_kind: def.kind, item_slug: slug })
     setStarMenu(null)
   }
+
+  // The browser's Back button closes the editor like Cancel: opening it adds one history
+  // step, and every way of closing goes back over that step.
+  const isEditing = !!editing
+  useEffect(() => {
+    if (!isEditing) return
+    if (!window.history.state?.admEdit) window.history.pushState({ ...(window.history.state || {}), admEdit: true }, '')
+    const onPop = () => setEditing(null)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [isEditing])
+  const closeEditor = () => { if (window.history.state?.admEdit) window.history.back(); else setEditing(null) }
 
   const open = (x?: any) => {
     if (!x) return setEditing({ _new: true })
@@ -578,12 +590,12 @@ function ContentManager({ def }: { def: KindDef }) {
       {rows && !shown.length && <p className="adm-hint">Nothing matches.</p>}
       {editing && (
         <Editor def={def} item={editing} existing={new Set(items.map((x) => x._slug))}
-          onClose={() => setEditing(null)}
+          onClose={closeEditor}
           onRestore={editing._origin === 'edited' ? () => restore(editing._slug) : undefined}
           onSave={async (slug, data) => {
             const row = rowOf(slug)
             const ok = await write(slug, { data, visible: row?.visible ?? true, deleted: false }, editing._new ? 'create' : 'edit')
-            if (ok) setEditing(null)
+            if (ok) closeEditor()
           }} />
       )}
     </section>
