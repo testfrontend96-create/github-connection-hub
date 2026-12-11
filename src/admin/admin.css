@@ -177,7 +177,7 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm-modal--wide{max-width:900px}
 .adm-modal-wrap--full{padding:0 clamp(16px,2vw,32px)}
 html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;overscroll-behavior:none}
-.adm-modal-backdrop{position:absolute;inset:0}
+.adm-modal-backdrop{position:absolute;inset:0;background:var(--a-bg)}
 .adm-modal--full{max-width:none;height:100dvh;max-height:100dvh;border:1px solid var(--a-line);border-radius:8px;background:var(--a-panel)}
 .adm-modal--full .adm-modal-head,.adm-modal--full .adm-modal-foot{flex-shrink:0}
 .adm-modal--full .adm-modal-body{flex:1;min-height:0;overscroll-behavior:contain}
