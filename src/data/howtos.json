@@ -1,7 +1,428 @@
 [
-  {"slug": "how-to-read-your-hrv-trend", "title": "How to read your HRV trend without over-reacting", "steps": 5, "time": "10 min", "date": "2026-09-10", "topics": ["recovery"], "entities": ["hrv", "breathwork"], "excerpt": "Set a seven-day baseline, learn the three patterns that matter, and ignore everything else."},
-  {"slug": "how-to-run-a-two-week-cgm-experiment", "title": "How to run a two-week CGM experiment", "steps": 6, "time": "14 days", "date": "2026-09-03", "topics": ["metabolic-health", "nutrition"], "entities": ["continuous-glucose-monitoring", "fasting-insulin"], "excerpt": "One week of baseline, one week of single-variable tests, and a log template that makes the result obvious."},
-  {"slug": "how-to-fix-a-late-sleep-schedule", "title": "How to fix a late sleep schedule in 14 days", "steps": 7, "time": "2 weeks", "date": "2026-08-27", "topics": ["sleep"], "entities": ["circadian-rhythm", "melatonin", "sleep-hygiene-protocol"], "excerpt": "Light timing, a fixed wake time, and low-dose melatonin — in the order that actually works."},
-  {"slug": "how-to-ask-your-doctor-for-a-longevity-panel", "title": "How to ask your doctor for a longevity blood panel", "steps": 4, "time": "15 min", "date": "2026-08-15", "topics": ["longevity", "metabolic-health"], "entities": ["apob", "fasting-insulin", "hs-crp", "vitamin-d-blood"], "excerpt": "The six tests to request, why each one matters, and how to phrase it so the request lands."},
-  {"slug": "how-to-find-your-zone-2", "title": "How to find your zone 2 without a lab", "steps": 4, "time": "45 min", "date": "2026-08-06", "topics": ["recovery", "longevity"], "entities": ["zone-2-training", "vo2-max", "mitochondria"], "excerpt": "Talk test, nasal breathing and a heart-rate sanity check — three field methods that agree with each other."}
+  {
+    "slug": "how-to-read-your-hrv-trend",
+    "title": "How to read your HRV trend without over-reacting",
+    "steps": 5,
+    "time": "10 min",
+    "date": "2026-09-10",
+    "topics": [
+      "recovery"
+    ],
+    "entities": [
+      "hrv",
+      "breathwork"
+    ],
+    "excerpt": "Set a seven-day baseline, learn the three patterns that matter, and ignore everything else."
+  },
+  {
+    "slug": "how-to-run-a-two-week-cgm-experiment",
+    "title": "How to run a two-week CGM experiment",
+    "steps": 6,
+    "time": "14 days",
+    "date": "2026-09-03",
+    "topics": [
+      "metabolic-health",
+      "nutrition"
+    ],
+    "entities": [
+      "continuous-glucose-monitoring",
+      "fasting-insulin"
+    ],
+    "excerpt": "One week of baseline, one week of single-variable tests, and a log template that makes the result obvious."
+  },
+  {
+    "slug": "how-to-fix-a-late-sleep-schedule",
+    "title": "How to fix a late sleep schedule in 14 days",
+    "steps": 7,
+    "time": "2 weeks",
+    "date": "2026-08-27",
+    "topics": [
+      "sleep"
+    ],
+    "entities": [
+      "circadian-rhythm",
+      "melatonin",
+      "sleep-hygiene-protocol"
+    ],
+    "excerpt": "Light timing, a fixed wake time, and low-dose melatonin — in the order that actually works."
+  },
+  {
+    "slug": "how-to-ask-your-doctor-for-a-longevity-panel",
+    "title": "How to ask your doctor for a longevity blood panel",
+    "steps": 4,
+    "time": "15 min",
+    "date": "2026-08-15",
+    "topics": [
+      "longevity",
+      "metabolic-health"
+    ],
+    "entities": [
+      "apob",
+      "fasting-insulin",
+      "hs-crp",
+      "vitamin-d-blood"
+    ],
+    "excerpt": "The six tests to request, why each one matters, and how to phrase it so the request lands."
+  },
+  {
+    "slug": "how-to-find-your-zone-2",
+    "title": "How to find your zone 2 without a lab",
+    "steps": 4,
+    "time": "45 min",
+    "date": "2026-08-06",
+    "topics": [
+      "recovery",
+      "longevity"
+    ],
+    "entities": [
+      "zone-2-training",
+      "vo2-max",
+      "mitochondria"
+    ],
+    "excerpt": "Talk test, nasal breathing and a heart-rate sanity check — three field methods that agree with each other."
+  },
+  {
+    "slug": "how-to-lose-weight-sustainably",
+    "title": "How to lose weight sustainably",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "metabolic-health"
+    ],
+    "entities": [
+      "insulin-resistance",
+      "protein-intake",
+      "mediterranean-diet"
+    ],
+    "excerpt": "Build a sustainable eating and activity plan, monitor trends rather than daily fluctuations, and avoid crash diets.",
+    "instructions": [
+      "Choose a health goal, not just a scale target. Discuss whether weight loss is appropriate with a healthcare professional; waist size, blood pressure, energy and physical function can also matter.",
+      "Record your usual meals, drinks, movement and sleep before changing them. Identify a manageable change, such as replacing sugary drinks or reducing frequent oversized portions, rather than cutting out entire food groups.",
+      "Build meals around vegetables, whole grains and a protein source. Adjust portions to create a sustainable reduction in energy intake without skipping essential nutrition; a dietitian can help personalize the plan.",
+      "Add regular movement you can maintain. Work toward 150 minutes of moderate activity each week and muscle-strengthening activity on at least two days, starting with smaller amounts if needed.",
+      "Review progress over several weeks. Track weight trends only if weighing is helpful for you, alongside hunger, energy and consistency; adjust gradually and ask for support if the plan is not sustainable."
+    ],
+    "caution": "This is an adult lifestyle guide, not a rapid-weight-loss prescription. Seek individualized advice during pregnancy, with an eating-disorder history, or when using diabetes medication; do not change prescribed treatment yourself.",
+    "sources": [
+      {
+        "label": "NIDDK: Eating & Physical Activity to Lose or Maintain Weight",
+        "url": "https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/eating-physical-activity"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-build-muscle",
+    "title": "How to build muscle with a beginner strength routine",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "performance"
+    ],
+    "entities": [
+      "protein-intake",
+      "creatine",
+      "dexa-scan"
+    ],
+    "excerpt": "Start with repeatable full-body sessions, learn safe technique, and track strength while allowing time to recover.",
+    "instructions": [
+      "Choose exercises covering your major muscle groups. A beginner session can include a squat or sit-to-stand, a hip hinge, a push and a pull, using body weight, resistance bands or weights.",
+      "Learn the movements before adding load. Ask a qualified trainer to check technique, use a controlled range of motion, and stop an exercise that causes sharp pain.",
+      "Schedule strength training at least twice a week. Begin with a manageable amount, leaving recovery time between sessions that train the same muscles.",
+      "Increase the challenge gradually. Record exercises, repetitions and resistance, and add a little difficulty when the current work feels controlled rather than sacrificing technique for heavier weights.",
+      "Support training with regular meals, a protein source at meals and adequate sleep. Review your training log over several weeks; supplements are optional and do not replace consistent training or food."
+    ],
+    "caution": "Adapt exercise to your health and injury history. Ask a clinician about exercise restrictions if you have a medical condition, and stop for chest pain, faintness or unusual shortness of breath.",
+    "sources": [
+      {
+        "label": "American Heart Association: Strength and Resistance Training",
+        "url": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/strength-and-resistance-training-exercise"
+      },
+      {
+        "label": "NIDDK: Eating & Physical Activity to Lose or Maintain Weight",
+        "url": "https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/eating-physical-activity"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-lower-blood-pressure",
+    "title": "How to lower blood pressure with daily habits",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "longevity"
+    ],
+    "entities": [
+      "blood-pressure",
+      "mediterranean-diet",
+      "zone-2-training"
+    ],
+    "excerpt": "Measure accurately, build heart-healthy habits, and work with your clinician rather than relying on one reading.",
+    "instructions": [
+      "Confirm your baseline with your clinician. Use a validated upper-arm monitor with the correct cuff size; rest quietly before measuring and follow the device and clinician’s instructions.",
+      "Keep a consistent reading log. Record measurements and relevant details such as medication timing, then share the pattern with your healthcare professional instead of diagnosing yourself from a single result.",
+      "Choose a heart-healthy eating pattern. Favor vegetables, fruit, legumes and whole grains; compare sodium on food labels and reduce salty processed foods without using potassium supplements or salt substitutes without advice.",
+      "Build regular physical activity and protect sleep. Start with walking or other suitable movement, limit alcohol, and seek help to stop smoking; choose changes that fit your health and abilities.",
+      "Review your results and treatment plan with your clinician. Keep taking prescribed medication, and ask what personal target and follow-up schedule are appropriate for you."
+    ],
+    "caution": "Lifestyle changes do not replace necessary medication. For very high readings, follow your clinician’s urgent-care instructions; chest pain, breathing difficulty or stroke-like symptoms need emergency care.",
+    "sources": [
+      {
+        "label": "American Heart Association: Managing High Blood Pressure",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure"
+      },
+      {
+        "label": "American Heart Association: Home Blood Pressure Monitoring",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-improve-memory",
+    "title": "How to improve memory with everyday habits",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "cognition"
+    ],
+    "entities": [
+      "sleep-hygiene-protocol",
+      "meditation",
+      "vitamin-b12"
+    ],
+    "excerpt": "Combine sleep, movement and simple memory supports, and learn when forgetfulness needs a medical assessment.",
+    "instructions": [
+      "Notice the pattern. Write down what you forget, when it happens and whether it affects everyday tasks; sleep loss, stress, medicines and health conditions can contribute.",
+      "Make sleep and activity part of your routine. Keep a regular sleep schedule and include physical activity appropriate to your health rather than relying on a memory supplement.",
+      "Give new information your full attention. Reduce distractions, repeat important information in your own words and return to it later; try one strategy at a time to see what helps you.",
+      "Use external supports. Keep a calendar, reminders and a consistent place for essentials, and stay engaged with people and activities that interest you.",
+      "Seek assessment for persistent or worsening changes. Bring your symptom notes and medication list; a clinician can investigate potentially treatable contributors rather than assuming normal aging."
+    ],
+    "caution": "These habits do not prevent or treat dementia on their own. Sudden confusion requires urgent medical assessment; memory changes that interfere with daily life warrant a clinician visit.",
+    "sources": [
+      {
+        "label": "National Institute on Aging: Memory Problems, Forgetfulness, and Aging",
+        "url": "https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/memory-problems-forgetfulness-and-aging"
+      },
+      {
+        "label": "NHLBI: Healthy Sleep Habits",
+        "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-improve-gut-health",
+    "title": "How to improve gut health through food and habits",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "nutrition"
+    ],
+    "entities": [
+      "probiotics",
+      "mediterranean-diet",
+      "protein-intake"
+    ],
+    "excerpt": "Increase fiber gradually, stay hydrated, and track digestive symptoms without unnecessary restrictions or “gut cleanses.”",
+    "instructions": [
+      "Write down your usual meals and digestive symptoms. Note bowel habits and possible triggers without assuming that every symptom means your microbiome is unhealthy.",
+      "Add fiber-rich foods gradually. Include oats, whole grains, legumes, vegetables, fruit and nuts as tolerated; rapid increases can worsen bloating, so make small changes.",
+      "Drink enough fluids for your needs. Hydration helps fiber work; ask for individualized advice if you have heart or kidney disease or a prescribed fluid restriction.",
+      "Keep meals and movement regular. Favor a varied eating pattern, and avoid stacking elimination diets, cleanses or multiple supplements; a probiotic is not a universal fix.",
+      "Review what changes your symptoms. Keep helpful habits and consult a clinician or dietitian if problems persist rather than repeatedly restricting more foods."
+    ],
+    "caution": "Blood in stool, persistent or severe abdominal pain, unexplained weight loss or a sustained change in bowel habits needs medical assessment. People with digestive disease may need a tailored diet.",
+    "sources": [
+      {
+        "label": "NIDDK: Eating, Diet, & Nutrition for Constipation",
+        "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"
+      },
+      {
+        "label": "NIDDK: Diet and the Gut Microbiome",
+        "url": "https://www.niddk.nih.gov/news/archive/2023/complex-interplay-diet-gut-microbiome-influences-human-health"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-lower-cholesterol",
+    "title": "How to lower LDL cholesterol with a heart-healthy plan",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "longevity"
+    ],
+    "entities": [
+      "ldl-cholesterol",
+      "apob",
+      "mediterranean-diet"
+    ],
+    "excerpt": "Focus on LDL, replace saturated fats, and use repeat blood tests and clinical advice to judge progress.",
+    "instructions": [
+      "Review your lipid results with a clinician. Ask about LDL cholesterol and your overall cardiovascular risk, including family history, rather than focusing only on total cholesterol.",
+      "Replace some saturated fats with unsaturated fats. Use olive or other suitable liquid plant oils instead of butter, and choose nuts, legumes or fish in place of some fatty or processed meats.",
+      "Add fiber-rich foods you can eat regularly. Make oats, beans, lentils, vegetables and fruit part of your pattern, increasing fiber gradually if digestion is sensitive.",
+      "Build regular activity and other heart-healthy habits. Avoid smoking, support a healthy weight when appropriate, and choose a routine you can maintain.",
+      "Arrange follow-up testing on your clinician’s schedule. Discuss whether lifestyle measures alone are enough or whether medication is recommended; do not stop prescribed treatment because you feel well."
+    ],
+    "caution": "High LDL can be inherited and may need medication despite healthy habits. Supplements are not a substitute for evidence-based treatment or an individualized cardiovascular risk assessment.",
+    "sources": [
+      {
+        "label": "American Heart Association: Lower Your LDL",
+        "url": "https://www.heart.org/en/health-topics/cholesterol/hdl-good-ldl-bad-cholesterol-and-triglycerides/lower-your-ldl"
+      },
+      {
+        "label": "American Heart Association: Saturated Fats",
+        "url": "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/saturated-fats"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-sleep-better",
+    "title": "How to sleep better with a consistent evening routine",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "sleep"
+    ],
+    "entities": [
+      "sleep-hygiene-protocol",
+      "deep-sleep",
+      "circadian-rhythm"
+    ],
+    "excerpt": "Improve sleep quality with regular timing, a quieter wind-down and fewer nighttime disruptors—not a promise of instant sleep.",
+    "instructions": [
+      "Keep a simple sleep diary. Note bedtimes, wake times, naps, caffeine and how rested you feel; use it to identify patterns rather than chasing a wearable’s nightly score.",
+      "Keep a regular wake time and allow enough time for sleep. Most adults need roughly seven to nine hours; keep weekend timing close to weekday timing.",
+      "Build a quiet hour before bed. Dim bright lights, put aside stimulating work, and try reading, relaxing music or another calm activity instead of trying to force sleep.",
+      "Check common disruptors. Avoid late caffeine and nicotine, do not use alcohol as a sleep aid, and keep your room cool, dark and quiet; adjust late meals or naps if they interfere.",
+      "Review your diary and daytime functioning. If insomnia persists, ask about cognitive behavioral therapy for insomnia; loud snoring, gasping or marked daytime sleepiness should be assessed."
+    ],
+    "caution": "Sleep habits are not a replacement for treatment of chronic insomnia or sleep apnea. Do not drive when sleepy, and discuss sleep medicines or melatonin with a clinician rather than combining them yourself.",
+    "sources": [
+      {
+        "label": "NHLBI: Healthy Sleep Habits",
+        "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits"
+      },
+      {
+        "label": "NHLBI: Insomnia Treatment",
+        "url": "https://www.nhlbi.nih.gov/health/insomnia/treatment"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-lower-cortisol",
+    "title": "How to lower cortisol concerns safely",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "hormones"
+    ],
+    "entities": [
+      "cortisol",
+      "circadian-rhythm",
+      "breathwork"
+    ],
+    "excerpt": "Separate everyday stress from a cortisol disorder, support recovery, and know when proper testing—not a supplement—is needed.",
+    "instructions": [
+      "Clarify what you are trying to improve. Feeling stressed or tired does not by itself prove high cortisol, and normal cortisol has important functions rather than needing to be suppressed.",
+      "List symptoms and medicines for your clinician. Include steroid tablets, inhalers, creams and injections; do not stop a steroid medicine abruptly or change its dose on your own.",
+      "Support a regular sleep-wake routine. Make time for sleep, meals and manageable activity rather than adding extreme training or restrictive diets to an already demanding schedule.",
+      "Practice a sustainable stress-management habit. Try gentle breathing, relaxation, time outdoors or social support, and evaluate how you feel rather than assuming a specific cortisol reduction.",
+      "Ask about assessment when symptoms persist or an abnormal test needs interpretation. Cortisol testing depends on timing and clinical context; confirmed hormone disorders require medical treatment, not a “cortisol detox.”"
+    ],
+    "caution": "This guide does not diagnose or treat high cortisol. Progressive muscle weakness, easy bruising or other persistent symptoms should be discussed with a clinician; avoid unproven hormone-lowering products.",
+    "sources": [
+      {
+        "label": "NIDDK: Cushing’s Syndrome",
+        "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome"
+      },
+      {
+        "label": "NIMH: Caring for Your Mental Health",
+        "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"
+      },
+      {
+        "label": "NHLBI: Healthy Sleep Habits",
+        "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-reduce-stress",
+    "title": "How to reduce stress with a daily recovery routine",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "cognition"
+    ],
+    "entities": [
+      "breathwork",
+      "meditation",
+      "hrv"
+    ],
+    "excerpt": "Identify stressors, make room for recovery and connection, and recognize when self-care is not enough.",
+    "instructions": [
+      "Identify your biggest stressors. Keep a brief note of the situations, physical feelings and behaviors you notice; distinguish a manageable short-term demand from an ongoing problem.",
+      "Choose one calming practice you can repeat. Try comfortable slow breathing, gentle movement, relaxation or meditation without forcing your breath or expecting instant results.",
+      "Protect basic routines. Prioritize regular meals, sleep and physical activity, and notice whether caffeine or alcohol makes your symptoms worse.",
+      "Reduce avoidable demands and stay connected. Decide what must be done now, what can wait and where to ask for help; schedule time with supportive people or an activity you enjoy.",
+      "Review whether daily functioning is improving. If stress or anxiety persists, disrupts sleep or makes everyday tasks difficult, contact a healthcare or mental-health professional."
+    ],
+    "caution": "Self-care can support but does not replace mental-health treatment. If you are in immediate danger or thinking about harming yourself, contact emergency services or a local crisis service now.",
+    "sources": [
+      {
+        "label": "NIMH: I’m So Stressed Out!",
+        "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet"
+      },
+      {
+        "label": "NIMH: Caring for Your Mental Health",
+        "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-improve-focus",
+    "title": "How to improve focus without stacking stimulants",
+    "steps": 5,
+    "time": "15 min to plan",
+    "date": "2026-12-11",
+    "topics": [
+      "cognition"
+    ],
+    "entities": [
+      "sleep-hygiene-protocol",
+      "meditation",
+      "caffeine-l-theanine"
+    ],
+    "excerpt": "Build a distraction-light routine, support energy and sleep, and investigate persistent concentration problems.",
+    "instructions": [
+      "Identify when concentration is hardest. Note sleep, meals, stress, interruptions and medication changes; choose one situation to work on rather than judging your entire day.",
+      "Set one clear task and reduce distractions. Silence nonessential notifications, keep only the materials you need nearby and choose a realistic work period followed by a break.",
+      "Support energy with regular meals, hydration and sleep. Keep caffeine modest and pay attention to how it affects anxiety and bedtime; more stimulants are not automatically better.",
+      "Add movement and a brief reset. A walk, stretch or relaxing activity can break up long sessions; return to the same task before opening a new one.",
+      "Review your routine and seek help if problems persist. Track whether you complete important tasks, and discuss concentration difficulties that interfere with work or daily life with a clinician."
+    ],
+    "caution": "This is not ADHD diagnosis or treatment. Do not self-prescribe stimulants or combine nootropics; sudden confusion or a new neurological symptom needs urgent assessment.",
+    "sources": [
+      {
+        "label": "NIMH: Caring for Your Mental Health",
+        "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"
+      },
+      {
+        "label": "NIMH: I’m So Stressed Out!",
+        "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet"
+      },
+      {
+        "label": "NHLBI: Healthy Sleep Habits",
+        "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits"
+      }
+    ]
+  }
 ]

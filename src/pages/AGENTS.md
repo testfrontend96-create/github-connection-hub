@@ -6,3 +6,6 @@
 
 # Knowledge Base previews
 - Share KnowledgePicture artwork resolution between directory rows and homepage terms, guides and editorial entries so saved pictures and optimized fallbacks match; directory images remain lazy-loaded, cover-fit and edge-aligned without changing navigation or expansion.
+
+# How To content
+- Store guide instructions as an ordered string list with an optional safety note and named source URLs; expose the same fields in Admin and the directory expansion so guides contain actionable content without separate pages.

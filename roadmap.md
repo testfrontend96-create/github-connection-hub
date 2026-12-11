@@ -82,3 +82,6 @@
 
 # Retire Blog categories
 - [x] Blog filters use the Hub topics; remove the category field from the article editor and the category values from all articles; verify Blog and Admin.
+
+# Popular How To guides
+- [x] Compare US search demand and add ten distinct guides with practical steps, reliable sources, topic tags and related pictures; verified all ten expansions, search, related links, phone layout, signed-in Admin and unchanged noindex protection.

@@ -86,6 +86,9 @@ export default function KnowledgeBase() {
               </button>
               {openSlug === e.slug && <div className="erow-more" id={`${e.slug}-more`}>
                 {e.type === 'faq' ? <p className="erow-answer">{e.summary}</p> : <div className="knowledge-guide-meta"><span>{e.steps} steps · {e.time}</span><span>{pretty(e.date)}</span></div>}
+                {e.type === 'howto' && e.instructions?.length > 0 && <ol className="knowledge-guide-steps">{e.instructions.map((step: string, i: number) => <li key={i}>{step}</li>)}</ol>}
+                {e.type === 'howto' && e.caution && <p className="knowledge-guide-caution"><strong>Safety note: </strong>{e.caution}</p>}
+                {e.type === 'howto' && e.sources?.length > 0 && <><p className="erow-more-label">Sources</p><ul className="knowledge-guide-sources">{e.sources.map((source: { label: string; url: string }, i: number) => <li key={i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></>}
                 {e.entities.length > 0 && <p className="erow-more-label">Related entries</p>}
                 {e.entities.length > 0 && <div className="mentions">{e.entities.map((slug: string) => <Mention key={slug} slug={slug} />)}</div>}
               </div>}
