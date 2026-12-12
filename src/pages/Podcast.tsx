@@ -34,7 +34,7 @@ export default function Podcast() {
           </div>
         </div>
         <div className="grid g3">
-          {hits.map((p, index) => <EpisodeCard key={p.slug} slug={p.slug} priority={index < 6} />)}
+          {hits.map((p, index) => <EpisodeCard key={p.slug} slug={p.slug} priority={index < 6} directory />)}
         </div>
         {hits.length === 0 && <div className="content-empty"><p>No episodes match your search and topic.</p><Button className="chip" onClick={() => { setQuery(''); setTopic('all') }}>Clear filters</Button></div>}
       </div></section>

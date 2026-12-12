@@ -7,6 +7,7 @@
 - [ ] Activate https://www.biohackers.world/biohackinghub — blocked by declined Cloudflare access; the existing main website must remain unchanged.
 
 # Live podcast feed
+- [x] Remove directory episode tags, move dates beside guests, and show durations at the thumbnail’s bottom left with homepage styling.
 - [x] Remove the mitochondrial peptides animated preview; keep the still episode picture and its new-tab YouTube link.
 - [x] Always show the YouTube button (channel until the exact video is confirmed) and add the December 7 and November 30 videos.
 - [x] Start returning visits instantly from the saved copy and refresh episodes, artwork and links in the background.

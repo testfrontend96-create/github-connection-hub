@@ -235,6 +235,8 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 .content-filter-bar .podcast-search-row .content-search { flex: 1 1 0; min-width: 0; max-width: none; }
 .podcast-search-row .content-result-count { flex: none; margin: 0; white-space: nowrap; }
 .podcast-listing .content-filter-bar { margin-bottom: 22px; }
+.podcast-listing .card-thumb { position: relative; }
+.podcast-listing .card h3 { margin-top: calc(var(--space-h3) * .3); }
 .episode-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
 .episode-card-heading .tag { min-width: 0; }
 .episode-card-date { flex: none; color: var(--muted); font-size: .7rem; text-align: right; white-space: nowrap; }

@@ -98,21 +98,21 @@ export function ArticleCard({ slug, dark = false, author = false }: { slug: stri
   )
 }
 
-export function EpisodeCard({ slug, dark = false, priority = false }: { slug: string; dark?: boolean; priority?: boolean }) {
+export function EpisodeCard({ slug, dark = false, priority = false, directory = false }: { slug: string; dark?: boolean; priority?: boolean; directory?: boolean }) {
   const p = EP[slug]
   const track = p.audio ? { src: p.audio, title: p.title, img: p.image, url: p.listenUrl } : undefined
   return (
     <div className="card-wrap">
       <Link className={dark ? 'card card--dark' : 'card'} to={`/podcast/${slug}`}>
         <CardThumb img={p.image} k="episode" track={track} priority={priority}>
-          <span className="story-episode-duration episode-card-mobile-detail">{p.duration}</span>
+          <span className={`story-episode-duration${directory ? '' : ' episode-card-mobile-detail'}`}>{p.duration}</span>
         </CardThumb>
-        <div className="episode-card-heading">
+        {!directory && <div className="episode-card-heading">
           <span className="tag tag--episode">{p.number ? (p.season ? `Season ${Number(p.season)} • Episode ${Number(p.number)}` : `Episode ${Number(p.number)}`) : 'Podcast'}</span>
           <span className="episode-card-date">{pretty(p.date)}</span>
-        </div>
+        </div>}
         <h3>{p.title}</h3><p className="episode-preview">{clip(p.description, 110)}</p>
-        <div className="card-meta"><span className="font-bold">{p.guest}</span><span className="episode-card-duration">{p.duration}</span><span className="episode-card-date episode-card-mobile-detail">{pretty(p.date)}</span></div>
+        <div className="card-meta"><span className="font-bold">{p.guest}</span>{!directory && <span className="episode-card-duration">{p.duration}</span>}<span className={`episode-card-date${directory ? '' : ' episode-card-mobile-detail'}`}>{pretty(p.date)}</span></div>
       </Link>
     </div>
   )
