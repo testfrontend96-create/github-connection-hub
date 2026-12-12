@@ -2129,6 +2129,17 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .entity-photo { margin: 0 0 18px; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
 .entity-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* Topic artwork follows the opening summary on phones, without filling the screen. */
+@media (max-width: 640px) {
+  .topic-overview { gap: 0; }
+  .topic-overview > .prose { display: contents; }
+  .topic-overview > .prose > .art-intro { order: 0; }
+  .topic-overview > .side { order: 1; }
+  .topic-overview .topic-overview-details { order: 2; }
+  .topic-overview .entity-photo { width: min(160px, 17.6svh); margin: 0 auto 20px; }
+  .topic-overview .entity-photo img { object-fit: contain; }
+}
+
 /* Episode rail: slightly tighter so Knowledge base chips fit */
 .ep-rail .ep-chip-box { padding: 14px; }
 .ep-rail .ep-chip-box .mentions { gap: 6px; }

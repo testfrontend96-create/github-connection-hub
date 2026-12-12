@@ -41,11 +41,13 @@ export default function Topic() {
       </PageHead>
 
       <section className="section--tight" style={{ paddingTop: 48 }}><div className="wrap">
-        <div className="entity-layout">
+        <div className="entity-layout topic-overview">
           <div className="prose">
             <p className="art-intro">{t.summary}</p>
-            <div className="answer-box"><p className="eyebrow">The question people arrive with</p><p>{t.question}</p></div>
-            {t.intro.map((p: string, i: number) => <p key={i}>{p}</p>)}
+            <div className="topic-overview-details">
+              <div className="answer-box"><p className="eyebrow">The question people arrive with</p><p>{t.question}</p></div>
+              {t.intro.map((p: string, i: number) => <p key={i}>{p}</p>)}
+            </div>
           </div>
           <aside className="side">
             {t.image && <figure className="entity-photo"><Img src={t.image} alt={t.imageAlt || t.name} loading="eager" fetchPriority="high" decoding="async" /></figure>}
