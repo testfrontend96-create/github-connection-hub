@@ -69,7 +69,7 @@ export default function KnowledgeBase() {
         <div className="content-filter-bar">
           <div className="kb-search-row">
             <SearchField label="Filter the Knowledge Base" placeholder="Filter entries — try HRV, magnesium, fasting…" value={q} onChange={setQ} />
-            <p className="content-result-count" aria-live="polite">Showing {hits.length} of {sorted.length} entries</p>
+            <p className="content-result-count" aria-live="polite"><span className="kb-count-desktop">Showing {hits.length} of {sorted.length} entries</span><span className="kb-count-mobile">{hits.length} or {sorted.length}</span></p>
           </div>
         </div>
         <div className="kb-results">
