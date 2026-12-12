@@ -78,11 +78,10 @@ export default function KnowledgeBase() {
               <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
                 onClick={() => setOpenSlug(openSlug === e.slug ? null : e.slug)}>
                 {e.type !== 'faq' && <EntryPicture entry={e} />}
-                <div className="erow-main"><div className="erow-name">{e.name}</div>{e.type !== 'faq' && <div className="erow-sum">{e.summary}</div>}</div>
-                <div className="erow-side">
+                <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div><div className="erow-side">
                   <Tag kind={e.type} />
                   <svg className="erow-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-                </div>
+                </div></div>{e.type !== 'faq' && <div className="erow-sum">{e.summary}</div>}</div>
               </button>
               {openSlug === e.slug && <div className="erow-more" id={`${e.slug}-more`}>
                 {e.type === 'faq' ? <p className="erow-answer">{e.summary}</p> : <div className="knowledge-guide-meta"><span>{e.steps} steps · {e.time}</span><span>{pretty(e.date)}</span></div>}
@@ -94,12 +93,9 @@ export default function KnowledgeBase() {
               </div>}
             </article>
           ) : (
-            <Link key={e.slug} className={'erow' + (e.type === 'topic' ? ' erow--topic' : '')} to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
+            <Link key={e.slug} className="erow" to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
               <EntryPicture entry={e} />
-              <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div>{e.type === 'topic' && <Tag kind={e.type} />}</div><div className="erow-sum">{e.summary}</div></div>
-              {e.type !== 'topic' && <div className="erow-side">
-                <Tag kind={e.type} />
-              </div>}
+              <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div><Tag kind={e.type} /></div><div className="erow-sum">{e.summary}</div></div>
             </Link>
           ))}
         </div>

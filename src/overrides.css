@@ -1233,9 +1233,13 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 
 /* Knowledge Base rows: How To guides share the entry row and expand in place */
-.kb-results > a.erow, .kb-results .erow-toggle { padding: 0 20px 0 0; align-items: stretch; }
+.kb-results > a.erow, .kb-results .erow-toggle { padding: 0 12px 0 0; align-items: stretch; gap: 12px; }
 .kb-results .erow-toggle:not(:has(.kb-entry-picture)) { padding-left: 20px; }
-.kb-results .erow-main, .kb-results .erow-side { margin-top: 18px; margin-bottom: 18px; }
+.kb-results .erow-main { margin-top: 12px; margin-bottom: 12px; }
+.kb-results .erow-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kb-results .erow-title-row .erow-name { min-width: 0; }
+.kb-results .erow-title-row .erow-side { margin: 0; }
+.kb-results .erow-title-row .tag { flex-shrink: 0; padding: 3px 8px; }
 .kb-results .erow-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 3em; overflow: hidden; }
 @media (min-width: 601px) { .kb-results .erow-main { flex: 1 1 0; } .kb-results .erow-side { margin-left: auto; } }
 .home :is(.explainer, .howto):has(.home-entry-picture) { padding: 0; overflow: hidden; }
@@ -1245,29 +1249,18 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .home-entry-copy { padding: 18px 20px; }
 .home .explainer--feature:has(.home-entry-picture) .term { padding-right: 0; }
 .home .explainer--feature:has(.home-entry-picture) .tag { position: static; }
-.kb-entry-picture { position: relative; display: block; flex: 0 0 88px; width: 88px; min-height: 88px; align-self: stretch; overflow: hidden; border-radius: 8px 0 0 8px; background: var(--surface); }
+.kb-entry-picture { position: relative; display: block; flex: 0 0 112px; width: 112px; min-height: 80px; align-self: stretch; overflow: hidden; border-radius: 8px 0 0 8px; background: var(--surface); }
 .kb-entry-picture img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 @media (max-width: 600px) {
-  .kb-results > a.erow, .kb-results .erow-toggle { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; }
-  .kb-entry-picture { width: 64px; min-height: 64px; grid-column: 1; grid-row: 1 / 3; }
-  .kb-results .erow-main { grid-column: 2; margin-bottom: 0; }
-  .kb-results .erow-side { grid-column: 2; justify-content: space-between; margin-top: 0; }
+  .kb-results > a.erow, .kb-results .erow-toggle { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 12px; }
+  .kb-entry-picture { width: 88px; grid-column: 1; grid-row: 1; }
+  .kb-results .erow-main { grid-column: 2; }
   .kb-results .erow-toggle:not(:has(.kb-entry-picture)) { grid-template-columns: minmax(0, 1fr); }
   .kb-results .erow-toggle:not(:has(.kb-entry-picture)) > .erow-main,
   .kb-results .erow-toggle:not(:has(.kb-entry-picture)) > .erow-side { grid-column: 1; }
 }
 .erow-side { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .erow .tag { font-size: .8rem; font-weight: 600; padding: 6px 13px; }
-.kb-results > .erow--topic { padding-right: 12px; gap: 12px; }
-.kb-results .erow--topic .erow-main { margin-top: 12px; margin-bottom: 12px; }
-.erow--topic .erow-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.erow--topic .erow-title-row .erow-name { min-width: 0; }
-.erow--topic .erow-title-row .tag { flex-shrink: 0; padding: 3px 8px; }
-.erow--topic .kb-entry-picture { flex-basis: 112px; width: 112px; min-height: 80px; }
-@media (max-width: 600px) {
-  .kb-results > a.erow--topic { grid-template-columns: 88px minmax(0, 1fr); }
-  .erow--topic .kb-entry-picture { width: 88px; grid-row: 1; }
-}
 .tag--howto { background: rgba(107,108,255,.12); color: var(--deep); }
 .erow--expand { display: block; padding: 0; }
 .erow-toggle { display: flex; align-items: center; gap: 16px; width: 100%; padding: inherit; padding: 18px 20px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
