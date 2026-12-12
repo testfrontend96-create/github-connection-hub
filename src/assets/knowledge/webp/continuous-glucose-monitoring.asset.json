@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "45824067-b322-4545-8985-27ab9810c698",
+  "asset_id": "aa0e7730-e050-46a5-b403-91d201f3914f",
   "project_id": "1ecdcb91-c98a-46a8-8879-290f40a70b24",
-  "url": "/__l5e/assets-v1/45824067-b322-4545-8985-27ab9810c698/continuous-glucose-monitoring.webp",
-  "r2_key": "a/v1/1ecdcb91-c98a-46a8-8879-290f40a70b24/45824067-b322-4545-8985-27ab9810c698/continuous-glucose-monitoring.webp",
-  "original_filename": "continuous-glucose-monitoring.webp",
-  "size": 19694,
+  "url": "/__l5e/assets-v1/aa0e7730-e050-46a5-b403-91d201f3914f/continuous-glucose-monitoring-clean.webp",
+  "r2_key": "a/v1/1ecdcb91-c98a-46a8-8879-290f40a70b24/aa0e7730-e050-46a5-b403-91d201f3914f/continuous-glucose-monitoring-clean.webp",
+  "original_filename": "continuous-glucose-monitoring-clean.webp",
+  "size": 25268,
   "content_type": "image/webp",
-  "created_at": "2026-12-11T02:35:28Z"
+  "created_at": "2026-12-12T02:12:31Z"
 }
