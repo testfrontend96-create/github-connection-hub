@@ -1258,6 +1258,16 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 .erow-side { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .erow .tag { font-size: .8rem; font-weight: 600; padding: 6px 13px; }
+.kb-results > .erow--topic { padding-right: 12px; gap: 12px; }
+.kb-results .erow--topic .erow-main { margin-top: 12px; margin-bottom: 12px; }
+.erow--topic .erow-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.erow--topic .erow-title-row .erow-name { min-width: 0; }
+.erow--topic .erow-title-row .tag { flex-shrink: 0; padding: 3px 8px; }
+.erow--topic .kb-entry-picture { flex-basis: 112px; width: 112px; min-height: 80px; }
+@media (max-width: 600px) {
+  .kb-results > a.erow--topic { grid-template-columns: 88px minmax(0, 1fr); }
+  .erow--topic .kb-entry-picture { width: 88px; grid-row: 1; }
+}
 .tag--howto { background: rgba(107,108,255,.12); color: var(--deep); }
 .erow--expand { display: block; padding: 0; }
 .erow-toggle { display: flex; align-items: center; gap: 16px; width: 100%; padding: inherit; padding: 18px 20px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
