@@ -57,7 +57,7 @@ export const Motif = ({ kind }: { kind: string }) => {
   return <div className="motif dots">{Array.from({ length: 32 }).map((_, i) => <i key={i} />)}</div>
 }
 
-export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string; duration?: string }) => {
+export const Art = ({ item, extra = '', duration, children }: { item: Any; extra?: string; duration?: string; children?: any }) => {
   const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
   const image = item.img || (item.k === 'entity' || item.k === 'howto' ? knowledgePicture({ ...item, slug: item.slug || item.u?.split('/').pop() }) : undefined)
   return (
@@ -65,6 +65,7 @@ export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string;
       {image && <Img src={image} maxW={1000} alt="" loading="lazy" decoding="async" />}
       {item.audio && <PlayButton track={{ src: item.audio, title: item.t, img: item.img, url: item.listen }} />}
       {duration && <span className="story-episode-duration">{duration}</span>}
+      {children}
     </div>
   )
 }
@@ -72,10 +73,12 @@ export const Art = ({ item, extra = '', duration }: { item: Any; extra?: string;
 export function Story({ item, size = 'sm', withArt = true, dek = true }: { item: Any; size?: string; withArt?: boolean; dek?: boolean }) {
   const H = size === 'lead' ? 'h2' : 'h3'
   const isEpisode = item.k === 'episode'
-  const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} duration={isEpisode ? item.duration : undefined} /> : null
+  const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} duration={isEpisode ? item.duration : undefined}>
+    {!isEpisode && item.kick && <span className="kick story-tag--overlay" data-k={item.k}>{item.kick}</span>}
+  </Art> : null
   const body = (
     <>
-      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick" data-k={item.k}>{item.kick}</span>}
+      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick story-tag--inline" data-k={item.k}>{item.kick}</span>}
       <H>{item.t}</H>
       {dek && <p className={item.k === 'article' ? 'line-clamp-2' : isEpisode ? 'episode-preview' : undefined}>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
       {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
@@ -88,10 +91,14 @@ export function Story({ item, size = 'sm', withArt = true, dek = true }: { item:
 
 export function ArticleCard({ slug, dark = false, author = false }: { slug: string; dark?: boolean; author?: boolean }) {
   const a = A[slug]
+  const topic = articleTopic(a, T)
   return (
     <Link className={`${dark ? 'card card--dark' : 'card'}${author ? ' card--author' : ''}`} to={`/articles/${slug}`}>
-      <CardThumb img={a.image} k="article">{author && <AuthorHover slug={slug} />}</CardThumb>
-      <span className="tag tag--article">{articleTopic(a, T)}</span>
+      <CardThumb img={a.image} k="article">
+        {author && <AuthorHover slug={slug} />}
+        <span className="tag tag--article card-tag--overlay">{topic}</span>
+      </CardThumb>
+      <span className="tag tag--article card-tag--inline">{topic}</span>
       <h3>{a.title}</h3><p className="line-clamp-2">{clip(a.excerpt, 118)}</p>
       <div className="card-meta"><span>{pretty(a.date)}</span><span>{a.readTime} min read</span></div>
     </Link>

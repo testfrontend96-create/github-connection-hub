@@ -59,8 +59,8 @@ export default function Blog() {
         </div>
         <div className="grid g3">
           {lead && <Link className="card card--lead card--author" to={`/articles/${lead.slug}`}>
-            {lead.image && <span className="card-thumb" data-k="article"><Img src={lead.image} alt="" loading="lazy" /><AuthorHover slug={lead.slug} /></span>}
-            <span className="tag tag--article">{articleTopic(lead, T)}</span>
+            {lead.image && <span className="card-thumb" data-k="article"><Img src={lead.image} alt="" loading="lazy" /><AuthorHover slug={lead.slug} /><span className="tag tag--article card-tag--overlay">{articleTopic(lead, T)}</span></span>}
+            <span className="tag tag--article card-tag--inline">{articleTopic(lead, T)}</span>
             <h3>{lead.title}</h3><p>{clip(lead.excerpt, 150)}</p>
             <div className="card-meta"><span>{pretty(lead.date)}</span><span>{lead.readTime} min read</span></div>
           </Link>}

@@ -2231,3 +2231,22 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 600px) {
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head h1.display { font-size: 20.8px; }
 }
+
+/* Mobile card labels sit on the artwork, leaving the copy directly below it. */
+.card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay { display: none; }
+@media (max-width: 640px) {
+  .card-thumb:has(.card-tag--overlay), .home-entry-picture:has(.home-entry-tag--overlay) { position: relative; }
+  .card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay {
+    position: absolute; right: 8px; bottom: 8px; z-index: 2; display: inline-flex;
+    align-items: center; width: fit-content; margin: 0; padding: 4px 8px;
+    border: 1px solid var(--content-glass-border); border-radius: 6px;
+    background: var(--content-glass-overlay); color: var(--white);
+    font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+    pointer-events: none;
+  }
+  .home .explainer .home-entry-tag--overlay > .tag { position: static; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
+  .card > .card-tag--inline, .home .card > .card-tag--inline, .story .story-tag--inline,
+  .home .sec-grid .story .story-tag--inline, .home .explainer .home-entry-tag--inline { display: none; }
+  .home .explainer .term { grid-template-columns: minmax(0, 1fr); }
+  .home .card-thumb[data-k="article"] { aspect-ratio: 2 / 1; }
+}

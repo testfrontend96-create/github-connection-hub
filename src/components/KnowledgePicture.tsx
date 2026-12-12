@@ -9,7 +9,7 @@ export const knowledgePicture = (entry: Any): string | undefined => entry.image
   || (entry.topics || []).map((slug: string) => T[slug]?.image).find(Boolean)
   || T['metabolic-health']?.image
 
-export function KnowledgePicture({ entry, className = 'kb-entry-picture' }: { entry: Any; className?: string }) {
+export function KnowledgePicture({ entry, className = 'kb-entry-picture', children }: { entry: Any; className?: string; children?: any }) {
   const image = knowledgePicture(entry)
-  return image ? <span className={className}><Img src={image} alt="" maxW={className === 'kb-entry-picture' ? 240 : 600} loading="lazy" decoding="async" /></span> : null
+  return image ? <span className={className}><Img src={image} alt="" maxW={className === 'kb-entry-picture' ? 240 : 600} loading="lazy" decoding="async" />{children}</span> : null
 }

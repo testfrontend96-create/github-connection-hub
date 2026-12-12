@@ -175,18 +175,18 @@ export default function Home() {
         <div className="explainers">
           {feat && (
             <Link className="explainer explainer--feature" to={`/knowledge/${feat.slug}`}>
-              <KnowledgePicture entry={feat} className="home-entry-picture" />
+              <KnowledgePicture entry={feat} className="home-entry-picture"><span className="home-entry-tag--overlay"><Tag kind={feat.type} /></span></KnowledgePicture>
               <div className="home-entry-copy">
               <span className="kick" data-k="entity">Term of the month</span>
-              <span className="term"><span className="term-name">{feat.name}</span><Tag kind={feat.type} /></span><p>{feat.summary}</p>
+              <span className="term"><span className="term-name">{feat.name}</span><span className="home-entry-tag--inline"><Tag kind={feat.type} /></span></span><p>{feat.summary}</p>
               </div>
             </Link>
           )}
           {moreTerms.map((e) => (
             <Link key={e.slug} className="explainer" to={`/knowledge/${e.slug}`}>
-              <KnowledgePicture entry={e} className="home-entry-picture" />
+              <KnowledgePicture entry={e} className="home-entry-picture"><span className="home-entry-tag--overlay"><Tag kind={e.type} /></span></KnowledgePicture>
               <div className="home-entry-copy">
-              <span className="term"><span className="term-name">{e.name}</span><Tag kind={e.type} /></span><p>{clip(e.summary, 105)}</p>
+              <span className="term"><span className="term-name">{e.name}</span><span className="home-entry-tag--inline"><Tag kind={e.type} /></span></span><p>{clip(e.summary, 105)}</p>
               </div>
             </Link>
           ))}
