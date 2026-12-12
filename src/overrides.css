@@ -2143,6 +2143,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   #main:has(.knowledge-item-meta) .entry-overview-details > .facts { margin-top: 0; }
   .entry-overview > .side > .side-block { order: 3; }
   .topic-overview .entity-photo, .entry-overview .entity-photo { width: min(160px, 17.6svh); margin: 0 auto 12px; }
+  .entry-overview .entity-photo { margin-bottom: 32px; }
   .topic-overview .entity-photo img, .entry-overview .entity-photo img { object-fit: contain; }
 }
 
