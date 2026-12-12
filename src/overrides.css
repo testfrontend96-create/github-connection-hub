@@ -2240,11 +2240,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
     position: absolute; right: 8px; bottom: 8px; z-index: 2; display: inline-flex;
     align-items: center; width: fit-content; margin: 0; padding: 4px 8px;
     border: 1px solid var(--content-glass-border); border-radius: 999px;
-    background: var(--content-glass-overlay); color: var(--label-on-dark);
+    background: var(--content-glass-overlay); color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white));
     font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap;
     pointer-events: none;
   }
-  .card-thumb .card-tag--overlay, .art .story-tag--overlay, .home-entry-picture .home-entry-tag--overlay { color: var(--label-on-dark); }
+  .card-thumb .card-tag--overlay, .art .story-tag--overlay, .home-entry-picture .home-entry-tag--overlay { color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white)); }
   .home .explainer .home-entry-tag--overlay > .tag { position: static; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
   .card > .card-tag--inline, .home .card > .card-tag--inline, .story .story-tag--inline,
   .home .sec-grid .story .story-tag--inline, .home .explainer .home-entry-tag--inline { display: none; }
