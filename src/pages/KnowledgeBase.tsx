@@ -41,11 +41,11 @@ export default function KnowledgeBase() {
 
   const statList = <div className={'kb-counts kb-counts--' + statsLayout} role="group" aria-label="Entries by type">
     <button type="button" data-kind="all" className={'kb-count' + (kind === 'all' ? ' is-active' : '')} aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
-      <b>{sorted.length}</b><span>All</span>
+      <span>All</span><b>{sorted.length}</b>
     </button>
     {STAT_ORDER.map((k) => <button key={k} type="button" data-kind={k} className={'kb-count' + (kind === k ? ' is-active' : '')} aria-pressed={kind === k}
       onClick={() => setKind(kind === k ? 'all' : k)}>
-      <b>{counts[k]}</b><span>{k === 'howto' ? 'How To' : k === 'faq' ? 'FAQ' : KIND_LABEL[k]}</span>
+      <span>{k === 'howto' ? 'How To' : k === 'faq' ? 'FAQ' : KIND_LABEL[k]}</span><b>{counts[k]}</b>
     </button>)}
   </div>
 
@@ -69,7 +69,7 @@ export default function KnowledgeBase() {
         <div className="content-filter-bar">
           <div className="kb-search-row">
             <SearchField label="Filter the Knowledge Base" placeholder="Filter entries — try HRV, magnesium, fasting…" value={q} onChange={setQ} />
-            <p className="content-result-count" aria-live="polite"><span className="kb-count-desktop">Showing {hits.length} of {sorted.length} entries</span><span className="kb-count-mobile">{hits.length} or {sorted.length}</span></p>
+            <p className="content-result-count" aria-live="polite"><span className="kb-count-desktop">Showing {hits.length} of {sorted.length} entries</span><span className="kb-count-mobile">{hits.length} of {sorted.length}</span></p>
           </div>
         </div>
         <div className="kb-results">

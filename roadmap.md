@@ -1,3 +1,7 @@
+# Knowledge Base mobile controls
+- [x] Use the compact “shown of total” mobile count with a full-width search field.
+- [x] Show type names before smaller gray counts, with dark labels on phone and desktop.
+
 # Public Hub address
 - [x] Prepare root and /biohackinghub navigation; verify article/episode reloads, phone layout, icons, and authenticated editor previews/return. Production resource delivery still requires the external proxy.
 - [ ] Activate https://www.biohackers.world/biohackinghub — blocked by declined Cloudflare access; the existing main website must remain unchanged.
