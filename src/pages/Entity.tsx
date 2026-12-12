@@ -36,9 +36,10 @@ export default function Entity() {
       </PageHead>
 
       <section className="section"><div className="wrap">
-        <div className="entity-layout">
-          <div>
+        <div className="entity-layout entry-overview">
+          <div className="entry-overview-main">
             <div className="answer-box"><p className="eyebrow">In one paragraph</p><p>{e.summary}</p></div>
+            <div className="entry-overview-details">
             <div className="facts">{(e.keyFacts || []).map((f: any, i: number) => <div key={i}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</div>
             <div className="prose">
               <div className="entry-body">
@@ -50,6 +51,7 @@ export default function Entity() {
               </>)}
             </div>
             <div className="disclaimer"><strong>Educational content, not medical advice.</strong> The Biohacking Hub summarises published research for general education. Talk to your doctor before changing medication, starting a supplement, or acting on any test result.</div>
+            </div>
           </div>
           <aside className="side">
             {(e.image || pic(e.slug)) && <figure className="entity-photo"><Img src={e.image || pic(e.slug)} alt={e.name} loading="eager" fetchPriority="high" decoding="async" /></figure>}
