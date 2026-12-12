@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { EpisodeCard } from '../components/ui'
 import { Button, SearchField } from '../components/controls'
-import { episodes, T } from '../lib/data'
+import { episodes, PILLARS, T } from '../lib/data'
 import { filterEpisodes } from '../lib/browsing'
 import podLogo from '../assets/biohack-your-world-logo-white.svg.asset.json'
 import { Img } from '../components/Img'
@@ -13,7 +13,6 @@ export default function Podcast() {
   const [query, setQuery] = useState(params.get('q') || '')
   useEffect(() => { const v = params.get('q'); if (v !== null) setQuery(v) }, [params])
   const [topic, setTopic] = useState(() => { const t = params.get('topic'); return t && T[t] ? t : 'all' })
-  const topicList = useMemo(() => [...new Set(episodes.flatMap(p => p.topics || []))].filter(s => T[s]) as string[], [])
   const hits = filterEpisodes(episodes, query, topic)
   return (
     <>
@@ -30,7 +29,7 @@ export default function Podcast() {
           </div>
           <div className="chip-row" aria-label="Episode topics">
             <Button className={`chip${topic === 'all' ? ' is-active' : ''}`} aria-pressed={topic === 'all'} onClick={() => setTopic('all')}>All topics</Button>
-            {topicList.map(s => <Button key={s} className={`chip${topic === s ? ' is-active' : ''}`} aria-pressed={topic === s} onClick={() => setTopic(s)}>{T[s].name}</Button>)}
+            {PILLARS.map(([s, name]) => <Button key={s} className={`chip${topic === s ? ' is-active' : ''}`} aria-pressed={topic === s} onClick={() => setTopic(s)}>{name}</Button>)}
           </div>
         </div>
         <div className="grid g3">
