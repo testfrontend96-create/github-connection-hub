@@ -1,4 +1,5 @@
 import { expect, it } from 'bun:test'
+import { readdir } from 'node:fs/promises'
 import authors from '../src/data/article-authors.json'
 import portrait from '../src/assets/articles/hormone-optimization/irene-kist.webp.asset.json'
 
@@ -144,4 +145,16 @@ it('credits every former Olia Chernova article to Irene Kist with her portrait',
     expect(detail.author.image).toBe(portrait.url)
   }
   expect(Object.values(authors).some(author => author.name === 'Olia Chernova')).toBe(false)
+})
+
+it('uses the current Writer title for every Irene Kist article, including older bylines', async () => {
+  const files = await readdir('src/data/article-details')
+  let checked = 0
+  for (const file of files.filter(file => file.endsWith('.json'))) {
+    const detail = await Bun.file(`src/data/article-details/${file}`).json()
+    if (detail.author?.name !== 'Irene Kist') continue
+    expect(detail.author.role).toBe('Writer at Biohackers World')
+    checked++
+  }
+  expect(checked).toBeGreaterThan(128)
 })
