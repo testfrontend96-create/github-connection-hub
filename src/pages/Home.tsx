@@ -20,7 +20,7 @@ import { Img } from '../components/Img'
 import { KnowledgePicture } from '../components/KnowledgePicture'
 import {
   feed, problems, FRONT_PILLARS, PILLARS, T, E, articles, howtos, faqs, social,
-  hackers, instagram, instagramTop, clip, pretty,
+  hackers, instagram, instagramTop, clip,
 } from '../lib/data'
 
 
@@ -102,7 +102,7 @@ export default function Home() {
       <section key={slug} className={'pillar' + (n % 2 ? ' pillar--flip' : '')} style={{ ['--sc' as any]: t.color }}>
         <div className="sec-head"><h3>{t.question}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
         <div className="spine"><span>{label}</span></div>
-        <BalancedStoryGrid><Story item={leadI} size="md" />{rest.map((i) => <Story key={i.u} item={i} size="sm" />)}</BalancedStoryGrid>
+        <BalancedStoryGrid><Story item={leadI} size="md" showDates={false} />{rest.map((i) => <Story key={i.u} item={i} size="sm" showDates={false} />)}</BalancedStoryGrid>
       </section>
     )
   })
@@ -146,7 +146,7 @@ export default function Home() {
           </div>
           <div className="tile tile--brief">
             <h3 style={{ fontSize: '1.1rem' }}>Five things to know</h3>
-            <ol className="brief">{brief.map((i) => <li key={i.u}><Link to={i.u}>{i.t}</Link><small>{i.kick ? `${i.kick} · ` : ''}{pretty(i.date)}</small></li>)}</ol>
+            <ol className="brief">{brief.map((i) => <li key={i.u}><Link to={i.u}>{i.t}</Link><small>{i.kick}</small></li>)}</ol>
           </div>
           <Tile item={{ ...tileA, img: blogTilePhoto.url, imgMobile: tileA.img || blogTileMobile.url }} cls="tile--a" />
           <Tile item={{ ...tileB, img: podcastTilePhoto.url, imgMobile: tileB.img || podcastTileMobile.url }} cls="tile--b" />
@@ -158,7 +158,6 @@ export default function Home() {
               <span className="instagram-name" aria-hidden="true"><SocLogo name="Instagram" /></span>
               <div className="instagram-copy">
                 <h3>{instagramPost.alt || `Post from @${instagram.account.handle}`}</h3>
-                <div className="meta"><span>{pretty(instagramPost.timestamp.slice(0, 10))}</span></div>
               </div>
             </a>
           )}
@@ -167,7 +166,7 @@ export default function Home() {
 
       <div className="wrap">
         <div className="rail-head" style={{ marginTop: 44 }}>Latest articles <MoreLink to="/blog">All articles</MoreLink></div>
-        <div className="grid g2" style={{ marginTop: 4 }}>{latest.map((a) => <ArticleCard key={a.slug} slug={a.slug} />)}</div>
+        <div className="grid g2" style={{ marginTop: 4 }}>{latest.map((a) => <ArticleCard key={a.slug} slug={a.slug} showDates={false} />)}</div>
       </div>
 
       <div className="wrap">
@@ -210,7 +209,7 @@ export default function Home() {
           {instagramTop(4).map((p, i) => (
             <a key={i} className="ig" href={p.permalink} rel="noopener">
               <span className="ig-media"><Img src={p.image} alt={p.alt || ''} loading="lazy" decoding="async" /></span>
-              <span className="ig-body"><span className="ig-kind">{p.media_type === 'REELS' ? 'Reel' : p.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : 'Post'}</span><span className="ig-date">{pretty(p.timestamp.slice(0, 10))}</span></span>
+              <span className="ig-body"><span className="ig-kind">{p.media_type === 'REELS' ? 'Reel' : p.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : 'Post'}</span></span>
             </a>
           ))}
         </div>

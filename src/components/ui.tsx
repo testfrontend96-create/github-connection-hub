@@ -70,7 +70,7 @@ export const Art = ({ item, extra = '', duration, children }: { item: Any; extra
   )
 }
 
-export function Story({ item, size = 'sm', withArt = true, dek = true }: { item: Any; size?: string; withArt?: boolean; dek?: boolean }) {
+export function Story({ item, size = 'sm', withArt = true, dek = true, showDates = true }: { item: Any; size?: string; withArt?: boolean; dek?: boolean; showDates?: boolean }) {
   const H = size === 'lead' ? 'h2' : 'h3'
   const isEpisode = item.k === 'episode'
   const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} duration={isEpisode ? item.duration : undefined}>
@@ -78,10 +78,10 @@ export function Story({ item, size = 'sm', withArt = true, dek = true }: { item:
   </Art> : null
   const body = (
     <>
-      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span><span className="story-episode-date">{pretty(item.date)}</span></div> : item.kick && <span className="kick story-tag--inline" data-k={item.k}>{item.kick}</span>}
+      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span>{showDates && <span className="story-episode-date">{pretty(item.date)}</span>}</div> : item.kick && <span className="kick story-tag--inline" data-k={item.k}>{item.kick}</span>}
       <H>{item.t}</H>
       {dek && <p className={item.k === 'article' ? 'line-clamp-2' : isEpisode ? 'episode-preview' : undefined}>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
-      {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : <div className="meta"><b>{item.meta}</b><span>{pretty(item.date)}</span></div>}
+      {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : <div className="meta"><b>{item.meta}</b>{showDates && <span>{pretty(item.date)}</span>}</div>}
     </>
   )
   if (size === 'sm' && withArt)
@@ -89,7 +89,7 @@ export function Story({ item, size = 'sm', withArt = true, dek = true }: { item:
   return <Link className={`story story--${size}`} to={item.u}>{art}{body}</Link>
 }
 
-export function ArticleCard({ slug, dark = false, author = false }: { slug: string; dark?: boolean; author?: boolean }) {
+export function ArticleCard({ slug, dark = false, author = false, showDates = true }: { slug: string; dark?: boolean; author?: boolean; showDates?: boolean }) {
   const a = A[slug]
   const topic = articleTopic(a, T)
   return (
@@ -100,7 +100,7 @@ export function ArticleCard({ slug, dark = false, author = false }: { slug: stri
       </CardThumb>
       <span className="tag tag--article card-tag--inline">{topic}</span>
       <h3>{a.title}</h3><p className="line-clamp-2">{clip(a.excerpt, 118)}</p>
-      <div className="card-meta"><span>{pretty(a.date)}</span><span>{a.readTime} min read</span></div>
+      <div className="card-meta">{showDates && <span>{pretty(a.date)}</span>}<span>{a.readTime} min read</span></div>
     </Link>
   )
 }
