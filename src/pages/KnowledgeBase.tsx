@@ -50,7 +50,7 @@ export default function KnowledgeBase() {
   </div>
 
   return (    <>
-      <PageHead compact accent="#4243B0" title="Knowledge Base"
+      <PageHead compact accent="#4243B0" title="Biohacks"
         lede="Decode the science of your potential">
         <svg className="kb-head-icon" viewBox="0 0 824 824" fill="none" aria-hidden="true">
           <path fill="currentColor" d="M370.8 710.357C359.127 699.828 352.146 686.667 349.857 670.873H474.143C471.855 686.667 464.873 699.828 453.2 710.357C441.527 720.885 427.793 726.15 412 726.15C396.207 726.15 382.473 720.885 370.8 710.357ZM311.833 640.103V605.77H512.167V640.103H311.833Z" />
@@ -68,7 +68,7 @@ export default function KnowledgeBase() {
         <div className={'kb-shell kb-shell--' + statsLayout}><div className="kb-shell-main">
         <div className="content-filter-bar">
           <div className="kb-search-row">
-            <SearchField label="Filter the Knowledge Base" placeholder="Filter entries — try HRV, magnesium, fasting…" value={q} onChange={setQ} />
+            <SearchField label="Filter Biohacks" placeholder="Filter entries — try HRV, magnesium, fasting…" value={q} onChange={setQ} />
             <p className="content-result-count" aria-live="polite"><span className="kb-count-desktop">Showing {hits.length} of {sorted.length} entries</span><span className="kb-count-mobile">{hits.length} of {sorted.length}</span></p>
           </div>
         </div>

@@ -21,7 +21,7 @@ export function ArticleTags({ slugs }: { slugs: string[] }) {
     document.fonts.ready.then(() => { if (active) update() })
     return () => { active = false; observer.disconnect() }
   }, [key])
-  return <nav ref={ref} className="mentions article-tags" aria-label="Knowledge Base entries">
+  return <nav ref={ref} className="mentions article-tags" aria-label="Biohacks entries">
     <span className="article-tags-measure" aria-hidden="true">{slugs.map(slug => <span className="mention" key={slug}>{E[slug]?.name}</span>)}</span>
     {slugs.slice(0, visible).map(slug => <Mention key={slug} slug={slug} />)}
   </nav>

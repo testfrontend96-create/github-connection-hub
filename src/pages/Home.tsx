@@ -169,7 +169,7 @@ export default function Home() {
       </div>
 
       <div className="wrap">
-        <div className="rail-head rail-head--terms" style={{ marginTop: 30 }}>Top terms <MoreLink to="/knowledge-base">Knowledge base</MoreLink></div>
+        <div className="rail-head rail-head--terms" style={{ marginTop: 30 }}>Top terms <MoreLink to="/knowledge-base">Biohacks</MoreLink></div>
         <div className="explainers">
           {feat && (
             <Link className="explainer explainer--feature" to={`/knowledge/${feat.slug}`}>

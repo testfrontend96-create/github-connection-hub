@@ -24,7 +24,7 @@ export default function Entity() {
 
   return (
     <>
-      <PageHead compact accent="var(--indigo)" crumbs={[['Hub', '/'], ['Knowledge Base', '/knowledge-base'], [e.type ? e.type[0].toUpperCase() + e.type.slice(1) : 'Entry', null]]}>
+      <PageHead compact accent="var(--indigo)" crumbs={[['Hub', '/'], ['Biohacks', '/knowledge-base'], [e.type ? e.type[0].toUpperCase() + e.type.slice(1) : 'Entry', null]]}>
           <div className="topic-title-row">
             <h1 className="display">{e.name}</h1>
             <span className="topic-title-type"><Tag kind={e.type} /></span>
