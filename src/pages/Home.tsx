@@ -208,8 +208,10 @@ export default function Home() {
         <div className="igrid">
           {instagramTop(4).map((p, i) => (
             <a key={i} className="ig" href={p.permalink} rel="noopener">
-              <span className="ig-media"><Img src={p.image} alt={p.alt || ''} loading="lazy" decoding="async" /></span>
-              <span className="ig-body"><span className="ig-kind">{p.media_type === 'REELS' ? 'Reel' : p.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : 'Post'}</span></span>
+              <span className="ig-media">
+                <Img src={p.image} alt={p.alt || ''} loading="lazy" decoding="async" />
+                <span className="ig-kind">{p.media_type === 'REELS' ? 'Reel' : p.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : 'Post'}</span>
+              </span>
             </a>
           ))}
         </div>

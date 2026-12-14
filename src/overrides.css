@@ -2232,6 +2232,19 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head h1.display { font-size: 20.8px; }
 }
 
+/* Instagram section retains each complete image with a matching picture label. */
+.home .igband .ig-media { aspect-ratio: auto; }
+.home .igband .ig-media img { width: 100%; height: auto; object-fit: contain; transform: none; }
+.home .igband .ig:hover .ig-media img { transform: none; }
+.home .igband .ig-media .ig-kind {
+  position: absolute; top: 8px; right: 8px; z-index: 2; display: inline-flex;
+  align-items: center; margin: 0; padding: 4px 8px;
+  border: 1px solid var(--content-glass-border); border-radius: 999px;
+  background: var(--content-glass-overlay); color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white));
+  font-size: 12px !important; font-weight: 600; line-height: 1.4;
+  letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none;
+}
+
 /* Mobile card labels sit on the artwork, leaving the copy directly below it. */
 .card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay { display: none; }
 @media (max-width: 640px) {
