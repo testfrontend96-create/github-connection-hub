@@ -187,8 +187,8 @@ export const PRODUCT_NAV: [string, string][] = [
   ['Community', BRAND_URL + '/community'], ['About Us', BRAND_URL + '/about-us'],
 ]
 export const SUB_CHANNELS: [string, string][] = [
-  ['/blog', 'Blog'], ['/podcast', 'Podcast'], ['/knowledge-base', 'Knowledge Base'],
-  ['/biohackers', 'Top Biohackers'], ['/knowledge-base?type=faq', 'FAQ'],
+  ['/', 'Hub'], ['/blog', 'Blog'], ['/podcast', 'Podcast'], ['/knowledge-base', 'Knowledge Base'],
+  ['/biohackers', 'Top Biohackers'],
 ]
 export const PILLARS: [string, string][] = [
   'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',

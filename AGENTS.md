@@ -32,7 +32,7 @@
 - Admin form islands come from each field's `group` in `src/admin/schemas.ts`; a group's `ex` key links its expand button to `ExampleHighlight` frames on that kind's sample page (`EX_PAGE` in Admin.tsx), so every form shares one section and example system.
 - Fill missing article/episode artwork in `src/lib/data.ts` (first body image, then shared placeholder) and fall back again on image load errors in `CardThumb`, so every card always has a picture.
 - Knowledge Base rail pictures resolve from `src/assets/knowledge/<slug>.asset.json` unless the entry sets its own `image`, so new entries can add art without code changes.
-- FAQ items are a Knowledge Base entry type (`faq`) built in KnowledgeBase.tsx; `/faq` and the Hub nav FAQ link open `/knowledge-base?type=faq`, so questions live in one directory.
+- FAQ is a Knowledge Base type; `/faq` redirects there. Resolve active Hub links by URL, not list position, so reordering preserves detail-page highlighting.
 - Topics are a Knowledge Base entry type (`topic`) listed in KnowledgeBase.tsx and linking to /topics/:slug; the directory has no topic filter chips since each Topic page acts as the filter.
 - Resolve exact YouTube/Apple/Spotify episode links through the cached `platform-links` function (browser Apple backup) by normalized title; never a guessed episode.
 - Scope the homepage editorial/Instagram row to `bento--social` (Blog/Podcast 16:9, Instagram 1:1); date saved Instagram posts, never present a snapshot as live.
