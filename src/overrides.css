@@ -1982,7 +1982,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 @media (max-width: 640px) {
   .home .bento--social .tile.tile--instagram { order: 4; }
-  .home .bento--social .instagram-photo { position: absolute; top: 0; bottom: auto; left: 0; width: max-content; height: 100%; flex: none; aspect-ratio: auto; transform: none; border-radius: 0; overflow: visible; }
+  .home .bento--social .instagram-photo { position: absolute; top: 0; bottom: auto; left: 76px; width: max-content; height: 100%; flex: none; aspect-ratio: auto; transform: translateX(calc(-50% - 13px)); border-radius: 0; overflow: visible; }
   .home .bento--social .instagram-photo img { position: static; width: auto; height: 100%; object-fit: contain; transform: none; }
   .home .bento--social .instagram-copy { display: block; min-width: 0; width: 100%; }
   .home .bento--social .instagram-copy .meta { margin-top: 6px; }
