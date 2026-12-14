@@ -1949,10 +1949,10 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   background: var(--content-glass-fill);
   border-color: var(--content-glass-border);
 }
-.instagram-name { position: absolute; bottom: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid var(--content-glass-border); border-radius: 6px; background: var(--content-glass-overlay); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.instagram-name { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); z-index: 2; display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--content-glass-border); border-radius: 6px; background: var(--content-glass-overlay); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; }
 .instagram-name .soc-logo { display: inline-flex; width: 16px; height: 16px; }
 .instagram-name svg { width: 16px; height: 16px; }
-.instagram-photo { position: relative; display: block; flex: 1; width: 100%; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
+.instagram-photo { position: relative; display: block; flex: 1; width: calc(100% - 32px); aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
 .instagram-photo img { position: absolute; top: 50%; left: 0; display: block; width: 100%; max-width: none; height: auto; transform: translateY(-50%); }
 .instagram-copy { display: none; }
 .home .bento--social .tile--b h3, .home .bento--social .instagram-copy h3 { width: 100%; max-width: none; text-wrap: wrap; }
@@ -1980,11 +1980,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 @media (max-width: 640px) {
   .home .bento--social .tile.tile--instagram { order: 4; }
-  .home .bento--social .instagram-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 140px; flex: none; aspect-ratio: auto; transform: none; border-radius: 0; }
+  .home .bento--social .instagram-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 112px; flex: none; aspect-ratio: auto; transform: none; border-radius: 0; }
   .home .bento--social .instagram-photo img { top: 50%; height: calc(100% / .9); object-fit: contain; object-position: center; transform: translateY(-50%); }
-  .home .bento--social .instagram-copy { display: block; min-width: 0; width: 100%; padding-bottom: 20px; }
+  .home .bento--social .instagram-copy { display: block; min-width: 0; width: 100%; }
   .home .bento--social .instagram-copy .meta { margin-top: 6px; }
-  .home .bento--social .instagram-name { top: auto; bottom: 8px; left: 152px; right: auto; padding: 3px; }
+  .home .bento--social .instagram-name { top: 50%; bottom: auto; left: 116px; right: auto; padding: 3px; }
   .home .bento--social .tile--problems { order: 5; }
   .home .bento--social .tile--brief { order: 6; }
 }
@@ -2136,6 +2136,16 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 640px) { .g2, .g3, .g4 { --cols: 1; } }
 .grid > .card, .grid > .card-wrap { min-width: 0; }
 .card h3, .card p { overflow-wrap: anywhere; }
+/* Only paired episode previews: leave single-column and three-column copy alone. */
+@media (min-width: 641px) {
+  .g2 .episode-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; max-height: 1lh; overflow: hidden; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .g3 .episode-preview, .g4 .episode-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; max-height: 1lh; overflow: hidden; }
+}
+@media (min-width: 561px) and (max-width: 1020px) {
+  .sec-grid .story--sm p.episode-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; max-height: 1lh; overflow: hidden; }
+}
 
 /* Knowledge Base entry picture at the top of the right rail (profile rail proportions) */
 .entity-photo { margin: 0 0 18px; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
