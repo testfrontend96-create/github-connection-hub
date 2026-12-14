@@ -37,6 +37,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Import the December 12 snow-shoveling and December 13 breathing-muscle Instagram posts with their original WebP pictures; verify homepage placements on desktop and phone.
 - [x] Import the latest December 11 indoor-humidity and winter-wellness Instagram post with its original WebP picture; verify both homepage placements on desktop and phone.
 - [x] Align topic names with Admin, remove the Physical Activity alias, and keep equal topic-button padding without stretching either row; verified desktop/phone names, spacing and topic navigation.
 - [x] Add Performance, Recovery, Tracking and Hormones topic pages with matching artwork, beginner paths and Knowledge Base entries.
