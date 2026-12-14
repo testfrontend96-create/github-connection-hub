@@ -123,7 +123,7 @@ export default function Home() {
         <div className="wrap">
         <div className="hub-masthead">
           <h1>Biohacking Hub</h1>
-          <HubSectionNav />
+          <HubSectionNav activeHref="/" />
           <form role="search" onSubmit={event => { event.preventDefault(); setHubOpen(true) }}
             onFocusCapture={event => { if ((event.target as HTMLElement).tagName === 'INPUT') { (event.target as HTMLElement).blur(); setHubOpen(true) } }}>
             <SearchField label="Search the Hub" placeholder="Search the Hub…" value={query} onChange={v => { setQuery(v); setHubOpen(true) }} />
