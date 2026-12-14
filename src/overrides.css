@@ -1986,7 +1986,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .home .bento--social .instagram-photo img { top: 50%; height: calc(100% / .9); object-fit: contain; object-position: center; transform: translateY(-50%); }
   .home .bento--social .instagram-copy { display: block; min-width: 0; width: 100%; }
   .home .bento--social .instagram-copy .meta { margin-top: 6px; }
-  .home .bento--social .instagram-name { top: auto; bottom: 8px; left: 116px; right: auto; padding: 3px; }
+  .home .bento--social .instagram-name { top: auto; bottom: 8px; left: 114px; right: auto; padding: 3px; }
   .home .bento--social .tile--problems { order: 5; }
   .home .bento--social .tile--brief { order: 6; }
 }
