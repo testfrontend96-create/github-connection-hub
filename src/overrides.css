@@ -2250,7 +2250,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 640px) {
   .card-thumb:has(.card-tag--overlay), .home-entry-picture:has(.home-entry-tag--overlay) { position: relative; }
   .card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay {
-    position: absolute; right: 8px; bottom: 8px; z-index: 2; display: inline-flex;
+    position: absolute; right: 8px; top: 8px; bottom: auto; z-index: 2; display: inline-flex;
     align-items: center; width: fit-content; margin: 0; padding: 4px 8px;
     border: 1px solid var(--content-glass-border); border-radius: 999px;
     background: var(--content-glass-overlay); color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white));
