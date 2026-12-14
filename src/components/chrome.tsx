@@ -207,7 +207,7 @@ export function Footer() {
         </div>
         <div className="foot-bottom">
           <span>© 2026 Biohackers World. All rights reserved.</span>
-          <span>Educational content only — not medical advice.</span>
+          <span>Biohacking Hub content is for educational purposes only and is not a substitute for professional medical advice, diagnosis or treatment. Always consult a qualified healthcare professional before making changes to your health routine.</span>
         </div>
       </div>
     </footer>
