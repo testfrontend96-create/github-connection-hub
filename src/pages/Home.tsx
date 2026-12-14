@@ -149,8 +149,8 @@ export default function Home() {
             <a className="tile tile--instagram" href={instagramPost.permalink} target="_blank" rel="noopener noreferrer" aria-label="View this post on Instagram">
               <span className="instagram-photo">
                 <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram.account.handle}`} decoding="async" width={1638} height={2047} />
+                <span className="instagram-name" aria-hidden="true"><SocLogo name="Instagram" /></span>
               </span>
-              <span className="instagram-name" aria-hidden="true"><SocLogo name="Instagram" /></span>
               <div className="instagram-copy">
                 <h3>{instagramPost.alt || `Post from @${instagram.account.handle}`}</h3>
               </div>
