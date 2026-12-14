@@ -39,13 +39,9 @@ function Tile({ item, cls }: { item: any; cls: string }) {
           {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} maxW={1000} alt="" loading="lazy" decoding="async" />}
         </span>
       )}
-      {/* the label shares the headline's line, pushed to the right edge */}
+      {/* Podcast titles use the full row; other formats retain their label. */}
       {item.k === 'episode'
-        ? <div className="tile-head tile-head--episode"><h3>{item.t}</h3><span className="episode-numbers">
-            <span className="podcast-label">Podcast</span>
-            {item.season && <span>Season {item.season}</span>}
-            {item.number && <span>Episode {item.number}</span>}
-          </span></div>
+        ? <div className="tile-head tile-head--episode"><h3>{item.t}</h3></div>
         : item.kick
         ? <div className="tile-head"><h3>{item.t}</h3><span className="kick" data-k={item.k}>{item.kick}</span></div>
         : <h3>{item.t}</h3>}
