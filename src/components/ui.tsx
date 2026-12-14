@@ -144,7 +144,7 @@ export function PersonPhoto({ b, cls, eager = false }: { b: Any; cls: string; ea
 // falling back to the page's own hierarchy when it was opened directly.
 const TRAIL_KEY = 'hub:trail'
 const LABEL_KEY = 'hub:crumb-labels'
-const DIR_LABELS: Record<string, string> = { '/blog': 'Blog', '/podcast': 'Podcast', '/knowledge-base': 'Biohacks', '/biohackers': 'Top Biohackers', '/faq': 'FAQ' }
+const DIR_LABELS: Record<string, string> = { '/blog': 'Blog', '/podcast': 'Podcast', '/knowledge-base': 'Library', '/biohackers': 'Top Biohackers', '/faq': 'FAQ' }
 const readJSON = <T,>(k: string, d: T): T => { try { return JSON.parse(sessionStorage.getItem(k) || '') as T } catch { return d } }
 export function recordTrail(path: string) {
   if (typeof sessionStorage === 'undefined') return

@@ -189,7 +189,7 @@ export function Footer() {
             </p>
           </div>
           <div><h5>Knowledge</h5>
-            <Link to="/knowledge-base">Biohacks</Link>
+            <Link to="/knowledge-base">Library</Link>
             <Link to="/search">Search the Hub</Link>
             <Link to="/blog">Articles</Link>
             <Link to="/podcast">Podcast</Link>

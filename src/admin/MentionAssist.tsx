@@ -40,7 +40,7 @@ export function MentionAssist({ f, article, value, onChange }: { f: Field; artic
 
   const scan = (manual = false) => {
     const count = live.current.words
-    setStatus({ kind: 'busy', text: `Scanning ${plural(count, 'word', 'words')} for Biohacks entries…` })
+    setStatus({ kind: 'busy', text: `Scanning ${plural(count, 'word', 'words')} for Library entries…` })
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => {
       const added = apply(scanMentions(live.current.article, entries), !manual)
