@@ -2267,22 +2267,21 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none;
 }
 
-/* Mobile card labels sit on the artwork, leaving the copy directly below it. */
-.card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay { display: none; }
+/* Card labels sit on the artwork at every viewport, leaving the copy below it. */
+.card-thumb:has(.card-tag--overlay), .home-entry-picture:has(.home-entry-tag--overlay) { position: relative; }
+.card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay {
+  position: absolute; right: 8px; top: 8px; bottom: auto; z-index: 2; display: inline-flex;
+  align-items: center; width: fit-content; margin: 0; padding: 4px 8px;
+  border: 1px solid var(--content-glass-border); border-radius: 999px;
+  background: var(--content-glass-overlay); color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white));
+  font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+  pointer-events: none;
+}
+.card-thumb .card-tag--overlay, .art .story-tag--overlay, .home-entry-picture .home-entry-tag--overlay { color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white)); }
+.home .explainer .home-entry-tag--overlay > .tag { position: static; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
+.card:has(.card-tag--overlay) > .card-tag--inline, .home .card:has(.card-tag--overlay) > .card-tag--inline, .story:has(.story-tag--overlay) .story-tag--inline,
+.home .sec-grid .story:has(.story-tag--overlay) .story-tag--inline, .home .explainer .home-entry-tag--inline { display: none; }
 @media (max-width: 640px) {
-  .card-thumb:has(.card-tag--overlay), .home-entry-picture:has(.home-entry-tag--overlay) { position: relative; }
-  .card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay {
-    position: absolute; right: 8px; top: 8px; bottom: auto; z-index: 2; display: inline-flex;
-    align-items: center; width: fit-content; margin: 0; padding: 4px 8px;
-    border: 1px solid var(--content-glass-border); border-radius: 999px;
-    background: var(--content-glass-overlay); color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white));
-    font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap;
-    pointer-events: none;
-  }
-  .card-thumb .card-tag--overlay, .art .story-tag--overlay, .home-entry-picture .home-entry-tag--overlay { color: color-mix(in srgb, var(--label-on-dark) 50%, var(--white)); }
-  .home .explainer .home-entry-tag--overlay > .tag { position: static; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
-  .card > .card-tag--inline, .home .card > .card-tag--inline, .story .story-tag--inline,
-  .home .sec-grid .story .story-tag--inline, .home .explainer .home-entry-tag--inline { display: none; }
   .home .explainer .term { grid-template-columns: minmax(0, 1fr); }
   .home .card-thumb[data-k="article"] { aspect-ratio: 2 / 1; }
 }
