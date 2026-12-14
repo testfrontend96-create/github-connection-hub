@@ -161,7 +161,7 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   --hub-section-rule: var(--nav-border);
   --hub-section-accent: var(--pulse);
 }
-.hub-section-nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; border-bottom: 1px solid var(--hub-section-rule); font-family: var(--ds-font); }
+.hub-section-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; margin: 0; border-bottom: 1px solid var(--hub-section-rule); font-family: var(--ds-font); }
 .hub-section-nav a { display: inline-flex; align-items: center; min-height: 44px; margin-left: .5em; padding: 8px 0; border-bottom: 2px solid transparent; color: var(--hub-section-text); font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: 0; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
 .hub-section-nav a:hover, .hub-section-nav a[aria-current="page"] { color: var(--hub-section-active); }
 .hub-section-label { position: relative; }
@@ -189,14 +189,15 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
 @media (max-width: 900px) { .home .hub-masthead { grid-template-columns: minmax(0, 1fr); } .home .hub-masthead form { width: 100%; } .hub-section-nav { border-bottom: 0; } }
 @media (max-width: 600px) {
   #main > .page-head > .wrap > .lede { display: none; }
-  .hub-section-nav { flex-wrap: nowrap; gap: 0; width: 100%; max-width: 400px; }
+  .hub-section-nav { flex-wrap: nowrap; gap: 0; width: 100%; max-width: none; }
   .hub-section-nav a { position: relative; flex: 1 0 auto; justify-content: center; margin-left: 0; padding-inline: 4px; font-size: 13px; white-space: nowrap; }
   /* phones: links spread across the row with a hairline between them, so five short words don't read as one line of text */
   .hub-section-nav a:first-child { flex-grow: .5; justify-content: flex-start; padding-left: 0; }
   .hub-section-nav a:last-child { flex-grow: .5; justify-content: flex-end; padding-right: 0; }
   .hub-section-nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; background: currentColor; opacity: .4; transform: translateY(-50%); }
   .home .hub-section-nav { column-gap: 10px; }
-  .home .hub-section-nav a { flex: 0 0 auto; padding-inline: 0; }
+  .home .hub-section-nav a { flex: 1 0 auto; padding-inline: 0; }
+  .home .hub-section-nav a:first-child, .home .hub-section-nav a:last-child { flex-grow: .5; }
   .home .hub-section-nav a + a::before { left: -5px; }
 }
 @media (max-width: 360px) { .hub-section-nav a { font-size: 11px; } }
@@ -939,7 +940,7 @@ a:hover .art[data-k="episode"] img,
 .tile--brief .brief li { padding: 5px 0; }
 .home .tile--lead h2 { max-width: 22ch; }
 .bento .tile--problems, .bento .tile--brief { padding: 14px 16px; }
-.tile--problems .prob-chips a { padding: 3px 9px; }
+.tile--problems .prob-chips a { padding: 3.3px 9.9px; font-size: 13.2px; }
 .tile--brief .brief li { padding: 4px 0; }
 .tile--brief .brief li::before { font-size: 16px; }
 .tile--brief .brief a { font-size: 14px; }
@@ -2065,6 +2066,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
    and pull the first topic section up tight against the box */
 .home #topics > .pillar:first-of-type { border-top: 0 !important; padding-top: 20px !important; }
 .home #topics .pillar .sec-head h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+/* Topic previews: keep each title closer to its own picture. */
+.home #topics .story--sm { row-gap: calc(var(--space-thumbnail-text) * .95); }
+.home #topics .story--md .art { margin-bottom: calc(var(--space-thumbnail-text) * .95); }
+.home #topics .story h3 { margin-bottom: 6.3px; }
+.home #topics .story--md h3 { margin-top: 7.6px; }
 
 /* Top terms: "Knowledge base" carries the same outline CTA as the topic CTAs */
 .home .rail-head .section-cta, .home .sec-head .section-cta, .home .ig-head .section-cta {
