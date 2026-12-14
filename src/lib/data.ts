@@ -188,7 +188,7 @@ export const PRODUCT_NAV: [string, string][] = [
 ]
 export const SUB_CHANNELS: [string, string][] = [
   ['/', 'Hub'], ['/blog', 'Blog'], ['/podcast', 'Podcast'], ['/knowledge-base', 'Knowledge Base'],
-  ['/biohackers', 'Top Biohackers'],
+  ['/biohackers', 'Biohackers'],
 ]
 export const PILLARS: [string, string][] = [
   'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
