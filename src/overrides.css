@@ -194,11 +194,9 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   /* phones: links spread across the row with a hairline between them, so five short words don't read as one line of text */
   .hub-section-nav a:first-child { flex-grow: .5; justify-content: flex-start; padding-left: 0; }
   .hub-section-nav a:last-child { flex-grow: .5; justify-content: flex-end; padding-right: 0; }
-  .hub-section-nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; background: currentColor; opacity: .4; transform: translateY(-50%); }
   .home .hub-section-nav { column-gap: 10px; }
   .home .hub-section-nav a { flex: 1 0 auto; padding-inline: 0; }
   .home .hub-section-nav a:first-child, .home .hub-section-nav a:last-child { flex-grow: .5; }
-  .home .hub-section-nav a + a::before { left: -5px; }
 }
 @media (max-width: 360px) { .hub-section-nav a { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .hub-section-nav a { transition: none; } }
@@ -1949,7 +1947,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   background: var(--content-glass-fill);
   border-color: var(--content-glass-border);
 }
-.instagram-name { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); z-index: 2; display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--content-glass-border); border-radius: 6px; background: var(--content-glass-overlay); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.instagram-name { position: absolute; top: auto; bottom: 8px; right: 4px; transform: none; z-index: 2; display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--content-glass-border); border-radius: 6px; background: var(--content-glass-overlay); color: var(--white); font-size: 13px; font-weight: 600; line-height: 1.4; }
 .instagram-name .soc-logo { display: inline-flex; width: 16px; height: 16px; }
 .instagram-name svg { width: 16px; height: 16px; }
 .instagram-photo { position: relative; display: block; flex: 1; width: calc(100% - 32px); aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
@@ -1984,7 +1982,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .home .bento--social .instagram-photo img { top: 50%; height: calc(100% / .9); object-fit: contain; object-position: center; transform: translateY(-50%); }
   .home .bento--social .instagram-copy { display: block; min-width: 0; width: 100%; }
   .home .bento--social .instagram-copy .meta { margin-top: 6px; }
-  .home .bento--social .instagram-name { top: 50%; bottom: auto; left: 116px; right: auto; padding: 3px; }
+  .home .bento--social .instagram-name { top: auto; bottom: 8px; left: 116px; right: auto; padding: 3px; }
   .home .bento--social .tile--problems { order: 5; }
   .home .bento--social .tile--brief { order: 6; }
 }
