@@ -49,9 +49,7 @@ function Tile({ item, cls }: { item: any; cls: string }) {
         ? <div className="tile-head"><h3>{item.t}</h3><span className="kick" data-k={item.k}>{item.kick}</span></div>
         : <h3>{item.t}</h3>}
       <p>{clip(item.d, 400)}</p>
-      {item.k === 'article'
-        ? <div className="meta"><span>{item.meta}</span></div>
-        : <div className="meta">{item.k === 'episode' && <span className="podcast-label podcast-label--mobile">Podcast</span>}<b>{item.guest || item.meta}</b><span className="episode-duration">{item.duration || ''}</span></div>}
+      {item.k !== 'article' && <div className="meta">{item.k === 'episode' && <span className="podcast-label podcast-label--mobile">Podcast</span>}<b>{item.guest || item.meta}</b><span className="episode-duration">{item.duration || ''}</span></div>}
       <Motif kind={item.k} />
     </Link>
   )
@@ -102,7 +100,7 @@ export default function Home() {
       <section key={slug} className={'pillar' + (n % 2 ? ' pillar--flip' : '')} style={{ ['--sc' as any]: t.color }}>
         <div className="sec-head"><h3>{t.question}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
         <div className="spine"><span>{label}</span></div>
-        <BalancedStoryGrid><Story item={leadI} size="md" showDates={false} />{rest.map((i) => <Story key={i.u} item={i} size="sm" showDates={false} />)}</BalancedStoryGrid>
+        <BalancedStoryGrid><Story item={leadI} size="md" showDates={false} showReadTime={false} />{rest.map((i) => <Story key={i.u} item={i} size="sm" showDates={false} showReadTime={false} />)}</BalancedStoryGrid>
       </section>
     )
   })
@@ -166,7 +164,7 @@ export default function Home() {
 
       <div className="wrap">
         <div className="rail-head" style={{ marginTop: 44 }}>Latest articles <MoreLink to="/blog">All articles</MoreLink></div>
-        <div className="grid g2" style={{ marginTop: 4 }}>{latest.map((a) => <ArticleCard key={a.slug} slug={a.slug} showDates={false} />)}</div>
+        <div className="grid g2" style={{ marginTop: 4 }}>{latest.map((a) => <ArticleCard key={a.slug} slug={a.slug} showDates={false} showReadTime={false} />)}</div>
       </div>
 
       <div className="wrap">
