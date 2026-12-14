@@ -773,8 +773,8 @@ a:hover .art[data-k="episode"] img,
    body 17, body-sm 15, caption 13, overline 13/500).
    Kicks keep title case per the Hub's no-all-caps rule.
    =========================================================== */
-.home .hub-masthead h1 { font-family: var(--masthead-font); font-size: 44px; line-height: 1.05; font-weight: 200; letter-spacing: 0; text-transform: uppercase; }
-@media (max-width: 600px) { .home .hub-masthead h1 { font-size: 41.8px; } }
+.home .hub-masthead h1 { font-family: var(--masthead-font); font-size: 39.6px; line-height: 1.05; font-weight: 200; letter-spacing: 0; text-transform: uppercase; }
+@media (max-width: 600px) { .home .hub-masthead h1 { font-size: 37.62px; } }
 .home .kick, .home .tile-kick > span, .home .pillar-cats-label, .home .ig-kind, .home .pcard-title, .home .spine span { font-size: 13px !important; line-height: 1.4; font-weight: 500; }
 .home .spine span { font-weight: 700; letter-spacing: 0; }
 .home .meta, .home .meta b, .home .meta span, .home .card-meta, .home .ig-date, .home .howto .meta, .home .brief small, .home .fp-footer-note { font-size: 13px; line-height: 1.4; }
@@ -1955,6 +1955,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .instagram-photo { position: relative; display: block; flex: 1; width: 100%; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; }
 .instagram-photo img { position: absolute; top: 50%; left: 0; display: block; width: 100%; max-width: none; height: auto; transform: translateY(-50%); }
 .instagram-copy { display: none; }
+.home .bento--social .tile--b h3, .home .bento--social .instagram-copy h3 { width: 100%; max-width: none; text-wrap: wrap; }
 .home .bento--social .tile-head--episode { flex-direction: row; align-items: flex-start; gap: var(--space-inline); }
 .episode-numbers { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 8px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .podcast-label { color: var(--label-on-dark); font-weight: 600; font-size: 1.1em; }
@@ -1981,9 +1982,9 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .home .bento--social .tile.tile--instagram { order: 4; }
   .home .bento--social .instagram-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 140px; flex: none; aspect-ratio: auto; transform: none; border-radius: 0; }
   .home .bento--social .instagram-photo img { top: 50%; height: calc(100% / .9); object-fit: contain; object-position: center; transform: translateY(-50%); }
-  .home .bento--social .instagram-copy { display: block; min-width: 0; }
+  .home .bento--social .instagram-copy { display: block; min-width: 0; width: 100%; padding-bottom: 20px; }
   .home .bento--social .instagram-copy .meta { margin-top: 6px; }
-  .home .bento--social .instagram-name { bottom: 4px; right: 4px; padding: 3px; }
+  .home .bento--social .instagram-name { top: auto; bottom: 8px; left: 152px; right: auto; padding: 3px; }
   .home .bento--social .tile--problems { order: 5; }
   .home .bento--social .tile--brief { order: 6; }
 }
@@ -2066,6 +2067,9 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
    and pull the first topic section up tight against the box */
 .home #topics > .pillar:first-of-type { border-top: 0 !important; padding-top: 20px !important; }
 .home #topics .pillar .sec-head h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .home #topics .pillar .sec-head h3 { flex: 0 0 100%; width: 100%; text-wrap: wrap; }
+}
 /* Topic previews: keep each title closer to its own picture. */
 .home #topics .story--sm { row-gap: calc(var(--space-thumbnail-text) * .95); }
 .home #topics .story--md .art { margin-bottom: calc(var(--space-thumbnail-text) * .95); }
