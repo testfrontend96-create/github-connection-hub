@@ -2238,7 +2238,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { grid-column: 3; grid-row: 1; top: 0; width: 52px; height: 52px; margin: 0; padding: 0; }
   #main:has(.podcast-listing) > .page-head > .wrap { grid-template-columns: auto minmax(0, 1fr) calc(44px * 1.05 + 44px); }
   #main:has(.podcast-listing) > .page-head .pod-logo { position: absolute; right: 24px; top: 0; width: calc(44px * 1.05 + 44px); height: calc(44px * 1.05 + 44px); }
-  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { position: relative; top: -6px; }
+  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { position: relative; top: -5.625px; }
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-label::after { bottom: -8px; }
 }
 @media (max-width: 900px) {
@@ -2258,8 +2258,22 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 900px) {
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head h1.display { min-height: 26.88px; transform: none; }
 }
+/* Match the Hub row instead of letting directory title wrapping move it. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  #main:has(.blog-listing.podcast-listing, .kb-head-icon) > .page-head > .wrap { grid-template-columns: auto minmax(0, 1fr) 52px; gap: 4px 24px; }
+  #main:has(.blog-listing.podcast-listing, .kb-head-icon) > .page-head .hub-section-nav { grid-row: 2; }
+  #main:has(.blog-listing.podcast-listing, .kb-head-icon) > .page-head .lede { grid-column: 2; grid-row: 1; }
+  #main:has(.blog-listing.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { grid-row: 1; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head > .wrap { grid-template-rows: 41.5625px auto; gap: 8px 24px; }
+  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { grid-row: 2; }
+  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .lede { display: none; }
+  #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { grid-row: 1; }
+}
 @media (max-width: 600px) {
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head h1.display { height: 21.828125px; min-height: 0; font-size: 26.334px; transform: translateY(-.5px); }
+  #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head .hub-section-nav { position: relative; top: 5.6875px; }
 }
 
 /* Instagram section retains each complete image with a matching picture label. */
