@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../integrations/supabase/client'
 import { lovable } from '../integrations/lovable/index'
+import { createLovableAuth } from '@lovable.dev/cloud-auth-js'
 import { KINDS, upgradeRows, type Kind } from '../lib/contentKinds'
 import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
@@ -20,6 +21,7 @@ import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
 import { setAdminRole, adminRole, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
+import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
 import { H, instagram, instagramTop } from '../lib/data'
@@ -61,7 +63,13 @@ function GoogleButton() {
   const go = async () => {
     setErr('')
     sessionStorage.setItem(ADMIN_RETURN_KEY, hubPath('/admin'))
-    const r = await lovable.auth.signInWithOAuth('google', { redirect_uri: window.location.origin + hubPath('/') })
+    const opts = { redirect_uri: window.location.origin + hubPath('/') }
+    // Behind the main site's proxy only the Hub mount reaches the app, so a top-level mounted
+    // Hub starts OAuth on the Lovable host; that path always redirects and returns no tokens.
+    const broker = oauthBrokerFor()
+    const r = broker
+      ? await createLovableAuth({ oauthBrokerUrl: broker }).signInWithOAuth('google', opts)
+      : await lovable.auth.signInWithOAuth('google', opts)
     if (r.error) {
       sessionStorage.removeItem(ADMIN_RETURN_KEY)
       setErr(r.error.message || 'Sign-in failed')

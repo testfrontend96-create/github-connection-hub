@@ -13,3 +13,6 @@
 
 # Live content
 - Background refreshes (`remote.ts`) refill `data.ts` lists in place via `rebuildContent()` and `liveContent.ts` remounts page content, so derive from those lists inside components, never at module level; a new site build loads on the next link (`siteVersion.ts`), since built-in content cannot be swapped without a load.
+
+# Admin sign-in
+- Decide the OAuth broker in `oauthBroker.ts`: a top-level Hub under a mount starts OAuth on the Lovable host's absolute broker, everything else keeps the generated `lovable.auth` wrapper; the proxy routes only the mount, so the relative broker 404s there.
