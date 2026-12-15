@@ -37,6 +37,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [x] Import the December 14 cold-water swimming Instagram carousel with its original picture; verify both homepage placements on desktop and phone.
 - [x] Verify Instagram hero icon directly beside the picture on desktop/phone and one-line previews across all 135 paired podcast cards.
 - [x] Verify hero icon/title adjustments, smaller Hub heading, biological-tests priority and full-width mobile Topic questions.
 - [x] Verify adjusted Topic preview title spacing, full-width Hub links and 10% larger interest pills on desktop and phones.
