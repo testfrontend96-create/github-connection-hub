@@ -212,7 +212,7 @@ function Dashboard({ session }: { session: Session }) {
 
 const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems']]
 const TABS: [Tab, string][] = [
-  ['home', 'Homepage'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Library'],
+  ['home', 'Homepage'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
   ['biohacker', 'Top Biohackers'], ['faq', 'FAQ'], ['social', 'Social Media'],
 ]
 
@@ -261,7 +261,7 @@ function KbTab({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
   const cur = KB_TABS.find(([k]) => k === tab)
   return (
     <span className="adm-star-wrap adm-kb-tab" ref={ref}>
-      <button type="button" className={cur ? 'adm-pill is-on' : 'adm-pill'} aria-expanded={open} onClick={() => setOpen(!open)}>Library{cur && cur[0] !== 'entity' ? ` · ${cur[1]}` : ''} {I.down}</button>
+      <button type="button" className={cur ? 'adm-pill is-on' : 'adm-pill'} aria-expanded={open} onClick={() => setOpen(!open)}>Insights{cur && cur[0] !== 'entity' ? ` · ${cur[1]}` : ''} {I.down}</button>
       {open && (
         <span className="adm-menu">
           {KB_TABS.map(([k, l]) => <button key={k} type="button" className={tab === k ? 'is-on' : ''} onClick={() => { setTab(k); setOpen(false) }}>{l}</button>)}

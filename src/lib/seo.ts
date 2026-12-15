@@ -16,7 +16,7 @@ export const SITE_NAME = 'Biohacking Hub'
 export const PUBLISHER = 'Biohackers World'
 export const PODCAST_NAME = 'Biohack Your World'
 export const DEFAULT_TITLE = 'Biohacking Hub — Biohackers World'
-export const DEFAULT_DESCRIPTION = 'Explore biohacking articles, podcasts, leading biohackers, and the evidence-focused Library from Biohackers World.'
+export const DEFAULT_DESCRIPTION = 'Explore biohacking articles, podcasts, leading biohackers, and the evidence-focused Insights from Biohackers World.'
 
 export type PageSeo = {
   title: string
@@ -175,13 +175,13 @@ function entitySeo(e: Any): PageSeo {
       mainEntityOfPage: absoluteUrl(path),
       ...(e.updated ? { dateModified: e.updated } : {}),
       about: { '@type': 'DefinedTerm', name: clean(e.name), ...(e.aka?.length ? { alternateName: e.aka } : {}) },
-    }, crumbs(['Library', '/knowledge-base'], [clean(e.name), path])],
+    }, crumbs(['Insights', '/knowledge-base'], [clean(e.name), path])],
   })
 }
 
 const STATIC: Record<string, { title: string; description: string; section?: string; noindex?: boolean }> = {
   '/blog': { title: 'Biohacking Blog: Articles & Research', description: 'Biohacking articles on sleep, longevity, cognition, nutrition, skincare and metabolic health, written and reviewed by the Biohackers World team.', section: 'Blog' },
-  '/knowledge-base': { title: 'Library: Guides & FAQ', description: 'Plain-language guides to supplements, compounds, biomarkers and protocols, plus how-to guides and answers to common biohacking questions.', section: 'Library' },
+  '/knowledge-base': { title: 'Insights: Guides & FAQ', description: 'Plain-language guides to supplements, compounds, biomarkers and protocols, plus how-to guides and answers to common biohacking questions.', section: 'Insights' },
   '/biohackers': { title: 'Top Biohackers: Experts & Speakers', description: 'Profiles of leading biohackers, longevity researchers and Biohackers World speakers, with their focus areas, backgrounds and links.', section: 'Top Biohackers' },
   '/social': { title: 'Follow Biohackers World', description: 'Find Biohackers World on Instagram, YouTube, podcasts and other social platforms for daily biohacking tips and conference updates.', section: 'Social' },
   '/reports': { title: 'Biohacking Reports & Industry Statistics', description: 'Industry statistics, original surveys and conference reports from Biohackers World.', section: 'Reports' },
@@ -222,7 +222,7 @@ export function pageSeo(pathname: string, search = ''): PageSeo {
     if (!t) return missing(path)
     const title = `${t.name} Biohacking: Guides, Research & Podcasts`
     const description = seoDescription(t.summary || t.tagline)
-    return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs(['Library', '/knowledge-base'], [clean(t.name), path])] })
+    return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs(['Insights', '/knowledge-base'], [clean(t.name), path])] })
   }
   if (section === 'problems') {
     const pr = PR[slug]

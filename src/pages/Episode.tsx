@@ -74,7 +74,7 @@ export default function Episode() {
               {tops.length > 0 && <div className="prof-box ep-chip-box"><h3>Topics</h3><div className="mentions">
                 {tops.map((s: string) => <Link key={s} className="mention mention--topic" to={`/topics/${s}`}>{T[s].name}</Link>)}
               </div></div>}
-              {ents.length > 0 && <div className="prof-box ep-chip-box"><h3>Library</h3><div className="mentions">
+              {ents.length > 0 && <div className="prof-box ep-chip-box"><h3>Insights</h3><div className="mentions">
                 {ents.map((s: string) => <Mention key={s} slug={s} />)}
               </div></div>}
             </div>}

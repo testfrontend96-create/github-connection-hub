@@ -11,7 +11,7 @@ import { Img } from './Img'
 type Area = 'all' | 'blog' | 'podcast' | 'biohackers' | 'knowledge'
 type Hit = { area: Exclude<Area, 'all'>; kind: string; title: string; text: string; to: string; img?: string; meta?: string }
 
-const AREAS: [Area, string][] = [['all', 'Everything'], ['blog', 'Blog posts'], ['podcast', 'Podcast'], ['biohackers', 'Top Biohackers'], ['knowledge', 'Library']]
+const AREAS: [Area, string][] = [['all', 'Everything'], ['blog', 'Blog posts'], ['podcast', 'Podcast'], ['biohackers', 'Top Biohackers'], ['knowledge', 'Insights']]
 const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarkers'], ['protocol', 'Protocols'], ['concept', 'Concepts'], ['device', 'Devices'], ['diagnostic', 'Diagnostics'], ['environmental', 'Environmental'], ['howto', 'How To']]
 const SUGGEST = ['HRV', 'Magnesium', 'Sleep', 'Fasting', 'Longevity', 'Red light']
 const label = (k: string) => KIND_LABEL[k] || k[0].toUpperCase() + k.slice(1)
@@ -83,7 +83,7 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
             </button>
           ))}
         </div>
-        {area === 'knowledge' && <div className="hs-filters hs-filters--sub chip-row" role="group" aria-label="Library type">
+        {area === 'knowledge' && <div className="hs-filters hs-filters--sub chip-row" role="group" aria-label="Insights type">
           {KB_TYPES.map(([k, name]) => (
             <button key={k} type="button" className={'chip' + (kbType === k ? ' is-active' : '')} aria-pressed={kbType === k} onClick={() => setKbType(k)}>{name}</button>
           ))}

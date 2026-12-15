@@ -14,7 +14,7 @@ const MAP: Record<string, [string, string][]> = {
   'ep-links': [['.ep-listen-links', 'Listening links']],
   'ep-about': [['.ep-about .prose', 'About this episode']],
   'ep-takeaways': [['.ep-about .art-highlights', 'Key takeaways']],
-  'ep-tags': [['.ep-in', 'Topics and Library items']],
+  'ep-tags': [['.ep-in', 'Topics and Insights items']],
   'kb-basics': [['.page-head h1', 'Name'], ['.knowledge-item-meta', 'Type'], ['.page-head .lede', 'Also known as']],
   'kb-summary': [['.entity-layout .answer-box', 'Summary']],
   'kb-facts': [['.entity-layout .facts', 'Key facts']],
