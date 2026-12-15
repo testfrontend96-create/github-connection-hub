@@ -25,20 +25,29 @@ npm run preview  # serve the production build
 Publish through Lovable. Lovable hosting provides the SPA fallback automatically.
 
 ### Intended public address
-The Hub is prepared for `https://www.biohackers.world/biohackinghub` while the
-existing main website remains at other paths. The same bundle also works at the
-root of the Lovable preview/published host.
+The Hub's canonical public address is `https://www.biohackers.world/hub`, with
+the existing main website remaining at every other path. The same bundle also
+works at the root of the Lovable preview/published host.
+`/biohackinghub` is a transitional mount: the app still resolves under it where
+it is forwarded, but it is not canonical and the app adds no redirect to or
+from it.
 
 External proxy configuration is still required; preparing the app does not
 activate the address. The website operator must:
-- Forward only `/biohackinghub` and `/biohackinghub/*` to the published Lovable
-  origin, removing the `/biohackinghub` prefix upstream and preserving queries.
-- Include all nested static resources (`assets`, favicons and `__l5e` paths),
-  and pass through response content types/statuses without caching private admin responses.
-- Keep every other main-site path on its existing origin; replace the current
-  redirect at `/biohackinghub` with the scoped forwarding rule.
+- Forward only `/hub` and `/hub/*` (never siblings such as `/hub-other`) to the
+  published Lovable origin, removing the `/hub` prefix upstream and preserving
+  queries.
+- Rewrite the entry HTML's resource `src`/`href`/preload attributes to explicit
+  `/hub` paths, and include all nested static resources (`assets`, favicons and
+  `__l5e` paths), passing through response content types/statuses without
+  caching private admin responses.
+- Keep every other main-site path on its existing origin.
 - Preserve the Hub path when handling upstream same-origin redirects, and verify
   public deep links, media, and authenticated admin sign-in on the final address.
+
+Canonical links, `og:url` and structured data point at
+`https://www.biohackers.world/hub/...`; every page stays `noindex, nofollow`
+and the sitemap stays unshipped until the address is live.
 
 Relative build resources use an early document base, while router/native links
 use a shared mount helper. Admin OAuth returns to the public Hub root and restores

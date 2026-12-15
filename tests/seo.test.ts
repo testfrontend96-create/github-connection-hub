@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'bun:test'
-import { SEARCH_LISTING_OPEN, SITE_ORIGIN, robotsFor, isoDuration, pageSeo, seoDescription, seoTitle, shareImage, sitemapEntries, sitemapXml } from '../src/lib/seo'
+import { SEARCH_LISTING_OPEN, SITE_ORIGIN, absoluteUrl, robotsFor, isoDuration, pageSeo, seoDescription, seoTitle, shareImage, sitemapEntries, sitemapXml } from '../src/lib/seo'
 import { articles, episodes } from '../src/lib/data'
 
 describe('page head data', () => {
@@ -22,7 +22,7 @@ describe('page head data', () => {
     expect(seo.noindex).toBeFalsy()
     expect(seo.image).toContain('w=1200&h=630')
     expect(seo.jsonLd[0]['@type']).toBe('BlogPosting')
-    expect(seo.jsonLd[0].mainEntityOfPage).toBe(`${SITE_ORIGIN}/articles/${a.slug}`)
+    expect(seo.jsonLd[0].mainEntityOfPage).toBe(`https://www.biohackers.world/hub/articles/${a.slug}`)
     expect(seo.jsonLd[1]['@type']).toBe('BreadcrumbList')
   })
   it('describes episodes as podcast episodes', () => {
@@ -58,7 +58,46 @@ describe('page head data', () => {
     for (const a of articles) expect(paths).toContain(`/articles/${a.slug}`)
     for (const p of episodes) expect(paths).toContain(`/podcast/${p.slug}`)
     expect(paths.some((p) => p.startsWith('/admin') || p.startsWith('/search'))).toBe(false)
-    expect(sitemapXml([{ path: '/blog', lastmod: '2026-12-08' }])).toContain(`<loc>${SITE_ORIGIN}/blog</loc><lastmod>2026-12-08</lastmod>`)
+    expect(sitemapXml([{ path: '/blog', lastmod: '2026-12-08' }])).toContain('<loc>https://www.biohackers.world/hub/blog</loc><lastmod>2026-12-08</lastmod>')
+  })
+})
+
+describe('public addresses', () => {
+  const urls = (value: unknown): string[] => {
+    if (typeof value === 'string') return /^https?:/.test(value) ? [value] : []
+    if (Array.isArray(value)) return value.flatMap(urls)
+    if (value && typeof value === 'object') return Object.values(value).flatMap(urls)
+    return []
+  }
+  it('puts every page on the www host under /hub exactly once', () => {
+    expect(SITE_ORIGIN).toBe('https://www.biohackers.world')
+    expect(absoluteUrl('/')).toBe('https://www.biohackers.world/hub')
+    expect(absoluteUrl('/blog')).toBe('https://www.biohackers.world/hub/blog')
+    expect(absoluteUrl('/blog/')).toBe('https://www.biohackers.world/hub/blog')
+    expect(absoluteUrl(`/articles/${articles[0].slug}`)).toBe(`https://www.biohackers.world/hub/articles/${articles[0].slug}`)
+    expect(absoluteUrl(`/podcast/${episodes[0].slug}`)).toBe(`https://www.biohackers.world/hub/podcast/${episodes[0].slug}`)
+    // Canonical and og:url are absoluteUrl(seo.path); the path itself never carries the mount.
+    for (const path of ['/', '/blog', '/podcast', '/knowledge-base', `/articles/${articles[0].slug}`, `/podcast/${episodes[0].slug}`]) {
+      const seo = pageSeo(path)
+      expect(seo.path.startsWith('/hub')).toBe(false)
+      expect(absoluteUrl(seo.path).match(/\/hub(?=\/|$)/g)).toHaveLength(1)
+    }
+  })
+  it('keeps structured data inside the Hub and leaves the main website and outside links alone', () => {
+    const article = pageSeo(`/articles/${articles[0].slug}`).jsonLd
+    const episode = pageSeo(`/podcast/${episodes[0].slug}`).jsonLd
+    expect(article[1].itemListElement.map((x: any) => x.item)).toEqual([
+      'https://www.biohackers.world/hub', 'https://www.biohackers.world/hub/blog', `https://www.biohackers.world/hub/articles/${articles[0].slug}`,
+    ])
+    expect(episode[0].url).toBe(`https://www.biohackers.world/hub/podcast/${episodes[0].slug}`)
+    expect(episode[0].partOfSeries.url).toBe('https://www.biohackers.world/hub/podcast')
+    expect(article[0].publisher.url).toBe('https://www.biohackers.world')
+    const pictures = [pageSeo(`/articles/${articles[0].slug}`).image, pageSeo(`/podcast/${episodes[0].slug}`).image]
+    for (const url of urls([article, episode]).filter((u) => !pictures.includes(u) && u.startsWith(SITE_ORIGIN) && u !== SITE_ORIGIN)) {
+      expect(url.startsWith('https://www.biohackers.world/hub')).toBe(true)
+      expect(url.includes('/hub/hub')).toBe(false)
+      expect(url.includes('biohackinghub')).toBe(false)
+    }
   })
 })
 

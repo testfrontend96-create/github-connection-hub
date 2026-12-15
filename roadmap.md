@@ -7,7 +7,8 @@
 
 # Public Hub address
 - [x] Prepare root and /biohackinghub navigation; verify article/episode reloads, phone layout, icons, and authenticated editor previews/return. Production resource delivery still requires the external proxy.
-- [ ] Activate https://www.biohackers.world/biohackinghub — blocked by declined Cloudflare access; the existing main website must remain unchanged.
+- [x] BHW-1170: resolve the Hub under canonical /hub (transitional /biohackinghub kept, no redirect) and point canonical, og:url and structured data at https://www.biohackers.world/hub; search hold unchanged.
+- [ ] Activate https://www.biohackers.world/hub — waits on the external Worker/proxy; the existing main website must remain unchanged. (Earlier /biohackinghub activation was blocked by declined Cloudflare access.)
 
 # Live podcast feed
 - [x] Remove directory episode tags, move dates beside guests, and show durations at the thumbnail’s bottom left with homepage styling.
@@ -96,7 +97,7 @@
 # Search visibility
 - [x] Give every public page its own title, description, canonical address, share picture and structured data; add robots.txt and a 384-page sitemap; verified on 16 page types.
 - [x] Hold every page out of search engines (noindex on all pages, no sitemap) until the hub address is live.
-- [ ] When https://hub.biohackers.world is live: switch `SITE_ORIGIN`, set `SEARCH_LISTING_OPEN` true, remove the robots tag in index.html, regenerate the sitemap and name it in robots.txt — waits on that domain's DNS.
+- [ ] When https://www.biohackers.world/hub is live: set `SEARCH_LISTING_OPEN` true, remove the robots tag in index.html, regenerate the sitemap and name it in robots.txt — waits on the external proxy.
 
 # Retire Blog categories
 - [x] Blog filters use the Hub topics; remove the category field from the article editor and the category values from all articles; verify Blog and Admin.

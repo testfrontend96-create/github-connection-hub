@@ -2,8 +2,12 @@
 // One resolver maps a visited address to its head data, so pages stay unchanged.
 import { A, E, EP, H, PR, T, articles, entities, episodes, hackers, problems, topics, type Any } from './data'
 import articleAuthors from '../data/article-authors.json'
+import { HUB_PATH } from './hubAddress'
 
-export const SITE_ORIGIN = 'https://biohacking-hub.lovable.app'
+/** Public host of the Hub; pages live under HUB_PATH on it (see absoluteUrl). */
+export const SITE_ORIGIN = 'https://www.biohackers.world'
+/** Where stored pictures are fetched from for share-sized renditions; stays on the app's own host. */
+const ASSET_ORIGIN = 'https://biohacking-hub.lovable.app'
 /** Search engines stay out of every page until the Hub moves to its public address; set true then, and drop the robots tag in index.html. */
 export const SEARCH_LISTING_OPEN = false
 /** Robots value for a page, or undefined when it may be listed. */
@@ -44,13 +48,14 @@ export function seoDescription(text: unknown, max = 160): string {
   return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:.–—-]+$/, '')}…`
 }
 
-export const absoluteUrl = (path: string) => `${SITE_ORIGIN}${path === '/' ? '/' : path.replace(/\/+$/, '')}`
+/** Public address of a Hub page (router path without the mount prefix); the prefix is added exactly once, here. */
+export const absoluteUrl = (path: string) => `${SITE_ORIGIN}${HUB_PATH}${path === '/' ? '' : path.replace(/\/+$/, '')}`
 
 /** The page's own picture as a 1200×630 share-sized rendition; signed or unusable links give none. */
 export function shareImage(source?: string): string | undefined {
   if (!source || /^(?:data|blob):/i.test(source)) return undefined
   let url: URL
-  try { url = new URL(source, SITE_ORIGIN) } catch { return undefined }
+  try { url = new URL(source, ASSET_ORIGIN) } catch { return undefined }
   if (!/^https?:$/.test(url.protocol) || /\.svg$/i.test(url.pathname)) return undefined
   if (url.searchParams.has('token') || [...url.searchParams.keys()].some((k) => /signature|credential/i.test(k))) return undefined
   if (url.hostname === 'images.weserv.nl') {
