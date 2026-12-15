@@ -12,6 +12,7 @@ import { uploadImage } from './media'
 import { canEdit } from './role'
 import { I } from './icons'
 import { A, articles } from '../lib/data'
+import { editorPictureAttrs, editorPictureSaved } from '../lib/images'
 
 const TOOL_ICONS: Record<string, ReactNode> = {
   Text: I.text, Heading: I.heading, 'Sub-heading': I.subheading, Bold: I.bold,
@@ -66,7 +67,7 @@ const QuoteLabel = Node.create({
 /** Pictures carry an optional caption shown beneath them. */
 const Picture = Image.extend({
   addAttributes() {
-    return { ...this.parent?.(), caption: { default: '', parseHTML: (el) => el.getAttribute('data-caption') || '', renderHTML: (a) => (a.caption ? { 'data-caption': a.caption } : {}) } }
+    return { ...this.parent?.(), src: { default: null, parseHTML: editorPictureSaved, renderHTML: (a) => editorPictureAttrs(a.src) }, caption: { default: '', parseHTML: (el) => el.getAttribute('data-caption') || '', renderHTML: (a) => (a.caption ? { 'data-caption': a.caption } : {}) } }
   },
   renderHTML({ HTMLAttributes, node }) { return ['figure', { class: 'adm-rich-fig' }, ['img', mergeAttributes(HTMLAttributes)], ['figcaption', {}, node.attrs.caption || '']] },
 })

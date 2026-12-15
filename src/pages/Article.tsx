@@ -13,7 +13,7 @@ import { useEffect } from 'react'
 import { builtInDetail } from '../lib/articleDetails'
 import NotFound from './NotFound'
 import { Img } from '../components/Img'
-import { webpUrl } from '../lib/images'
+import { imageSrc } from '../lib/images'
 import { readArticlePreview } from '../lib/articlePreview'
 import { rankArticleTags } from '../lib/articleTagRelevance'
 import { ArticleTags } from '../components/ArticleTags'
@@ -131,7 +131,7 @@ function Events() {
       </div>
       <div className="art-events-track" ref={track}>
         {events.map((ev: any) => (
-          <a key={ev.url} className={`art-event art-event--${EV_TONE[ev.city] || 'miami'}`} href={ev.url} target="_blank" rel="noopener" style={{ ['--ev-img' as any]: `url("${webpUrl(ev.bg)}")` }}>
+          <a key={ev.url} className={`art-event art-event--${EV_TONE[ev.city] || 'miami'}`} href={ev.url} target="_blank" rel="noopener" style={{ ['--ev-img' as any]: `url("${imageSrc(ev.bg)}")` }}>
             <Img className="art-event-logo" src={ev.logo} alt={`${ev.name} event logo`} loading="lazy" />
             <span className="art-event-strip"><b>{ev.city}</b><b>{ev.dates}</b></span>
             <span className="art-event-cta">Buy tickets</span>

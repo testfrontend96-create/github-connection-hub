@@ -1,6 +1,7 @@
 # URL handling
 - Article previews use tab-only session storage and the public Article renderer; shared preparation defaults keep Preview and Apply edits identical without publishing or indexing drafts.
 - Keep mount detection and native URL prefixing in `hubAddress.ts` (`HUB_PATH` canonical, `HUB_MOUNTS` every served prefix, also read by the pre-JS base script in `vite.config.ts`); router Links retain unprefixed destinations so both root-hosted previews and proxied subpaths work without double prefixes.
+- Resolve every rendered picture address through `imageSrc` in `images.ts` (the shared `Img`, inline CSS artwork; the editor via `editorPictureAttrs`), so same-site pictures carry the mount on the first request and saved content stays unprefixed.
 - Build with relative asset URLs and set the document base before resources load; deep links must load bundles from the mount root, never the current page directory.
 
 # Episode artwork

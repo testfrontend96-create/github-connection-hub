@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { webpUrl } from '../src/lib/images'
+import { editorPictureAttrs, editorPictureSaved, imageSrc, webpUrl } from '../src/lib/images'
 
 describe('WebP artwork', () => {
   it('converts public remote raster pictures to WebP', () => {
@@ -42,5 +42,50 @@ describe('WebP artwork', () => {
   it('never forwards signed upload credentials', () => {
     const source = 'https://example.com/storage/v1/object/sign/hub-media/photo.jpg?token=private'
     expect(webpUrl(source)).toBe(source)
+  })
+})
+
+describe('first image request under a mount (BHW-1170)', () => {
+  const cover = '/__l5e/assets-v1/7462519e-8775-4d28-9472-0aa1b702a2e8/cover.webp'
+
+  it('asks for managed WebP pictures at the mount first, on /hub and transitional /biohackinghub', () => {
+    expect(imageSrc(cover, undefined, '/hub/')).toBe(`/hub${cover}`)
+    expect(imageSrc(cover, 1600, '/hub')).toBe(`/hub${cover}`)
+    expect(imageSrc(cover, 800, '/hub/articles/longevity-diet')).toBe(`/hub${cover}`)
+    expect(imageSrc(cover, undefined, '/biohackinghub/blog')).toBe(`/biohackinghub${cover}`)
+    expect(imageSrc('/assets/logo.svg', undefined, '/hub/podcast')).toBe('/hub/assets/logo.svg')
+  })
+
+  it('keeps the query and fragment, and never prefixes twice', () => {
+    expect(imageSrc(`${cover}?v=2&crop=a%2Fb#top`, undefined, '/hub/')).toBe(`/hub${cover}?v=2&crop=a%2Fb#top`)
+    expect(imageSrc(`/hub${cover}`, undefined, '/hub/')).toBe(`/hub${cover}`)
+    expect(imageSrc(`/biohackinghub${cover}`, undefined, '/biohackinghub/')).toBe(`/biohackinghub${cover}`)
+  })
+
+  it('leaves the standalone root and draft previews as they were', () => {
+    for (const here of ['/', '/blog', '/articles/longevity-diet', '/hub-other/page']) expect(imageSrc(cover, 800, here)).toBe(cover)
+  })
+
+  it('leaves optimizer, CDN and other external pictures untouched under a mount', () => {
+    const png = '/__l5e/assets-v1/abc/cover.png'
+    for (const here of ['/', '/hub/', '/biohackinghub/']) {
+      expect(imageSrc(png, 800, here)).toBe(webpUrl(png, 800))
+      expect(imageSrc('https://image.simplecastcdn.com/episode/cover.jpg', 800, here)).toBe(webpUrl('https://image.simplecastcdn.com/episode/cover.jpg', 800))
+      expect(imageSrc('https://biohacking-hub.lovable.app/__l5e/assets-v1/abc/cover.webp', undefined, here)).toBe('https://biohacking-hub.lovable.app/__l5e/assets-v1/abc/cover.webp')
+      expect(imageSrc('//cdn.example.com/photo.webp', undefined, here)).toBe('//cdn.example.com/photo.webp')
+      expect(imageSrc('data:image/png;base64,AAAA', undefined, here)).toBe('data:image/png;base64,AAAA')
+      expect(imageSrc('', undefined, here)).toBe('')
+    }
+  })
+
+  it('shows editor pictures from the mount while saving the unprefixed address', () => {
+    expect(editorPictureAttrs(cover, '/hub/admin')).toEqual({ src: `/hub${cover}`, 'data-src': cover })
+    expect(editorPictureAttrs(cover, '/biohackinghub/admin')).toEqual({ src: `/biohackinghub${cover}`, 'data-src': cover })
+    expect(editorPictureAttrs(cover, '/admin')).toEqual({ src: cover })
+    expect(editorPictureAttrs('https://example.com/a.jpg', '/hub/admin')).toEqual({ src: 'https://example.com/a.jpg' })
+    expect(editorPictureAttrs(null, '/hub/admin')).toEqual({})
+    const el = (attrs: Record<string, string>) => ({ getAttribute: (n: string) => attrs[n] ?? null })
+    expect(editorPictureSaved(el(editorPictureAttrs(cover, '/hub/admin')))).toBe(cover)
+    expect(editorPictureSaved(el({ src: 'https://example.com/a.jpg' }))).toBe('https://example.com/a.jpg')
   })
 })
