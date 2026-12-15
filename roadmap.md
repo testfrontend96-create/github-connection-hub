@@ -8,7 +8,7 @@
 # Public Hub address
 - [x] Prepare root and /biohackinghub navigation; verify article/episode reloads, phone layout, icons, and authenticated editor previews/return. Production resource delivery still requires the external proxy.
 - [x] BHW-1170: resolve the Hub under canonical /hub (transitional /biohackinghub kept, no redirect) and point canonical, og:url and structured data at https://www.biohackers.world/hub; search hold unchanged.
-- [ ] Activate https://www.biohackers.world/hub — waits on the external Worker/proxy; the existing main website must remain unchanged. (Earlier /biohackinghub activation was blocked by declined Cloudflare access.)
+- [x] https://www.biohackers.world/hub is active through the external proxy.
 
 # Live podcast feed
 - [x] Remove directory episode tags, move dates beside guests, and show durations at the thumbnail’s bottom left with homepage styling.
@@ -97,7 +97,9 @@
 # Search visibility
 - [x] Give every public page its own title, description, canonical address, share picture and structured data; add robots.txt and a 384-page sitemap; verified on 16 page types.
 - [x] Hold every page out of search engines (noindex on all pages, no sitemap) until the hub address is live.
-- [ ] When https://www.biohackers.world/hub is live: set `SEARCH_LISTING_OPEN` true, remove the robots tag in index.html, regenerate the sitemap and name it in robots.txt — waits on the external proxy.
+- [x] Hub is live at https://www.biohackers.world/hub: search listing opened, robots tag removed, sitemap regenerated and named in robots.txt.
+- [ ] Proxy still sends `X-Robots-Tag: noindex, nofollow` on Hub pages — waits on whoever runs the www.biohackers.world proxy to remove it.
+- [ ] Add `Sitemap: https://www.biohackers.world/hub/sitemap.xml` to the main site's robots.txt and submit it in Google Search Console — waits on the main-site owner.
 
 # Retire Blog categories
 - [x] Blog filters use the Hub topics; remove the category field from the article editor and the category values from all articles; verify Blog and Admin.

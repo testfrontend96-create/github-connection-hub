@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'bun:test'
 import { SEARCH_LISTING_OPEN, SITE_ORIGIN, absoluteUrl, robotsFor, isoDuration, pageSeo, seoDescription, seoTitle, shareImage, sitemapEntries, sitemapXml } from '../src/lib/seo'
 import { articles, episodes } from '../src/lib/data'
@@ -101,14 +102,28 @@ describe('public addresses', () => {
   })
 })
 
-describe('search listing hold', () => {
-  it('keeps every page out of search engines until the public address is live', () => {
-    expect(SEARCH_LISTING_OPEN).toBe(false)
-    expect(robotsFor(false)).toBe('noindex, nofollow')
-    expect(robotsFor(true)).toBe('noindex, nofollow')
+describe('search listing', () => {
+  it('lets public pages be listed now that the Hub is at its public address, except the ones marked private', () => {
+    expect(SEARCH_LISTING_OPEN).toBe(true)
+    expect(robotsFor(false)).toBeUndefined()
+    expect(robotsFor(true)).toBe('noindex, follow')
+    expect(pageSeo('/search').noindex).toBe(true)
+    expect(pageSeo('/no-such-page/at-all').noindex).toBe(true)
   })
-  it('lists pages again once opened, except the ones marked private', () => {
-    expect(robotsFor(false, true)).toBeUndefined()
-    expect(robotsFor(true, true)).toBe('noindex, follow')
+  it('can hold every page out of search engines again', () => {
+    expect(robotsFor(false, false)).toBe('noindex, nofollow')
+    expect(robotsFor(true, false)).toBe('noindex, nofollow')
+  })
+  it('ships a sitemap of Hub addresses that robots.txt names', () => {
+    const xml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+    expect(locs.length).toBeGreaterThan(300)
+    expect(locs[0]).toBe('https://www.biohackers.world/hub')
+    for (const loc of locs) expect(loc === 'https://www.biohackers.world/hub' || loc.startsWith('https://www.biohackers.world/hub/')).toBe(true)
+    expect(locs.some((l) => /\/(admin|search)(\/|$)/.test(l))).toBe(false)
+    const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8')
+    expect(robots).toContain('Sitemap: https://www.biohackers.world/hub/sitemap.xml')
+    expect(robots).toContain('Disallow: /admin')
+    expect(readFileSync(new URL('../index.html', import.meta.url), 'utf8')).not.toMatch(/name="robots"/)
   })
 })

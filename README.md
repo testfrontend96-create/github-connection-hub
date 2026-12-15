@@ -46,8 +46,10 @@ activate the address. The website operator must:
   public deep links, media, and authenticated admin sign-in on the final address.
 
 Canonical links, `og:url` and structured data point at
-`https://www.biohackers.world/hub/...`; every page stays `noindex, nofollow`
-and the sitemap stays unshipped until the address is live.
+`https://www.biohackers.world/hub/...`; search listing is open
+(`SEARCH_LISTING_OPEN`), and `public/sitemap.xml` is served at `/hub/sitemap.xml`.
+The proxy must not add an `X-Robots-Tag: noindex` header to Hub pages, and the
+main site's `robots.txt` should name `https://www.biohackers.world/hub/sitemap.xml`.
 
 Relative build resources use an early document base, while router/native links
 use a shared mount helper. Admin OAuth returns to the public Hub root and restores

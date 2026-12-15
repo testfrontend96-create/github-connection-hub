@@ -8,8 +8,8 @@ import { HUB_PATH } from './hubAddress'
 export const SITE_ORIGIN = 'https://www.biohackers.world'
 /** Where stored pictures are fetched from for share-sized renditions; stays on the app's own host. */
 const ASSET_ORIGIN = 'https://biohacking-hub.lovable.app'
-/** Search engines stay out of every page until the Hub moves to its public address; set true then, and drop the robots tag in index.html. */
-export const SEARCH_LISTING_OPEN = false
+/** The Hub is live at its public address, so pages may be listed; false holds every page out of search engines again (restore the robots tag in index.html too). */
+export const SEARCH_LISTING_OPEN = true
 /** Robots value for a page, or undefined when it may be listed. */
 export const robotsFor = (noindex?: boolean, open = SEARCH_LISTING_OPEN) => (!open ? 'noindex, nofollow' : noindex ? 'noindex, follow' : undefined)
 export const SITE_NAME = 'Biohacking Hub'
