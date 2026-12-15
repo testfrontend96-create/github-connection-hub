@@ -1,0 +1,251 @@
+{
+ "author": {
+  "name": "Irene Kist",
+  "image": "/__l5e/assets-v1/92e2f9c7-852c-46ca-aca6-6df85b8f1cd8/irene-kist.webp",
+  "role": "Writer at Biohackers World"
+ },
+ "intro": "Scientists have studied blood for many years, since many things in our body depend on it. Therapeutic plasma exchange is one of them. This method separates human blood plasma from its larger, heavier cells. Plasmapheresis is typically used to treat a fairly wide range of conditions, including autoimmune diseases, cardiovascular problems, and certain types of cancer. This procedure also attracts [biohackers and longevity researchers](https://www.biohackers.world/events). The reason is that plasma contains many biologically active components. These include antibodies, hormones, cytokines, and other signaling molecules. They may play a crucial role in regenerative processes and the regulation of inflammation. Following animal studies, it became clear that plasma therapy can influence the aging process. This led to the hypothesis that this procedure might also have an effect on humans.",
+ "highlights": [
+  "Therapeutic plasma exchange removes and replaces blood plasma to treat specific medical conditions.",
+  "Researchers are studying TPE for longevity, but its anti-aging benefits remain unproven.",
+  "Current studies show mixed results, with no clear evidence that TPE extends lifespan.",
+  "TPE carries medical risks and should only be performed under professional supervision."
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "text": "However, it is important to distinguish between ideas and facts. Today, plasmapheresis is used in medical treatment but is primarily being studied as a tool for slowing aging. Meanwhile, plasma therapy is used in cosmetology, though this is a slightly different procedure. When discussing [longevity research](/articles/longevity-hype-vs-science), it is necessary to understand that, at this point, it remains in the experimental stage."
+  },
+  {
+   "t": "h2",
+   "text": "What Is Therapeutic Plasma Exchange?",
+   "id": "what-is-therapeutic-plasma-exchange"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/bfa1d1af-28a1-4796-b7ad-b38b83b301a3/image-1.webp",
+   "alt": "What Is Therapeutic Plasma"
+  },
+  {
+   "t": "p",
+   "text": "The idea of TPE dates back to the 20th century, when a French scientist Emmanuel Édon experimented with red blood cell transfusions in dogs and rabbits. Just a few years later, in different parts of the world but around the same time, doctors began investigating blood washing and separation. And in 1914, John Jacob Abel introduced the concept of plasmapheresis. It was developed during attempts to create an artificial kidney and through experiments on dogs. As you may notice, the procedure has a long history."
+  },
+  {
+   "t": "p",
+   "text": "So, the TPE is a method of separating human plasma using an apheresis machine. Thanks to the high speeds of centrifuges or filters, blood cells are separated. The heavier ones settle at the bottom, while the lighter ones, which constitute the plasma, remain on top. There are four main separation methods: centrifugal, membrane, cascade, and gravity-based without a machine. The first three methods are primarily used, depending on the goal of the future therapy. After the plasma is removed, the blood passes through the machine. It gets back to the body along with another medical fluid. Quite often, this is albumin, which replenishes the volume of the extracted plasma. Fresh-frozen plasma may also be used for certain conditions, or other medical options may be employed depending on the specific patient’s case."
+  },
+  {
+   "t": "events"
+  },
+  {
+   "t": "p",
+   "text": "It’s worth noting that blood donation and plasma therapy are two different procedures. In the first case, you donate blood and do not receive it back. When it comes to plasmapheresis, the blood is returned to the person’s body with certain modifications for treatment. Although this TPE treatment does not cause the person any discomfort, it is still considered a surgical procedure, in part because it involves working with large amounts of blood. It is a complex manipulation that should be taken very seriously with a medical worker only."
+  },
+  {
+   "t": "h2",
+   "text": "How Does Plasma Exchange Work?",
+   "id": "how-does-plasma-exchange-work"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/617f6c71-7fe6-47d0-880d-a4eed7a22da7/image-2.webp",
+   "alt": "How Does Plasma Exchange"
+  },
+  {
+   "t": "p",
+   "text": "Now, even though we have a general idea of what plasma exchange therapy is, the terminology can be tricky. The entire process may sound very abstract and overly scientific. Therefore, let’s break down this procedure step by step so that it’s easier to visualize."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Blood collection.** The patient’s blood enters the machine through one or more venous access points. In some cases, doctors use a special vascular catheter.",
+    "**Plasma separation.** The apheresis system separates the blood into plasma and cellular components using centrifugation or membrane filtration.",
+    "**Plasma filtration.** Plasma containing circulating antibodies, proteins, and other dissolved substances is removed from the therapeutic apheresis system.",
+    "**Blood cells return.** Red blood cells, white blood cells, and platelets are returned to the patient along with a replacement fluid, usually an albumin or donor plasma.",
+    "**Plasma volume exchange.** The process is repeated until the volume of plasma prescribed by the doctor has been processed."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "TPE itself is not painful, but it can take some time. It is important to note that the number of procedures cannot be determined in advance, as each person’s body is unique. Therefore, this information depends on the specific protocol as well as the condition being treated by the therapeutic plasma exchange procedure. It is also worth noting that TPE removes all plasma, which contains both antibodies and proteins. It does not distinguish between harmful substances and beneficial ones. Therefore, beneficial proteins may also be removed."
+  },
+  {
+   "t": "h2",
+   "text": "Why Is Therapeutic Plasma Exchange Being Studied for Longevity?",
+   "id": "why-is-therapeutic-plasma-exchange-being-studied-for-longevity"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/d68d9538-fcc8-47b6-9fa8-1bb33c783e67/image-3.webp",
+   "alt": "Why Is TPE Being Studied for Longevity"
+  },
+  {
+   "t": "p",
+   "text": "The idea that therapeutic plasma exchange could be beneficial specifically in the context of slowing down aging did not come out of nothing. It is important to clarify two points here: the technical method of plasma exchange and how the chemical process of aging occurs. Our plasma does more than simply transport nutrients throughout the body. It contains signaling molecules that interact with the organs and tissues in our body. This mixture includes growth factors, hormones, and proteins such as cytokines. They all play a role in various bodily processes, including immunity, inflammation, and regeneration. As we age, the concentration of plasma proteins changes. This is one of the reasons for metabolic modifications, the onset of inflammation, and so on. All of this is linked to immune system aging. The rationale for using TPE in this context is simple: to alter the concentration of certain altered proteins, also known as circulating factors. The goal is to replace the fluid with albumin and influence the signaling processes between the body’s tissues."
+  },
+  {
+   "t": "note",
+   "text": "Can we say that this therapy can stop or reverse aging? Not exactly, at least not yet. It remains a treatment for complex diseases but has not yet proven itself as convincingly in healthy adults."
+  },
+  {
+   "t": "h2",
+   "text": "Potential Benefits of Therapeutic Plasma Exchange",
+   "id": "potential-benefits-of-therapeutic-plasma-exchange"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/0923d9f9-e1f5-4532-a09b-288925270c83/image-4.webp",
+   "alt": "Potential Benefits of Therapeutic Plasma"
+  },
+  {
+   "t": "p",
+   "text": "As you can see, there are some quite noticeable plasma exchange pros. It may be beneficial for a certain group of people, and, in theory, it is worth studying in the context of healthy longevity. Still, it is important to distinguish between real, proven benefits and marketing hype and the desire to find a formula of youth."
+  },
+  {
+   "t": "h3",
+   "text": "Established Medical Applications"
+  },
+  {
+   "t": "p",
+   "text": "TPE could be really useful in some cases as a medical treatment. Sometimes it is the main, in other protocols plasma exchange is one of additives. Let’s have a look at when it might be needed:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Thrombotic thrombocytopenic purpura (TTP). TPE is one of the primary treatments for this dangerous hematological disorder, in which microthrombi form in the blood and can damage organs.",
+    "Certain autoimmune neurological conditions, such as myasthenia gravis. The procedure helps temporarily reduce the number of autoantibodies that interfere with the transmission of nerve impulses to the muscles and can be used during a myasthenic crisis or a severe exacerbation.",
+    "Guillain-Barré syndrome in appropriate clinical circumstances. Plasmapheresis can be used to remove antibodies involved in peripheral nerve damage and to improve clinical outcomes in appropriate forms of the disease.",
+    "Selected autoimmune and antibody-mediated disorders. Depending on the diagnosis, TPE may be used for certain autoimmune diseases, immunological disorders, and conditions associated with circulating pathogenic proteins."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In such cases, plasmapheresis helps reduce the concentration of pathogenic antibodies and other undesirable substances in the blood. Still, it’s important to remember that the result depends on the treatment protocol and the specific disease. Also, the approach is highly individualized, including the stage and progression of the disease."
+  },
+  {
+   "t": "academy"
+  },
+  {
+   "t": "h3",
+   "text": "Potential Applications in Longevity Research"
+  },
+  {
+   "t": "p",
+   "text": "Plasma changes with aging. Some substances get more concentrated; others might be modified themselves. For example, certain circulating proteins. The immune system is also aging and due to that there might be rising chronic inflammations in the body. The TPE, as a [longevity tool](/articles/biohacking-trends-of-2026-the-biggest-health-and-longevity-trends-to-w), functions here to remove some of the circulating inflammatory mediators, immune factors, and age-related changes in the immune system. Researchers are investigating whether changes in plasma composition with body aging are related to organ function, tissue repair, and cellular aging. A separate area of research involves assessing any differences in the plasma that can influence the epigenetic clock, proteomic indicators, and other markers of [biological age](/articles/biological-age-vs-chronological-age)."
+  },
+  {
+   "t": "p",
+   "text": "However, potential changes in biomarker concentrations do not mean that the body actually becomes younger from a functional standpoint. There is currently no convincing evidence that TPE increases lifespan, prevents age-related diseases, or restores organ function in healthy people."
+  },
+  {
+   "t": "h2",
+   "text": "What Does Science Say?",
+   "id": "what-does-science-say"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/1613b804-4714-4eeb-9d27-7854eeb7b1de/image-5.webp",
+   "alt": "What Does Science Say"
+  },
+  {
+   "t": "p",
+   "text": "TPE is currently being studied both to treat patients and to slow aging for healthy adults. Although certain animal studies show quite positive results in terms of changes in aging markers, it is still difficult to say the same about plasma exchange and aging results in humans."
+  },
+  {
+   "t": "p",
+   "text": "Most experiments have been conducted on animals, and those specifically aimed at studying therapeutic plasma exchange for longevity are relatively recent. For example, in 2020, scientists replaced the plasma of older mice with an albumin solution, without using young donor blood. The results were quite positive: the animals showed improved muscle regeneration and hippocampal function, as well as reduced fat deposits and liver fibrosis. Another experiment using young blood was also quite successful. In 2022, it demonstrated that [certain age-related changes ](https://pmc.ncbi.nlm.nih.gov/articles/PMC7288913/)were reversed. However, it is important to emphasize that not everything that works in animals will necessarily translate to the human body."
+  },
+  {
+   "t": "p",
+   "text": "Still, we cannot ignore the 2022 human studies. A group of people aged 46 to 77 also had their plasma replaced with a 5% albumin solution. Afterward, they were additionally administered immunoglobulin. The results [showed](https://pmc.ncbi.nlm.nih.gov/articles/PMC9398900/) that physiological processes shifted toward levels typical of younger people. There was a reduction in oxidative DNA damage, cellular aging, changes in immune cell markers, and a shift in the profile of circulating proteins. However, the sample size was small, and the study was not fully controlled. Therefore, it is difficult to rely on its results, although it is worth continuing to monitor similar studies."
+  },
+  {
+   "t": "article",
+   "slug": "exosomes-vs-stem-cell-therapy"
+  },
+  {
+   "t": "p",
+   "text": "Later research was conducted in 2025. 38 healthy donors aged 43-59 had about four or eight plasmapheresis procedures, of whom 34 completed the study. TPE was conducted over 18 weeks without replacing the removed plasma with albumin or young donor plasma. [No rejuvenation was observed](https://www.nature.com/articles/s41598-025-05396-0), and some participants, on the contrary, showed an acceleration of their biological clock. The study concluded that plasmapheresis did not contribute to longevity. It is worth noting that, in this study, no albumin was added to the subjects’ blood. Therefore, it is difficult to compare this study with the one conducted in 2022, as they involve different mechanisms of action on the body."
+  },
+  {
+   "t": "p",
+   "text": "Each of these studies has a number of limitations that prevent the results from being more specific. Some of them are primarily due to the fact that human studies are relatively small and limited in scope, and also have a short follow-up period. Differences between procedures also play a role, as we have highlighted in the various studies mentioned above. There are forms of plasma exchange in which a person’s plasma is replaced, for example, by albumin, and returned to the body in that state. Also, there are young plasma transfusions. This procedure involves infusing plasma from another, younger donor. These are entirely different therapies, and it is impossible to compare them or classify them under the same category. Although some studies have shown changes in biomarkers, this does not mean that one’s biological clock is being turned back. At this point, the scientific evidence indicates that plasmapheresis for healthy people lacks a sufficient evidence base to confirm that it can be useful in slowing down aging."
+  },
+  {
+   "t": "h2",
+   "text": "Risks and Side Effects of Therapeutic Plasma Exchange",
+   "id": "risks-and-side-effects-of-therapeutic-plasma-exchange"
+  },
+  {
+   "t": "img",
+   "src": "/__l5e/assets-v1/09a5cfff-76d2-4d03-9c23-08ecb9d06307/image-6.webp",
+   "alt": "Risks and Side Effects of Therapeutic Plasma"
+  },
+  {
+   "t": "p",
+   "text": "Let’s start with the simplest point: TPE is an invasive medical procedure that is often considered on par with surgical interventions. Therefore, it should not be treated like a routine blood donation. It requires medical supervision, and despite its potential benefits for people with certain medical conditions, it can lead to many complications. Symptoms may vary depending on the patient’s overall condition and the specific protocols followed. Still, it’s important to understand what plasma exchange risks might be:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Low blood pressure and dizziness.** A decrease in blood pressure may result from changes in circulating fluid volume, vasovagal reactions, or characteristics of the replacement solution.",
+    "**Citrate-related hypocalcemia.** Citrate, used to prevent blood clotting in the machine, binds calcium and may temporarily lower calcium levels. This can cause tingling around the mouth, numbness in the fingers, and muscle spasms.",
+    "**Allergic reactions.** Allergic reactions to components of the replacement fluid are sometimes observed. This is particularly common with the use of donor plasma, and in rare cases, anaphylaxis may develop.",
+    "**Bleeding and clotting complications. **Removal of clotting factors, including fibrinogen, may increase the risk of bleeding. Vascular access complications and other factors may contribute to thrombotic complications.",
+    "**Infection and vascular access complications. **The use of intravenous catheters may be associated with infections, bleeding, hematomas, and vascular damage.",
+    "**Loss of beneficial plasma proteins.** Along with unwanted antibodies and other substances, immunoglobulins, albumin, clotting factors, and other proteins necessary for normal bodily function may be removed.",
+    "**Electrolyte disturbances.** Changes in calcium, potassium, and other electrolyte levels may occur during the procedure and require monitoring."
+   ]
+  },
+  {
+   "t": "events"
+  },
+  {
+   "t": "h2",
+   "text": "Is Therapeutic Plasma Exchange Worth It for Longevity?",
+   "id": "is-therapeutic-plasma-exchange-worth-it-for-longevity"
+  },
+  {
+   "t": "p",
+   "text": "Today, there are frequent discussions about plasmapheresis and its benefits for healthy people. Some biohackers not only undergo blood transfusions – sometimes even from their own younger relatives – but also drink plasma, which, by the way, has no scientific basis. At this point in the history of medicine, plasmapheresis remains a procedure prescribed for specific medical conditions. There are too few scientific studies that prove its direct benefits in slowing aging and restoring youth. Long-term, expensive, and not always entirely safe clinical trials must be conducted to develop a protocol that proves blood plasma rejuvenation actually works for humans."
+  },
+  {
+   "t": "p",
+   "text": "Therefore, even though studies show some potential in animal models, the risks currently outweigh the actual benefits of plasmapheresis for a healthy person. Our body is a very complex system, and tampering with blood can be particularly unpredictable for someone without proper training; therefore, you should not risk your health by undergoing plasmapheresis on your own. It’s important to discuss such procedures thoroughly with your primary care physician, as well as with specialists such as hematologists. You should discuss all the risks and your body’s individual characteristics, and only then consider such therapies, while constantly keeping up with the latest research on them. And under no circumstances should you treat them as part of an everyday biohacking routine because, as we’ve said before, plasmapheresis is equivalent to a full-fledged surgical procedure, which means your body will have to expend a great deal of energy to recover after each session."
+  },
+  {
+   "t": "p",
+   "text": "So, TPE is a method of separating blood into plasma and other components that is frequently used in medicine to treat a wide range of conditions. It’s important to note a small but significant difference between plasma exchange vs plasmapheresis. The latter is a more general term for the process, while the former refers specifically to the procedure in which plasma is replaced in the body with another medical fluid, such as albumin."
+  },
+  {
+   "t": "article",
+   "slug": "biological-age-tests"
+  },
+  {
+   "t": "p",
+   "text": "The therapeutic plasma exchange procedure may be beneficial for several autoimmune diseases, Guillain-Barré syndrome, thrombotic thrombocytopenic purpura, certain endocrine conditions, and hematological disorders. When discussing the benefits of this therapy for longevity, it is worth noting that, at this point, it is more a matter of research than of full-scale application in humans. Scientists are still trying to link changes of plasma proteins and aging and how to influence it. Therefore, it is better to follow research in this field than to undergo TPE without a genuine medical need."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is therapeutic plasma exchange used for?",
+   "a": "Therapeutic plasma exchange is used to treat certain autoimmune, neurological, and blood disorders by removing harmful antibodies and other circulating substances from the plasma."
+  },
+  {
+   "q": "Does therapeutic plasma exchange reverse aging?",
+   "a": "There is currently no conclusive clinical evidence that therapeutic plasma exchange reverses biological aging or extends lifespan in healthy people."
+  },
+  {
+   "q": "What is the difference between plasma exchange and plasmapheresis?",
+   "a": "Plasmapheresis generally refers to the removal of plasma, whereas therapeutic plasma exchange involves removing plasma and replacing it with a suitable fluid such as albumin or donor plasma."
+  },
+  {
+   "q": "What are the risks of therapeutic plasma exchange?",
+   "a": "Potential risks include low blood pressure, citrate-related hypocalcemia, allergic reactions, bleeding, infection, and the removal of beneficial plasma proteins."
+  },
+  {
+   "q": "Is therapeutic plasma exchange safe for healthy people?",
+   "a": "Although it can be performed safely under specialist medical supervision, its use in healthy people for longevity purposes is not sufficiently supported by evidence and carries avoidable medical risks."
+  }
+ ]
+}

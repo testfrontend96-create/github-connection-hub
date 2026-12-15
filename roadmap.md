@@ -1,3 +1,6 @@
+# Latest blog import
+- [x] Import December 15’s therapeutic plasma exchange article with its full body, original pictures, FAQs, research links and single Longevity topic; verify Blog, Hub and article pages on desktop and phone.
+
 # Knowledge Base mobile controls
 - [x] Use the compact “shown of total” mobile count with a full-width search field.
 - [x] Show type names before smaller gray counts, with dark labels on phone and desktop.
