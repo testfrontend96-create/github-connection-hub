@@ -2248,6 +2248,20 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   #main:has(.blog-listing, .kb-head-icon, .dir[data-noun="biohackers"]) > .page-head h1.display { font-size: 20.8px; }
 }
 
+/* Blog title matches the Hub masthead without moving its navigation row. */
+#main:has(.blog-listing:not(.podcast-listing)) > .page-head h1.display {
+  display: flex; align-items: center; min-height: 33.6px;
+  font-family: var(--masthead-font); font-size: 27.72px; line-height: 1.05;
+  font-weight: 200; letter-spacing: 0; text-transform: uppercase;
+  transform: translateY(-6.5px);
+}
+@media (max-width: 900px) {
+  #main:has(.blog-listing:not(.podcast-listing)) > .page-head h1.display { min-height: 26.88px; transform: none; }
+}
+@media (max-width: 600px) {
+  #main:has(.blog-listing:not(.podcast-listing)) > .page-head h1.display { height: 21.828125px; min-height: 0; font-size: 26.334px; transform: translateY(-.5px); }
+}
+
 /* Instagram section retains each complete image with a matching picture label. */
 .home .igband .ig-media { aspect-ratio: auto; }
 .home .igband .ig-media img { width: 100%; height: auto; object-fit: contain; transform: none; }
