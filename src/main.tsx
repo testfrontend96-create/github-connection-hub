@@ -1,7 +1,8 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { freshContentReady, loadRemote } from './lib/remote'
+import { loadRemote } from './lib/remote'
+import { newSiteVersionReady } from './lib/siteVersion'
 import { supabase } from './integrations/supabase/client'
 import { ADMIN_RETURN_KEY, hubBase, hubPath } from './lib/hubAddress'
 import './hub.css'
@@ -22,11 +23,12 @@ window.addEventListener('vite:preloadError', (e) => {
   if (reloadOnce()) e.preventDefault()
 })
 
-// When a background refresh has saved newer content, the visitor's next link
-// loads that page in full so it is built from the new content. Audio playback
+// Newly published content appears on the open page by itself (liveContent.ts).
+// Only a newer version of the site's own code needs a full load, taken on the
+// visitor's next link so it feels like an ordinary page switch. Audio playback
 // and the editor's unsaved work are never interrupted.
 document.addEventListener('click', (e) => {
-  if (!freshContentReady() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  if (!newSiteVersionReady() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
   if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return
   const url = new URL(link.href, window.location.href)

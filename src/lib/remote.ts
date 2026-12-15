@@ -3,11 +3,14 @@
 import { supabase } from '../integrations/supabase/client'
 import { APPLE_LOOKUP_URL, parseAppleLinkCatalog, setPlatformLinkCatalog, withBrowserAppleLinks, type PlatformCatalog } from './platformCatalog'
 import { clearSnapshot, contentChanged, readSnapshot, writeSnapshot } from './remoteCache'
+import { checkSiteVersion } from './siteVersion'
 
 // A first visit waits this long for the podcast services before showing built-in episodes.
 const FIRST_VISIT_WAIT_MS = 2500
 // A tab left open asks for fresh content again when the visitor returns to it.
 const RECHECK_MS = 5 * 60 * 1000
+// Switching pages asks too, at most this often, so browsing stays cheap.
+export const PAGE_RECHECK_MS = 60 * 1000
 
 export type ContentRow = {
   kind: string
@@ -33,8 +36,9 @@ const EMPTY: Remote = { rows: [], features: [], settings: {}, popular: {}, feedE
 let remote: Remote = EMPTY
 // What the open page was rendered from, compared with later background loads.
 let rendered: Loaded | null = null
-let freshContentWaiting = false
 let lastCheck = 0
+let checking = false
+const changeListeners = new Set<() => void>()
 
 const withTimeout = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
   Promise.race([Promise.resolve(p), new Promise<null>((r) => setTimeout(() => r(null), ms))])
@@ -97,18 +101,34 @@ function render(loaded: Loaded) {
 const comparable = ({ popular: _popular, links: _links, ...content }: Loaded) => content
 
 /**
- * Fetches the latest content without holding up the page. Platform links update
- * the open page at once; other changes are saved and shown on the visitor's
- * next page (see freshContentReady).
+ * Fetches the latest content without holding up the page. Once it has fully
+ * arrived it replaces what the open page reads, and listeners redraw the page
+ * when anything a visitor can see has changed (see liveContent.ts).
  */
 async function refreshInBackground() {
+  if (checking) return
+  checking = true
   lastCheck = Date.now()
+  void checkSiteVersion()
   try {
-    const { loaded, complete } = await fetchRemote(rendered, 9000)
+    const before = rendered
+    const { loaded, complete } = await fetchRemote(before, 9000)
     if (complete) writeSnapshot(loaded)
-    setPlatformLinkCatalog(loaded.links)
-    if (rendered && contentChanged(comparable(loaded), comparable(rendered))) freshContentWaiting = true
+    render(loaded)
+    if (before && contentChanged(comparable(loaded), comparable(before))) changeListeners.forEach((listener) => listener())
   } catch { /* keep what is on screen */ }
+  finally { checking = false }
+}
+
+/** Called on every page switch: a background check, at most once per PAGE_RECHECK_MS. */
+export function checkForNewContent(now = Date.now()) {
+  if (now - lastCheck >= PAGE_RECHECK_MS) void refreshInBackground()
+}
+
+/** Runs `listener` after newer content has replaced what the pages read. */
+export function onContentChange(listener: () => void) {
+  changeListeners.add(listener)
+  return () => { changeListeners.delete(listener) }
 }
 
 /**
@@ -138,10 +158,8 @@ export async function loadRemote(): Promise<void> {
   }
 }
 
-/** True once newer content than the open page shows has been saved for the next page load. */
-export const freshContentReady = () => freshContentWaiting
-/** Forgets the saved copy, so the next load fetches everything fresh (after publishing edits). */
-export const forgetSavedContent = () => clearSnapshot()
+/** Forgets the saved copy, so the next load or page switch fetches everything fresh (after publishing edits). */
+export const forgetSavedContent = () => { clearSnapshot(); lastCheck = 0 }
 
 export const remoteRows = (kind: string) => remote.rows.filter((r) => r.kind === kind)
 export const feedEpisodes = () => remote.feedEpisodes

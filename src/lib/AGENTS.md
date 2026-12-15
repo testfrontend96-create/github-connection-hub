@@ -10,3 +10,6 @@
 - Resolve every public page's title, description, canonical address, share image and structured data in `seo.ts` from the visited path, applied once by `components/Seo.tsx`; filtered or search views canonicalise to their directory, so pages never set head tags themselves (article previews excepted).
 - Keep the public origin for canonical links, robots.txt and the sitemap in `SITE_ORIGIN` and add the `HUB_PATH` prefix only in `absoluteUrl`, so page paths stay unprefixed and the prefix appears once; regenerate `public/sitemap.xml` with `bun scripts/generate-sitemap.ts` so it lists live content, with dates only from each item's own record.
 - Gate all search listing on `SEARCH_LISTING_OPEN` (`robotsFor`) plus the static robots tag in `index.html`; while closed, robots.txt names no sitemap and `public/sitemap.xml` is not shipped, so nothing is indexed under a temporary address.
+
+# Live content
+- Background refreshes (`remote.ts`) refill `data.ts` lists in place via `rebuildContent()` and `liveContent.ts` remounts page content, so derive from those lists inside components, never at module level; a new site build loads on the next link (`siteVersion.ts`), since built-in content cannot be swapped without a load.

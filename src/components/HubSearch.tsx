@@ -16,7 +16,7 @@ const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Supple
 const SUGGEST = ['HRV', 'Magnesium', 'Sleep', 'Fasting', 'Longevity', 'Red light']
 const label = (k: string) => KIND_LABEL[k] || k[0].toUpperCase() + k.slice(1)
 
-const INDEX: Hit[] = [
+const buildIndex = (): Hit[] => [
   ...articles.map(a => ({ area: 'blog' as const, kind: 'Article', title: a.title, text: a.excerpt || '', to: `/articles/${a.slug}`, img: a.image, meta: a.date })),
   ...episodes.map(p => ({ area: 'podcast' as const, kind: 'Episode', title: p.title, text: [p.guest, p.description].filter(Boolean).join(' — '), to: `/podcast/${p.slug}`, img: p.image, meta: p.guest })),
   ...hackers.map(h => ({ area: 'biohackers' as const, kind: 'Biohacker', title: h.name, text: [h.title, h.known, h.summary].filter(Boolean).join(' — '), to: `/biohackers/${h.slug}`, img: h.image, meta: h.title })),
@@ -51,7 +51,8 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
   }, [])
 
   const n = q.trim().toLowerCase()
-  const scored = useMemo(() => n.length < 2 ? [] : INDEX.map(h => ({ h, s: score(h, n) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.h), [n])
+  const index = useMemo(buildIndex, [])
+  const scored = useMemo(() => n.length < 2 ? [] : index.map(h => ({ h, s: score(h, n) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.h), [n, index])
   const counts = Object.fromEntries(AREAS.map(([a]) => [a, a === 'all' ? scored.length : scored.filter(h => h.area === a).length]))
   const shown = scored.filter(h => (area === 'all' || h.area === area) && (area !== 'knowledge' || kbType === 'all' || h.kind === kbType))
   const groups = (area === 'all' ? AREAS.slice(1) : AREAS.filter(([a]) => a === area))

@@ -52,25 +52,149 @@ const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const live = (kind: Kind): Any[] => mergeRows(KINDS[kind].base(), upgradeRows(kind, remoteRows(kind)), KINDS[kind].key).map(strip)
 const byDateDesc = (a: Any, b: Any) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)
 
-export const topics: Any[] = live('topic').filter((t: Any) => !RETIRED.has(t.slug))
-export const entities: Any[] = live('entity')
-// An entry added in Admin without a "Last updated" date takes the day it was saved, so date lines never break.
-{
-  const saved = new Map(remoteRows('entity').map((r: Any) => [r.slug, String(r.updated_at || '').slice(0, 10)]))
-  for (const e of entities) if (!e.updated) e.updated = saved.get(e.slug) || ''
+// Every list and lookup below keeps its identity for the life of the page and is
+// refilled in place by rebuildContent(), so newly published content reaches the
+// open page without a reload (see liveContent.ts).
+export const topics: Any[] = []
+export const entities: Any[] = []
+export const articles: Any[] = []
+export const episodes: Any[] = []
+export const problems: Any[] = []
+export const reports: Any[] = []
+export const howtos: Any[] = []
+export const faqs: Any[] = []
+export const social: Any[] = []
+export const events: Any[] = []
+export const hackers: Any[] = []
+export const E: Record<string, Any> = {}
+export const T: Record<string, Any> = {}
+export const A: Record<string, Any> = {}
+export const EP: Record<string, Any> = {}
+export const PR: Record<string, Any> = {}
+export const H: Record<string, Any> = {}
+export const PILLARS: [string, string][] = []
+export const FRONT_PILLARS: [string, string][] = []
+export const SUB_TOPICS: [string, string][] = []
+const fill = <X,>(target: X[], items: X[]) => { target.length = 0; for (const item of items) target.push(item) }
+const refill = (target: Record<string, Any>, items: Record<string, Any>) => { for (const k of Object.keys(target)) delete target[k]; Object.assign(target, items) }
+
+/** Builds every list from the built-in content plus the live content loaded so far. */
+export function rebuildContent() {
+  fill(topics, live('topic').filter((t: Any) => !RETIRED.has(t.slug)))
+  fill(entities, live('entity'))
+  // An entry added in Admin without a "Last updated" date takes the day it was saved, so date lines never break.
+  {
+    const saved = new Map(remoteRows('entity').map((r: Any) => [r.slug, String(r.updated_at || '').slice(0, 10)]))
+    for (const e of entities) if (!e.updated) e.updated = saved.get(e.slug) || ''
+  }
+  fill(articles, live('article').sort(byDateDesc))
+  fill(episodes, live('episode').sort(byDateDesc))
+  // Every card needs artwork: fall back to the first body image, then a shared placeholder.
+  for (const a of articles) if (!a.image) a.image = (a.detail?.blocks || []).find((b: Any) => b?.t === 'img' && b.src)?.src || articlePlaceholder
+  for (const p of episodes) if (!p.image) p.image = episodePlaceholder
+  fill(problems, live('problem'))
+  fill(reports, clone(reportsRaw))
+  fill(howtos, live('howto'))
+  for (const list of [articles, episodes, reports, howtos]) for (const x of list) x.title = sentenceCase(x.title || '')
+  fill(faqs, live('faq'))
+  fill(social, live('social'))
+  fill(events, live('event'))
+  // biohackers: speaker roster + famous figures (famous only when slug is new)
+  fill(hackers, live('biohacker'))
+  {
+    for (const b of hackers) {
+      b.title ??= b.known ?? ''
+      b.known ??= b.title
+      b.bio ??= []
+      b.summary ??= b.known
+      b.social ??= {}
+      b.speaker ??= false
+      b.organizations ??= []
+      b.events ??= []
+      b.focus ??= []
+      b.topics ??= []
+      b.highlights ??= []
+    }
+    const sortKey = (b: Any) => (b.name || '').toLowerCase().replace(/^(dr|prof)\.?\s+/, '')
+    hackers.sort((a, b) => sortKey(a).localeCompare(sortKey(b)))
+  }
+
+  // strip retired topics from every record's tags
+  for (const rec of [...entities, ...articles, ...episodes, ...problems, ...reports, ...howtos, ...hackers])
+    if (rec.topics) rec.topics = rec.topics.filter((t: string) => !RETIRED.has(t))
+
+  // ---- lookup maps ----------------------------------------------------------
+  refill(E, Object.fromEntries(entities.map((e) => [e.slug, e])))
+  refill(T, Object.fromEntries(topics.map((t) => [t.slug, t])))
+  refill(A, Object.fromEntries(articles.map((a) => [a.slug, a])))
+  refill(EP, Object.fromEntries(episodes.map((p) => [p.slug, p])))
+  refill(PR, Object.fromEntries(problems.map((p) => [p.slug, p])))
+  refill(H, Object.fromEntries(hackers.map((b) => [b.slug, b])))
+
+  // ---- relationship resolution (mirrors build.py) ---------------------------
+  for (const e of entities) {
+    e.related ??= []
+    e.measuredBy ??= []
+    e._related = new Set<string>(e.related.filter((s: string) => s in E))
+    e._measuredBy = new Set<string>(e.measuredBy.filter((s: string) => s in E))
+    e._measures = new Set<string>()
+    e._articles = []
+    e._episodes = []
+    e._reports = []
+    e._howtos = []
+    e._problems = []
+  }
+  for (const e of entities) {
+    for (const s of Array.from(e._related)) E[s as string]._related.add(e.slug)
+    for (const s of Array.from(e._measuredBy)) E[s as string]._measures.add(e.slug)
+  }
+  for (const a of articles) {
+    a.entities = (a.entities || []).filter((s: string) => s in E)
+    for (const s of a.entities) E[s]._articles.push(a.slug)
+  }
+  for (const p of episodes) {
+    p.entities = (p.entities || []).filter((s: string) => s in E)
+    for (const s of p.entities) E[s]._episodes.push(p.slug)
+  }
+  for (const r of reports) {
+    r.entities = (r.entities || []).filter((x: string) => x in E)
+    for (const x of r.entities) E[x]._reports.push(r.slug)
+  }
+  for (const h of howtos) {
+    h.entities = (h.entities || []).filter((x: string) => x in E)
+    for (const x of h.entities) E[x]._howtos.push(h.slug)
+  }
+  for (const t of topics) {
+    t._entities = entities.filter((e) => (e.topics || []).includes(t.slug) || (t.beginnerPath || []).includes(e.slug)).map((e) => e.slug)
+    t._articles = articles.filter((a) => (a.topics || []).includes(t.slug)).map((a) => a.slug)
+    t._episodes = episodes.filter((p) => (p.topics || []).includes(t.slug)).map((p) => p.slug)
+    t._count = t._entities.length + t._articles.length + t._episodes.length
+    t._problems = []
+  }
+  for (const pr of problems) {
+    pr._all = []
+    for (const key of ['measure', 'protocols', 'molecules', 'concepts']) {
+      pr[key] = (pr[key] || []).filter((s: string) => s in E)
+      for (const s of pr[key]) {
+        if (!pr._all.includes(s)) pr._all.push(s)
+        if (!E[s]._problems.includes(pr.slug)) E[s]._problems.push(pr.slug)
+      }
+    }
+    pr.topics = (pr.topics || []).filter((s: string) => s in T)
+    for (const s of pr.topics) T[s]._problems.push(pr.slug)
+    const pt = new Set(pr.topics)
+    pr._articles = articles.filter((a) => (a.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((a) => a.slug)
+    pr._episodes = episodes.filter((p) => (p.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((p) => p.slug)
+  }
+  fill(PILLARS, ([
+    'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
+    'hormones', 'cognition', 'metabolic-health', 'skincare',
+  ] as string[]).filter((slug) => !RETIRED.has(slug) && T[slug]).map((slug) => [slug, T[slug].name] as [string, string]))
+  fill(FRONT_PILLARS, PILLARS.filter(([s]) => s !== 'metabolic-health'))
+  fill(SUB_TOPICS, FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l] as [string, string]))
 }
-export const articles: Any[] = live('article').sort(byDateDesc)
-export const episodes: Any[] = live('episode').sort(byDateDesc)
-// Every card needs artwork: fall back to the first body image, then a shared placeholder.
-for (const a of articles) if (!a.image) a.image = (a.detail?.blocks || []).find((b: Any) => b?.t === 'img' && b.src)?.src || articlePlaceholder
-for (const p of episodes) if (!p.image) p.image = episodePlaceholder
-export const problems: Any[] = live('problem')
-export const reports: Any[] = clone(reportsRaw)
-export const howtos: Any[] = live('howto')
-for (const list of [articles, episodes, reports, howtos]) for (const x of list) x.title = sentenceCase(x.title || '')
-export const faqs: Any[] = live('faq')
-export const social: Any[] = live('social')
-export const events: Any[] = live('event')
+rebuildContent()
+
 export const instagram: Any = clone(instagramRaw)
 const instagramArtwork: Record<string, string> = {
   Dg8Q_R_E7lz: instagramDecember14.url,
@@ -94,93 +218,6 @@ for (const post of instagram.posts) {
   if (post.second_image === 'peptides-slide-two') post.second_image = instagramPeptidesSlideTwo.url
 }
 
-// biohackers: speaker roster + famous figures (famous only when slug is new)
-export const hackers: Any[] = live('biohacker')
-{
-  for (const b of hackers) {
-    b.title ??= b.known ?? ''
-    b.known ??= b.title
-    b.bio ??= []
-    b.summary ??= b.known
-    b.social ??= {}
-    b.speaker ??= false
-    b.organizations ??= []
-    b.events ??= []
-    b.focus ??= []
-    b.topics ??= []
-    b.highlights ??= []
-  }
-  const sortKey = (b: Any) => (b.name || '').toLowerCase().replace(/^(dr|prof)\.?\s+/, '')
-  hackers.sort((a, b) => sortKey(a).localeCompare(sortKey(b)))
-}
-
-// strip retired topics from every record's tags
-for (const rec of [...entities, ...articles, ...episodes, ...problems, ...reports, ...howtos, ...hackers])
-  if (rec.topics) rec.topics = rec.topics.filter((t: string) => !RETIRED.has(t))
-
-// ---- lookup maps ----------------------------------------------------------
-export const E: Record<string, Any> = Object.fromEntries(entities.map((e) => [e.slug, e]))
-export const T: Record<string, Any> = Object.fromEntries(topics.map((t) => [t.slug, t]))
-export const A: Record<string, Any> = Object.fromEntries(articles.map((a) => [a.slug, a]))
-export const EP: Record<string, Any> = Object.fromEntries(episodes.map((p) => [p.slug, p]))
-export const PR: Record<string, Any> = Object.fromEntries(problems.map((p) => [p.slug, p]))
-export const H: Record<string, Any> = Object.fromEntries(hackers.map((b) => [b.slug, b]))
-
-// ---- relationship resolution (mirrors build.py) ---------------------------
-for (const e of entities) {
-  e.related ??= []
-  e.measuredBy ??= []
-  e._related = new Set<string>(e.related.filter((s: string) => s in E))
-  e._measuredBy = new Set<string>(e.measuredBy.filter((s: string) => s in E))
-  e._measures = new Set<string>()
-  e._articles = []
-  e._episodes = []
-  e._reports = []
-  e._howtos = []
-  e._problems = []
-}
-for (const e of entities) {
-  for (const s of Array.from(e._related)) E[s as string]._related.add(e.slug)
-  for (const s of Array.from(e._measuredBy)) E[s as string]._measures.add(e.slug)
-}
-for (const a of articles) {
-  a.entities = (a.entities || []).filter((s: string) => s in E)
-  for (const s of a.entities) E[s]._articles.push(a.slug)
-}
-for (const p of episodes) {
-  p.entities = (p.entities || []).filter((s: string) => s in E)
-  for (const s of p.entities) E[s]._episodes.push(p.slug)
-}
-for (const r of reports) {
-  r.entities = (r.entities || []).filter((x: string) => x in E)
-  for (const x of r.entities) E[x]._reports.push(r.slug)
-}
-for (const h of howtos) {
-  h.entities = (h.entities || []).filter((x: string) => x in E)
-  for (const x of h.entities) E[x]._howtos.push(h.slug)
-}
-for (const t of topics) {
-  t._entities = entities.filter((e) => (e.topics || []).includes(t.slug) || (t.beginnerPath || []).includes(e.slug)).map((e) => e.slug)
-  t._articles = articles.filter((a) => (a.topics || []).includes(t.slug)).map((a) => a.slug)
-  t._episodes = episodes.filter((p) => (p.topics || []).includes(t.slug)).map((p) => p.slug)
-  t._count = t._entities.length + t._articles.length + t._episodes.length
-  t._problems = []
-}
-for (const pr of problems) {
-  pr._all = []
-  for (const key of ['measure', 'protocols', 'molecules', 'concepts']) {
-    pr[key] = (pr[key] || []).filter((s: string) => s in E)
-    for (const s of pr[key]) {
-      if (!pr._all.includes(s)) pr._all.push(s)
-      if (!E[s]._problems.includes(pr.slug)) E[s]._problems.push(pr.slug)
-    }
-  }
-  pr.topics = (pr.topics || []).filter((s: string) => s in T)
-  for (const s of pr.topics) T[s]._problems.push(pr.slug)
-  const pt = new Set(pr.topics)
-  pr._articles = articles.filter((a) => (a.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((a) => a.slug)
-  pr._episodes = episodes.filter((p) => (p.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((p) => p.slug)
-}
 
 // ---- navigation -----------------------------------------------------------
 export const PRODUCT_NAV: [string, string][] = [
@@ -192,12 +229,6 @@ export const SUB_CHANNELS: [string, string][] = [
   ['/', 'Hub'], ['/blog', 'Blog'], ['/podcast', 'Podcast'], ['/knowledge-base', 'Library'],
   ['/biohackers', 'Biohackers'],
 ]
-export const PILLARS: [string, string][] = [
-  'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
-  'hormones', 'cognition', 'metabolic-health', 'skincare',
-].filter((slug) => !RETIRED.has(slug) && T[slug]).map((slug) => [slug, T[slug].name])
-export const FRONT_PILLARS = PILLARS.filter(([s]) => s !== 'metabolic-health')
-export const SUB_TOPICS: [string, string][] = FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l])
 
 // ---- helpers --------------------------------------------------------------
 export const clip = (s: string, n: number) => {

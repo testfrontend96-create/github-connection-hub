@@ -1,9 +1,11 @@
-import { useLayoutEffect, lazy, Suspense } from 'react'
+import { Fragment, useEffect, useLayoutEffect, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { PlayerProvider } from './components/Player'
 import { TopNav, Footer } from './components/chrome'
 import { useFavicon } from './lib/favicon'
 import Seo from './components/Seo'
+import { checkForNewContent } from './lib/remote'
+import { applyWaitingContent, useContentVersion } from './lib/liveContent'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
 import KnowledgeBase from './pages/KnowledgeBase'
@@ -55,13 +57,18 @@ function AdminLoading() {
 }
 
 function PublicLayout() {
+  const { key } = useLocation()
+  // Pages show what is already loaded at once; each switch also checks for newer
+  // content in the background, and the page redraws in place when it arrives.
+  const contentVersion = useContentVersion()
+  useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   return (
     <PlayerProvider>
       <ScrollToTop />
       <Seo />
       <TopNav />
       <main id="main">
-        <Outlet />
+        <Fragment key={contentVersion}><Outlet /></Fragment>
       </main>
       <Footer />
     </PlayerProvider>
