@@ -43,4 +43,3 @@
 - Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
 - Visits render from saved live content; background refreshes update pages in place (see `src/lib/AGENTS.md`).
-- Size episode card picture frames with a percentage spacer, not `aspect-ratio`; WebKit miscalculates it under negative margins.
