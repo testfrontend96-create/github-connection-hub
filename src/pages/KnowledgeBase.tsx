@@ -9,6 +9,11 @@ import { filterKnowledge } from '../lib/browsing'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'device', 'diagnostic', 'environmental', 'howto', 'faq']
 const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'device', 'diagnostic', 'environmental', 'concept', 'howto', 'faq']
+// The filter buttons name each group in the plural; entry tags keep the singular KIND_LABEL.
+const FILTER_LABEL: Record<string, string> = {
+  topic: 'Topics', biomarker: 'Biomarkers', protocol: 'Protocols', molecule: 'Supplements', compound: 'Compounds',
+  device: 'Devices', diagnostic: 'Diagnostics', environmental: 'Environmental', concept: 'Concepts', howto: 'How-Tos', faq: 'FAQs',
+}
 function faqEntries(): any[] {
   const out: any[] = faqs.map((f: any, i: number) => ({ slug: `faq-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: f.topics || [], entities: f.entities || [] }))
   for (const e of entities) (e.faq || []).forEach((f: any, i: number) =>
@@ -45,7 +50,7 @@ export default function KnowledgeBase() {
     </button>
     {STAT_ORDER.map((k) => <button key={k} type="button" data-kind={k} className={'kb-count' + (kind === k ? ' is-active' : '')} aria-pressed={kind === k}
       onClick={() => setKind(kind === k ? 'all' : k)}>
-      <span>{k === 'howto' ? 'How To' : k === 'faq' ? 'FAQ' : KIND_LABEL[k]}</span><b>{counts[k]}</b>
+      <span>{FILTER_LABEL[k] || KIND_LABEL[k]}</span><b>{counts[k]}</b>
     </button>)}
   </div>
 
