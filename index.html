@@ -23,6 +23,32 @@
     </script>
     <link rel="preconnect" href="https://images.weserv.nl" crossorigin />
     <link rel="icon" href="/favicon.webp" type="image/webp" />
+<!-- BHW-1170 legacy Lovable host redirect -->
+<script>
+  (function (location) {
+    'use strict';
+    if (window.top !== window.self || location.hostname !== 'biohacking-hub.lovable.app') return;
+
+    var servicePath = /^\/(?:~oauth|auth\/v1|functions\/v1|api|assets|__l5e|\.well-known)(?:\/|$)/;
+    if (servicePath.test(location.pathname)) return;
+
+    var authKeys = new Set([
+      'code', 'state', 'session_state', 'error', 'error_code', 'error_description',
+      'access_token', 'refresh_token', 'id_token', 'provider_token', 'token', 'token_hash', 'oauth_token'
+    ]);
+    var query = new URLSearchParams(location.search);
+    var fragment = new URLSearchParams(location.hash.slice(1));
+    for (var key of query.keys()) if (authKeys.has(key.toLowerCase())) return;
+    for (var fragmentKey of fragment.keys()) if (authKeys.has(fragmentKey.toLowerCase())) return;
+
+    var path = location.pathname;
+    if (path === '/' || path === '/biohackinghub' || path === '/hub') path = '';
+    else if (path.indexOf('/biohackinghub/') === 0) path = path.slice('/biohackinghub'.length);
+    else if (path.indexOf('/hub/') === 0) path = path.slice('/hub'.length);
+
+    location.replace('https://www.biohackers.world/hub' + path + location.search + location.hash);
+  })(window.location);
+</script>
   </head>
   <body>
     <div id="root"></div>
