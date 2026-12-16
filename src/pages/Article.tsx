@@ -48,9 +48,9 @@ function Share({ title, url }: { title: string; url: string }) {
   const u = encodeURIComponent(url), t = encodeURIComponent(title)
   const links: [string, string, ReactNode][] = [
     ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`, <SocLogo name="Facebook" />],
-    ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`, <SocLogo name="X" />],
     ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, <SocLogo name="LinkedIn" />],
     ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`, <SocLogo name="Reddit" />],
+    ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`, <SocLogo name="X" />],
     ['Email', `mailto:?subject=${t}&body=${u}`, <MailIcon />],
   ]
   return (
