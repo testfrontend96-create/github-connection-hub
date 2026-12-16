@@ -1506,6 +1506,10 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 
 /* Top Biohacker v4: name + About on the left; photo heads the side column at the Focus box's width */
 .prof-top.prof-body .prof-id { margin-bottom: var(--space-block); }
+@media (min-width: 981px) {
+  .prof-top.prof-body .prof-id:has(+ .prof-main-rest > .prof-box--focus) { margin-bottom: 20px; }
+  .prof-top.prof-body .prof-id:has(+ .prof-main-rest > .prof-box--focus) > :last-child { margin-bottom: 0; }
+}
 .prof-top .prof-id h1.display { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); }
 .prof-aside-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); overflow: hidden; }
 .prof-aside-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
