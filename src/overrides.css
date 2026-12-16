@@ -1486,7 +1486,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 640px) {
   .ep-layout--v3 .ep-head-id { width: 100%; min-width: 0; }
   .ep-layout--v3 .ep-head-id > .tag--episode { display: none; }
-  .ep-layout--v3 .ep-head-id h1.display { width: 100%; max-width: none; margin-top: 0; }
+  .ep-layout--v3 .ep-head-id h1.display { width: 100%; max-width: none; margin-top: 0; text-wrap: wrap; }
 }
 @media (max-width: 600px) {
   .ep-facts b { font-size: 18px; }
