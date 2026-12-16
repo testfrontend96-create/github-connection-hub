@@ -32,7 +32,6 @@ export default function Profile() {
         <div className="prof-main">
           <div className="prof-id">
             <h1 className="display">{b.name}</h1>
-            <p className="lede prof-title">{b.title}</p>
             {(miami || (b.speaker && !miami)) && (
               <div className="prof-chips">
                 {(b.events || []).filter((e: string) => EVENT_LABEL[e]).map((e: string) => <span key={e} className="p-chip"><i />{EVENT_LABEL[e]}</span>)}
