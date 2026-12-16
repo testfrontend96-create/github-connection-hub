@@ -54,6 +54,7 @@ export default function Episode() {
               </div>
             </div>
             <div className="ep-about">
+              <div className="ep-date-mobile">{pretty(p.date)}</div>
               <h2 className="prof-h">About this episode</h2>
               <div className="prose">{p.description.split('\n\n').map((para: string, i: number) => <p key={i}>{para}</p>)}</div>
               {p.takeaways?.length > 0 && (<div className="answer-box art-highlights"><p className="eyebrow">Key takeaways</p><ul>{p.takeaways.map((t: string, i: number) => <li key={i}>{t}</li>)}</ul></div>)}
@@ -66,7 +67,7 @@ export default function Episode() {
               <span className="art-share-label">Listen on</span>
               <div className="ep-listen-links">
                 {platforms.map(([label, href]) => <a key={label} className="btn btn--outline ep-platform" href={href} target="_blank" rel="noopener">
-                  {label === 'YouTube' && <YouTubeMark />}{PLATFORM_LOGO[label] && <Img src={PLATFORM_LOGO[label]} alt="" width={18} height={18} />}{label}</a>)}
+                  {label === 'YouTube' && <YouTubeMark />}{PLATFORM_LOGO[label] && <Img src={PLATFORM_LOGO[label]} alt="" width={18} height={18} />}{label === 'Apple Podcasts' ? <span><span className="ep-platform-apple">Apple </span>Podcasts</span> : label}</a>)}
               </div>
             </div>
             {(tops.length > 0 || ents.length > 0) && <div className="ep-side-block ep-in">
