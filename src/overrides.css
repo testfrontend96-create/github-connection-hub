@@ -2305,4 +2305,6 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 640px) {
   .home .explainer .term { grid-template-columns: minmax(0, 1fr); }
   .home .card-thumb[data-k="article"] { aspect-ratio: 2 / 1; }
+  #root:has(#main .art-top) .hub-nav-integrated-search,
+  .dir[data-noun="biohackers"] .dir-search { display: none; }
 }
