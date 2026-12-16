@@ -1848,7 +1848,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .hub-nav-sub-row > .hub-section-nav { flex: 0 0 100%; overflow: visible; }
   .hub-nav-integrated-search { flex: 0 0 70%; justify-content: flex-start; padding: 0 10px 0 16px; background: var(--nav-glass); border-color: var(--nav-border); }
   .hub-nav-integrated-search span { display: inline; }
-  .tn-spacer:has(~ main .art-top) { height: 177px; }
+  .tn-spacer:has(~ main .art-top) { height: 155px; }
 }
 
 /* FAQ: clearer gap between an opened answer's last line and the next question */
