@@ -24,6 +24,7 @@ import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
+import { pendingCountAfterToggle } from './inboxCount'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -220,8 +221,8 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
   const u = session.user
   const name = (u.user_metadata?.full_name || u.user_metadata?.name || u.email) as string
   const avatar = (u.user_metadata?.avatar_url || u.user_metadata?.picture) as string | undefined
-  const inbox = useCount('submissions')
-  const requests = useCount('admin_requests')
+  const [inbox, setInbox] = useCount('submissions')
+  const [requests] = useCount('admin_requests')
   const def = KIND_DEFS.find((d) => d.kind === tab)
   return (
     <div className="adm-body">
@@ -245,7 +246,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox /> : tab === 'admins' && adminRole() === 'editor' ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && adminRole() === 'editor' ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
     </div>
   )
 }
@@ -279,7 +280,7 @@ function useCount(table: 'submissions' | 'admin_requests') {
       : supabase.from('admin_requests').select('user_id', { count: 'exact', head: true }).eq('status', 'pending')
     q.then(({ count }) => setN(count || 0))
   }, [table])
-  return n
+  return [n, setN] as const
 }
 
 /* ---------------- shared data hooks ---------------- */
@@ -829,7 +830,7 @@ function HomepageManager() {
 
 /* ---------------- inbox ---------------- */
 
-function Inbox() {
+function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetStateAction<number>> }) {
   const [kind, setKind] = useState<'biohacker' | 'newsletter'>('biohacker')
   const [rows, setRows] = useState<any[] | null>(null)
   const [showDone, setShowDone] = useState(false)
@@ -856,7 +857,7 @@ function Inbox() {
           <button type="button" className={kind === 'biohacker' ? 'is-on' : ''} onClick={() => setKind('biohacker')}>Top Biohackers suggestions</button>
           <button type="button" className={kind === 'newsletter' ? 'is-on' : ''} onClick={() => setKind('newsletter')}>Newsletter sign-ups</button>
         </div>
-        <label className="adm-check"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show handled</label>
+        <label className="adm-check"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show Completed</label>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : !shown.length ? <p className="adm-hint">Nothing new here.</p> : (
         <ul className="adm-list">
@@ -874,8 +875,8 @@ function Inbox() {
                 </>}
               </div>
               <span className="adm-row-tools">
-                <button type="button" className="adm-pill" onClick={async () => { await supabase.from('submissions').update({ done: !r.done }).eq('id', r.id); reload() }}>{r.done ? 'Reopen' : <>{I.check} Mark handled</>}</button>
-                <button type="button" className="adm-icon-btn adm-danger" aria-label="Delete" data-tip="Delete this entry" onClick={async () => { if (await askDelete(r.name || r.email || 'this entry', 'This inbox entry is deleted right away and cannot be recovered.')) { await supabase.from('submissions').delete().eq('id', r.id); reload() } }}>{I.trash}</button>
+                <button type="button" className="adm-pill" onClick={async () => { const { error } = await supabase.from('submissions').update({ done: !r.done }).eq('id', r.id); if (!error) setPendingCount((count) => pendingCountAfterToggle(count, r.done)); reload() }}>{r.done ? 'Reopen' : <>{I.check} Complete</>}</button>
+                <button type="button" className="adm-icon-btn adm-danger" aria-label="Delete" data-tip="Delete this entry" onClick={async () => { if (await askDelete(r.name || r.email || 'this entry', 'This inbox entry is deleted right away and cannot be recovered.')) { const { error } = await supabase.from('submissions').delete().eq('id', r.id); if (!error && !r.done) setPendingCount((count) => pendingCountAfterToggle(count, false)); reload() } }}>{I.trash}</button>
               </span>
             </li>
           ))}
