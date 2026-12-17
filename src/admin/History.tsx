@@ -58,7 +58,7 @@ export function History() {
     <input className="adm-field adm-search" aria-label="Search history" placeholder="Search by email, content or action…" value={q} onChange={e => setQ(e.target.value)} />
     {error && <p className="adm-err">{error}</p>}
     <ul className="adm-list">{rows.filter(h => [h.actor_email, h.action, h.kind, h.slug, ...changeTypes(h)].join(' ').toLowerCase().includes(q.toLowerCase())).map(h => <li key={h.id} className="adm-row">
-      <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Homepage' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>
+      <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Hub' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>
       {changeTypes(h).length > 0 && <span className="adm-change-tags">{changeTypes(h).map(t => <em key={t}>{t} {['Created', 'Removed', 'Restored', 'Shown on site', 'Hidden from site'].includes(t) ? '' : 'changed'}</em>)}</span>}</div>
       {(h.after || h.before) && <button className="adm-pill" type="button" onClick={() => undo(h)}>Undo</button>}
     </li>)}</ul>

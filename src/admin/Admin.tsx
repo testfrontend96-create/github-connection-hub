@@ -213,7 +213,7 @@ function Dashboard({ session }: { session: Session }) {
 
 const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems']]
 const TABS: [Tab, string][] = [
-  ['home', 'Homepage'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
+  ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
   ['biohacker', 'Top Biohackers'], ['faq', 'FAQ'], ['social', 'Social Media'],
 ]
 
@@ -536,7 +536,7 @@ function ContentManager({ def }: { def: KindDef }) {
       <div className="adm-card-head">
         <div>
           <h2>{def.label}</h2>
-          <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the homepage hero' : ''}</p>
+          <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>
         </div>
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
@@ -572,8 +572,8 @@ function ContentManager({ def }: { def: KindDef }) {
                 <span className="adm-row-tools">
                   {def.star && (
                     <span className="adm-star-wrap">
-                      <button type="button" className={'adm-icon-btn adm-star' + (stars.length ? ' is-on' : '')} data-tip={stars.length ? 'Featured on the homepage. Click to change' : 'Feature on the homepage'}
-                        aria-label="Feature on the homepage" onClick={() => def.star?.length === 1 ? star(x._slug, def.star[0]) : setStarMenu(starMenu === x._slug ? null : x._slug)}>
+                      <button type="button" className={'adm-icon-btn adm-star' + (stars.length ? ' is-on' : '')} data-tip={stars.length ? 'Featured on the Hub. Click to change' : 'Feature on the Hub'}
+                        aria-label="Feature on the Hub" onClick={() => def.star?.length === 1 ? star(x._slug, def.star[0]) : setStarMenu(starMenu === x._slug ? null : x._slug)}>
                         {stars.length ? I.starFill : I.star}
                       </button>
                       {starMenu === x._slug && (
@@ -732,7 +732,7 @@ function HomepageManager() {
   const resolved = useMemo(() => resolveHero(features, lists, Object.fromEntries(Object.entries(pop).map(([k, v]) => [k, v.map(x => x.slug)]))), [features, lists, pop])
 
   if (chooser === 'social') return <section className="adm-card">
-    <div className="adm-card-head"><div><h2>Choose content · Social media card</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Homepage</button></div>
+    <div className="adm-card-head"><div><h2>Choose content · Social media card</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Hub</button></div>
     <div className="adm-toolbar"><input className="adm-field adm-search" aria-label="Search social media posts" placeholder="Search Instagram posts…" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
     <ul className="adm-list">{instagramTop(instagram.posts.length).filter(post => [post.alt, post.timestamp].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(post => <li className="adm-row" key={post.id}>
       <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span><div className="adm-row-main adm-row-static"><b>{post.alt || `Post from @${instagram.account.handle}`}</b><span>Instagram · {post.timestamp.slice(0, 10)}</span></div>
@@ -741,7 +741,7 @@ function HomepageManager() {
   </section>
 
   if (chooser) return <section className="adm-card">
-    <div className="adm-card-head"><div><h2>Choose content · {SLOT_LABEL[chooser]}</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Homepage</button></div>
+    <div className="adm-card-head"><div><h2>Choose content · {SLOT_LABEL[chooser]}</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Hub</button></div>
     <div className="adm-toolbar"><div className="adm-seg adm-seg--sm" role="group" aria-label="Content type">
       {([['article', 'Blog article'], ['episode', 'Podcast episode']] as const).map(([kk, ll]) => <button key={kk} type="button" className={chooseKind === kk ? 'is-on' : ''} onClick={() => setChooseKind(kk)}>{ll}</button>)}
     </div>
@@ -755,7 +755,7 @@ function HomepageManager() {
   return (
     <>
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Homepage hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div></div>
+        <div className="adm-card-head"><div><h2>Hub hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div></div>
         <div className="adm-slots">
           {(['lead', 'blog', 'podcast'] as const).map((slot) => {
             const f = features.find((x) => x.slot === slot)

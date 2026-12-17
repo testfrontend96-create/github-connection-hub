@@ -178,7 +178,7 @@ export const KIND_DEFS: KindDef[] = [
     kind: 'faq', label: 'FAQ', singular: 'question',
     title: (x) => x.q, sub: (x) => (x.a || '').slice(0, 110),
     fields: [
-      { k: 'q', label: 'Question', type: 'text', wide: true, required: true, ph: 'e.g. What is biohacking?', group: { title: 'Question and answer', sub: 'Shown in the FAQ directory and on the homepage.' } },
+      { k: 'q', label: 'Question', type: 'text', wide: true, required: true, ph: 'e.g. What is biohacking?', group: { title: 'Question and answer', sub: 'Shown in the FAQ directory and on the Hub.' } },
       { k: 'a', label: 'Answer', type: 'textarea', wide: true, required: true, ph: 'A clear, short answer.' },
       { k: 'entities', label: 'Tags', type: 'chips', options: ENTITY_OPTS, wide: true, group: { title: 'Tags', sub: 'Insights entries this question relates to.' } },
     ],
