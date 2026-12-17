@@ -19,7 +19,8 @@ import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
-import { setAdminRole, adminRole, canManageTeam, type AdminRole } from './role'
+import { setAdminRole, adminRole, canManageTeam, canSeeStats, type AdminRole } from './role'
+import { Stats } from './Stats'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
@@ -146,7 +147,7 @@ export default function Admin() {
 /* ---------------- workspace ---------------- */
 
 type View = 'panel' | 'split' | 'live'
-type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history'
+type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history' | 'stats'
 
 function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
@@ -237,6 +238,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         </div>
         <div className="adm-head-tools">
           <button type="button" className={tab === 'inbox' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('inbox')}>{I.inbox} Inbox{inbox ? <b className="adm-count">{inbox}</b> : null}</button>
+          {canSeeStats() ? <button type="button" className={tab === 'stats' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('stats')}>{I.chart} Statistics</button> : null}
           {canManageTeam()
             ? <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('admins')}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>
             : adminRole() === 'viewer' ? <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span> : null}
@@ -246,7 +248,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : tab === 'stats' && canSeeStats() ? <Stats /> : def ? <ContentManager key={def.kind} def={def} /> : null}
     </div>
   )
 }

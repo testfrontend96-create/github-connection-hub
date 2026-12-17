@@ -201,6 +201,31 @@ export type Database = {
         }
         Relationships: []
       }
+      site_stats: {
+        Row: {
+          captured_at: string
+          data: NonNullable<Json>
+          id: string
+          range_end: string
+          range_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          captured_at?: string
+          data: NonNullable<Json>
+          id?: string
+          range_end: string
+          range_start: string
+        }
+        Update: {
+          captured_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          range_end?: string
+          range_start?: string
+        }
+        Relationships: []
+      }
       submissions: {
         Row: {
           created_at: string

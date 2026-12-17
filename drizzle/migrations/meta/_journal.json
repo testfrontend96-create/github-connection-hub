@@ -64,6 +64,13 @@
       "when": 1797534952454,
       "tag": "0008_admin_access_by_invitation_only",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797535359945,
+      "tag": "0009_site_stats_snapshots",
+      "breakpoints": true
     }
   ]
 }

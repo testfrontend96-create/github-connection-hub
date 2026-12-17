@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { roleCanEdit, roleCanManageTeam } from '../src/admin/role'
+import { roleCanEdit, roleCanManageTeam, roleCanSeeStats } from '../src/admin/role'
 
 test('Admins edit content and manage the team', () => {
   expect(roleCanEdit('admin')).toBe(true)
@@ -16,4 +16,9 @@ test('Viewers and signed-out visitors can do neither', () => {
     expect(roleCanEdit(r)).toBe(false)
     expect(roleCanManageTeam(r)).toBe(false)
   }
+})
+
+test('Only Admins can see Statistics', () => {
+  expect(roleCanSeeStats('admin')).toBe(true)
+  for (const r of ['editor', 'viewer', 'none'] as const) expect(roleCanSeeStats(r)).toBe(false)
 })

@@ -4,6 +4,7 @@
 export type AdminRole = 'admin' | 'editor' | 'viewer' | 'none'
 export const roleCanEdit = (r: AdminRole) => r === 'admin' || r === 'editor'
 export const roleCanManageTeam = (r: AdminRole) => r === 'admin'
+export const roleCanSeeStats = (r: AdminRole) => r === 'admin'
 let current: AdminRole = 'none'
 export const setAdminRole = (r: AdminRole) => {
   current = r
@@ -12,3 +13,4 @@ export const setAdminRole = (r: AdminRole) => {
 export const adminRole = () => current
 export const canEdit = () => roleCanEdit(current)
 export const canManageTeam = () => roleCanManageTeam(current)
+export const canSeeStats = () => roleCanSeeStats(current)
