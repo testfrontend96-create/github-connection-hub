@@ -13,6 +13,7 @@ import famousRaw from '../data/biohackers-famous.json'
 import faqRaw from '../data/faq.json'
 import socialRaw from '../data/social.json'
 import eventsRaw from '../data/events.json'
+import reportsRaw from '../data/reports.json'
 import { keyOf } from './overrides'
 import { feedEpisodes } from './remote'
 import { mergeEpisodeFeed } from './podcastFeed'
@@ -30,6 +31,7 @@ const hackerBase = (() => {
 })()
 
 export const KINDS = {
+  report: { base: () => clone(reportsRaw as Any[]), key: (x: Any) => x.slug },
   article: { base: () => clone(articlesRaw as Any[]), key: (x: Any) => x.slug },
   episode: { base: () => mergeEpisodeFeed(clone(episodesRaw as Any[]), feedEpisodes()), key: (x: Any) => x.slug },
   entity: { base: () => [...clone(molecules as Any[]), ...clone(biomarkers as Any[]), ...clone(protocols as Any[])], key: (x: Any) => x.slug },
@@ -43,6 +45,9 @@ export const KINDS = {
 } as const
 
 export type Kind = keyof typeof KINDS
+
+/** Reports require an explicit visibility choice; other content keeps its existing default. */
+export const defaultContentVisibility = (kind: Kind) => kind !== 'report'
 
 /** Saved rows in an older shape are read in today's shape before they are merged over the built-in content. */
 export const upgradeRows = <R extends { data: any }>(kind: Kind, rows: R[]): R[] =>

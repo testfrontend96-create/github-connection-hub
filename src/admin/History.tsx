@@ -37,6 +37,12 @@ export function changeTypes(h: any): string[] {
   return [...out]
 }
 
+/** Restored reports return hidden; undoing a visibility edit retains its original meaning. */
+export function historyUndoValue(h: any) {
+  const restoresReport = h.kind === 'report' && h.before && (!h.after || (!h.before.deleted && h.after.deleted))
+  return restoresReport ? { ...h.before, visible: false } : h.before
+}
+
 export function History() {
   const { stage, revision } = useDrafts()
   const [rows, setRows] = useState<any[]>([])
@@ -51,7 +57,7 @@ export function History() {
   }, [limit, revision])
   const undo = (h: any) => {
     const table = h.kind === 'home' ? h.action === 'feature' ? 'home_features' : 'site_settings' : 'content_items'
-    stage({ table, kind: table === 'content_items' ? h.kind : undefined, key: h.slug, operation: h.before ? 'upsert' : 'delete', value: table === 'site_settings' ? h.before?.value : h.before })
+    stage({ table, kind: table === 'content_items' ? h.kind : undefined, key: h.slug, operation: h.before ? 'upsert' : 'delete', value: table === 'site_settings' ? h.before?.value : historyUndoValue(h) })
   }
   return <section className="adm-card">
     <div className="adm-card-head"><div><h2>History</h2><p>Published website changes, with the editor and time.</p></div></div>

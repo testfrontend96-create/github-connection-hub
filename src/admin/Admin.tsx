@@ -6,7 +6,7 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../integrations/supabase/client'
 import { lovable } from '../integrations/lovable/index'
 import { createLovableAuth } from '@lovable.dev/cloud-auth-js'
-import { KINDS, upgradeRows, type Kind } from '../lib/contentKinds'
+import { KINDS, upgradeRows, defaultContentVisibility, type Kind } from '../lib/contentKinds'
 import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from '../lib/articleDetails'
@@ -215,7 +215,7 @@ function Dashboard({ session }: { session: Session }) {
 const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
-  ['biohacker', 'Top Biohackers'], ['faq', 'FAQ'], ['social', 'Social Media'],
+  ['biohacker', 'Top Biohackers'], ['report', 'Reports'], ['faq', 'FAQ'], ['social', 'Social Media'],
 ]
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
@@ -475,7 +475,7 @@ function ContentManager({ def }: { def: KindDef }) {
 
   const items = useMemo(() => {
     if (!rows) return []
-    const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true).map(x =>
+    const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true, defaultContentVisibility(def.kind)).map(x =>
       def.kind === 'article' ? { ...x, detail: mergeArticleDetail(builtInDetail(x._slug), x.detail) } : x)
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
     return sorted
@@ -492,7 +492,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const rowOf = (slug: string) => rows?.find((r) => r.slug === slug)
   const write = async (slug: string, patch: Partial<ContentRow>, action: string) => {
     const before = rowOf(slug) || null
-    const base = before || { kind: def.kind, slug, data: {}, visible: true, deleted: false }
+    const base = before || { kind: def.kind, slug, data: {}, visible: defaultContentVisibility(def.kind), deleted: false }
     stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'upsert', value: { ...base, ...patch, kind: def.kind, slug } })
     return true
   }
@@ -540,6 +540,7 @@ function ContentManager({ def }: { def: KindDef }) {
         <div>
           <h2>{def.label}</h2>
           <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>
+          {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Save changes to show a report publicly.</p>}
         </div>
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
@@ -606,7 +607,7 @@ function ContentManager({ def }: { def: KindDef }) {
           onRestore={editing._origin === 'edited' ? () => restore(editing._slug) : undefined}
           onSave={async (slug, data) => {
             const row = rowOf(slug)
-            const ok = await write(slug, { data, visible: row?.visible ?? true, deleted: false }, editing._new ? 'create' : 'edit')
+            const ok = await write(slug, { data, visible: row?.visible ?? defaultContentVisibility(def.kind), deleted: false }, editing._new ? 'create' : 'edit')
             if (ok) closeEditor()
           }} />
       )}

@@ -3,7 +3,6 @@
 // edges declared one-directionally in the data are made symmetric here and every
 // inbound blog/podcast/report/how-to reference is attached, exactly as the Python
 // generator did.
-import reportsRaw from '../data/reports.json'
 import instagramRaw from '../data/instagram.json'
 import instagramDecember16 from '../assets/instagram/DhBsD6ECK0F.webp.asset.json'
 import instagramDecember14 from '../assets/instagram/Dg8Q_R_E7lz.webp.asset.json'
@@ -22,7 +21,7 @@ import instagramPeptidesSlideTwo from '../assets/instagram/peptides-slide-two.we
 import instagramNovember11 from '../assets/instagram/Dfnqi_XjTgW.webp.asset.json'
 import instagramNovember10 from '../assets/instagram/DflFz4MjWeH.webp.asset.json'
 import instagramNovember9 from '../assets/instagram/DfihBiqDfu5.webp.asset.json'
-import { KINDS, upgradeRows, type Kind } from './contentKinds'
+import { KINDS, upgradeRows, defaultContentVisibility, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
 import { guideUrl } from './browsing'
@@ -51,7 +50,7 @@ const RETIRED = new Set<string>()
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 // Admin edits (Lovable Cloud) merged over the built-in JSON.
-const live = (kind: Kind): Any[] => mergeRows(KINDS[kind].base(), upgradeRows(kind, remoteRows(kind)), KINDS[kind].key).map(strip)
+const live = (kind: Kind): Any[] => mergeRows(KINDS[kind].base(), upgradeRows(kind, remoteRows(kind)), KINDS[kind].key, false, defaultContentVisibility(kind)).map(strip)
 const byDateDesc = (a: Any, b: Any) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)
 
 // Every list and lookup below keeps its identity for the life of the page and is
@@ -96,7 +95,7 @@ export function rebuildContent() {
   for (const a of articles) if (!a.image) a.image = (a.detail?.blocks || []).find((b: Any) => b?.t === 'img' && b.src)?.src || articlePlaceholder
   for (const p of episodes) if (!p.image) p.image = episodePlaceholder
   fill(problems, live('problem'))
-  fill(reports, clone(reportsRaw))
+  fill(reports, live('report').sort(byDateDesc))
   fill(howtos, live('howto'))
   for (const list of [articles, episodes, reports, howtos]) for (const x of list) x.title = sentenceCase(x.title || '')
   fill(faqs, live('faq'))
@@ -263,7 +262,7 @@ export function feed(): FeedItem[] {
   const items: FeedItem[] = []
   for (const a of articles) items.push({ k: 'article', kick: '', t: a.title, d: a.excerpt, u: `/articles/${a.slug}`, date: a.date, topics: a.topics, meta: `${a.readTime} min read`, mark: a.title.slice(0, 2), img: a.image || '' })
   for (const p of episodes) items.push({ k: 'episode', kick: episodeKick(p), season: p.season, number: p.number, t: p.title, d: p.description, u: `/podcast/${p.slug}`, date: p.date, topics: p.topics, meta: `${p.guest} · ${p.duration}`, guest: p.guest, duration: p.duration, mark: 'EP', img: p.image || '', audio: p.audio || '', listen: p.listenUrl || '' })
-  for (const r of reports) items.push({ k: 'report', kick: r.kind, t: r.title, d: r.excerpt, u: `/reports#${r.slug}`, date: r.date, topics: r.topics, meta: 'Report', mark: r.stats[0].v })
+  for (const r of reports) items.push({ k: 'report', kick: r.kind, t: r.title, d: r.excerpt, u: `/reports#${r.slug}`, date: r.date, topics: r.topics || [], meta: 'Report', mark: r.stats?.[0]?.v || 'Report' })
   for (const h of howtos) items.push({ k: 'howto', kick: 'How-to', t: h.title, d: h.excerpt, u: guideUrl(h.slug), slug: h.slug, image: h.image, entities: h.entities, date: h.date, topics: h.topics, meta: `${h.steps} steps · ${h.time}`, mark: String(h.steps) })
   for (const e of entities) items.push({ k: 'entity', kick: KIND_LABEL[e.type], t: e.name, d: e.summary, u: `/knowledge/${e.slug}`, slug: e.slug, image: e.image, entities: e.entities, date: e.updated, topics: e.topics, mark: e.name.slice(0, 2) })
   items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))

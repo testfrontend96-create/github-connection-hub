@@ -37,6 +37,19 @@ export type KindDef = {
 
 export const KIND_DEFS: KindDef[] = [
   {
+    kind: 'report', label: 'Reports', singular: 'report',
+    title: (x) => x.title, sub: (x) => x.kind || '', date: (x) => x.date, url: (s) => `/reports#${s}`,
+    fields: [
+      { k: 'title', label: 'Title', type: 'text', wide: true, required: true, group: { title: 'Basics', sub: 'Report title, format and publication date.' } },
+      { k: 'kind', label: 'Report format', type: 'text', required: true, ph: 'e.g. Original survey or Industry statistics' },
+      { k: 'date', label: 'Publish date', type: 'date', required: true },
+      { k: 'excerpt', label: 'Executive summary', type: 'textarea', wide: true, group: { title: 'Summary', sub: 'The executive summary shown on the Reports page and in previews.' } },
+      { k: 'stats', label: 'Key statistics', type: 'records', min: 3, wide: true, group: { title: 'Key statistics', sub: 'Figures and descriptions shown below the summary.' }, sub: [{ k: 'v', label: 'Figure', type: 'text', ph: 'e.g. 71%' }, { k: 'l', label: 'Description', type: 'text', ph: 'e.g. track sleep nightly' }] },
+      { k: 'topics', label: 'Topics', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Connections', sub: 'Hub topics and Insights entries associated with this report.' } },
+      { k: 'entities', label: 'Insights mentions', type: 'chips', options: ENTITY_OPTS, wide: true },
+    ],
+  },
+  {
     kind: 'article', label: 'Blog', singular: 'article', star: ['lead', 'blog'],
     title: (x) => x.title, sub: (x) => { const names = new Map(TOPIC_OPTS()); const c: string[] = (x.topics || []).map((t: string) => names.get(t) || t); return c.length > 2 ? c.slice(0, 2).join(', ') + ' +' + (c.length - 2) : c.join(', ') }, author: (x) => x.detail?.author || null,
     image: (x) => x.image, date: (x) => x.date, url: (s) => `/articles/${s}`,

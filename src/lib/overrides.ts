@@ -17,6 +17,7 @@ export function mergeRows<T extends Record<string, any>>(
   rows: ContentRow[],
   keyFn: (x: T) => string,
   includeHidden = false,
+  defaultVisible = true,
 ): Merged<T>[] {
   const byKey = new Map(rows.map((r) => [r.slug, r]))
   const out: Merged<T>[] = []
@@ -25,7 +26,7 @@ export function mergeRows<T extends Record<string, any>>(
     const k = keyFn(b)
     seen.add(k)
     const r = byKey.get(k)
-    const item = { ...b, ...(r?.data ?? {}), _slug: k, _origin: r ? 'edited' : 'built-in', _visible: r ? r.visible : true, _deleted: r ? r.deleted : false } as Merged<T>
+    const item = { ...b, ...(r?.data ?? {}), _slug: k, _origin: r ? 'edited' : 'built-in', _visible: r ? r.visible : defaultVisible, _deleted: r ? r.deleted : false } as Merged<T>
     out.push(item)
   }
   for (const r of rows) {

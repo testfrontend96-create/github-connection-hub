@@ -120,3 +120,7 @@
 
 # Admin statistics
 - [x] Remove the Statistics button and page by request; no statistics upgrade or refresh task remains.
+
+# Reports administration
+- [x] Add Reports editing with shared staged publishing and hidden-by-default visibility.
+- [x] Verify public pages exclude hidden reports and Admin editing preserves their hidden status; real save, reload, cleanup and desktop/phone checks passed.
