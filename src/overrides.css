@@ -2033,6 +2033,11 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .ul-box select { height: 48px; border-radius: 999px; }
 .ul-box select option { color: #111; }
 .ul-box input::placeholder, .ul-box textarea::placeholder { color: rgba(255,255,255,.45); }
+.ul-website { display: flex; align-items: center; min-width: 0; height: 48px; padding-left: 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(255,255,255,.1); }
+.ul-box .ul-website-prefix { flex: none; font-size: 15px; color: rgba(255,255,255,.6); user-select: none; }
+.ul-box .ul-website input { width: 100%; height: 46px; padding-left: 2px; border: 0; background: transparent; }
+.ul-website:focus-within { outline: 2px solid var(--pulse); outline-offset: 1px; }
+.ul-box .ul-website input:focus { outline: none; }
 .ul-err { font-style: normal; font-size: 13px; color: #FCA5A5; }
 .ul-done { display: grid; gap: 16px; justify-items: start; align-self: center; }
 @media (max-width: 600px) { .ul-box form { grid-template-columns: 1fr; } .ul-box { padding: 22px; } }

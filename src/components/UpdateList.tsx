@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { z } from 'zod'
 import { useHueTracking } from './chrome'
 import { submitEntry } from '../lib/remote'
+import { websiteAddress, websiteUrl } from '../lib/websiteInput'
 
 const schema = z.object({
   firstName: z.string().trim().min(1, 'Enter a first name').max(80),
   lastName: z.string().trim().min(1, 'Enter a last name').max(80),
-  link: z.string().trim().url('Enter a full link, e.g. https://…').max(500),
+  link: z.string().trim().url('Enter a website address, e.g. company.com').max(500),
   action: z.enum(['Add', 'Change', 'Remove']),
   description: z.string().trim().min(1, 'Tell us a little more').max(1000),
   name: z.string().trim().min(1, 'Enter your name').max(100),
@@ -25,7 +26,7 @@ export function UpdateList() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
-    const r = schema.safeParse(f)
+    const r = schema.safeParse({ ...f, link: websiteUrl(f.link) })
     if (!r.success) {
       const m: any = {}
       r.error.issues.forEach((i) => { m[i.path[0]] ??= i.message })
@@ -75,7 +76,14 @@ export function UpdateList() {
               </label>
               {field('firstName', 'Biohacker first name')}
               {field('lastName', 'Biohacker last name')}
-              {field('link', 'Website or source link', { wide: true, type: 'url', placeholder: 'https://' })}
+              <label className="ul-wide" htmlFor="biohacker-website">
+                <span>Website or source link</span>
+                <div className="ul-website">
+                  <span className="ul-website-prefix" aria-hidden="true">https://</span>
+                  <input id="biohacker-website" type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="company.com" value={f.link} onChange={(e) => setF({ ...f, link: websiteAddress(e.target.value) })} aria-invalid={!!err.link} aria-describedby={err.link ? 'biohacker-website-error' : undefined} />
+                </div>
+                {err.link && <em id="biohacker-website-error" className="ul-err">{err.link}</em>}
+              </label>
               {field('description', 'Description', { wide: true, area: true, placeholder: 'Why should we make this change?' })}
               {field('name', 'Your name')}
               {field('email', 'Your email', { type: 'email' })}
