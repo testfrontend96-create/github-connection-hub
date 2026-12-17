@@ -21,7 +21,7 @@ describe('homepage Topic lead choice', () => {
 })
 
 describe('homepage Topic content mix', () => {
-  for (const kind of ['howto', 'episode', 'article', 'entity', 'report']) {
+  for (const kind of ['episode', 'article', 'report']) {
     it(`shows no more than two ${kind} entries and fills with other types`, () => {
       const pool = [
         ...[1, 2, 3, 4].map(n => ({ u: `/${kind}/${n}`, k: kind })),
@@ -30,6 +30,22 @@ describe('homepage Topic content mix', () => {
       expect(selectTopicStories(pool, 'cognition').map(s => s.u)).toEqual([
         `/${kind}/1`, `/${kind}/2`, '/other/1', '/other/2',
       ])
+    })
+  }
+  it('shows only one How-to per Topic', () => {
+    const pool = [1, 2, 3].map(n => ({ u: `/guides/${n}`, k: 'howto', kick: 'How-to' }))
+    expect(selectTopicStories(pool, 'cognition')).toEqual([pool[0]])
+  })
+  for (const label of ['Supplement', 'Compound', 'Biomarker', 'Protocol', 'Concept', 'Device', 'Diagnostic', 'Environmental', 'FAQ', 'Topic']) {
+    it(`shows only one Insights ${label} while allowing a different Insights type`, () => {
+      const pool = [
+        { u: '/knowledge/1', k: 'entity', kick: label },
+        { u: '/knowledge/2', k: 'entity', kick: label },
+        { u: '/knowledge/3', k: 'entity', kick: 'Different type' },
+        { u: '/articles/1', k: 'article' },
+        { u: '/articles/2', k: 'article' },
+      ]
+      expect(selectTopicStories(pool, 'tracking')).toEqual([pool[0], pool[2], pool[3], pool[4]])
     })
   }
   it('keeps Biological Age Tests first in Longevity while capping articles', () => {
