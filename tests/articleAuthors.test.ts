@@ -119,7 +119,6 @@ const reassigned = [
   "top-biohacking-devices-for-true-biohackers",
   "top-biohacking-health-devices-to-grab-this-black-friday",
   "top-hot-springs-in-the-us",
-  "top-peptides-for-hair-growth",
   "top-rated-dna-tests",
   "top-studied-peptides-for-biohackers",
   "top-wellness-retreats-in-the-us",
@@ -135,7 +134,7 @@ const reassigned = [
 ]
 
 it('credits every former Olia Chernova article to Irene Kist with her portrait', async () => {
-  expect(reassigned.length).toBe(128)
+  expect(reassigned.length).toBe(127)
   for (const slug of reassigned) {
     const catalog = (authors as Record<string, { name: string; image: string | null }>)[slug]
     const detail = await Bun.file(`src/data/article-details/${slug}.json`).json()
