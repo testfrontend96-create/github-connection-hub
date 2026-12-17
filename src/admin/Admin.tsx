@@ -10,6 +10,7 @@ import { KINDS, upgradeRows, type Kind } from '../lib/contentKinds'
 import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from '../lib/articleDetails'
+import { mergeArticleDetail } from '../lib/articleDetailMerge'
 import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
 import { FieldInput, Modal } from './fields'
 import { MentionAssist } from './MentionAssist'
@@ -473,7 +474,8 @@ function ContentManager({ def }: { def: KindDef }) {
 
   const items = useMemo(() => {
     if (!rows) return []
-    const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true)
+    const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true).map(x =>
+      def.kind === 'article' ? { ...x, detail: mergeArticleDetail(builtInDetail(x._slug), x.detail) } : x)
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
     return sorted
   }, [rows, def])
@@ -527,7 +529,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const open = (x?: any) => {
     if (!x) return setEditing({ _new: true })
     let item = { ...x }
-    if (def.kind === 'article') item.detail = { ...(builtInDetail(x._slug) || {}), ...(x.detail || {}) }
+    if (def.kind === 'article') item.detail = mergeArticleDetail(builtInDetail(x._slug), x.detail)
     setEditing(item)
   }
 
