@@ -116,5 +116,4 @@
 - [x] Scan article text in the browser when the mentions section is reached (250-word minimum, re-scan only after a significant length change) and add a Scan with AI button; verified signed in with status text, kept removals and a live AI scan.
 
 # Admin statistics
-- [x] Statistics button and page for Admins only, showing a dated saved copy of the visitor figures.
-- [ ] Live figures: waits on the owner choosing the Business plan; until then refresh the saved copy on request.
+- [x] Remove the Statistics button and page by request; no statistics upgrade or refresh task remains.
