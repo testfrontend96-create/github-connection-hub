@@ -43,4 +43,3 @@
 - Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
 - Visits render from saved live content; background refreshes update pages in place (see `src/lib/AGENTS.md`).
-- Admin Statistics reads the newest `site_stats` row (admin-only RLS via `is_team_admin()`); rows are saved copies of Lovable analytics added on request, since the plan has no runtime analytics API.
