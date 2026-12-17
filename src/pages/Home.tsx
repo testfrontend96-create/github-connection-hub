@@ -19,6 +19,7 @@ import blogTileMobile from '../assets/home/blog-tile-mobile.png.asset.json'
 import podcastTileMobile from '../assets/home/podcast-tile-mobile.png.asset.json'
 import { Img } from '../components/Img'
 import { KnowledgePicture } from '../components/KnowledgePicture'
+import { useTopicRankingVersion } from '../lib/topicRanking'
 import {
   feed, problems, FRONT_PILLARS, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip,
@@ -53,6 +54,7 @@ function Tile({ item, cls }: { item: any; cls: string }) {
 }
 
 export default function Home() {
+  useTopicRankingVersion()
   const heroRef = useHueTracking()
   const [query, setQuery] = useState('')
   const [hubOpen, setHubOpen] = useState(false)

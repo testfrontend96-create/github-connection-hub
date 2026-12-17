@@ -27,6 +27,7 @@ import { mergeRows, strip } from './overrides'
 import { remoteRows } from './remote'
 import { guideUrl } from './browsing'
 import { sentenceCase } from './sentenceCase'
+import { rankTopics } from './topicPopularity'
 import articlePlaceholder from '../assets/placeholder-article.webp'
 import episodePlaceholder from '../assets/placeholder-episode.webp'
 
@@ -89,6 +90,7 @@ export function rebuildContent() {
     for (const e of entities) if (!e.updated) e.updated = saved.get(e.slug) || ''
   }
   fill(articles, live('article').sort(byDateDesc))
+  fill(topics, rankTopics(topics as (Any & { slug: string })[], articles as (Any & { slug: string })[]))
   fill(episodes, live('episode').sort(byDateDesc))
   // Every card needs artwork: fall back to the first body image, then a shared placeholder.
   for (const a of articles) if (!a.image) a.image = (a.detail?.blocks || []).find((b: Any) => b?.t === 'img' && b.src)?.src || articlePlaceholder
@@ -187,13 +189,14 @@ export function rebuildContent() {
     pr._articles = articles.filter((a) => (a.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((a) => a.slug)
     pr._episodes = episodes.filter((p) => (p.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((p) => p.slug)
   }
-  fill(PILLARS, ([
+  const pillarSlugs = [
     'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
     'hormones', 'cognition', 'metabolic-health', 'skincare',
     'peptides', 'meditation', 'fitness', 'mitochondria', 'genetics',
     'aesthetics', 'supplements', 'fasting',
     'inflammation', 'nootropics',
-  ] as string[]).filter((slug) => !RETIRED.has(slug) && T[slug]).map((slug) => [slug, T[slug].name] as [string, string]))
+  ] as string[]
+  fill(PILLARS, topics.filter(t => pillarSlugs.includes(t.slug)).map(t => [t.slug, t.name] as [string, string]))
   fill(FRONT_PILLARS, PILLARS.filter(([s]) => s !== 'metabolic-health'))
   fill(SUB_TOPICS, FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l] as [string, string]))
 }

@@ -29,5 +29,5 @@ for (const name of added) {
 
 test('adding topics retains the existing ten Hub choices', () => {
   const original = ['longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking', 'hormones', 'cognition', 'metabolic-health', 'skincare']
-  expect(PILLARS.map(([slug]) => slug)).toEqual([...original, ...added.map(x => x.toLowerCase())])
+  expect(PILLARS.map(([slug]) => slug).sort()).toEqual([...original, ...added.map(x => x.toLowerCase())].sort())
 })

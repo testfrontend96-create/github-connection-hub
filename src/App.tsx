@@ -6,6 +6,7 @@ import { useFavicon } from './lib/favicon'
 import Seo from './components/Seo'
 import { checkForNewContent } from './lib/remote'
 import { applyWaitingContent, useContentVersion } from './lib/liveContent'
+import { recordRankingView, refreshTopicRanking } from './lib/topicRanking'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
 import KnowledgeBase from './pages/KnowledgeBase'
@@ -57,11 +58,21 @@ function AdminLoading() {
 }
 
 function PublicLayout() {
-  const { key } = useLocation()
+  const { key, pathname, search } = useLocation()
   // Pages show what is already loaded at once; each switch also checks for newer
   // content in the background, and the page redraws in place when it arrives.
   const contentVersion = useContentVersion()
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
+  useEffect(() => {
+    void refreshTopicRanking()
+    if (!new URLSearchParams(search).has('preview')) void recordRankingView(pathname, key)
+  }, [key, pathname, search])
+  useEffect(() => {
+    const refresh = () => { if (document.visibilityState === 'visible') void refreshTopicRanking() }
+    const timer = window.setInterval(refresh, 60_000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh) }
+  }, [])
   return (
     <PlayerProvider>
       <ScrollToTop />

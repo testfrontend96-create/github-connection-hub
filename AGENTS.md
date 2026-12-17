@@ -43,3 +43,4 @@
 - Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
 - Visits render from saved live content; background refreshes update pages in place (see `src/lib/AGENTS.md`).
+- Keep automatic topic popularity in `topicPopularity.ts` and `topicRanking.ts`, backed by public aggregate RPCs over daily Hub counts; count only public topic/article navigation and refresh lists without remounting active filters, so ranking stays fresh without losing reader state.

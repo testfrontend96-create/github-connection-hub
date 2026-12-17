@@ -160,6 +160,44 @@ export type Database = {
         }
         Relationships: []
       }
+      hub_daily_views: {
+        Row: {
+          day: string
+          kind: string
+          slug: string
+          views: number
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          kind: string
+          slug: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          kind?: string
+          slug?: string
+          views?: number
+        }
+        Relationships: []
+      }
+      hub_rankable_pages: {
+        Row: {
+          kind: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          kind: string
+          slug: string
+        }
+        Update: {
+          kind?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           id: number
@@ -287,6 +325,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner_email: { Args: { _email: string }; Returns: boolean }
@@ -323,6 +362,10 @@ export type Database = {
         }[]
       }
       publish_admin_changes: { Args: { changes: Json }; Returns: undefined }
+      record_hub_view: {
+        Args: { _kind: string; _slug: string }
+        Returns: undefined
+      }
       request_admin_access: {
         Args: Record<PropertyKey, never>
         Returns: undefined

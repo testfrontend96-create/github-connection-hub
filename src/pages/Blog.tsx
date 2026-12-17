@@ -8,8 +8,10 @@ import { articleTopic, BLOG_INITIAL_ARTICLE_COUNT, filterArticles, moreBlogArtic
 import { readBlogVisit, saveBlogVisit } from '../lib/blogVisit'
 import { changeBlogQuery, changeBlogTopic } from '../lib/blogFilters'
 import { Img } from '../components/Img'
+import { useTopicRankingVersion } from '../lib/topicRanking'
 
 export default function Blog() {
+  useTopicRankingVersion()
   const [params] = useSearchParams()
   const { key } = useLocation()
   const navigationType = useNavigationType()

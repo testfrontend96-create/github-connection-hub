@@ -1,0 +1,43 @@
+import { useSyncExternalStore } from 'react'
+import { supabase } from '../integrations/supabase/client'
+import { A, T, rebuildContent } from './data'
+import { popularityPath, setTopicPageViews, shouldCountHubView } from './topicPopularity'
+
+let version = 0
+let pending: Promise<void> | null = null
+let lastViewKey = ''
+const listeners = new Set<() => void>()
+const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
+export const useTopicRankingVersion = () => useSyncExternalStore(subscribe, () => version)
+
+/** Only aggregate page totals travel to the browser; no visitor records. */
+async function loadTopicRanking() {
+  try {
+    const { data, error } = await supabase.rpc('hub_ranking_views')
+    if (error || !Array.isArray(data)) return
+    const pages = data.filter((p): p is { path: string; views: number } =>
+      !!p && typeof p === 'object' && 'path' in p && 'views' in p
+      && typeof p.path === 'string' && typeof p.views === 'number' && p.views >= 0)
+    setTopicPageViews(pages)
+    rebuildContent()
+    version += 1
+    listeners.forEach(listener => listener())
+  } catch { /* Keep the last successful ranking while offline. */ }
+}
+
+export function refreshTopicRanking(): Promise<void> {
+  if (!pending) pending = loadTopicRanking().finally(() => { pending = null })
+  return pending
+}
+
+export async function recordRankingView(path: string, navigationKey: string) {
+  if (lastViewKey === navigationKey || !shouldCountHubView(window.location.hostname, path, navigator.userAgent)) return
+  const [, section, slug] = popularityPath(path).split('/')
+  const kind = section === 'topics' ? 'topic' : 'article'
+  if (!(kind === 'topic' ? T[slug] : A[slug])) return
+  lastViewKey = navigationKey
+  try {
+    const { error } = await supabase.rpc('record_hub_view', { _kind: kind, _slug: slug })
+    if (!error) await refreshTopicRanking()
+  } catch { /* Counting never interrupts reading. */ }
+}

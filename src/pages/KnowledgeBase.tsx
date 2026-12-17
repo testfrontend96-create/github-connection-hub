@@ -6,6 +6,7 @@ import { SearchField } from '../components/controls'
 import { KnowledgePicture as EntryPicture } from '../components/KnowledgePicture'
 import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
 import { filterKnowledge } from '../lib/browsing'
+import { useTopicRankingVersion } from '../lib/topicRanking'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'device', 'diagnostic', 'environmental', 'howto', 'faq']
 const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'device', 'diagnostic', 'environmental', 'concept', 'howto', 'faq']
@@ -23,6 +24,7 @@ function faqEntries(): any[] {
 
 
 export default function KnowledgeBase() {
+  const rankingVersion = useTopicRankingVersion()
   const [params, setParams] = useSearchParams()
   const [q, setQ] = useState(params.get('q') || '')
   useEffect(() => { const v = params.get('q'); if (v !== null) setQ(v) }, [params])
@@ -34,7 +36,9 @@ export default function KnowledgeBase() {
 
   const sorted = useMemo(() => [...entities, ...howtos.map(h => ({ ...h, name: h.title, summary: h.excerpt, type: 'howto' })), ...faqEntries(), ...topics.map(t => ({ ...t, summary: t.summary || t.tagline || '', type: 'topic', topics: [t.slug], entities: [] }))].sort((a, b) => a.name.localeCompare(b.name)), [])
   // On "All", items stack by type in the same order the count list on the right shows them.
-  const ordered = useMemo(() => STAT_ORDER.flatMap((k) => sorted.filter((e) => e.type === k)), [sorted])
+  const ordered = useMemo(() => STAT_ORDER.flatMap((k) => k === 'topic'
+    ? topics.map(t => sorted.find(e => e.type === 'topic' && e.slug === t.slug)).filter(Boolean)
+    : sorted.filter((e) => e.type === k)), [sorted, rankingVersion])
   const counts = Object.fromEntries(KINDS.map(k => [k, sorted.filter(e => e.type === k).length]))
   const hits = filterKnowledge(ordered, q, kind, 'all')
   useEffect(() => {
