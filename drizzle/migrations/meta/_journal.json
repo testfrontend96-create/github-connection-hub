@@ -50,6 +50,20 @@
       "when": 1796216341737,
       "tag": "0006_allow_self_role_change",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797534891571,
+      "tag": "0007_admin_editor_viewer_levels",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797534952454,
+      "tag": "0008_admin_access_by_invitation_only",
+      "breakpoints": true
     }
   ]
 }

@@ -492,7 +492,7 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-readonly{border:0;margin:0;padding:0;min-width:0}
 .adm-readonly :is(input,textarea,select,button){cursor:not-allowed}
 .adm-row-tools>.adm-remove{height:38px;box-sizing:border-box;padding:0 16px;font-size:12.5px}
-.adm-role-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.adm-role-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .adm-role-legend>div{padding:14px 16px;border-radius:12px;background:rgba(16,18,32,.04);border:1px solid rgba(16,18,32,.08)}
 .adm-role-legend b{display:flex;justify-content:space-between;font-size:14px}
 .adm-role-legend b span{opacity:.6;font-weight:500}

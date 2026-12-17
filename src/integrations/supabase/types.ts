@@ -254,6 +254,7 @@ export type Database = {
         Args: { target_user: string }
         Returns: undefined
       }
+      effective_team_role: { Args: { _email: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -265,6 +266,7 @@ export type Database = {
       is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner_email: { Args: { _email: string }; Returns: boolean }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_team_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_admins: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -287,6 +289,7 @@ export type Database = {
         }[]
       }
       my_admin_role: { Args: Record<PropertyKey, never>; Returns: string }
+      my_team_role: { Args: Record<PropertyKey, never>; Returns: string }
       popular_items: {
         Args: { _kind: string; _limit?: number }
         Returns: {
@@ -308,6 +311,16 @@ export type Database = {
         Returns: undefined
       }
       sync_admin_role: { Args: { _uid: string }; Returns: undefined }
+      team_members: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar: string
+          email: string
+          last_sign_in_at: string
+          name: string
+          role: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin"

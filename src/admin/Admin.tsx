@@ -19,7 +19,7 @@ import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
-import { setAdminRole, adminRole, type AdminRole } from './role'
+import { setAdminRole, adminRole, canManageTeam, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
@@ -49,7 +49,7 @@ function useAccess(): Access {
   useEffect(() => {
     if (!session) { setIsAdmin(false); setRole('none'); return }
     setChecking(true)
-    supabase.rpc('my_admin_role').then(({ data }) => {
+    supabase.rpc('my_team_role').then(({ data }) => {
       const r = ((data as string) || 'none') as AdminRole
       setAdminRole(r); setRole(r); setIsAdmin(r !== 'none'); setChecking(false)
     })
@@ -237,16 +237,16 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         </div>
         <div className="adm-head-tools">
           <button type="button" className={tab === 'inbox' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('inbox')}>{I.inbox} Inbox{inbox ? <b className="adm-count">{inbox}</b> : null}</button>
-          {adminRole() === 'editor'
+          {canManageTeam()
             ? <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('admins')}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>
-            : <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an editor to make you an editor.">Viewer · Read only</span>}
+            : adminRole() === 'viewer' ? <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span> : null}
           <button type="button" className="adm-pill" onClick={signOut}>{I.logout} Sign out</button>
         </div>
       </header>
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && adminRole() === 'editor' ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
     </div>
   )
 }
@@ -889,7 +889,8 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
 /* ---------------- admins ---------------- */
 
 const ROLE_INFO: Record<string, [string, string]> = {
-  editor: ['Editor', 'Edits, publishes and manages the team'],
+  admin: ['Admin', 'Edits, publishes and manages the team'],
+  editor: ['Editor', 'Edits and publishes, cannot manage the team'],
   viewer: ['Viewer', 'Can look around, cannot change anything'],
 }
 
@@ -897,7 +898,7 @@ function AdminsManager({ email }: { email: string }) {
   const [team, setTeam] = useState<any[] | null>(null)
   const [requests, setRequests] = useState<any[]>([])
   const [add, setAdd] = useState('')
-  const [addRole, setAddRole] = useState<'editor' | 'viewer'>('viewer')
+  const [addRole, setAddRole] = useState<'admin' | 'editor' | 'viewer'>('viewer')
   const [err, setErr] = useState('')
   const reload = useCallback(async () => {
     const [a, r] = await Promise.all([
@@ -911,7 +912,7 @@ function AdminsManager({ email }: { email: string }) {
     setErr('')
     const { error } = await supabase.rpc('set_team_role', { target_email: target, new_role: role })
     if (error) setErr(error.message)
-    else if (target.toLowerCase() === email.toLowerCase() && role !== 'editor') { location.reload(); return }
+    else if (target.toLowerCase() === email.toLowerCase() && role !== 'admin') { location.reload(); return }
     reload()
   }
   const me = email.toLowerCase()
@@ -928,7 +929,8 @@ function AdminsManager({ email }: { email: string }) {
                 <div className="adm-row-main adm-row-static"><b>{r.name || r.email}</b><span>{r.email} · {new Date(r.created_at).toLocaleDateString()}</span></div>
                 <span className="adm-row-tools">
                   <button type="button" className="adm-pill" onClick={() => setRole(r.email, 'viewer')}>Approve as viewer</button>
-                  <button type="button" className="adm-btn" onClick={() => setRole(r.email, 'editor')}>Approve as editor</button>
+                  <button type="button" className="adm-pill" onClick={() => setRole(r.email, 'editor')}>Approve as editor</button>
+                  <button type="button" className="adm-btn" onClick={() => setRole(r.email, 'admin')}>Approve as admin</button>
                   <button type="button" className="adm-pill" onClick={async () => { await supabase.rpc('decline_admin_request', { target_user: r.user_id }); reload() }}>Decline</button>
                 </span>
               </li>
@@ -937,15 +939,16 @@ function AdminsManager({ email }: { email: string }) {
         </section>
       )}
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Anyone with a verified @biohackers.world Google account joins as an editor and can change and publish content straight away. Switch someone to viewer to make them read-only, or remove them from the panel. To bring a removed person back, invite them by email again.</p></div></div>
+        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Only the people listed here can open this page; invite someone by email and pick their level. Admins edit, publish and manage the team, editors edit and publish, viewers are read-only. Anyone else who signs in can only send an access request. To bring a removed person back, invite them by email again.</p></div></div>
         <div className="adm-role-legend">
-          {(['editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k][0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k][1]}</p></div>)}
+          {(['admin', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k][0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k][1]}</p></div>)}
         </div>
         <form className="adm-toolbar" onSubmit={(e) => { e.preventDefault(); if (add.trim()) { setRole(add.trim(), addRole); setAdd('') } }}>
           <input className="adm-field adm-search" type="email" placeholder="Invite by email: name@example.com" value={add} onChange={(e) => setAdd(e.target.value)} maxLength={255} />
           <div className="adm-seg adm-seg--sm">
             <button type="button" className={addRole === 'viewer' ? 'is-on' : ''} onClick={() => setAddRole('viewer')}>Viewer</button>
             <button type="button" className={addRole === 'editor' ? 'is-on' : ''} onClick={() => setAddRole('editor')}>Editor</button>
+            <button type="button" className={addRole === 'admin' ? 'is-on' : ''} onClick={() => setAddRole('admin')}>Admin</button>
           </div>
           <button type="submit" className="adm-btn">{I.plus} Give access</button>
         </form>
@@ -964,9 +967,9 @@ function AdminsManager({ email }: { email: string }) {
                     {(
                       <>
                         <div className="adm-seg adm-seg--sm" role="group" aria-label={`Role for ${a.email}`}>
-                          {(['viewer', 'editor'] as const).map((k) => (
+                          {(['viewer', 'editor', 'admin'] as const).map((k) => (
                             <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k][1]}
-                              onClick={() => a.role !== k && (k === 'editor' || sure(a, 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
+                              onClick={() => a.role !== k && (k === 'admin' || sure(a, k === 'editor' ? 'you will no longer be able to manage the team' : 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
                           ))}
                         </div>
                         <button type="button" className="adm-pill adm-danger adm-remove" aria-label={`Remove ${a.email}`}
