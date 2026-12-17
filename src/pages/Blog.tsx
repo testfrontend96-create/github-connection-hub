@@ -6,6 +6,7 @@ import { articles, PILLARS, T, clip, pretty } from '../lib/data'
 import { Button, SearchField } from '../components/controls'
 import { articleTopic, BLOG_INITIAL_ARTICLE_COUNT, filterArticles, moreBlogArticles } from '../lib/browsing'
 import { readBlogVisit, saveBlogVisit } from '../lib/blogVisit'
+import { changeBlogQuery, changeBlogTopic } from '../lib/blogFilters'
 import { Img } from '../components/Img'
 
 export default function Blog() {
@@ -20,10 +21,12 @@ export default function Blog() {
   const sorted = useMemo(() => [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)), [])
   // The Hub topics, in their shared order, that have at least one article (plus the one a link asked for).
   const topicChips = useMemo(() => PILLARS.filter(([slug]) => slug === topic || articles.some(a => (a.topics || []).includes(slug))), [topic])
-  const hits = filterArticles(sorted, query, topic).filter(a => !query.trim() || a.title.toLowerCase().includes(query.trim().toLowerCase()))
+  const searching = !!query.trim()
+  const hits = filterArticles(sorted, query, searching ? 'all' : topic).filter(a => !query.trim() || a.title.toLowerCase().includes(query.trim().toLowerCase()))
   const [shown, setShown] = useState(saved?.shown ?? BLOG_INITIAL_ARTICLE_COUNT)
-  const changeQuery = (value: string) => { setQuery(value); setShown(BLOG_INITIAL_ARTICLE_COUNT) }
-  const changeTopic = (value: string) => { setTopic(value); setShown(BLOG_INITIAL_ARTICLE_COUNT) }
+  const applyFilters = (next: { query: string; topic: string }) => { setQuery(next.query); setTopic(next.topic); setShown(BLOG_INITIAL_ARTICLE_COUNT) }
+  const changeQuery = (value: string) => applyFilters(changeBlogQuery({ query, topic }, value))
+  const changeTopic = (value: string) => applyFilters(changeBlogTopic(value))
   useLayoutEffect(() => {
     if (!saved) return
     window.scrollTo({ top: saved.scrollY, behavior: 'instant' })
@@ -53,8 +56,9 @@ export default function Blog() {
             <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'article' : 'articles'}</p>
           </div>
           <div className="chip-row" aria-label="Article topics">
-            <Button className={`chip${topic === 'all' ? ' is-active' : ''}`} aria-pressed={topic === 'all'} onClick={() => changeTopic('all')}>All topics</Button>
-            {topicChips.map(([slug, name]) => <Button key={slug} className={`chip${topic === slug ? ' is-active' : ''}`} aria-pressed={topic === slug} onClick={() => changeTopic(slug)}>{name}</Button>)}
+            {searching && <Button className="chip is-active" aria-pressed={true}>Search Results</Button>}
+            <Button className={`chip${!searching && topic === 'all' ? ' is-active' : ''}`} aria-pressed={!searching && topic === 'all'} onClick={() => changeTopic('all')}>All topics</Button>
+            {topicChips.map(([slug, name]) => <Button key={slug} className={`chip${!searching && topic === slug ? ' is-active' : ''}`} aria-pressed={!searching && topic === slug} onClick={() => changeTopic(slug)}>{name}</Button>)}
           </div>
         </div>
         <div className="grid g3">

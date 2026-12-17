@@ -20,6 +20,6 @@ export function SearchField({ value, onChange, label, placeholder, onClear }: {
   return <label className="dir-search content-search">
     <IconSearch />
     <input type="search" aria-label={label} placeholder={placeholder} value={value} onChange={event => onChange(event.target.value)} />
-    {onClear && value && <button className="dir-clear" type="button" aria-label="Clear search" onClick={onClear}><IconClose /></button>}
+    {value && <button className="dir-clear" type="button" aria-label="Clear search" onClick={() => (onClear ? onClear() : onChange(''))}><IconClose /></button>}
   </label>
 }
