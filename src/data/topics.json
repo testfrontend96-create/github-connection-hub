@@ -303,5 +303,33 @@
     "beginnerPath": ["intermittent-fasting", "autophagy", "fasting-insulin", "continuous-glucose-monitoring"],
     "color": "#6162EB",
     "icon": "flame"
+  },
+  {
+    "slug": "inflammation",
+    "name": "Inflammation",
+    "tagline": "Understand immune signals and long-term health",
+    "question": "What can inflammation markers tell me?",
+    "summary": "Inflammation connects immune responses, recovery and chronic disease research. Explore relevant markers and everyday health habits without treating inflammation as something to eliminate entirely.",
+    "intro": [
+      "Inflammation is part of normal defense and tissue repair. Short-term responses and persistent inflammatory activity have different roles, so context matters when reading research or interpreting a test.",
+      "A marker such as hs-CRP does not identify a cause by itself. Illness, injury and other factors can affect results; persistent symptoms or abnormal findings deserve clinical assessment rather than self-prescribed treatment."
+    ],
+    "beginnerPath": ["hs-crp", "omega-3", "deep-sleep", "zone-2-training"],
+    "color": "#4D4DC4",
+    "icon": "flame"
+  },
+  {
+    "slug": "nootropics",
+    "name": "Nootropics",
+    "tagline": "Explore cognitive support with realistic expectations",
+    "question": "What evidence supports nootropics?",
+    "summary": "Nootropics covers substances studied or marketed for focus, memory and cognitive performance. Compare evidence, safety and individual context before considering a cognitive supplement or stack.",
+    "intro": [
+      "Nootropic is a broad label, not a guarantee of effectiveness. Findings depend on the substance, dose, population and outcome studied; benefits in a clinical group may not apply to healthy people.",
+      "Sleep, exercise and nutrition remain important foundations. Products can have side effects or interact with medicines, and prescription drugs should not be used without appropriate medical supervision."
+    ],
+    "beginnerPath": ["nootropics", "creatine", "omega-3", "deep-sleep"],
+    "color": "#5757D7",
+    "icon": "brain"
   }
 ]

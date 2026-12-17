@@ -192,6 +192,7 @@ export function rebuildContent() {
     'hormones', 'cognition', 'metabolic-health', 'skincare',
     'peptides', 'meditation', 'fitness', 'mitochondria', 'genetics',
     'aesthetics', 'supplements', 'fasting',
+    'inflammation', 'nootropics',
   ] as string[]).filter((slug) => !RETIRED.has(slug) && T[slug]).map((slug) => [slug, T[slug].name] as [string, string]))
   fill(FRONT_PILLARS, PILLARS.filter(([s]) => s !== 'metabolic-health'))
   fill(SUB_TOPICS, FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l] as [string, string]))

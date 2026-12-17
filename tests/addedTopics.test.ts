@@ -5,7 +5,7 @@ import { changeBlogTopic } from '../src/lib/blogFilters'
 import { filterArticles } from '../src/lib/browsing'
 import { pageSeo, sitemapEntries } from '../src/lib/seo'
 
-const added = ['Peptides', 'Meditation', 'Fitness', 'Mitochondria', 'Genetics', 'Aesthetics', 'Supplements', 'Fasting']
+const added = ['Peptides', 'Meditation', 'Fitness', 'Mitochondria', 'Genetics', 'Aesthetics', 'Supplements', 'Fasting', 'Inflammation', 'Nootropics']
 
 for (const name of added) {
   test(`${name} is a shared, selectable topic with its own public page`, () => {

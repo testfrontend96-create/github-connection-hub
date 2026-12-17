@@ -13,6 +13,8 @@ import meditation from '../assets/knowledge/webp/meditation.asset.json'
 import mitochondria from '../assets/knowledge/webp/mitochondria.asset.json'
 import genetics from '../assets/knowledge/webp/genetic-testing.asset.json'
 import fasting from '../assets/knowledge/webp/intermittent-fasting.asset.json'
+import inflammation from '../assets/knowledge/webp/hs-crp.asset.json'
+import nootropics from '../assets/knowledge/webp/nootropics.asset.json'
 
 const artwork: Record<string, { url: string; alt: string }> = {
   cognition: { url: cognition.url, alt: 'Human brain with fine neural connections' },
@@ -33,6 +35,8 @@ const artwork: Record<string, { url: string; alt: string }> = {
   aesthetics: { url: skincare.url, alt: 'Woman applying a clear serum droplet to naturally healthy skin' },
   supplements: { url: nutrition.url, alt: 'Foods alongside capsules, softgels and tablets' },
   fasting: { url: fasting.url, alt: 'Intermittent fasting illustration' },
+  inflammation: { url: inflammation.url, alt: 'Inflammation marker illustration' },
+  nootropics: { url: nootropics.url, alt: 'Nootropics illustration' },
 }
 
 // Apply defaults before merging saved edits, so an explicit removal stays removed.
