@@ -179,7 +179,10 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   .home .hub-masthead > .hub-section-nav { margin-top: 0; border-bottom: 0; position: relative; top: 10px; }
 }
 .home .hub-masthead form { min-width: 0; }
-@media (min-width: 901px) { #main > .home > .board:has(.hub-section-nav) { padding-top: 99px; } }
+@media (min-width: 901px) {
+  #main > .home > .board:has(.hub-section-nav) { padding-top: 99px; }
+  .home .hub-masthead { padding-bottom: 22.625px; }
+}
 @media (max-width: 900px) { .home .hub-masthead { grid-template-columns: minmax(0, 1fr); } .home .hub-masthead form { width: 100%; } .hub-section-nav { border-bottom: 0; } }
 @media (max-width: 600px) {
   #main > .page-head > .wrap > .lede { display: none; }
