@@ -19,8 +19,8 @@ export default function Blog() {
   const validTopic = (value?: string | null) => value && T[value] ? value : 'all'
   const [topic, setTopic] = useState(validTopic(saved?.topic ?? topicParam))
   const sorted = useMemo(() => [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)), [])
-  // The Hub topics, in their shared order, that have at least one article (plus the one a link asked for).
-  const topicChips = useMemo(() => PILLARS.filter(([slug]) => slug === topic || articles.some(a => (a.topics || []).includes(slug))), [topic])
+  // Show every Hub topic, including new topics awaiting their first article.
+  const topicChips = PILLARS
   const searching = !!query.trim()
   const hits = filterArticles(sorted, query, searching ? 'all' : topic).filter(a => !query.trim() || a.title.toLowerCase().includes(query.trim().toLowerCase()))
   const [shown, setShown] = useState(saved?.shown ?? BLOG_INITIAL_ARTICLE_COUNT)

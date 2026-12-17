@@ -8,6 +8,11 @@ import hormones from '../assets/topics/hormones-new.webp.asset.json'
 import metabolic from '../assets/topics/metabolic-health-matched.webp.asset.json'
 import nutrition from '../assets/topics/nutrition-matched.webp.asset.json'
 import skincare from '../assets/topics/skincare-matched.webp.asset.json'
+import peptides from '../assets/knowledge/webp/peptides.asset.json'
+import meditation from '../assets/knowledge/webp/meditation.asset.json'
+import mitochondria from '../assets/knowledge/webp/mitochondria.asset.json'
+import genetics from '../assets/knowledge/webp/genetic-testing.asset.json'
+import fasting from '../assets/knowledge/webp/intermittent-fasting.asset.json'
 
 const artwork: Record<string, { url: string; alt: string }> = {
   cognition: { url: cognition.url, alt: 'Human brain with fine neural connections' },
@@ -20,6 +25,14 @@ const artwork: Record<string, { url: string; alt: string }> = {
   'metabolic-health': { url: metabolic.url, alt: 'Muscle fiber cutaway showing mitochondria and cellular energy pathways' },
   nutrition: { url: nutrition.url, alt: 'Salmon, avocado, greens, berries, nuts and egg above a separate group of capsules, softgels and tablets' },
   skincare: { url: skincare.url, alt: 'Woman applying a clear serum droplet to naturally healthy skin' },
+  peptides: { url: peptides.url, alt: 'Peptides illustration' },
+  meditation: { url: meditation.url, alt: 'Meditation illustration' },
+  fitness: { url: performance.url, alt: 'Dumbbell beside a muscle fiber cutaway' },
+  mitochondria: { url: mitochondria.url, alt: 'Mitochondria illustration' },
+  genetics: { url: genetics.url, alt: 'Genetic testing illustration' },
+  aesthetics: { url: skincare.url, alt: 'Woman applying a clear serum droplet to naturally healthy skin' },
+  supplements: { url: nutrition.url, alt: 'Foods alongside capsules, softgels and tablets' },
+  fasting: { url: fasting.url, alt: 'Intermittent fasting illustration' },
 }
 
 // Apply defaults before merging saved edits, so an explicit removal stays removed.

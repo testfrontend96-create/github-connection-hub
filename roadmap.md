@@ -85,6 +85,7 @@
 - [x] Match the detail search field to the homepage glass style, reduce its width by 30%, and verify desktop and phone.
 
 # Blog browsing
+- [x] Add Peptides, Meditation, Fitness, Mitochondria, Genetics, Aesthetics, Supplements and Fasting to shared topics, Blog chips and Admin choices; verify filters and topic pages without reassigning existing articles.
 - [x] Add a search clear button and selected Search Results chip; topic clicks leave search, verified on desktop/phone with history restoration.
 - [x] Load more adds 15 articles; browser Back restores loaded articles, filters and exact scroll position, verified on desktop and phone.
 

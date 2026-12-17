@@ -190,6 +190,8 @@ export function rebuildContent() {
   fill(PILLARS, ([
     'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
     'hormones', 'cognition', 'metabolic-health', 'skincare',
+    'peptides', 'meditation', 'fitness', 'mitochondria', 'genetics',
+    'aesthetics', 'supplements', 'fasting',
   ] as string[]).filter((slug) => !RETIRED.has(slug) && T[slug]).map((slug) => [slug, T[slug].name] as [string, string]))
   fill(FRONT_PILLARS, PILLARS.filter(([s]) => s !== 'metabolic-health'))
   fill(SUB_TOPICS, FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l] as [string, string]))

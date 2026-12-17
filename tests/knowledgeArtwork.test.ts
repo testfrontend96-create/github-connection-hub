@@ -32,7 +32,10 @@ test('every built-in Topic picture is a small WebP', () => {
   const pointers = readdirSync('src/assets/topics')
     .filter(name => name.endsWith('.asset.json'))
     .map(name => readPointer(`src/assets/topics/${name}`))
-  pointers.push(readPointer('src/assets/knowledge/webp/zone-2-training.asset.json'))
+  // Topics can reuse optimized Knowledge Base artwork rather than duplicate files.
+  pointers.push(...readdirSync('src/assets/knowledge/webp')
+    .filter(name => name.endsWith('.asset.json'))
+    .map(name => readPointer(`src/assets/knowledge/webp/${name}`)))
   for (const topic of topics) {
     const image = withTopicArtwork(topic).image
     expect(image).toMatch(/\.webp$/)

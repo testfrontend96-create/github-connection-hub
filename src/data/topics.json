@@ -191,5 +191,117 @@
       "melatonin"
     ],
     "icon": "flame"
+  },
+  {
+    "slug": "peptides",
+    "name": "Peptides",
+    "tagline": "Explore cellular signals and emerging research",
+    "question": "What should I know about peptides?",
+    "summary": "Explore peptides in biohacking research, from cellular signaling to skin, hair and recovery. Distinguish established medical uses from experimental approaches and unsupported claims.",
+    "intro": [
+      "Peptides are short chains of amino acids with many different roles. Evidence for one peptide or application does not establish that another is effective or safe.",
+      "Start with the biology and the quality of the research. Experimental peptides and self-prescribed injections carry risks; treatment decisions belong with a qualified clinician."
+    ],
+    "beginnerPath": ["peptides", "red-light-therapy"],
+    "color": "#4D4DC4",
+    "icon": "bolt"
+  },
+  {
+    "slug": "meditation",
+    "name": "Meditation",
+    "tagline": "Train attention, build awareness",
+    "question": "How can I make meditation a consistent practice?",
+    "summary": "Meditation explores attention, awareness and the relationship between stress and everyday wellbeing. This topic brings together practical approaches, research and ways to reflect on your experience.",
+    "intro": [
+      "Meditation includes many practices, from observing the breath to guided sessions and mindful movement. Begin with a short, manageable routine rather than treating it as a performance target.",
+      "Notice how the practice affects you over time. It is not a substitute for mental health care, and distressing experiences are a reason to pause and seek appropriate support."
+    ],
+    "beginnerPath": ["meditation", "breathwork", "hrv"],
+    "color": "#5757D7",
+    "icon": "brain"
+  },
+  {
+    "slug": "fitness",
+    "name": "Fitness",
+    "tagline": "Build a foundation through movement",
+    "question": "Where should I start with fitness?",
+    "summary": "Fitness covers strength, aerobic capacity, mobility and sustainable exercise habits. Explore training fundamentals and useful measurements without losing sight of recovery and everyday wellbeing.",
+    "intro": [
+      "Build a routine around your current ability and goals. Aerobic activity and resistance training offer complementary ways to develop physical capacity; consistency matters more than a complicated programme.",
+      "Increase the challenge gradually and make room for recovery. Exercise symptoms, injuries and medical conditions may require an individually adapted plan with professional guidance."
+    ],
+    "beginnerPath": ["zone-2-training", "vo2-max", "protein-intake", "hrv"],
+    "color": "#4D4DC4",
+    "icon": "bolt"
+  },
+  {
+    "slug": "mitochondria",
+    "name": "Mitochondria",
+    "tagline": "Understand cellular energy",
+    "question": "How do mitochondria relate to health and energy?",
+    "summary": "Mitochondria connect cellular energy production with exercise, metabolism and aging research. Explore the underlying biology and separate emerging interventions from established health habits.",
+    "intro": [
+      "Mitochondria help cells convert nutrients into usable energy and participate in other cellular processes. Their role makes them a frequent focus of biohacking research.",
+      "A finding in cells or animals does not establish a benefit in people. Read research alongside practical foundations such as appropriate exercise, nutrition and sleep, rather than assuming a supplement can diagnose or fix low energy."
+    ],
+    "beginnerPath": ["mitochondria", "zone-2-training", "vo2-max", "nad"],
+    "color": "#6162EB",
+    "icon": "flame"
+  },
+  {
+    "slug": "genetics",
+    "name": "Genetics",
+    "tagline": "Understand your biology without treating it as destiny",
+    "question": "What can genetic testing tell me?",
+    "summary": "Genetics explores DNA, inherited variation and the limits of personalized health predictions. Learn how genetic testing and epigenetics fit into biohacking, including questions about interpretation and privacy.",
+    "intro": [
+      "Genes are one part of health, alongside environment, habits and many other factors. A genetic association is not a diagnosis or a guarantee of a future outcome.",
+      "Before testing, consider what question the result could answer and how the provider handles your information. Clinically significant findings may need confirmation and discussion with a qualified clinician or genetic counselor."
+    ],
+    "beginnerPath": ["genetic-testing", "genetic-counseling", "epigenetics", "biological-age"],
+    "color": "#2E2E88",
+    "icon": "infinity"
+  },
+  {
+    "slug": "aesthetics",
+    "name": "Aesthetics",
+    "tagline": "Skin, hair and appearance through a health lens",
+    "question": "How does biohacking relate to skin and hair?",
+    "summary": "Aesthetics brings together skin, hair, scalp health and appearance-related biohacking research. Explore tools and interventions with attention to evidence, realistic expectations and safety.",
+    "intro": [
+      "This topic provides a broader home for skin and hair research, including light-based tools and emerging regenerative approaches. Appearance outcomes and overall health outcomes are not interchangeable.",
+      "Read claims in the context of the condition studied and the quality of the evidence. Persistent hair loss or skin changes deserve clinical assessment rather than a self-prescribed treatment stack."
+    ],
+    "beginnerPath": ["red-light-therapy", "peptides", "omega-3", "deep-sleep"],
+    "color": "#6B6CFF",
+    "icon": "sun"
+  },
+  {
+    "slug": "supplements",
+    "name": "Supplements",
+    "tagline": "Evaluate the evidence before building a stack",
+    "question": "How do I decide whether a supplement is worth taking?",
+    "summary": "Supplements covers nutrients and other products used in biohacking. Explore evidence, formulation, interactions and individual needs rather than assuming that more products mean better health.",
+    "intro": [
+      "Start with the goal and whether there is a genuine dietary gap or other reason to consider a product. Evidence depends on the ingredient, dose, population and outcome studied.",
+      "Supplements can interact with medicines and are not substitutes for a balanced diet or medical care. Discuss suitability with a qualified professional, especially during pregnancy or when managing a health condition."
+    ],
+    "beginnerPath": ["vitamin-d", "magnesium", "omega-3", "creatine"],
+    "color": "#4243B0",
+    "icon": "leaf"
+  },
+  {
+    "slug": "fasting",
+    "name": "Fasting",
+    "tagline": "Explore meal timing and its trade-offs",
+    "question": "What should I consider before trying fasting?",
+    "summary": "Fasting covers intermittent fasting, time-restricted eating and their place in metabolic health research. Consider nutrition, sustainability and personal risks alongside claims about cellular renewal.",
+    "intro": [
+      "Fasting describes several different eating patterns, not one universal protocol. Research on one schedule or group of people cannot be applied automatically to every other approach.",
+      "Fasting is not appropriate for everyone. Pregnancy, a history of eating disorders, diabetes medications and other health circumstances can change the risks; prolonged fasting requires medical guidance."
+    ],
+    "beginnerPath": ["intermittent-fasting", "autophagy", "fasting-insulin", "continuous-glucose-monitoring"],
+    "color": "#6162EB",
+    "icon": "flame"
   }
 ]
