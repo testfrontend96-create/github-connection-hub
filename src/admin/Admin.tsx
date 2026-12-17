@@ -343,6 +343,7 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
       {upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
       {pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
       {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
+      {isArticle && <span className="adm-mpill" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span>}
       {views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
       {isArticle && mins > 0 && <span className="adm-mpill" data-tip="Reading time">{mins} min</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
