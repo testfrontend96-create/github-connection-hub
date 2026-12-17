@@ -12,7 +12,7 @@ import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
 import { resolveHero, resolveSocialHero, startHereValue } from '../lib/homeSelection'
 import { selectHomePeople } from '../lib/homePeople'
-import { prioritizeTopicStories } from '../lib/homeTopicStories'
+import { selectTopicStories } from '../lib/homeTopicStories'
 import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
 import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
 import blogTileMobile from '../assets/home/blog-tile-mobile.png.asset.json'
@@ -92,7 +92,7 @@ export default function Home() {
     const pool = items.filter((i) => (i.topics || []).includes(slug))
     if (pool.length < 2) return null
     pool.sort((a, b) => (a.k === 'entity' ? 1 : 0) - (b.k === 'entity' ? 1 : 0))
-    const fresh = prioritizeTopicStories(pool.filter((i) => !pillarUsed.has(i.u)).length ? pool.filter((i) => !pillarUsed.has(i.u)) : pool, slug)
+    const fresh = selectTopicStories(pool.filter((i) => !pillarUsed.has(i.u)).length ? pool.filter((i) => !pillarUsed.has(i.u)) : pool, slug)
     const leadI = fresh[0], rest = fresh.slice(1, 4);
     [leadI, ...rest].forEach((i) => pillarUsed.add(i.u))
     return (
