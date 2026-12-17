@@ -56,7 +56,7 @@ export default function Blog() {
             <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'article' : 'articles'}</p>
           </div>
           <div className="chip-row" aria-label="Article topics">
-            {searching && <Button className="chip is-active" aria-pressed={true}>Search Results</Button>}
+            {searching && <Button className="chip is-active" aria-pressed={true}>Search</Button>}
             <Button className={`chip${!searching && topic === 'all' ? ' is-active' : ''}`} aria-pressed={!searching && topic === 'all'} onClick={() => changeTopic('all')}>All topics</Button>
             {topicChips.map(([slug, name]) => <Button key={slug} className={`chip${!searching && topic === slug ? ' is-active' : ''}`} aria-pressed={!searching && topic === slug} onClick={() => changeTopic(slug)}>{name}</Button>)}
           </div>
