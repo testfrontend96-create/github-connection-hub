@@ -335,7 +335,7 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
   return (
     <span className={'adm-meta' + (isArticle ? ' adm-meta--article' : '')}>
       {!isArticle && upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
-      {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-publish-date" data-tip="Published">{I.globe}{pub}</span>}</span> : pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
+      {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}</span> : pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
       {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
       {!isArticle && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
