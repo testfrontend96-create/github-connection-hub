@@ -830,7 +830,7 @@ function HomepageManager() {
   return (
     <>
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Hub hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div></div>
+        <div className="adm-card-head adm-hero-head"><h2>Hub hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div>
         <div className="adm-slots">
           {(['lead', 'blog', 'podcast'] as const).map((slot) => {
             const f = features.find((x) => x.slot === slot)

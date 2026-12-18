@@ -97,6 +97,9 @@
 .adm-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
 .adm-card-head h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .adm-card-head p{color:var(--a-muted);font-size:14px;margin-top:4px;max-width:640px}
+.adm-hero-head{align-items:center}
+.adm-hero-head h2{flex:none}
+.adm-hero-head p{margin:0 0 0 auto;text-align:right}
 .adm-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .adm-search{flex:1;min-width:220px}
 .adm-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--a-line)}
