@@ -2,6 +2,7 @@
 // Sales (Invited Only) admin: Google sign-in, company-domain admins, email overrides.
 import { useCallback, useRef, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../integrations/supabase/client'
 import { lovable } from '../integrations/lovable/index'
@@ -29,6 +30,7 @@ import { pendingCountAfterToggle } from './inboxCount'
 import { adminSortOptions, sortAdminArticles, type ArticleSort } from './articleSort'
 import { DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
+import { featureChooserFromParams, featureChooserParams } from './featureChooser'
 import { formatDuration } from '../lib/activeTime'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
@@ -755,7 +757,17 @@ const EX_KEY: Record<string, string> = { 'Basics': 'basics', 'Cover and summary'
 function HomepageManager() {
   const showViews = canViewCounts()
   const { changes, stage, revision } = useDrafts()
-  const [chooser, setChooser] = useState<string | null>(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const chooser = featureChooserFromParams(searchParams)
+  const setChooser = (value: string | null) => {
+    if (!value && location.state?.admFeatureChooser) navigate(-1)
+    else setSearchParams(featureChooserParams(searchParams, value), {
+      replace: !value,
+      state: { ...location.state, admFeatureChooser: !!value },
+    })
+  }
   const [chooseKind, setChooseKind] = useState<'article' | 'episode'>('article')
   const [chooseQuery, setChooseQuery] = useState('')
   const { rows: pRows } = useRows('problem')
