@@ -175,7 +175,7 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }:
     }
   }, [accountOpen])
   return (
-    <div className="adm-switch-row">
+    <div className="adm-switch-row" role="region" aria-label="Admin view and account controls">
       <div className="adm-seg">
         {items.map(([k, l, ic]) => <button key={k} type="button" className={view === k ? 'is-on' : ''} onClick={() => setView(k)}>{ic}<span>{l}</span></button>)}
       </div>
@@ -220,12 +220,13 @@ function LivePane() {
 }
 
 function Dashboard({ session }: { session: Session }) {
+  const { saveBar } = useDrafts()
   const [view, setView] = useState<View>('panel')
   const [swapped, setSwapped] = useState(false)
   const [tab, setTab] = useState<Tab>('home')
   const body = <PanelBody session={session} tab={tab} setTab={setTab} />
   if (view === 'live') return (
-    <main className="adm adm-full"><ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} /><LivePane /></main>
+    <main className="adm adm-full"><ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} />{saveBar}<LivePane /></main>
   )
   if (view === 'split') {
     const panel = <div className="adm-split-panel">{body}</div>
@@ -255,6 +256,7 @@ const TABS: [Tab, string][] = [
 ]
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
+  const { saveBar } = useDrafts()
   const u = session.user
   const [inbox, setInbox] = useCount('submissions')
   const def = KIND_DEFS.find((d) => d.kind === tab)
@@ -273,6 +275,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
           {adminRole() === 'viewer' && <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span>}
         </div>
       </header>
+      {saveBar}
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>

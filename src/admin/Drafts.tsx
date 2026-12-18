@@ -3,7 +3,7 @@ import { supabase } from '../integrations/supabase/client'
 import { stageChange, type DraftChange } from './draftState'
 import { forgetSavedContent } from '../lib/remote'
 
-const DraftContext = createContext({ changes: [] as DraftChange[], stage: (_c: DraftChange) => {}, revision: 0 })
+const DraftContext = createContext({ changes: [] as DraftChange[], stage: (_c: DraftChange) => {}, revision: 0, saveBar: null as ReactNode })
 export const useDrafts = () => useContext(DraftContext)
 export function DraftProvider({ children }: { children: ReactNode }) {
   const [changes, setChanges] = useState<DraftChange[]>([])
@@ -26,13 +26,13 @@ export function DraftProvider({ children }: { children: ReactNode }) {
     setChanges([]); setRevision(x => x + 1)
     window.dispatchEvent(new Event('hub-admin-saved'))
   }
-  return <DraftContext.Provider value={{ changes, stage: c => setChanges(prev => stageChange(prev, c)), revision }}>
-    <div className="adm adm-savebar" role="region" aria-label="Publish changes">
+  const saveBar = <div className="adm adm-savebar" role="region" aria-label="Publish changes">
       <span>{busy ? 'Saving changes…' : changes.length ? `${changes.length} unpublished change${changes.length === 1 ? '' : 's'}` : 'All changes saved'}</span>
       {error && <span className="adm-err" role="alert">{error}</span>}
       <div><button type="button" className="adm-pill" disabled={!changes.length || busy} onClick={() => { setChanges([]); setError(''); setRevision(x => x + 1) }}>Discard changes</button>
       <button type="button" className="adm-btn" disabled={!changes.length || busy} onClick={publish}>Save changes</button></div>
     </div>
+  return <DraftContext.Provider value={{ changes, stage: c => setChanges(prev => stageChange(prev, c)), revision, saveBar }}>
     <fieldset className="adm-workspace" disabled={busy}>{children}</fieldset>
   </DraftContext.Provider>
 }
