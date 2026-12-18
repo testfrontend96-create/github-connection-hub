@@ -596,7 +596,7 @@ function ContentManager({ def }: { def: KindDef }) {
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <div className="adm-seg adm-seg--sm">
-          {(['all', 'active', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}</button>)}
+          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}</button>)}
         </div>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : (
