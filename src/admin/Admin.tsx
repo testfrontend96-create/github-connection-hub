@@ -318,12 +318,12 @@ const SLOT_LABEL: Record<string, string> = { lead: 'Lead story', blog: 'Blog car
 
 /* ---------------- content manager ---------------- */
 
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function shortDate(v?: string) {
   if (!v) return ''
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v)
-  const d = m ? { mo: +m[2] - 1, day: +m[3] } : (() => { const t = new Date(v); return isNaN(+t) ? null : { mo: t.getMonth(), day: t.getDate() } })()
-  return d ? `${MON[d.mo]} ${d.day}` : ''
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`
+  const d = new Date(v)
+  return isNaN(+d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: string; views?: number }) {
   const pub = shortDate(def.date?.(x))
