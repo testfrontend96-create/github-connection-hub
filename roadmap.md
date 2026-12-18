@@ -27,6 +27,7 @@
 - [x] Verify the latest feed episode and artwork render on the Podcast page.
 
 # Admin refinements
+- [x] Add an Instagram posts list and Admin-only Hub opening counts; verify both homepage post placements, bot exclusion and Admin live-preview exclusion.
 - [x] Three permission levels (Admin, Editor, Viewer): only Admins see Team; access to the Admin page is by explicit grant only, with no automatic company-email access.
 - [x] Add the social media hero card with an Instagram post picker and staged latest/selected choice shared with the homepage.
 - [x] Keep the article editor background visible and stationary, and compact Basics, Cover and summary, and Writer fields; verified independent scrolling, Cancel, and layouts at 390, 768, 1217, 1366 and 1920px.

@@ -149,7 +149,7 @@ export default function Admin() {
 /* ---------------- workspace ---------------- */
 
 type View = 'panel' | 'split' | 'live'
-type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history'
+type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history' | 'instagram'
 
 function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user'] }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
@@ -251,6 +251,7 @@ const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
   ['biohacker', 'Top Biohackers'], ['report', 'Reports'], ['faq', 'FAQ'], ['social', 'Social Media'],
+  ['instagram', 'Instagram posts'],
 ]
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
@@ -275,9 +276,32 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'instagram' ? <InstagramPosts /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
     </div>
   )
+}
+
+function InstagramPosts() {
+  const showStats = canViewCounts()
+  const [counts, setCounts] = useState<Record<string, number> | null>(null)
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    if (!showStats) return
+    supabase.rpc('instagram_open_stats').then(({ data, error }) => {
+      setError(!!error)
+      if (!error) setCounts(Object.fromEntries((data || []).map(r => [r.post_id, Number(r.opens)])))
+    })
+  }, [showStats])
+  const posts = instagramTop(instagram.posts.length)
+  return <section className="adm-card">
+    <div className="adm-card-head"><div><h2>Instagram posts</h2><p>{posts.length} saved posts from @{instagram.account.handle}. This list is a saved snapshot, not a live Instagram feed.</p>{showStats && <p>Openings from the Hub in the last 30 days, counted once per post per browser tab session. These are not Instagram views or unique people.</p>}</div></div>
+    {error && <p className="adm-err">Opening counts could not load. Reopen this section to try again.</p>}
+    <ul className="adm-list">{posts.map(post => <li className="adm-row" key={post.id}>
+      {showStats && <span className="adm-instagram-count" data-tip="Post openings from the Hub, last 30 days" aria-label={counts ? `${counts[post.id] || 0} Hub openings` : 'Loading opening count'}>{I.eye}{counts ? (counts[post.id] || 0).toLocaleString('en-US') : '—'}</span>}
+      <span className="adm-thumb"><Img src={post.image} alt="" loading="lazy" /></span>
+      <div className="adm-row-main"><b>{post.alt || post.id}</b><span className="adm-meta"><span className="adm-publish-date">{shortDate(post.timestamp)}</span><span>{post.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : post.media_type === 'REELS' ? 'Reel' : 'Post'}</span></span><a className="adm-link" href={post.permalink} target="_blank" rel="noopener noreferrer">{I.ext} Open on Instagram</a></div>
+    </li>)}</ul>
+  </section>
 }
 
 function KbTab({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {

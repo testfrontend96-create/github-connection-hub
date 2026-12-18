@@ -92,6 +92,13 @@
       "when": 1797557356392,
       "tag": "0012_track_page_time",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797559445139,
+      "tag": "0013_instagram_post_openings",
+      "breakpoints": true
     }
   ]
 }

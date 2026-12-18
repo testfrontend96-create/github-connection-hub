@@ -198,6 +198,25 @@ export type Database = {
         }
         Relationships: []
       }
+      instagram_openings: {
+        Row: {
+          opened_at: string
+          post_id: string
+          visit: string
+        }
+        ComputedFields: never
+        Insert: {
+          opened_at?: string
+          post_id: string
+          visit: string
+        }
+        Update: {
+          opened_at?: string
+          post_id?: string
+          visit?: string
+        }
+        Relationships: []
+      }
       page_time: {
         Row: {
           id: number
@@ -354,6 +373,13 @@ export type Database = {
         Returns: boolean
       }
       hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
+      instagram_open_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          opens: number
+          post_id: string
+        }[]
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner_email: { Args: { _email: string }; Returns: boolean }
@@ -400,6 +426,15 @@ export type Database = {
       publish_admin_changes: { Args: { changes: Json }; Returns: undefined }
       record_hub_view: {
         Args: { _kind: string; _slug: string }
+        Returns: undefined
+      }
+      record_instagram_open: {
+        Args: {
+          _agent: string
+          _automated: boolean
+          _post_id: string
+          _visit: string
+        }
         Returns: undefined
       }
       request_admin_access: {

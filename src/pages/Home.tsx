@@ -20,6 +20,7 @@ import podcastTileMobile from '../assets/home/podcast-tile-mobile.png.asset.json
 import { Img } from '../components/Img'
 import { KnowledgePicture } from '../components/KnowledgePicture'
 import { useTopicRankingVersion } from '../lib/topicRanking'
+import { trackInstagramOpen } from '../lib/instagramTracking'
 import {
   feed, problems, FRONT_PILLARS, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip,
@@ -148,7 +149,7 @@ export default function Home() {
           <Tile item={{ ...tileA, img: blogTilePhoto.url, imgMobile: tileA.img || blogTileMobile.url }} cls="tile--a" />
           <Tile item={{ ...tileB, img: podcastTilePhoto.url, imgMobile: tileB.img || podcastTileMobile.url }} cls="tile--b" />
           {instagramPost && (
-            <a className="tile tile--instagram" href={instagramPost.permalink} target="_blank" rel="noopener noreferrer" aria-label="View this post on Instagram">
+            <a className="tile tile--instagram" href={instagramPost.permalink} onClick={() => trackInstagramOpen(instagramPost.id)} target="_blank" rel="noopener noreferrer" aria-label="View this post on Instagram">
               <span className="instagram-photo">
                 <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram.account.handle}`} decoding="async" width={1638} height={2047} />
                 <span className="instagram-name" aria-hidden="true"><SocLogo name="Instagram" /></span>
@@ -204,7 +205,7 @@ export default function Home() {
         </div>
         <div className="igrid">
           {instagramTop(4).map((p, i) => (
-            <a key={i} className="ig" href={p.permalink} rel="noopener">
+            <a key={i} className="ig" href={p.permalink} onClick={() => trackInstagramOpen(p.id)} target="_blank" rel="noopener noreferrer" aria-label={`View on Instagram: ${p.alt || p.id}`}>
               <span className="ig-media">
                 <Img src={p.image} alt={p.alt || ''} loading="lazy" decoding="async" />
                 <span className="ig-kind">{p.media_type === 'REELS' ? 'Reel' : p.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : 'Post'}</span>
