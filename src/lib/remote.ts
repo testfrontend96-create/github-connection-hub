@@ -1,3 +1,4 @@
+import { isLikelyBot, type ViewKind } from './viewTarget'
 // Content edits made in the admin panel, loaded before the site renders.
 // Built-in JSON stays the base; rows here add, replace, hide or delete items.
 import { supabase } from '../integrations/supabase/client'
@@ -168,8 +169,8 @@ export const siteSetting = <T = any,>(key: string): T | undefined => remote.sett
 export const popular = (kind: 'article' | 'episode') => remote.popular[kind] ?? []
 
 /** Records one page view for "most popular" (fire-and-forget). */
-export function trackView(kind: 'article' | 'episode' | 'kb' | 'biohacker', slug: string) {
-  if (typeof window === 'undefined' || !slug) return
+export function trackView(kind: ViewKind, slug: string) {
+  if (typeof window === 'undefined' || !slug || isLikelyBot(navigator.userAgent, navigator.webdriver)) return
   const key = `hv:${kind}:${slug}`
   if (sessionStorage.getItem(key)) return
   sessionStorage.setItem(key, '1')

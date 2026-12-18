@@ -1,5 +1,6 @@
 import snapshot from '../data/topic-page-views.json'
 import { HUB_MOUNTS } from './hubAddress'
+import { isLikelyBot } from './viewTarget'
 
 type Topic = { slug: string }
 type Article = { slug: string; topics?: string[] }
@@ -7,10 +8,10 @@ type PageViews = { path: string; views: number }
 let currentPages: PageViews[] = snapshot.pages
 export function setTopicPageViews(pages: PageViews[]) { currentPages = pages }
 
-export function shouldCountHubView(host: string, path: string, userAgent: string) {
+export function shouldCountHubView(host: string, path: string, userAgent: string, webdriver?: boolean) {
   return ['www.biohackers.world', 'biohackers.world', 'biohacking-hub.lovable.app', 'hub.biohackers.world'].includes(host.toLowerCase())
     && /^\/(topics|articles)\/[a-z0-9-]{1,200}$/.test(popularityPath(path))
-    && !/bot|crawler|spider|headless|playwright/i.test(userAgent)
+    && !isLikelyBot(userAgent, webdriver)
 }
 
 /** Root-hosted and proxied addresses refer to the same Hub page. */

@@ -6,7 +6,7 @@ import { useFavicon } from './lib/favicon'
 import Seo from './components/Seo'
 import { checkForNewContent } from './lib/remote'
 import { applyWaitingContent, useContentVersion } from './lib/liveContent'
-import { recordRankingView, refreshTopicRanking } from './lib/topicRanking'
+import { recordPageView, recordRankingView, refreshTopicRanking } from './lib/topicRanking'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
 import KnowledgeBase from './pages/KnowledgeBase'
@@ -65,7 +65,7 @@ function PublicLayout() {
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   useEffect(() => {
     void refreshTopicRanking()
-    if (!new URLSearchParams(search).has('preview')) void recordRankingView(pathname, key)
+    if (!new URLSearchParams(search).has('preview')) { void recordRankingView(pathname, key); recordPageView(pathname) }
   }, [key, pathname, search])
   useEffect(() => {
     const refresh = () => { if (document.visibilityState === 'visible') void refreshTopicRanking() }

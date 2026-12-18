@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import { supabase } from '../integrations/supabase/client'
-import { A, T, rebuildContent } from './data'
+import { A, E, H, PR, T, rebuildContent } from './data'
+import { trackView } from './remote'
+import { viewTarget } from './viewTarget'
 import { popularityPath, setTopicPageViews, shouldCountHubView } from './topicPopularity'
 
 let version = 0
@@ -31,7 +33,7 @@ export function refreshTopicRanking(): Promise<void> {
 }
 
 export async function recordRankingView(path: string, navigationKey: string) {
-  if (lastViewKey === navigationKey || !shouldCountHubView(window.location.hostname, path, navigator.userAgent)) return
+  if (lastViewKey === navigationKey || !shouldCountHubView(window.location.hostname, path, navigator.userAgent, navigator.webdriver)) return
   const [, section, slug] = popularityPath(path).split('/')
   const kind = section === 'topics' ? 'topic' : 'article'
   if (!(kind === 'topic' ? T[slug] : A[slug])) return
@@ -40,4 +42,13 @@ export async function recordRankingView(path: string, navigationKey: string) {
     const { error } = await supabase.rpc('record_hub_view', { _kind: kind, _slug: slug })
     if (!error) await refreshTopicRanking()
   } catch { /* Counting never interrupts reading. */ }
+}
+
+/** Counts a view of any public page that has no counter of its own (articles and episodes count themselves). */
+export function recordPageView(path: string) {
+  const target = viewTarget(popularityPath(path))
+  if (!target) return
+  const known = { entity: E, biohacker: H, topic: T, problem: PR }[target.kind as string]
+  if (known && !known[target.slug]) return
+  trackView(target.kind, target.slug)
 }

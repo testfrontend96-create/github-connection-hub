@@ -78,6 +78,13 @@
       "when": 1797541719699,
       "tag": "0010_automatic_hub_topic_popularity",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797556746539,
+      "tag": "0011_track_more_page_views",
+      "breakpoints": true
     }
   ]
 }

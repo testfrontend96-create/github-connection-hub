@@ -333,11 +333,13 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
   const isArticle = def.kind === 'article'
   const plainDates = ['article', 'episode', 'entity', 'howto', 'topic', 'faq', 'biohacker', 'report'].includes(def.kind)
   const rest = isArticle ? '' : def.sub(x)
+  const who = def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>
   return (
     <span className={'adm-meta' + (isArticle ? ' adm-meta--article' : '')}>
       {!isArticle && upd && <span className={plainDates ? "adm-update-date" : "adm-mpill"} data-tip="Last updated">{!plainDates && I.pencil}{upd}</span>}
-      {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}</span> : pub && <span className={plainDates ? "adm-publish-date" : "adm-mpill"} data-tip="Published">{!plainDates && I.globe}{pub}</span>}
-      {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
+      {isArticle && who}
+      {isArticle ? <>{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}{x._origin === 'edited' && <span className="adm-updated">Updated{upd && <i data-tip="Last updated">{upd}</i>}</span>}</> : pub && <span className={plainDates ? "adm-publish-date" : "adm-mpill"} data-tip="Published">{!plainDates && I.globe}{pub}</span>}
+      {!isArticle && who}
       {!isArticle && def.kind !== 'episode' && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
     </span>
@@ -573,13 +575,13 @@ function ContentManager({ def }: { def: KindDef }) {
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
-                  {def.kind === 'article' && x._origin === 'edited' ? <span className="adm-update-status"><span className="adm-tag">Updated</span>{shortDate(rowOf(x._slug)?.updated_at) && <span className="adm-update-date" data-tip="Last updated">{shortDate(rowOf(x._slug)?.updated_at)}</span>}</span> : x._origin !== 'built-in' && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
+                  {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
                 </button>
                 <span className="adm-row-tags adm-row-tags--out">
-                  {def.kind === 'article' && x._origin === 'edited' ? <span className="adm-update-status"><span className="adm-tag">Updated</span>{shortDate(rowOf(x._slug)?.updated_at) && <span className="adm-update-date" data-tip="Last updated">{shortDate(rowOf(x._slug)?.updated_at)}</span>}</span> : x._origin !== 'built-in' && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
+                  {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
