@@ -3269,5 +3269,139 @@
       "omega-3"
     ],
     "updated": "2026-12-11"
+  },
+  {
+    "slug": "resveratrol",
+    "name": "Resveratrol",
+    "type": "molecule",
+    "aka": [
+      "Trans-resveratrol",
+      "3,5,4′-trihydroxystilbene"
+    ],
+    "topics": [
+      "supplements",
+      "longevity"
+    ],
+    "evidence": "Emerging",
+    "summary": "Resveratrol is a plant polyphenol found in grapes, berries and peanuts. It is studied for effects on cellular signalling, metabolism and healthy aging, but human research has not established that supplementation extends lifespan or prevents age-related disease.",
+    "keyFacts": [
+      {
+        "label": "Class",
+        "value": "Plant polyphenol (stilbene)"
+      },
+      {
+        "label": "Food sources",
+        "value": "Grapes, berries and peanuts"
+      },
+      {
+        "label": "Common supplement form",
+        "value": "Trans-resveratrol"
+      },
+      {
+        "label": "Evidence in humans",
+        "value": "Limited and inconsistent; longevity benefits unproven"
+      },
+      {
+        "label": "Dosing",
+        "value": "No established dose for healthy aging"
+      }
+    ],
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "What resveratrol is",
+        "id": "what-resveratrol-is"
+      },
+      {
+        "t": "p",
+        "text": "Resveratrol is a naturally occurring polyphenol that plants produce. Grapes and several other foods contain small amounts; supplements provide concentrated doses. Eating these foods is not equivalent to taking a high-dose supplement."
+      },
+      {
+        "t": "h2",
+        "text": "Why biohackers discuss it",
+        "id": "why-biohackers-discuss-it"
+      },
+      {
+        "t": "p",
+        "text": "Laboratory and animal research has explored resveratrol’s effects on pathways involved in oxidative stress, inflammation and cellular energy regulation, including sirtuin signalling. These findings are hypotheses for human research, not proof of an anti-aging treatment."
+      },
+      {
+        "t": "h2",
+        "text": "What human studies show",
+        "id": "what-human-studies-show"
+      },
+      {
+        "t": "p",
+        "text": "Human trials have examined metabolism and other biomarkers, but results vary with the population, formulation and dose. A change in a laboratory marker does not establish a longer or healthier life. There is no established resveratrol regimen for extending human lifespan."
+      },
+      {
+        "t": "p",
+        "text": "Resveratrol is rapidly metabolised after oral intake. Claims that a particular formulation or supplement stack guarantees meaningful longevity benefits go beyond the available clinical evidence."
+      },
+      {
+        "t": "h2",
+        "text": "Safety and interactions",
+        "id": "safety-and-interactions"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "High doses can cause nausea, abdominal pain, gas and diarrhoea.",
+          "Resveratrol may increase bleeding risk when taken with blood thinners such as warfarin. Discuss it with the prescribing clinician before use.",
+          "Tell your healthcare team about supplement use, particularly before surgery or during treatment for a medical condition.",
+          "Food sources do not justify drinking alcohol for health benefits."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "How to evaluate a supplement",
+        "id": "how-to-evaluate-a-supplement"
+      },
+      {
+        "t": "p",
+        "text": "Check the ingredient, stated amount and independent quality testing rather than relying on anti-aging marketing. Research doses are not personal recommendations. Ask a clinician or pharmacist about suitability and interactions before starting a concentrated supplement."
+      },
+      {
+        "t": "h2",
+        "text": "Sources",
+        "id": "sources"
+      },
+      {
+        "t": "p",
+        "text": "[Memorial Sloan Kettering: Resveratrol](https://www.mskcc.org/cancer-care/integrative-medicine/herbs/resveratrol) — clinical overview, side effects and interactions."
+      },
+      {
+        "t": "p",
+        "text": "[Clinical trials of resveratrol](https://doi.org/10.1111/j.1749-6632.2010.05853.x) — review of human pharmacokinetics, safety and clinical research."
+      },
+      {
+        "t": "p",
+        "text": "[Repeat-dose study in healthy volunteers](https://pmc.ncbi.nlm.nih.gov/articles/PMC2982884/) — short-term safety and metabolism; higher doses caused gastrointestinal symptoms."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is resveratrol proven to slow aging in humans?",
+        "a": "No. Preclinical findings and changes in biomarkers do not prove that resveratrol extends human lifespan or prevents age-related disease."
+      },
+      {
+        "q": "Is trans-resveratrol the same as resveratrol?",
+        "a": "Trans-resveratrol is one form of the resveratrol molecule and is commonly used in supplements. The label alone does not establish a clinical benefit."
+      },
+      {
+        "q": "What dose should I take?",
+        "a": "There is no established dose for healthy aging. Study doses vary and should not be treated as personal recommendations; discuss suitability with a clinician or pharmacist."
+      },
+      {
+        "q": "Can resveratrol interact with medication?",
+        "a": "Yes. It may increase bleeding risk with blood thinners, including warfarin. Tell your healthcare team about any resveratrol supplement before use."
+      }
+    ],
+    "related": [
+      "nmn",
+      "nad",
+      "omega-3"
+    ],
+    "updated": "2026-12-18"
   }
 ]
