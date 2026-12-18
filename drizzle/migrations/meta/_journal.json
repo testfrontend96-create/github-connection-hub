@@ -85,6 +85,13 @@
       "when": 1797556746539,
       "tag": "0011_track_more_page_views",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797557356392,
+      "tag": "0012_track_page_time",
+      "breakpoints": true
     }
   ]
 }

@@ -22,3 +22,12 @@ export function viewTarget(path: string): ViewTarget | null {
   const m = /^\/([a-z-]+)\/([a-z0-9-]{1,200})$/.exec(clean)
   return m && DETAIL[m[1]] ? { kind: DETAIL[m[1]], slug: m[2] } : null
 }
+
+/** Every public page whose reading time is measured: the counted pages plus articles and episodes. */
+export function timeTarget(path: string): ViewTarget | null {
+  const own = viewTarget(path)
+  if (own) return own
+  const clean = path.split(/[?#]/, 1)[0].replace(/\/+$/, '')
+  const m = /^\/(articles|podcast)\/([a-z0-9-]{1,200})$/.exec(clean)
+  return m ? { kind: m[1] === 'articles' ? 'article' : 'episode', slug: m[2] } : null
+}

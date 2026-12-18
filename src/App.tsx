@@ -6,6 +6,7 @@ import { useFavicon } from './lib/favicon'
 import Seo from './components/Seo'
 import { checkForNewContent } from './lib/remote'
 import { applyWaitingContent, useContentVersion } from './lib/liveContent'
+import { trackPageTime } from './lib/pageTime'
 import { recordPageView, recordRankingView, refreshTopicRanking } from './lib/topicRanking'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
@@ -67,6 +68,9 @@ function PublicLayout() {
     void refreshTopicRanking()
     if (!new URLSearchParams(search).has('preview')) { void recordRankingView(pathname, key); recordPageView(pathname) }
   }, [key, pathname, search])
+  // One timed visit per page: filter and search changes on the same page keep the same visit.
+  const isPreview = new URLSearchParams(search).has('preview')
+  useEffect(() => (isPreview ? undefined : trackPageTime(pathname)), [pathname, isPreview])
   useEffect(() => {
     const refresh = () => { if (document.visibilityState === 'visible') void refreshTopicRanking() }
     const timer = window.setInterval(refresh, 60_000)

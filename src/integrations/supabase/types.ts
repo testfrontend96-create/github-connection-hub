@@ -198,6 +198,34 @@ export type Database = {
         }
         Relationships: []
       }
+      page_time: {
+        Row: {
+          id: number
+          kind: string
+          recorded_at: string
+          seconds: number
+          slug: string
+          visit: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          kind: string
+          recorded_at?: string
+          seconds: number
+          slug: string
+          visit: string
+        }
+        Update: {
+          id?: never
+          kind?: string
+          recorded_at?: string
+          seconds?: number
+          slug?: string
+          visit?: string
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           id: number
@@ -354,6 +382,14 @@ export type Database = {
       }
       my_admin_role: { Args: Record<PropertyKey, never>; Returns: string }
       my_team_role: { Args: Record<PropertyKey, never>; Returns: string }
+      page_time_stats: {
+        Args: { _kind: string }
+        Returns: {
+          avg_seconds: number
+          slug: string
+          visits: number
+        }[]
+      }
       popular_items: {
         Args: { _kind: string; _limit?: number }
         Returns: {

@@ -27,6 +27,7 @@ import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
 import { pendingCountAfterToggle } from './inboxCount'
 import { sortAdminArticles, type ArticleSort } from './articleSort'
+import { formatDuration } from '../lib/activeTime'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -325,7 +326,7 @@ function shortDate(v?: string) {
   const d = new Date(v)
   return isNaN(+d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
-function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: string; views?: number }) {
+function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updated?: string; views?: number; time?: number }) {
   const pub = shortDate(def.date?.(x))
   const upd = x._origin !== 'built-in' ? shortDate(updated) : ''
   const a = def.author?.(x)
@@ -341,6 +342,7 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
       {isArticle ? <>{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}{x._origin === 'edited' && <span className="adm-updated">Updated{upd && <i data-tip="Last updated">{upd}</i>}</span>}</> : pub && <span className={plainDates ? "adm-publish-date" : "adm-mpill"} data-tip="Published">{!plainDates && I.globe}{pub}</span>}
       {!isArticle && who}
       {!isArticle && def.kind !== 'episode' && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
+      {time ? <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatDuration(time)}</span> : null}
       {rest && <span className="adm-meta-rest">{rest}</span>}
     </span>
   )
@@ -465,9 +467,11 @@ function ContentManager({ def }: { def: KindDef }) {
     })
   }, [def.kind])
   const [views, setViews] = useState<Record<string, number> | null>(null)
+  const [times, setTimes] = useState<Record<string, number>>({})
   const showViews = canViewCounts()
   useEffect(() => {
     if (!showViews || (def.kind !== 'article' && def.kind !== 'episode')) return
+    supabase.rpc('page_time_stats', { _kind: def.kind }).then(({ data }) => setTimes(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.avg_seconds) || 0]))))
     supabase.rpc('popular_items', { _kind: def.kind, _limit: 5000 }).then(({ data }) => setViews(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.views) || 0]))))
   }, [def.kind, showViews])
 
@@ -574,7 +578,7 @@ function ContentManager({ def }: { def: KindDef }) {
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
-                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} />
+                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} time={showViews && (def.kind === 'article' || def.kind === 'episode') ? times[x._slug] : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}

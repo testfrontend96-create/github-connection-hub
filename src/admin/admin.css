@@ -412,6 +412,8 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-row--article .adm-meta--article{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;overflow:visible}
 .adm-updated{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;color:var(--a-muted);white-space:nowrap}
 .adm-updated i{font-style:italic}
+.adm-read-time{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--a-muted);white-space:nowrap}
+.adm-read-time svg{width:12px;height:12px;flex:none}
 .adm-meta--article>.adm-mpill--who{justify-self:start;max-width:100%;box-sizing:border-box}
 :is(.adm-row--article,.adm-row--episode)>.adm-xpanel{grid-column:1/-1}
 @media (min-width:641px) and (max-width:1100px){
