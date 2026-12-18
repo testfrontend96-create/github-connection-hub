@@ -53,8 +53,11 @@
 /* view switcher */
 .adm-switch-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .adm-full .adm-switch-row{margin:0}
-.adm-account-tools{display:flex;gap:8px;margin-left:auto}
+.adm-account-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto;max-width:100%}
 .adm-account-tools>.adm-pill{height:38px}
+.adm-signout-group{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.adm-signout-group>.adm-pill{height:38px}
+.adm-account-email{font-size:13px;color:var(--a-muted);overflow-wrap:anywhere;min-width:0}
 .adm-switch-row>.adm-pill,.adm-tabs>.adm-pill{height:38px}
 .adm-seg{height:38px;align-items:center;box-sizing:border-box}.adm-seg button{padding-top:0;padding-bottom:0;height:28px}
 .adm-seg{display:inline-flex;border:1px solid var(--a-line2);background:var(--a-fill);border-radius:999px;padding:4px;gap:2px}
@@ -66,12 +69,12 @@
 
 /* header */
 .adm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;border:1px solid var(--a-line);background:var(--a-fill);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:26px;padding:28px}
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:26px;padding:18px 28px}
 .adm-me{display:flex;gap:16px;align-items:center}
 .adm-me img,.adm-avatar{width:56px;height:56px;border-radius:999px;object-fit:cover;background:rgba(16,18,32,.1);display:grid;place-items:center;font-size:22px;font-weight:600}
-.adm-me h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
-.adm-me p{color:var(--a-muted);font-size:14px}
+.adm-me h1{font-size:14px;font-weight:600;color:var(--a-muted);letter-spacing:-.02em;line-height:1.15}
 .adm-kicker{display:block;font-size:13px;font-weight:600;color:var(--a-muted);letter-spacing:-.005em}
+.adm-me .adm-kicker{font-size:26px;color:#000;line-height:1.2}
 .adm-head-tools{display:flex;flex-wrap:wrap;gap:8px}
 .adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .adm-body{position:relative}
@@ -219,7 +222,7 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 @media (max-width:640px){
   .adm-page{padding:16px 14px}
   .adm-form,.adm-dict{grid-template-columns:1fr}
-  .adm-head{padding:20px}
+  .adm-head{padding:14px 20px}
   .adm-row{flex-wrap:wrap}
   .adm-row-tags{order:3;justify-content:flex-start}
   .adm-modal-head,.adm-modal-body,.adm-modal-foot{padding-left:18px;padding-right:18px}
