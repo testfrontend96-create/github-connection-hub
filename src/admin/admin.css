@@ -68,6 +68,7 @@
 .adm-seg button{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:rgba(16,18,32,.7)}
 .adm-seg button:hover{color:#101220}
 .adm-seg button.is-on{background:#101220;color:#fff}
+.adm-toolbar>.adm-seg button.is-on{background:rgba(16,18,32,.12);color:#101220}
 .adm-seg--sm button{padding:6px 12px;font-size:12.5px}
 .adm-seg--fill{display:flex;width:100%}.adm-seg--fill button{flex:1;justify-content:center;padding:6px 6px}
 
