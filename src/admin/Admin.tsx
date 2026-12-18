@@ -153,6 +153,7 @@ type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history'
 
 function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
+  const [requests] = useCount('admin_requests')
   return (
     <div className="adm-switch-row">
       <div className="adm-seg">
@@ -160,7 +161,10 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab }: { vie
       </div>
       {view === 'split' && <button type="button" className="adm-pill" onClick={() => setSwapped(!swapped)}>{I.swap} Swap sides</button>}
       <a className="adm-pill" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a>
-      <button type="button" className={tab === 'history' ? 'adm-pill adm-switch-end is-on' : 'adm-pill adm-switch-end'} onClick={() => { setTab('history'); if (view === 'live') setView('panel') }}>{I.history} History</button>
+      <div className="adm-account-tools">
+        {canManageTeam() && <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => { setTab('admins'); if (view === 'live') setView('panel') }}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>}
+        <button type="button" className="adm-pill" onClick={signOut}>{I.logout} Sign out</button>
+      </div>
     </div>
   )
 }
@@ -225,7 +229,6 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
   const name = (u.user_metadata?.full_name || u.user_metadata?.name || u.email) as string
   const avatar = (u.user_metadata?.avatar_url || u.user_metadata?.picture) as string | undefined
   const [inbox, setInbox] = useCount('submissions')
-  const [requests] = useCount('admin_requests')
   const def = KIND_DEFS.find((d) => d.kind === tab)
   return (
     <div className="adm-body">
@@ -240,10 +243,8 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         </div>
         <div className="adm-head-tools">
           <button type="button" className={tab === 'inbox' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('inbox')}>{I.inbox} Inbox{inbox ? <b className="adm-count">{inbox}</b> : null}</button>
-          {canManageTeam()
-            ? <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('admins')}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>
-            : adminRole() === 'viewer' ? <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span> : null}
-          <button type="button" className="adm-pill" onClick={signOut}>{I.logout} Sign out</button>
+          <button type="button" className={tab === 'history' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('history')}>{I.history} History</button>
+          {adminRole() === 'viewer' && <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span>}
         </div>
       </header>
       <nav className="adm-tabs" aria-label="Sections">
