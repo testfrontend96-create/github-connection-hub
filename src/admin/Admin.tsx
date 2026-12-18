@@ -156,6 +156,24 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }:
   const [requests] = useCount('admin_requests')
   const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email || '') as string
   const avatar = (user.user_metadata?.avatar_url || user.user_metadata?.picture) as string | undefined
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef<HTMLDivElement>(null)
+  const accountButtonRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!accountOpen) return
+    const outside = (event: PointerEvent) => {
+      if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false)
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setAccountOpen(false); accountButtonRef.current?.focus() }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [accountOpen])
   return (
     <div className="adm-switch-row">
       <div className="adm-seg">
@@ -165,10 +183,15 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }:
       <a className="adm-pill" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a>
       <div className="adm-account-tools">
         {canManageTeam() && <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => { setTab('admins'); if (view === 'live') setView('panel') }}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>}
-        <div className="adm-signout-group">
-          {avatar ? <Img className="adm-account-avatar" src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-account-avatar">{name[0]?.toUpperCase()}</span>}
-          <span className="adm-account-email">{user.email}</span>
-          <button type="button" className="adm-pill" onClick={signOut}>{I.logout} Sign out</button>
+        <div className="adm-account-menu" ref={accountRef}>
+          <button type="button" className="adm-pill adm-user-button" ref={accountButtonRef} aria-expanded={accountOpen} aria-controls="adm-account-options" onClick={() => setAccountOpen(!accountOpen)}>
+            {avatar ? <Img className="adm-account-avatar" src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-account-avatar" aria-hidden="true">{name[0]?.toUpperCase()}</span>}
+            <span className="adm-account-email">{user.email}</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          {accountOpen && <div className="adm-account-options" id="adm-account-options">
+            <button type="button" onClick={signOut}>{I.logout} Sign out</button>
+          </div>}
         </div>
       </div>
     </div>
@@ -239,7 +262,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <header className="adm-head">
         <div className="adm-me">
           <div>
-            <span className="adm-kicker">Hub Admin Panel</span>
+            <span className="adm-kicker">Hub Admin</span>
             <h1>Biohacking Hub</h1>
           </div>
         </div>

@@ -55,8 +55,11 @@
 .adm-full .adm-switch-row{margin:0}
 .adm-account-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto;max-width:100%}
 .adm-account-tools>.adm-pill{height:38px}
-.adm-signout-group{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
-.adm-signout-group>.adm-pill{height:38px}
+.adm-account-menu{position:relative;min-width:0;max-width:100%;z-index:50}
+.adm-user-button{height:38px;max-width:100%;padding:3px 10px 3px 4px;white-space:normal}
+.adm-account-options{position:absolute;top:calc(100% + 6px);right:0;min-width:160px;padding:6px;border:1px solid var(--a-line2);border-radius:14px;background:var(--a-panel);box-shadow:0 12px 30px rgba(16,18,32,.14)}
+.adm-account-options>button{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:9px;font-size:13px;text-align:left}
+.adm-account-options>button:hover,.adm-account-options>button:focus-visible{background:var(--a-fill)}
 .adm-account-email{font-size:13px;color:var(--a-muted);overflow-wrap:anywhere;min-width:0}
 .adm-switch-row>.adm-pill,.adm-tabs>.adm-pill{height:38px}
 .adm-seg{height:38px;align-items:center;box-sizing:border-box}.adm-seg button{padding-top:0;padding-bottom:0;height:28px}
