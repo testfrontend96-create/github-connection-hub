@@ -331,13 +331,14 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
   const a = def.author?.(x)
   const first = (a?.name || '').trim().split(/\s+/)[0]
   const isArticle = def.kind === 'article'
+  const plainDates = ['article', 'episode', 'entity', 'howto', 'topic', 'faq', 'biohacker', 'report'].includes(def.kind)
   const rest = isArticle ? '' : def.sub(x)
   return (
     <span className={'adm-meta' + (isArticle ? ' adm-meta--article' : '')}>
-      {!isArticle && upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
-      {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}</span> : pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
+      {!isArticle && upd && <span className={plainDates ? "adm-update-date" : "adm-mpill"} data-tip="Last updated">{!plainDates && I.pencil}{upd}</span>}
+      {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}</span> : pub && <span className={plainDates ? "adm-publish-date" : "adm-mpill"} data-tip="Published">{!plainDates && I.globe}{pub}</span>}
       {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
-      {!isArticle && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
+      {!isArticle && def.kind !== 'episode' && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
     </span>
   )
@@ -563,8 +564,8 @@ function ContentManager({ def }: { def: KindDef }) {
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
             return (
-              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : '') + (x._visible ? '' : ' is-hidden')}>
-                {def.kind === 'article' && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}</span>}
+              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (x._visible ? '' : ' is-hidden')}>
+                {(def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}</span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
