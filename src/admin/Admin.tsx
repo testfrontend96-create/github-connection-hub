@@ -324,28 +324,19 @@ function shortDate(v?: string) {
   const d = m ? { mo: +m[2] - 1, day: +m[3] } : (() => { const t = new Date(v); return isNaN(+t) ? null : { mo: t.getMonth(), day: t.getDate() } })()
   return d ? `${MON[d.mo]} ${d.day}` : ''
 }
-function readMins(x: any) {
-  const r = x.readTime
-  if (typeof r === 'number') return r
-  const n = parseInt(String(r || ''), 10)
-  return isNaN(n) ? 0 : n
-}
 function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: string; views?: number }) {
   const pub = shortDate(def.date?.(x))
   const upd = x._origin !== 'built-in' ? shortDate(updated) : ''
   const a = def.author?.(x)
   const first = (a?.name || '').trim().split(/\s+/)[0]
   const isArticle = def.kind === 'article'
-  const mins = isArticle ? readMins(x) : 0
   const rest = isArticle ? '' : def.sub(x)
   return (
-    <span className="adm-meta">
-      {upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
-      {pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
+    <span className={'adm-meta' + (isArticle ? ' adm-meta--article' : '')}>
+      {isArticle ? <span className="adm-meta-updated">{upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}</span> : upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
+      {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}</span> : pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
       {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
-      {isArticle && <span className="adm-mpill" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span>}
-      {views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
-      {isArticle && mins > 0 && <span className="adm-mpill" data-tip="Reading time">{mins} min</span>}
+      {!isArticle && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
     </span>
   )
@@ -557,10 +548,11 @@ function ContentManager({ def }: { def: KindDef }) {
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
             return (
-              <li key={x._slug} className={'adm-row' + (x._visible ? '' : ' is-hidden')}>
+              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : '') + (x._visible ? '' : ' is-hidden')}>
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
+                {def.kind === 'article' && <span className="adm-article-views">{views && <span className="adm-mpill" data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}{(views[x._slug] || 0).toLocaleString('en-US')}</span>}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
-                  <b>{def.title(x) || <em>Untitled</em>}</b>
+                  {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {x._origin !== 'built-in' && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
