@@ -488,6 +488,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const shown = def.kind === 'article' ? sortAdminArticles(filtered, articleSort, x => ({
     slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
     topic: def.sub(x), publishDate: def.date?.(x),
+    views: views?.[x._slug] || 0,
     updatedDate: x._origin === 'built-in' ? '' : rowOf(x._slug)?.updated_at,
   })) : filtered
   const write = async (slug: string, patch: Partial<ContentRow>, action: string) => {
@@ -553,6 +554,7 @@ function ContentManager({ def }: { def: KindDef }) {
           <option value="title">Title (A–Z)</option>
           <option value="topic">Topic (A–Z)</option>
           <option value="updatedDate">Updated date (newest first)</option>
+          <option value="views">Views (highest first)</option>
         </select>}
         <div className="adm-seg adm-seg--sm">
           {(['all', 'updated', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'updated' ? 'Updated' : 'Hidden'}</button>)}

@@ -21,3 +21,18 @@ it('sorts topics alphabetically, unassigned articles last', () => {
 it('sorts by updated date newest first, unchanged articles last', () => {
   expect(sortAdminArticles(rows, 'updatedDate', x => x).map(x => x.slug)).toEqual(['b', 'a', 'c'])
 })
+it('sorts views numerically highest first, treating missing counts as zero', () => {
+  const viewed = [
+    { slug: 'a', title: 'Alpha', views: 2 },
+    { slug: 'b', title: 'Beta', views: 100 },
+    { slug: 'c', title: 'Gamma', views: 16 },
+    { slug: 'd', title: 'Delta' },
+    { slug: 'e', title: 'Epsilon', views: 0 },
+  ]
+  expect(sortAdminArticles(viewed, 'views', x => x).map(x => x.slug)).toEqual(['b', 'c', 'a', 'd', 'e'])
+})
+it('breaks equal view counts by title then slug without changing the original list', () => {
+  const viewed = [{ slug: 'c', title: 'Beta', views: 16 }, { slug: 'b', title: 'Alpha', views: 16 }, { slug: 'a', title: 'Alpha', views: 16 }]
+  expect(sortAdminArticles(viewed, 'views', x => x).map(x => x.slug)).toEqual(['a', 'b', 'c'])
+  expect(viewed.map(x => x.slug)).toEqual(['c', 'b', 'a'])
+})
