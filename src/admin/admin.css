@@ -71,7 +71,7 @@
 .adm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;border:1px solid var(--a-line);background:var(--a-fill);
   backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:26px;padding:18px 28px}
 .adm-me{display:flex;gap:16px;align-items:center}
-.adm-me img,.adm-avatar{width:56px;height:56px;border-radius:999px;object-fit:cover;background:rgba(16,18,32,.1);display:grid;place-items:center;font-size:22px;font-weight:600}
+.adm-account-avatar{width:30px;height:30px;flex:none;border-radius:999px;object-fit:cover;background:rgba(16,18,32,.1);display:grid;place-items:center;font-size:14px;font-weight:600}
 .adm-me h1{font-size:14px;font-weight:600;color:var(--a-muted);letter-spacing:-.02em;line-height:1.15}
 .adm-kicker{display:block;font-size:13px;font-weight:600;color:var(--a-muted);letter-spacing:-.005em}
 .adm-me .adm-kicker{font-size:26px;color:#000;line-height:1.2}

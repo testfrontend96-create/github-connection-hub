@@ -151,9 +151,11 @@ export default function Admin() {
 type View = 'panel' | 'split' | 'live'
 type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history'
 
-function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, email }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; email?: string }) {
+function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user'] }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
   const [requests] = useCount('admin_requests')
+  const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email || '') as string
+  const avatar = (user.user_metadata?.avatar_url || user.user_metadata?.picture) as string | undefined
   return (
     <div className="adm-switch-row">
       <div className="adm-seg">
@@ -164,7 +166,8 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, email }
       <div className="adm-account-tools">
         {canManageTeam() && <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => { setTab('admins'); if (view === 'live') setView('panel') }}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>}
         <div className="adm-signout-group">
-          <span className="adm-account-email">{email}</span>
+          {avatar ? <Img className="adm-account-avatar" src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-account-avatar">{name[0]?.toUpperCase()}</span>}
+          <span className="adm-account-email">{user.email}</span>
           <button type="button" className="adm-pill" onClick={signOut}>{I.logout} Sign out</button>
         </div>
       </div>
@@ -199,13 +202,13 @@ function Dashboard({ session }: { session: Session }) {
   const [tab, setTab] = useState<Tab>('home')
   const body = <PanelBody session={session} tab={tab} setTab={setTab} />
   if (view === 'live') return (
-    <main className="adm adm-full"><ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} email={session.user.email} /><LivePane /></main>
+    <main className="adm adm-full"><ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} /><LivePane /></main>
   )
   if (view === 'split') {
     const panel = <div className="adm-split-panel">{body}</div>
     return (
       <main className="adm adm-full">
-        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} email={session.user.email} />
+        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} />
         <div className="adm-split">{swapped ? <><LivePane />{panel}</> : <>{panel}<LivePane /></>}</div>
       </main>
     )
@@ -214,7 +217,7 @@ function Dashboard({ session }: { session: Session }) {
     <main className="adm adm-page">
       <div className="adm-glow" aria-hidden />
       <div className="adm-wrap">
-        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} email={session.user.email} />
+        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} />
         {body}
       </div>
     </main>
@@ -229,15 +232,12 @@ const TABS: [Tab, string][] = [
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
   const u = session.user
-  const name = (u.user_metadata?.full_name || u.user_metadata?.name || u.email) as string
-  const avatar = (u.user_metadata?.avatar_url || u.user_metadata?.picture) as string | undefined
   const [inbox, setInbox] = useCount('submissions')
   const def = KIND_DEFS.find((d) => d.kind === tab)
   return (
     <div className="adm-body">
       <header className="adm-head">
         <div className="adm-me">
-          {avatar ? <Img src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-avatar">{name[0]?.toUpperCase()}</span>}
           <div>
             <span className="adm-kicker">Hub Admin Panel</span>
             <h1>Biohacking Hub</h1>
