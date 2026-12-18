@@ -3403,5 +3403,436 @@
       "omega-3"
     ],
     "updated": "2026-12-18"
+  },
+  {
+    "slug": "magnesium-glycinate",
+    "name": "Magnesium glycinate",
+    "type": "molecule",
+    "aka": [
+      "Magnesium bisglycinate",
+      "Magnesium diglycinate"
+    ],
+    "topics": [
+      "supplements",
+      "sleep",
+      "recovery"
+    ],
+    "evidence": "Emerging",
+    "summary": "Magnesium glycinate is a supplemental form of magnesium bound to glycine. It supplies an essential mineral involved in muscle, nerve and energy functions, but claims that this particular form reliably improves sleep or anxiety are less established than magnesium’s basic nutritional role.",
+    "keyFacts": [
+      {
+        "label": "Class",
+        "value": "Chelated magnesium supplement"
+      },
+      {
+        "label": "Label to check",
+        "value": "Elemental magnesium, not total compound weight"
+      },
+      {
+        "label": "Adult supplemental upper limit",
+        "value": "350 mg/day in US guidance; excludes food magnesium"
+      },
+      {
+        "label": "Evidence",
+        "value": "Essential nutrient; form-specific sleep benefits uncertain"
+      }
+    ],
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "What magnesium glycinate is",
+        "id": "what-magnesium-glycinate-is"
+      },
+      {
+        "t": "p",
+        "text": "Magnesium glycinate combines magnesium with the amino acid glycine. It is distinct from magnesium citrate, oxide and other salts. Products described as buffered may contain additional magnesium forms, so read the ingredient list."
+      },
+      {
+        "t": "h2",
+        "text": "Why the elemental amount matters",
+        "id": "why-the-elemental-amount-matters"
+      },
+      {
+        "t": "p",
+        "text": "The weight of magnesium glycinate is not the amount of magnesium it provides. Compare the elemental magnesium per serving and add magnesium from all supplements and medicines. US adult guidance limits magnesium from supplements and medications to 350 mg/day unless a healthcare professional recommends otherwise; magnesium naturally present in food is not included."
+      },
+      {
+        "t": "h2",
+        "text": "Sleep and recovery claims",
+        "id": "sleep-and-recovery-claims"
+      },
+      {
+        "t": "p",
+        "text": "Magnesium is needed for normal muscle and nerve function. Correcting inadequate intake is different from demonstrating that glycinate improves sleep in someone whose intake is already adequate. Evidence should not be interpreted as proof that it is a sedative or a treatment for anxiety."
+      },
+      {
+        "t": "h2",
+        "text": "Safety and interactions",
+        "id": "safety-and-interactions"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Magnesium supplements can cause diarrhoea, nausea and abdominal cramping.",
+          "Kidney impairment can increase the risk of magnesium accumulating; seek medical advice before supplementation.",
+          "Magnesium can interfere with absorption of certain antibiotics and bisphosphonates. Ask a pharmacist how to separate doses.",
+          "Do not assume that a product marketed for sleep can replace evaluation of persistent insomnia."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Sources",
+        "id": "sources"
+      },
+      {
+        "t": "p",
+        "text": "[NIH Office of Dietary Supplements: Magnesium](https://ods.od.nih.gov/factsheets/magnesium-Consumer/)"
+      },
+      {
+        "t": "p",
+        "text": "[NIH Dietary Supplement Label Database: Magnesium glycinate](https://dsld.od.nih.gov/ingredient/Magnesium+Glycinate)"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is magnesium glycinate the same as magnesium?",
+        "a": "It is one supplemental form of magnesium. The general Magnesium entry covers the mineral; this entry focuses on glycinate labels and form-specific claims."
+      },
+      {
+        "q": "Is glycinate proven to be the best form for sleep?",
+        "a": "No single form is established as best for everyone. Nutritional need, tolerability and the quality of clinical evidence matter more than marketing."
+      },
+      {
+        "q": "Does the 350 mg limit include food?",
+        "a": "The US adult upper limit applies to supplemental and medication-derived magnesium, not magnesium naturally present in food."
+      }
+    ],
+    "related": [
+      "magnesium",
+      "sleep-hygiene-protocol",
+      "deep-sleep"
+    ],
+    "updated": "2026-12-18"
+  },
+  {
+    "slug": "turmeric",
+    "name": "Turmeric",
+    "type": "molecule",
+    "aka": [
+      "Curcuma longa",
+      "Turmeric root",
+      "Curcumin"
+    ],
+    "topics": [
+      "supplements",
+      "inflammation"
+    ],
+    "evidence": "Emerging",
+    "summary": "Turmeric is a culinary rhizome whose curcuminoids, including curcumin, are studied for inflammatory and metabolic effects. Some research suggests possible symptom benefits, but products differ substantially and evidence does not establish turmeric as a general treatment for disease.",
+    "keyFacts": [
+      {
+        "label": "Class",
+        "value": "Botanical supplement"
+      },
+      {
+        "label": "Main studied components",
+        "value": "Curcuminoids, including curcumin"
+      },
+      {
+        "label": "Food versus extract",
+        "value": "Culinary turmeric and concentrated extracts are not equivalent"
+      },
+      {
+        "label": "Safety concern",
+        "value": "Some enhanced-absorption products have been linked to liver injury"
+      }
+    ],
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "Turmeric versus curcumin",
+        "id": "turmeric-versus-curcumin"
+      },
+      {
+        "t": "p",
+        "text": "Turmeric is the plant material used as a spice. Curcumin is one of its constituents; extracts may concentrate curcuminoids. A turmeric powder capsule and a highly bioavailable curcumin formulation are not interchangeable."
+      },
+      {
+        "t": "h2",
+        "text": "What the evidence says",
+        "id": "what-the-evidence-says"
+      },
+      {
+        "t": "p",
+        "text": "Turmeric and curcumin have been studied for osteoarthritis and other conditions. Research is difficult to compare because formulations, doses and study quality vary. NCCIH concludes that evidence is not sufficient to definitively establish benefit for health purposes."
+      },
+      {
+        "t": "h2",
+        "text": "Absorption is not the same as benefit",
+        "id": "absorption-is-not-the-same-as-benefit"
+      },
+      {
+        "t": "p",
+        "text": "Some products add piperine from black pepper or use other technologies to increase absorption. Greater bioavailability is not proof of better outcomes and can also change safety. Evidence from one formulation should not automatically be applied to another."
+      },
+      {
+        "t": "h2",
+        "text": "Safety and interactions",
+        "id": "safety-and-interactions"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Oral products can cause digestive upset; culinary use does not establish the safety of concentrated extracts.",
+          "Liver injury has been reported with some turmeric or curcumin supplements, particularly enhanced-bioavailability formulations.",
+          "Stop the supplement and seek medical advice for symptoms such as dark urine, yellowing of the skin or eyes, or unusual fatigue.",
+          "Discuss concentrated products with a clinician, particularly during pregnancy, with liver disease, or when taking medication."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Sources",
+        "id": "sources"
+      },
+      {
+        "t": "p",
+        "text": "[NCCIH: Turmeric — usefulness and safety](https://www.nccih.nih.gov/health/turmeric)"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are turmeric and curcumin identical?",
+        "a": "No. Turmeric is the rhizome; curcumin is a component often concentrated in extracts."
+      },
+      {
+        "q": "Should I choose a product with black pepper?",
+        "a": "Piperine can increase absorption, but more absorption does not guarantee more benefit or better safety. Check suitability and medication interactions with a clinician or pharmacist."
+      },
+      {
+        "q": "Can turmeric replace anti-inflammatory medication?",
+        "a": "No. Do not replace prescribed treatment with turmeric or curcumin without discussing it with your clinician."
+      }
+    ],
+    "related": [
+      "omega-3",
+      "hs-crp"
+    ],
+    "updated": "2026-12-18"
+  },
+  {
+    "slug": "zinc",
+    "name": "Zinc",
+    "type": "molecule",
+    "aka": [
+      "Zn",
+      "Zinc gluconate",
+      "Zinc acetate",
+      "Zinc sulfate"
+    ],
+    "topics": [
+      "supplements",
+      "nutrition"
+    ],
+    "evidence": "Strong",
+    "summary": "Zinc is an essential trace mineral needed for immune function, DNA and protein synthesis, wound healing and taste. Supplementation can address inadequate intake, but taking more than needed is not a reliable way to improve immunity and can cause harm.",
+    "keyFacts": [
+      {
+        "label": "Class",
+        "value": "Essential trace mineral"
+      },
+      {
+        "label": "Adult recommended intake",
+        "value": "11 mg/day for men; 8 mg/day for women in US guidance"
+      },
+      {
+        "label": "Adult upper limit",
+        "value": "40 mg/day from food and supplements in US guidance"
+      },
+      {
+        "label": "Long-term excess risk",
+        "value": "Copper deficiency"
+      }
+    ],
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "What zinc does",
+        "id": "what-zinc-does"
+      },
+      {
+        "t": "p",
+        "text": "Zinc supports normal immune function, growth, protein synthesis and wound healing. It is supplied by foods such as meat, seafood, beans, nuts and fortified cereals. Nutritional requirements differ with age, pregnancy and breastfeeding."
+      },
+      {
+        "t": "h2",
+        "text": "When supplementation may matter",
+        "id": "when-supplementation-may-matter"
+      },
+      {
+        "t": "p",
+        "text": "A supplement may be appropriate when intake is inadequate or deficiency is identified. Benefits from correcting deficiency should not be confused with claims that extra zinc improves health in someone already meeting their needs."
+      },
+      {
+        "t": "h2",
+        "text": "Reading the label",
+        "id": "reading-the-label"
+      },
+      {
+        "t": "p",
+        "text": "Compare the elemental zinc amount per serving, not the total weight of the salt. Count zinc from multivitamins, separate supplements and other products. The US adult upper limit is 40 mg/day from all sources unless a clinician directs otherwise."
+      },
+      {
+        "t": "h2",
+        "text": "Safety and interactions",
+        "id": "safety-and-interactions"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Excess zinc can cause nausea, vomiting and other digestive symptoms.",
+          "Long-term high intake can reduce copper absorption and lead to copper deficiency.",
+          "Zinc interacts with certain antibiotics and penicillamine; ask a pharmacist about dose separation.",
+          "Avoid intranasal zinc products, which have been linked to loss of smell."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Sources",
+        "id": "sources"
+      },
+      {
+        "t": "p",
+        "text": "[NIH Office of Dietary Supplements: Zinc](https://ods.od.nih.gov/factsheets/zinc-consumer/)"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does more zinc mean better immunity?",
+        "a": "No. Adequate zinc is important, but excess does not reliably improve immunity and may impair health."
+      },
+      {
+        "q": "What is the adult upper limit?",
+        "a": "US guidance sets 40 mg/day from food and supplements for adults. This is a safety limit, not a target intake."
+      },
+      {
+        "q": "Can zinc cause copper deficiency?",
+        "a": "Yes. Sustained high zinc intake can interfere with copper absorption."
+      }
+    ],
+    "related": [
+      "magnesium",
+      "vitamin-d"
+    ],
+    "updated": "2026-12-18"
+  },
+  {
+    "slug": "calcium",
+    "name": "Calcium",
+    "type": "molecule",
+    "aka": [
+      "Ca",
+      "Calcium carbonate",
+      "Calcium citrate"
+    ],
+    "topics": [
+      "supplements",
+      "nutrition"
+    ],
+    "evidence": "Strong",
+    "summary": "Calcium is an essential mineral that supports bones and teeth, muscle contraction, nerve signalling and other functions. Supplements can help fill a dietary gap, but requirements depend on age and sex, and unnecessary excess can increase risks.",
+    "keyFacts": [
+      {
+        "label": "Class",
+        "value": "Essential mineral"
+      },
+      {
+        "label": "Typical adult requirement",
+        "value": "1,000–1,200 mg/day total, depending on age and sex"
+      },
+      {
+        "label": "Common forms",
+        "value": "Calcium carbonate and calcium citrate"
+      },
+      {
+        "label": "Absorption partner",
+        "value": "Vitamin D"
+      },
+      {
+        "label": "Label to check",
+        "value": "Elemental calcium per serving"
+      }
+    ],
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "Calcium and bone health",
+        "id": "calcium-and-bone-health"
+      },
+      {
+        "t": "p",
+        "text": "Most calcium is stored in bones and teeth. Vitamin D supports calcium absorption. Adequate nutrition and weight-bearing activity support bone health; calcium supplements alone are not a complete osteoporosis prevention or treatment plan."
+      },
+      {
+        "t": "h2",
+        "text": "Food first and dietary gaps",
+        "id": "food-first-and-dietary-gaps"
+      },
+      {
+        "t": "p",
+        "text": "Milk, yogurt, cheese, fortified drinks, some vegetables and fish eaten with their bones provide calcium. US guidance recommends 1,000 mg/day for adults aged 19–50, 1,200 mg/day for women aged 51–70 and adults over 70, and 1,000 mg/day for men aged 51–70. These totals include food and supplements, not just a supplement dose."
+      },
+      {
+        "t": "h2",
+        "text": "Carbonate versus citrate",
+        "id": "carbonate-versus-citrate"
+      },
+      {
+        "t": "p",
+        "text": "Calcium carbonate is generally taken with food. Calcium citrate is less dependent on stomach acid and can be taken with or without food. Compare elemental calcium rather than compound weight; absorption is generally better when individual supplemental doses are 500 mg or less."
+      },
+      {
+        "t": "h2",
+        "text": "Safety and interactions",
+        "id": "safety-and-interactions"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Supplements can cause constipation, bloating or gas.",
+          "Some studies link supplemental calcium to a higher risk of kidney stones; discuss use if you have a history of stones or kidney disease.",
+          "Excess calcium can be harmful. Count food, supplements and calcium-containing medicines together.",
+          "Calcium can interfere with levothyroxine and certain antibiotics; ask a pharmacist how far apart to take them."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Sources",
+        "id": "sources"
+      },
+      {
+        "t": "p",
+        "text": "[NIH Office of Dietary Supplements: Calcium](https://ods.od.nih.gov/factsheets/calcium-consumer/)"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is 1,000 mg a supplement recommendation?",
+        "a": "No. Recommended intake includes food and supplements. A supplement, if needed, should fill a gap rather than duplicate dietary intake."
+      },
+      {
+        "q": "Which form should I choose?",
+        "a": "Carbonate is usually taken with meals; citrate is less dependent on stomach acid. Suitability depends on tolerability, medicines and dietary needs."
+      },
+      {
+        "q": "Does a normal blood calcium test prove adequate intake?",
+        "a": "No. Blood calcium is tightly regulated and is not a straightforward measure of long-term dietary calcium adequacy."
+      }
+    ],
+    "related": [
+      "vitamin-d",
+      "dexa-scan",
+      "magnesium"
+    ],
+    "updated": "2026-12-18"
   }
 ]
