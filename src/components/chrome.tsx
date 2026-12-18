@@ -195,7 +195,7 @@ export function Footer() {
             <Link to="/podcast">Podcast</Link>
             <Link to="/about">How the Hub works</Link>
           </div>
-          <div><h5>Topics</h5>{topics.map((t) => <Link key={t.slug} to={`/topics/${t.slug}`}>{t.name}</Link>)}</div>
+          <div><h5>Topics</h5><div className="foot-topics">{topics.map((t) => <Link key={t.slug} to={`/topics/${t.slug}`}>{t.name}</Link>)}</div></div>
           <div><h5>Biohackers World</h5>
             <a href={`${BRAND_URL}/events`}>Conferences</a>
             <a href={ACADEMY_URL}>Academy</a>

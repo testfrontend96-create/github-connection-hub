@@ -1,4 +1,6 @@
 /* SPA-specific adjustments on top of the ported hub.css */
+.foot-topics { columns: 2; column-gap: 16px; }
+.foot-topics a { break-inside: avoid; }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
