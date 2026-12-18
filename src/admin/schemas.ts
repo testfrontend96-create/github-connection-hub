@@ -1,5 +1,6 @@
 // Form definitions for every editable kind of Hub content.
 import { KINDS, type Kind } from '../lib/contentKinds'
+import { knowledgePicture } from '../components/KnowledgePicture'
 
 export type Opt = [value: string, label: string]
 export type Field =
@@ -100,7 +101,7 @@ export const KIND_DEFS: KindDef[] = [
   {
     kind: 'entity', label: 'Insights', singular: 'entry',
     title: (x) => x.name, sub: (x) => [ENTITY_TYPES.find(([v]) => v === x.type)?.[1], ].filter(Boolean).join(' · '),
-    image: (x) => x.image,
+    image: (x) => knowledgePicture({ ...x, slug: x._slug || x.slug }),
     date: (x) => x.updated, url: (s) => `/knowledge/${s}`,
     fields: [
       { k: 'name', label: 'Name', type: 'text', required: true, ph: 'e.g. Heart rate variability', group: { title: 'Basics', sub: 'Entry name, type, aliases and when it was last reviewed.', ex: 'kb-basics' } },
@@ -120,6 +121,7 @@ export const KIND_DEFS: KindDef[] = [
   {
     kind: 'howto', label: 'How To', singular: 'guide',
     title: (x) => x.title, sub: (x) => [`${x.steps} steps`, x.time].filter(Boolean).join(' · '), date: (x) => x.date,
+    image: (x) => knowledgePicture({ ...x, slug: x._slug || x.slug }),
     fields: [
       { k: 'title', label: 'Title', type: 'text', wide: true, required: true, ph: 'e.g. How to track your HRV', group: { title: 'Basics', sub: 'Guide title, number of steps, duration and date.' } },
       { k: 'steps', label: 'Number of steps', type: 'number', ph: 'e.g. 5' },
@@ -155,7 +157,7 @@ export const KIND_DEFS: KindDef[] = [
   },
   {
     kind: 'topic', label: 'Topics', singular: 'topic',
-    title: (x) => x.name, sub: (x) => x.question || '', image: (x) => x.image, url: (s) => `/topics/${s}`,
+    title: (x) => x.name, sub: (x) => x.question || '', image: (x) => knowledgePicture({ ...x, slug: x._slug || x.slug }), url: (s) => `/topics/${s}`,
     fields: [
       { k: 'name', label: 'Name', type: 'text', required: true, ph: 'e.g. Sleep', group: { title: 'Basics', sub: 'Topic name and its accent colour.' } },
       { k: 'color', label: 'Colour', type: 'text', ph: 'Hex, e.g. #38389C' },

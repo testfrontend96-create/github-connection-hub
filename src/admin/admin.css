@@ -343,6 +343,7 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm .adm-meta-rest{color:var(--a-muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .adm-kb-tab>.adm-pill{display:inline-flex;align-items:center;gap:6px}
 .adm-kb-tab .adm-menu{left:0;right:auto;top:44px}
+.adm-kb-tab .adm-menu::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px}
 /* dark tooltips */
 .adm-tip{background:#1C1C21!important;color:#fff!important;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 32px -10px rgba(0,0,0,.8)!important}
 .adm-tip--who{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px 8px 8px;max-width:300px}

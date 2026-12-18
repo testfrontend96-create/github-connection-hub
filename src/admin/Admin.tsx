@@ -317,7 +317,10 @@ function KbTab({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
   }, [open])
   const cur = KB_TABS.find(([k]) => k === tab)
   return (
-    <span className="adm-star-wrap adm-kb-tab" ref={ref}>
+    <span className="adm-star-wrap adm-kb-tab" ref={ref}
+      onPointerEnter={e => { if (e.pointerType === 'mouse') setOpen(true) }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') setOpen(false) }}
+      onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); ref.current?.querySelector('button')?.focus() } }}>
       <button type="button" className={cur ? 'adm-pill is-on' : 'adm-pill'} aria-expanded={open} onClick={() => setOpen(!open)}>Insights{cur && cur[0] !== 'entity' ? ` · ${cur[1]}` : ''} {I.down}</button>
       {open && (
         <span className="adm-menu">
