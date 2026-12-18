@@ -604,7 +604,7 @@ function ContentManager({ def }: { def: KindDef }) {
         </div>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : (
-        <ul className="adm-list">
+        <ul className="adm-list adm-content-list">
           {shown.slice(0, limit).map((x) => {
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
