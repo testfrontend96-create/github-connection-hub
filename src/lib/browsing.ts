@@ -9,6 +9,8 @@ export const moreBlogArticles = (shown: number) => shown + BLOG_MORE_ARTICLE_COU
 export const normalizeSearch = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 export const matchesSearch = (values: string[], query: string) => normalizeSearch(values.join(' ')).includes(normalizeSearch(query.trim()))
 export const guideUrl = (slug: string) => `/knowledge-base?type=howto#${slug}`
+// Topics and knowledge entries can share a slug but are distinct results.
+export const knowledgeEntryKey = (item: Content) => `${item.type}:${item.slug}`
 
 /** Blog articles are filtered by Hub topic; there is no separate Blog category list. */
 export function filterArticles(items: Content[], query: string, topic: string) {

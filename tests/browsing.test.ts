@@ -1,9 +1,22 @@
 import { describe, it, expect } from 'bun:test'
-import { BLOG_INITIAL_ARTICLE_COUNT, moreBlogArticles, filterArticles, filterKnowledge, guideUrl } from '../src/lib/browsing'
+import { BLOG_INITIAL_ARTICLE_COUNT, moreBlogArticles, filterArticles, filterKnowledge, guideUrl, knowledgeEntryKey } from '../src/lib/browsing'
 import { KIND_LABEL } from '../src/lib/data'
 import { searchRoute } from '../src/lib/searchRoute'
 
 describe('content browsing', () => {
+  it('keeps same-slug topics and knowledge entries distinct as search narrows', () => {
+    const items = [
+      { slug: 'meditation', type: 'topic', name: 'Meditation', summary: '' },
+      { slug: 'meditation', type: 'protocol', name: 'Meditation', summary: '' },
+      { slug: 'epigenetics', type: 'concept', name: 'Epigenetics', summary: '' },
+    ]
+    expect(new Set(items.map(knowledgeEntryKey)).size).toBe(3)
+    for (const q of ['ep', 'epi', 'epig', 'epigenetics']) {
+      expect(filterKnowledge(items, q, 'all', 'all').map(knowledgeEntryKey)).toEqual(['concept:epigenetics'])
+    }
+    expect(filterKnowledge(items, 'zzzznoresults', 'all', 'all')).toEqual([])
+    expect(filterKnowledge(items, '', 'all', 'all')).toEqual(items)
+  })
   it('initially shows five three-column rows of Blog articles', () => {
     expect(BLOG_INITIAL_ARTICLE_COUNT).toBe(15)
   })

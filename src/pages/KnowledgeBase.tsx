@@ -5,7 +5,7 @@ import { Tag, Mention } from '../components/ui'
 import { SearchField } from '../components/controls'
 import { KnowledgePicture as EntryPicture } from '../components/KnowledgePicture'
 import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
-import { filterKnowledge } from '../lib/browsing'
+import { filterKnowledge, knowledgeEntryKey } from '../lib/browsing'
 import { useTopicRankingVersion } from '../lib/topicRanking'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'device', 'diagnostic', 'environmental', 'howto', 'faq']
@@ -83,7 +83,7 @@ export default function KnowledgeBase() {
         </div>
         <div className="kb-results">
           {hits.map((e) => e.type === 'howto' || e.type === 'faq' ? (
-            <article key={e.slug} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
+            <article key={knowledgeEntryKey(e)} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
               <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
                 onClick={() => setOpenSlug(openSlug === e.slug ? null : e.slug)}>
                 {e.type !== 'faq' && <EntryPicture entry={e} />}
@@ -102,7 +102,7 @@ export default function KnowledgeBase() {
               </div>}
             </article>
           ) : (
-            <Link key={e.slug} className="erow" to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
+            <Link key={knowledgeEntryKey(e)} className="erow" to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
               <EntryPicture entry={e} />
               <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div><Tag kind={e.type} /></div><div className="erow-sum">{e.summary}</div></div>
             </Link>
