@@ -272,13 +272,13 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
             <h1>Biohacking Hub</h1>
           </div>
         </div>
+        {saveBar}
         <div className="adm-head-tools">
           <button type="button" className={tab === 'inbox' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('inbox')}>{I.inbox} Inbox{inbox ? <b className="adm-count">{inbox}</b> : null}</button>
           <button type="button" className={tab === 'history' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('history')}>{I.history} History</button>
           {adminRole() === 'viewer' && <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span>}
         </div>
       </header>
-      {saveBar}
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>

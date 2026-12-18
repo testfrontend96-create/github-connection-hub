@@ -80,12 +80,13 @@
 .adm-kicker{display:block;font-size:13px;font-weight:600;color:var(--a-muted);letter-spacing:-.005em}
 .adm-me .adm-kicker{font-size:26px;color:#000;line-height:1.2}
 .adm-head-tools{display:flex;flex-wrap:wrap;gap:8px}
-.adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 22px}
 .adm-body{position:relative}
 .adm-savebar{min-height:0;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 16px;border:1px solid var(--a-line2);border-radius:18px;background:var(--a-panel);color:var(--a-text);font-size:13px;box-shadow:0 8px 32px rgba(16,18,32,.18);animation:adm-savebar-in .2s ease-out}
 .adm-savebar>span{min-width:0;overflow-wrap:anywhere}
-.adm-workspace:has(.adm-savebar) .adm-body{padding-bottom:120px}
-.adm-full:has(.adm-savebar){padding-bottom:120px}
+.adm-head>.adm-savebar{position:relative;left:auto;bottom:auto;transform:none;max-width:100%;flex-shrink:0}
+.adm-full>.adm-savebar{top:80px;bottom:auto}
+@media(max-width:900px){.adm-head>.adm-savebar{order:3;flex-shrink:1;width:100%}}
 .adm-savebar--saved{animation:adm-savebar-in .2s ease-out,adm-save-status-fade .4s ease 10s forwards}
 @keyframes adm-savebar-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 .adm-savebar>div{display:flex;gap:8px}
