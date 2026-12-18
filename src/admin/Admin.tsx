@@ -454,6 +454,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const [editor, setEditor] = useState<string | null>(null)
   const [lastBy, setLastBy] = useState<Record<string, string>>({})
   useEffect(() => {
+    if (def.kind === 'article') return
     supabase.from('activity_log').select('slug,actor_email,created_at').eq('kind', def.kind).order('created_at', { ascending: false }).limit(5000).then(({ data }) => {
       const m: Record<string, string> = {}
       for (const r of data || []) if (r.slug && r.actor_email && !m[r.slug]) m[r.slug] = r.actor_email.toLowerCase()
@@ -544,7 +545,7 @@ function ContentManager({ def }: { def: KindDef }) {
       </div>
       <div className="adm-toolbar">
         <input className="adm-field adm-search" placeholder={`Search ${def.label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} />
-        <EditorFilter value={editor} onChange={setEditor} />
+        {def.kind !== 'article' && <EditorFilter value={editor} onChange={setEditor} />}
         {def.kind === 'article' && <select className="adm-field adm-article-sort" aria-label="Sort articles" value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
           <option value="author">Author (A–Z)</option>
           <option value="publishDate">Publish date (newest first)</option>
@@ -704,7 +705,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
 
 const profileExample = H['kris-gethin'] || Object.values(H).find((profile) => profile.speaker && profile.image && profile.bio?.length && profile.highlights?.length && (profile.topics?.length || profile.focus?.length) && (profile.website || profile.organizations?.length)) || Object.values(H).find((profile) => profile.image && profile.bio?.length && profile.highlights?.length) || Object.values(H)[0]
 const EX_PAGE: Record<string, string> = { article: '/articles/15-longevity-biomarkers-everyone-should-track', episode: '/podcast/why-normal-tests-don-t-mean-you-re-healthy', entity: '/knowledge/hrv', biohacker: profileExample ? `/biohackers/${profileExample.slug}` : '' }
-const EX_KEY: Record<string, string> = { 'Basics': 'basics', 'Cover and summary': 'cover', 'Article body': 'body', 'Tags': 'tags', 'Writer': 'writer', 'Highlights': 'highlights', 'Sources': 'writer', 'FAQ': 'highlights' }
+const EX_KEY: Record<string, string> = { 'Basics': 'basics', 'Cover and summary': 'cover', 'Article body': 'body', 'Tags': 'tags', 'Author': 'writer', 'Highlights': 'highlights', 'Sources': 'writer', 'FAQ': 'highlights' }
 
 /* ---------------- homepage ---------------- */
 
