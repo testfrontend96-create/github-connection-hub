@@ -28,6 +28,7 @@ import ExampleDialog from './ExampleDialog'
 import { pendingCountAfterToggle } from './inboxCount'
 import { adminSortOptions, sortAdminArticles, type ArticleSort } from './articleSort'
 import { DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
+import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
 import { formatDuration } from '../lib/activeTime'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
@@ -286,6 +287,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
 
 function InstagramPosts() {
   const showStats = canViewCounts()
+  const [limit, setLimit] = useState(INITIAL_INSTAGRAM_LIMIT)
   const [counts, setCounts] = useState<Record<string, number> | null>(null)
   const [error, setError] = useState(false)
   useEffect(() => {
@@ -299,11 +301,12 @@ function InstagramPosts() {
   return <section className="adm-card">
     <div className="adm-card-head"><div><h2>Instagram posts</h2><p>{posts.length} saved posts from @{instagram.account.handle}. This list is a saved snapshot, not a live Instagram feed.</p>{showStats && <p>Openings from the Hub in the last 30 days, counted once per post per browser tab session. These are not Instagram views or unique people.</p>}</div></div>
     {error && <p className="adm-err">Opening counts could not load. Reopen this section to try again.</p>}
-    <ul className="adm-list">{posts.map(post => <li className="adm-row" key={post.id}>
+    <ul className="adm-list">{posts.slice(0, limit).map(post => <li className="adm-row" key={post.id}>
       {showStats && <span className="adm-instagram-count" data-tip="Post openings from the Hub, last 30 days" aria-label={counts ? `${counts[post.id] || 0} Hub openings` : 'Loading opening count'}>{I.eye}{counts ? (counts[post.id] || 0).toLocaleString('en-US') : '—'}</span>}
       <span className="adm-thumb"><Img src={post.image} alt="" loading="lazy" /></span>
       <div className="adm-row-main"><b>{post.alt || post.id}</b><span className="adm-meta"><span className="adm-publish-date">{shortDate(post.timestamp)}</span><span>{post.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : post.media_type === 'REELS' ? 'Reel' : 'Post'}</span></span><a className="adm-link" href={post.permalink} target="_blank" rel="noopener noreferrer">{I.ext} Open on Instagram</a></div>
     </li>)}</ul>
+    {posts.length > limit && <button type="button" className="adm-pill adm-more" onClick={() => setLimit(current => nextInstagramLimit(current, posts.length))}>Show next {Math.min(INSTAGRAM_EXPAND_SIZE, posts.length - limit)} posts</button>}
   </section>
 }
 
