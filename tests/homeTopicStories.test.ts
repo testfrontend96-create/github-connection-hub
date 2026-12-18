@@ -71,4 +71,21 @@ describe('homepage Topic content mix', () => {
   it('leaves fewer cards when no other type is available rather than exceeding the cap', () => {
     expect(selectTopicStories([1, 2, 3].map(n => ({ u: `/podcast/${n}`, k: 'episode' })), 'sleep')).toHaveLength(2)
   })
+  for (const [topic] of HOME_TOPIC_SECTIONS) {
+    it(`fills ${topic} with up to four Blog articles when no other format is available`, () => {
+      const pool = [1, 2, 3, 4, 5].map(n => ({ u: `/articles/${n}`, k: 'article' }))
+      expect(selectTopicStories(pool, topic)).toEqual(pool.slice(0, 4))
+    })
+  }
+  it('keeps the diverse mix first and backfills only remaining slots with articles', () => {
+    const pool = [
+      ...[1, 2, 3, 4].map(n => ({ u: `/articles/${n}`, k: 'article' })),
+      { u: '/guides/1', k: 'howto' }, { u: '/guides/2', k: 'howto' },
+    ]
+    expect(selectTopicStories(pool, 'supplements')).toEqual([pool[0], pool[1], pool[4], pool[2]])
+  })
+  it('keeps a short article pool without duplicates', () => {
+    const pool = [1, 2, 3].map(n => ({ u: `/articles/${n}`, k: 'article' }))
+    expect(selectTopicStories(pool, 'peptides')).toEqual(pool)
+  })
 })
