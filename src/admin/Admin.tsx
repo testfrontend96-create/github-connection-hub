@@ -298,7 +298,7 @@ function InstagramPosts() {
     })
   }, [showStats])
   const posts = instagramTop(instagram.posts.length)
-  return <section className="adm-card">
+  return <section className="adm-card adm-instagram-card">
     <div className="adm-card-head"><div><h2>Instagram posts</h2><p>{posts.length} saved posts from @{instagram.account.handle}. This list is a saved snapshot, not a live Instagram feed.</p>{showStats && <p>Openings from the Hub in the last 30 days, counted once per post per browser tab session. These are not Instagram views or unique people.</p>}</div></div>
     {error && <p className="adm-err">Opening counts could not load. Reopen this section to try again.</p>}
     <ul className="adm-list adm-instagram-list">{posts.slice(0, limit).map(post => <li className="adm-row" key={post.id}>
