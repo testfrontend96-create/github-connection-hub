@@ -82,11 +82,16 @@
 .adm-head-tools{display:flex;flex-wrap:wrap;gap:8px}
 .adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .adm-body{position:relative}
-.adm-savebar{min-height:0;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:16px;padding:4px 0;background:var(--a-panel);color:var(--a-text);font-size:13px}
+.adm-savebar{min-height:0;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 16px;border:1px solid var(--a-line2);border-radius:18px;background:var(--a-panel);color:var(--a-text);font-size:13px;box-shadow:0 8px 32px rgba(16,18,32,.18);animation:adm-savebar-in .2s ease-out}
+.adm-savebar>span{min-width:0;overflow-wrap:anywhere}
+.adm-workspace:has(.adm-savebar) .adm-body{padding-bottom:120px}
+.adm-full:has(.adm-savebar){padding-bottom:120px}
+.adm-savebar--saved{animation:adm-savebar-in .2s ease-out,adm-save-status-fade .4s ease 10s forwards}
+@keyframes adm-savebar-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 .adm-savebar>div{display:flex;gap:8px}
 .adm-save-status--saved{animation:adm-save-status-fade .4s ease 10s forwards}
 @keyframes adm-save-status-fade{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.adm-save-status--saved{animation-duration:0s}}
+@media(prefers-reduced-motion:reduce){.adm-save-status--saved,.adm-savebar,.adm-savebar--saved{animation-duration:0s}}
 .adm-savebar button{padding:5px 12px;font-size:12px;line-height:1.5;box-shadow:none}
 .adm-savebar .adm-btn:not(:disabled){background:var(--a-accent)!important}
 .adm-workspace{border:0;margin:0;padding:0;min-width:0}

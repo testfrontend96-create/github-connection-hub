@@ -10,6 +10,12 @@ export function DraftProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [saved, setSaved] = useState(false)
+  useEffect(() => {
+    if (!saved) return
+    const timer = window.setTimeout(() => setSaved(false), 10400)
+    return () => window.clearTimeout(timer)
+  }, [saved])
   useEffect(() => {
     if (!changes.length) return
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = '' }
@@ -24,15 +30,16 @@ export function DraftProvider({ children }: { children: ReactNode }) {
     // The editor's next look at the site must show what was just published.
     forgetSavedContent()
     setChanges([]); setRevision(x => x + 1)
+    setSaved(true)
     window.dispatchEvent(new Event('hub-admin-saved'))
   }
-  const saveBar = <div className="adm adm-savebar" role="region" aria-label="Publish changes">
+  const saveBar = changes.length || busy || error || saved ? <div className={`adm adm-savebar${saved && !changes.length && !busy && !error ? ' adm-savebar--saved' : ''}`} role="region" aria-label="Publish changes">
       <span key={revision} className={!busy && !changes.length && !error ? 'adm-save-status--saved' : undefined} role="status">{busy ? 'Saving changes…' : changes.length ? `${changes.length} unpublished change${changes.length === 1 ? '' : 's'}` : 'Changes saved'}</span>
       {error && <span className="adm-err" role="alert">{error}</span>}
-      <div><button type="button" className="adm-pill" disabled={!changes.length || busy} onClick={() => { setChanges([]); setError(''); setRevision(x => x + 1) }}>Discard changes</button>
-      <button type="button" className="adm-btn" disabled={!changes.length || busy} onClick={publish}>Publish changes</button></div>
-    </div>
-  return <DraftContext.Provider value={{ changes, stage: c => setChanges(prev => stageChange(prev, c)), revision, saveBar }}>
+      {(changes.length > 0 || busy || !!error) && <div><button type="button" className="adm-pill" disabled={!changes.length || busy} onClick={() => { setChanges([]); setError(''); setSaved(false); setRevision(x => x + 1) }}>Discard changes</button>
+      <button type="button" className="adm-btn" disabled={!changes.length || busy} onClick={publish}>Publish changes</button></div>}
+    </div> : null
+  return <DraftContext.Provider value={{ changes, stage: c => { setSaved(false); setChanges(prev => stageChange(prev, c)) }, revision, saveBar }}>
     <fieldset className="adm-workspace" disabled={busy}>{children}</fieldset>
   </DraftContext.Provider>
 }
