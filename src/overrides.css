@@ -1,8 +1,10 @@
 /* SPA-specific adjustments on top of the ported hub.css */
-.foot-topics { columns: 2; column-gap: 16px; }
-.foot-topics a { break-inside: avoid; }
+.foot-topics { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 16px; }
 @media (min-width: 541px) {
   .foot-grid { column-gap: 28.8px; }
+}
+@media (min-width: 861px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr) repeat(3, max-content); column-gap: 64px; }
 }
 @font-face {
   font-family: 'Manrope';
