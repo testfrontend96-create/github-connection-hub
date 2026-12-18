@@ -9,6 +9,15 @@ export function isLikelyBot(userAgent: string | undefined | null, webdriver?: bo
   return webdriver === true || !userAgent || BOT_AGENT.test(userAgent)
 }
 
+/** A return to the same page counts as a new view once this long has passed since the last counted one. */
+export const VIEW_REPEAT_MS = 30 * 60 * 1000
+
+/** Quick reloads and back-and-forth clicks stay one view; a later return is counted again. */
+export function shouldCountView(lastCounted: string | null | undefined, now: number): boolean {
+  const last = Number(lastCounted)
+  return !lastCounted || !Number.isFinite(last) || last > now || now - last >= VIEW_REPEAT_MS
+}
+
 const PAGES: Record<string, string> = {
   '/': 'home', '/blog': 'blog', '/podcast': 'podcast', '/knowledge-base': 'knowledge-base',
   '/biohackers': 'biohackers', '/reports': 'reports', '/social': 'social', '/about': 'about', '/search': 'search',

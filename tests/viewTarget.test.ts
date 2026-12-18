@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'bun:test'
-import { isLikelyBot, viewTarget } from '../src/lib/viewTarget'
+import { describe, expect, it, test } from 'bun:test'
+import { VIEW_REPEAT_MS, isLikelyBot, shouldCountView, viewTarget } from '../src/lib/viewTarget'
 
 describe('view tracking', () => {
   it('counts the pages that were not tracked before', () => {
@@ -22,5 +22,22 @@ describe('view tracking', () => {
     expect(isLikelyBot('')).toBe(true)
     for (const ua of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', chrome.replace('Chrome/', 'HeadlessChrome/'), 'python-requests/2.32', 'Mozilla/5.0 Chrome-Lighthouse', 'facebookexternalhit/1.1', 'curl/8.5.0'])
       expect(isLikelyBot(ua)).toBe(true)
+  })
+})
+
+describe('repeat page views', () => {
+  const now = 1_800_000_000_000
+  test('a first visit to a page is counted', () => {
+    expect(shouldCountView(null, now)).toBe(true)
+  })
+  test('a reload within 30 minutes is not counted again', () => {
+    expect(shouldCountView(String(now - 29 * 60 * 1000), now)).toBe(false)
+  })
+  test('a return after 30 minutes is counted again', () => {
+    expect(shouldCountView(String(now - VIEW_REPEAT_MS), now)).toBe(true)
+  })
+  test('an old or unreadable marker never blocks a view', () => {
+    expect(shouldCountView('1', now)).toBe(true)
+    expect(shouldCountView('x', now)).toBe(true)
   })
 })
