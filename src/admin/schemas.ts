@@ -211,7 +211,7 @@ export const KIND_DEFS: KindDef[] = [
     ],
   },
   {
-    kind: 'social', label: 'Social Media', singular: 'account',
+    kind: 'social', label: 'Social Media Platform', singular: 'account',
     title: (x) => x.name, sub: (x) => x.handle || '',
     fields: [
       { k: 'name', label: 'Platform', type: 'text', required: true, ph: 'e.g. Instagram', group: { title: 'Account', sub: 'Platform, handle and link.' } },
