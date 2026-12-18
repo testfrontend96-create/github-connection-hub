@@ -26,6 +26,7 @@ import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
 import { pendingCountAfterToggle } from './inboxCount'
+import { sortAdminArticles, type ArticleSort } from './articleSort'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -333,7 +334,7 @@ function RowMeta({ def, x, updated, views }: { def: KindDef; x: any; updated?: s
   const rest = isArticle ? '' : def.sub(x)
   return (
     <span className={'adm-meta' + (isArticle ? ' adm-meta--article' : '')}>
-      {isArticle ? <span className="adm-meta-updated">{upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}</span> : upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
+      {!isArticle && upd && <span className="adm-mpill" data-tip="Last updated">{I.pencil}{upd}</span>}
       {isArticle ? <span className="adm-meta-published">{pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}</span> : pub && <span className="adm-mpill" data-tip="Published">{I.globe}{pub}</span>}
       {def.author && <span className="adm-mpill adm-mpill--who" data-who-name={a?.name || 'No writer set'} data-who-img={a?.image || ''} data-who-mail={a?.email || 'No email on file'}>{a?.image ? <Img src={a.image} alt="" loading="lazy" /> : <i className="adm-mpill-ph">{I.user}</i>}{first || 'No writer'}</span>}
       {!isArticle && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
@@ -444,6 +445,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const { rows, reload } = useRows(def.kind)
   const { features, set: setFeature } = useFeatures()
   const [q, setQ] = useState('')
+  const [articleSort, setArticleSort] = useState<ArticleSort>('publishDate')
   const [filter, setFilter] = useState<'all' | 'updated' | 'hidden'>('all')
   const [editing, setEditing] = useState<any | null>(null)
   const [starMenu, setStarMenu] = useState<string | null>(null)
@@ -471,7 +473,7 @@ function ContentManager({ def }: { def: KindDef }) {
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
     return sorted
   }, [rows, def])
-  const shown = items.filter((x) => {
+  const filtered = items.filter((x) => {
     if (filter === 'updated' && x._origin !== 'edited') return false
     if (filter === 'hidden' && x._visible) return false
     if (editor && lastBy[x._slug] !== editor) return false
@@ -481,6 +483,11 @@ function ContentManager({ def }: { def: KindDef }) {
   })
 
   const rowOf = (slug: string) => rows?.find((r) => r.slug === slug)
+  const shown = def.kind === 'article' ? sortAdminArticles(filtered, articleSort, x => ({
+    slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
+    topic: def.sub(x), publishDate: def.date?.(x),
+    updatedDate: x._origin === 'built-in' ? '' : rowOf(x._slug)?.updated_at,
+  })) : filtered
   const write = async (slug: string, patch: Partial<ContentRow>, action: string) => {
     const before = rowOf(slug) || null
     const base = before || { kind: def.kind, slug, data: {}, visible: defaultContentVisibility(def.kind), deleted: false }
@@ -538,6 +545,13 @@ function ContentManager({ def }: { def: KindDef }) {
       <div className="adm-toolbar">
         <input className="adm-field adm-search" placeholder={`Search ${def.label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} />
         <EditorFilter value={editor} onChange={setEditor} />
+        {def.kind === 'article' && <select className="adm-field adm-article-sort" aria-label="Sort articles" value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
+          <option value="author">Author (A–Z)</option>
+          <option value="publishDate">Publish date (newest first)</option>
+          <option value="title">Title (A–Z)</option>
+          <option value="topic">Topic (A–Z)</option>
+          <option value="updatedDate">Updated date (newest first)</option>
+        </select>}
         <div className="adm-seg adm-seg--sm">
           {(['all', 'updated', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'updated' ? 'Updated' : 'Hidden'}</button>)}
         </div>
@@ -550,18 +564,20 @@ function ContentManager({ def }: { def: KindDef }) {
             return (
               <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : '') + (x._visible ? '' : ' is-hidden')}>
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
-                {def.kind === 'article' && <span className="adm-article-views">{views && <span className="adm-mpill" data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}{(views[x._slug] || 0).toLocaleString('en-US')}</span>}</span>}
+                {def.kind === 'article' && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}{(views[x._slug] || 0).toLocaleString('en-US')}</span>}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {x._origin !== 'built-in' && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
+                  {def.kind === 'article' && x._origin === 'edited' && shortDate(rowOf(x._slug)?.updated_at) && <span className="adm-update-date" data-tip="Last updated">{shortDate(rowOf(x._slug)?.updated_at)}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
                 </button>
                 <span className="adm-row-tags adm-row-tags--out">
                   {x._origin !== 'built-in' && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
+                  {def.kind === 'article' && x._origin === 'edited' && shortDate(rowOf(x._slug)?.updated_at) && <span className="adm-update-date" data-tip="Last updated">{shortDate(rowOf(x._slug)?.updated_at)}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>

@@ -396,12 +396,18 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-tip{width:max-content}
 .adm-row-tags--in{display:none}
 @media (max-width:640px){.adm-row-tags--in{display:flex}.adm-row-tags--out{display:none}}
-/* Blog rows keep each value in a stable column, independent of title length. */
-.adm-row--article{display:grid;grid-template-columns:64px 60px minmax(0,1fr) 90px 226px;gap:12px;align-items:center}
+/* Blog metadata stays aligned while topics follow their titles. */
+.adm-toolbar .adm-article-sort{width:auto;max-width:100%;height:44px;box-sizing:border-box}
+.adm-row--article{display:grid;grid-template-columns:64px 60px minmax(0,1fr) 130px 226px;gap:12px;align-items:center}
 .adm-row--article .adm-article-views{display:flex;justify-content:flex-start}
-.adm-row--article .adm-row-main .adm-article-heading{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:12px;overflow:visible}
+.adm-article-views>span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--a-muted)}
+.adm-article-views svg{width:13px;height:13px;flex:none}
+.adm-row--article .adm-row-main .adm-article-heading{display:flex;align-items:center;gap:8px;overflow:visible}
+.adm-article-heading b{min-width:0}
+.adm-article-heading .adm-article-topic{flex:none}
+.adm-update-date{font-size:12px;color:var(--a-muted);white-space:nowrap}
 .adm-row--article .adm-article-topic{justify-self:start;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
-.adm-row--article .adm-meta--article{display:grid;grid-template-columns:80px 80px minmax(0,1fr);gap:6px;overflow:visible}
+.adm-row--article .adm-meta--article{display:grid;grid-template-columns:80px minmax(0,1fr);gap:6px;overflow:visible}
 .adm-meta--article>.adm-mpill--who{justify-self:start;max-width:100%;box-sizing:border-box}
 .adm-row--article>.adm-xpanel{grid-column:1/-1}
 @media (min-width:641px) and (max-width:1100px){
@@ -414,10 +420,11 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
   .adm-row--article>.adm-thumb{grid-column:1;grid-row:1}
   .adm-row--article>.adm-article-views{grid-column:1;grid-row:2}
   .adm-row--article>.adm-row-main{grid-column:2;grid-row:1 / span 2}
-  .adm-row--article .adm-row-main .adm-article-heading{grid-template-columns:minmax(0,1fr);gap:4px}
-  .adm-row--article .adm-row-main b{white-space:normal}
+  .adm-row--article .adm-row-main .adm-article-heading{display:block;white-space:normal}
+  .adm-article-heading .adm-article-topic{margin-left:6px;vertical-align:middle}
+  .adm-row--article .adm-row-main b{white-space:normal;overflow-wrap:anywhere}
   .adm-row--article .adm-meta--article{grid-template-columns:76px minmax(0,1fr);gap:5px}
-  .adm-meta--article>.adm-mpill--who{grid-column:1/-1}
+  .adm-meta--article>.adm-mpill--who{grid-column:auto}
 }
 /* UDS alert dialog: compact type, 6px controls, dark input and clear destructive action */
 .adm-modal--confirm{max-width:512px;border-radius:14px;background:#fff;color:#101220;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;box-shadow:0 24px 70px -24px rgba(16,18,32,0.27)}
