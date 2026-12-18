@@ -2091,14 +2091,15 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .home .pillar-cats--global .chip-row { width: 100%; }
 .home .pillar-cats--global .chip.topic-chip { flex: 0 0 auto; justify-content: center; font-size: 16px; padding: 10px 14px; }
 @media (max-width: 640px) {
-  .home .pillar-cats--global .chip.topic-chip { font-size: 13px; padding: 8px 6px; }
+  .home .pillar-cats--global { margin-top: 33px; padding-top: 15px; }
+  .home .pillar-cats--global .chip.topic-chip { font-size: 12.5px; padding: 5px 6px; }
 }
 /* All Topics reads as the head of the topic sections: drop the divider under it
    and pull the first topic section up tight against the box */
 .home #topics > .pillar:first-of-type { border-top: 0 !important; padding-top: 20px !important; }
 .home #topics .pillar .sec-head h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
-  .home #topics .pillar .sec-head h3 { flex: 0 0 100%; width: 100%; text-wrap: wrap; }
+  .home #topics .pillar .sec-head h3 { flex: 0 0 100%; width: 100%; font-size: 18px; text-wrap: wrap; }
 }
 /* Topic previews: keep each title closer to its own picture. */
 .home #topics .story--sm { row-gap: calc(var(--space-thumbnail-text) * .95); }

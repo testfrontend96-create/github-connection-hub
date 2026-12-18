@@ -29,6 +29,14 @@ import {
 
 
 
+const HOME_TOPIC_QUESTIONS: Record<string, string> = {
+  peptides: 'What should I know about peptides?',
+  longevity: 'What slows biological aging?',
+  sleep: 'How can I improve my sleep?',
+  cognition: 'What improves focus and clarity?',
+  supplements: 'Which supplements are worth taking?',
+}
+
 function Tile({ item, cls }: { item: any; cls: string }) {
   const photo = !!item.img
   return (
@@ -98,7 +106,7 @@ export default function Home() {
     [leadI, ...rest].forEach((i) => pillarUsed.add(i.u))
     return (
       <section key={slug} className={'pillar' + (n % 2 ? ' pillar--flip' : '')} style={{ ['--sc' as any]: t.color }}>
-        <div className="sec-head"><h3>{t.question}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
+        <div className="sec-head"><h3>{HOME_TOPIC_QUESTIONS[slug] || t.question}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
         <div className="spine"><span>{label}</span></div>
         <BalancedStoryGrid><Story item={leadI} size="md" showDates={false} showReadTime={false} />{rest.map((i) => <Story key={i.u} item={i} size="sm" showDates={false} showReadTime={false} />)}</BalancedStoryGrid>
       </section>
