@@ -1,3 +1,8 @@
+# Usage statistics and search clearing
+- [x] Reset all saved Hub page-view and active-time records without changing content or Instagram opening counts; both tables verified empty.
+- [x] Keep Admin view and time icons visible with dashes when no statistics are available; verified in the signed-in Admin Blog list.
+- [x] Add a clear X to every full-screen and Admin search field; verified Blog, full-screen, Admin content, featured-content and History searches.
+
 # Latest blog import
 - [x] Import December 15’s therapeutic plasma exchange article with its full body, original pictures, FAQs, research links and single Longevity topic; verify Blog, Hub and article pages on desktop and phone.
 

@@ -73,6 +73,7 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
         <form className="hs-bar" onSubmit={submit} role="search">
           <IconSearch />
           <input ref={inputRef} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" aria-label="Search" />
+          {q && <button type="button" className="hs-clear" aria-label="Clear search" onClick={() => { setQ(''); inputRef.current?.focus() }}><IconClose /></button>}
           <button type="button" className="hs-close" aria-label="Close search" onClick={onClose}><IconClose /></button>
         </form>
 

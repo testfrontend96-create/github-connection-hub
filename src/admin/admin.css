@@ -113,6 +113,15 @@
 .adm-hero-head p{margin:0 0 0 auto;text-align:right}
 .adm-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .adm-search{flex:1;min-width:220px}
+.adm-search-wrap{position:relative;display:inline-flex;align-items:center}
+.adm-search-wrap>input.adm-field{width:100%;box-sizing:border-box;padding-right:40px}
+.adm-search-wrap>input.adm-field::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.adm-search-clear{position:absolute;right:7px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--a-muted);cursor:pointer}
+.adm-search-clear:hover{background:rgba(16,18,32,.07);color:var(--a-ink)}
+.adm-search-clear:focus-visible{outline:2px solid var(--a-accent);outline-offset:1px}
+.adm-search-clear svg{width:15px;height:15px}
+.adm-search--sm{width:100%;min-width:0}
+.adm-search--sm .adm-search-clear{width:26px;height:26px;right:5px}
 .adm-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--a-line)}
 .adm-row{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--a-line)}
 .adm-row--top{align-items:flex-start}

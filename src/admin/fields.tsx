@@ -8,6 +8,7 @@ import { I } from './icons'
 import { DateField } from './DateField'
 import { Img } from '../components/Img'
 import { RichBody } from './RichBodyEditor'
+import { AdminSearch } from './AdminSearch'
 
 export function Modal({ title, onClose, children, wide, fullScreen, footer, className = '' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; fullScreen?: boolean; footer?: ReactNode; className?: string }) {
   return (
@@ -69,7 +70,7 @@ function Chips({ options, value, onChange, custom, single }: { options: Opt[]; v
   const toggle = (v: string) => onChange(toggleChip(value, v, single))
   return (
     <div>
-      {all.length > 12 && <input className="adm-field adm-field--sm" aria-label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />}
+      {all.length > 12 && <AdminSearch small value={q} onChange={setQ} />}
       <div className="adm-chips">
         {shown.map(([v, l]) => (
           <button type="button" key={v} aria-pressed={value.includes(v)} className={'adm-chip' + (value.includes(v) ? ' is-on' : '')} onClick={() => toggle(v)}>

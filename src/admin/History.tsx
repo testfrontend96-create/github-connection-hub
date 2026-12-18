@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../integrations/supabase/client'
 import { useDrafts } from './Drafts'
+import { AdminSearch } from './AdminSearch'
 
 const LABELS: Record<string, string> = {
   title: 'Title', name: 'Name', excerpt: 'Description', description: 'Description', summary: 'Description', intro: 'Description', body: 'Body text',
@@ -61,7 +62,7 @@ export function History() {
   }
   return <section className="adm-card">
     <div className="adm-card-head"><div><h2>History</h2><p>Published website changes, with the editor and time.</p></div></div>
-    <input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={q} onChange={e => setQ(e.target.value)} />
+    <AdminSearch value={q} onChange={setQ} />
     {error && <p className="adm-err">{error}</p>}
     <ul className="adm-list">{rows.filter(h => [h.actor_email, h.action, h.kind, h.slug, ...changeTypes(h)].join(' ').toLowerCase().includes(q.toLowerCase())).map(h => <li key={h.id} className="adm-row">
       <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Hub' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>

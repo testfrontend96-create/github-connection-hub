@@ -31,7 +31,8 @@ import { adminSortOptions, sortAdminArticles, type ArticleSort } from './article
 import { DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
 import { featureChooserFromParams, featureChooserParams } from './featureChooser'
-import { formatDuration } from '../lib/activeTime'
+import { formatTimeStatistic, formatViewStatistic } from './usageStats'
+import { AdminSearch } from './AdminSearch'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -402,8 +403,8 @@ function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updat
       {isArticle && who}
       {isArticle ? <>{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}{x._origin === 'edited' && <span className="adm-updated">Updated{upd && <i data-tip="Last updated">{upd}</i>}</span>}</> : pub && <span className={plainDates ? "adm-publish-date" : "adm-mpill"} data-tip="Published">{!plainDates && I.globe}{pub}</span>}
       {!isArticle && who}
-      {!isArticle && def.kind !== 'episode' && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{views.toLocaleString('en-US')}</span>}
-      {time ? <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatDuration(time)}</span> : null}
+      {!isArticle && def.kind !== 'episode' && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{formatViewStatistic(views)}</span>}
+      {time !== undefined && <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatTimeStatistic(time)}</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
     </span>
   )
@@ -594,7 +595,7 @@ function ContentManager({ def }: { def: KindDef }) {
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
       <div className="adm-toolbar">
-        <input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />
+        <AdminSearch value={q} onChange={setQ} />
         {def.kind !== 'article' && <EditorFilter value={editor} onChange={setEditor} />}
         <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -610,7 +611,7 @@ function ContentManager({ def }: { def: KindDef }) {
             const img = def.image?.(x)
             return (
               <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (x._visible ? '' : ' is-hidden')}>
-                {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}{times[x._slug] ? <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatDuration(times[x._slug])}</span> : null}</span>}
+                {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug].toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <div className="adm-row-main adm-row-main--expand">
                   <button type="button" className="adm-row-expand" onClick={() => setExpanded(expanded === x._slug ? null : x._slug)} aria-expanded={expanded === x._slug} aria-label={`Show more details for ${def.title(x) || 'Untitled'}`} />
@@ -800,7 +801,7 @@ function HomepageManager() {
 
   if (chooser === 'social') return <section className="adm-card">
     <div className="adm-card-head"><div><h2>Choose content · Social media card</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Hub</button></div>
-    <div className="adm-toolbar"><input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
+    <div className="adm-toolbar"><AdminSearch value={chooseQuery} onChange={setChooseQuery} /></div>
     <ul className="adm-list">{instagramTop(instagram.posts.length).filter(post => [post.alt, post.timestamp].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(post => <li className="adm-row" key={post.id}>
       <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span><div className="adm-row-main adm-row-static"><b>{post.alt || `Post from @${instagram.account.handle}`}</b><span>Instagram · {post.timestamp.slice(0, 10)}</span></div>
       <button type="button" className="adm-pill" onClick={() => { setSocial({ mode: 'pinned', postId: post.id }); setChooser(null) }}>Select</button>
@@ -812,7 +813,7 @@ function HomepageManager() {
     <div className="adm-toolbar"><div className="adm-seg adm-seg--sm" role="group" aria-label="Content type">
       {([['article', 'Blog article'], ['episode', 'Podcast episode']] as const).map(([kk, ll]) => <button key={kk} type="button" className={chooseKind === kk ? 'is-on' : ''} onClick={() => setChooseKind(kk)}>{ll}</button>)}
     </div>
-    <input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
+    <AdminSearch value={chooseQuery} onChange={setChooseQuery} /></div>
     <ul className="adm-list">{lists[chooseKind].filter(x => [x.title, x.guest, x.date].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(x => <li className="adm-row" key={x._slug}>
       <span className="adm-thumb">{x.image ? <Img src={x.image} maxW={240} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
       <button type="button" className="adm-pill" onClick={() => { set(chooser, { mode: 'pinned', item_kind: chooseKind, item_slug: x._slug }); setChooser(null) }}>Select</button>

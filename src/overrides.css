@@ -1694,6 +1694,10 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .hs-close { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
 .hs-close:hover { border-color: #C9CBD1; }
 .hs-close svg { width: 16px; height: 16px; }
+.hs-clear { display: grid; place-items: center; width: 32px; height: 32px; flex: none; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.hs-clear:hover { color: var(--ink); background: rgba(16,18,32,.05); }
+.hs-clear:focus-visible { outline: 2px solid var(--pulse); outline-offset: 2px; }
+.hs-clear svg { width: 18px; height: 18px; }
 .hs-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 26px 0; }
 .hs-filters--sub { padding-top: 10px; }
 .hs-chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
@@ -1886,8 +1890,8 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .hs-overlay { background: rgba(6,6,12,.45) !important; }
 .hs-panel { background: linear-gradient(180deg, rgba(14,15,24,.86), rgba(10,11,18,.8)) !important; border: 1px solid rgba(255,255,255,.12) !important; box-shadow: 0 40px 120px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08) !important; color: #fff; }
 .hs-panel .hs-bar, .hs-panel .hs-group + .hs-group, .hs-panel .hs-foot { border-color: rgba(255,255,255,.1) !important; }
-.hs-panel .hs-bar > svg, .hs-panel .hs-hint, .hs-panel .hs-foot, .hs-panel .hs-group-head h3, .hs-panel .hs-item-kind, .hs-panel .hs-item-text, .hs-panel .hs-close { color: rgba(255,255,255,.62); }
-.hs-panel .hs-bar input, .hs-panel .hs-group-head h3 span, .hs-panel .hs-more, .hs-panel .hs-item b, .hs-panel .hs-close:hover { color: #fff; }
+.hs-panel .hs-bar > svg, .hs-panel .hs-hint, .hs-panel .hs-foot, .hs-panel .hs-group-head h3, .hs-panel .hs-item-kind, .hs-panel .hs-item-text, .hs-panel .hs-close, .hs-panel .hs-clear { color: rgba(255,255,255,.62); }
+.hs-panel .hs-bar input, .hs-panel .hs-group-head h3 span, .hs-panel .hs-more, .hs-panel .hs-item b, .hs-panel .hs-close:hover, .hs-panel .hs-clear:hover { color: #fff; }
 .hs-panel .hs-bar input::placeholder { color: rgba(255,255,255,.45); }
 .hs-panel .hs-more:hover { color: #B9BEFF; }
 .hs-panel .hs-item { background: rgba(255,255,255,.04); }
