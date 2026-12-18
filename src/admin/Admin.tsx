@@ -842,7 +842,7 @@ function HomepageManager() {
                     </button>
                   ))}
                 </div>
-                <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooseKind(k); setChooser(slot); setChooseQuery('') }}>Choose what to feature{I.right}</button></div>
+                <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooseKind(k); setChooser(slot); setChooseQuery('') }}>Choose featured{I.right}</button></div>
                 <small className="adm-help adm-slot-help">{mode === 'popular' ? (showViews ? ((pop[k] || []).length ? `Most viewed in the last 30 days (${pop[k][0].views} views for the top one).` : 'No views counted yet — showing the latest until visitors start reading.') : 'Automatically selected by popularity.') : mode === 'latest' ? `Newest ${k === 'article' ? 'blog post' : 'episode'} not already shown.` : ''}</small>
               </div>
             )
@@ -856,7 +856,7 @@ function HomepageManager() {
               <button type="button" className={socialSelection.mode === 'latest' ? 'is-on' : ''} onClick={() => setSocial({ mode: 'latest' })}>Latest</button>
               <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Selected post</button>
             </div>
-            <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooser('social'); setChooseQuery('') }}>Choose what to feature{I.right}</button></div>
+            <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooser('social'); setChooseQuery('') }}>Choose featured{I.right}</button></div>
             <small className="adm-help adm-slot-help">{socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
           </div>
         </div>
