@@ -97,7 +97,7 @@
 .adm-change-tags em{font-style:normal;font-size:12px;font-weight:500;border:1px solid var(--a-line2);border-radius:999px;padding:2px 10px;color:rgba(16,18,32,.8)}
 
 /* cards & lists */
-.adm-card{border:1px solid var(--a-line);background:rgba(16,18,32,.025);border-radius:22px;padding:24px;margin-bottom:18px}
+.adm-card{border:1px solid var(--a-line);background:rgba(16,18,32,.025);border-radius:22px;padding:12px 24px 24px;margin-bottom:18px}
 .adm-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
 .adm-card-head h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .adm-card-head p{color:var(--a-muted);font-size:14px;margin-top:4px;max-width:640px}
@@ -429,7 +429,6 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-article-views svg{width:13px;height:13px;flex:none}
 .adm-instagram-count{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:40px;font-size:12px;color:var(--a-muted)}
 .adm-instagram-count svg{width:13px;height:13px}
-.adm-instagram-card{padding-top:12px}
 .adm-instagram-card .adm-card-head{margin-bottom:12px}
 .adm-instagram-card .adm-card-head>div{width:100%;min-width:0}
 .adm-instagram-card .adm-card-head p{max-width:none}
