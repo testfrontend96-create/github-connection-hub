@@ -20,7 +20,7 @@ import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
-import { setAdminRole, adminRole, canManageTeam, type AdminRole } from './role'
+import { setAdminRole, adminRole, canManageTeam, canViewCounts, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
@@ -465,10 +465,11 @@ function ContentManager({ def }: { def: KindDef }) {
     })
   }, [def.kind])
   const [views, setViews] = useState<Record<string, number> | null>(null)
+  const showViews = canViewCounts()
   useEffect(() => {
-    if (def.kind !== 'article' && def.kind !== 'episode') return
+    if (!showViews || (def.kind !== 'article' && def.kind !== 'episode')) return
     supabase.rpc('popular_items', { _kind: def.kind, _limit: 5000 }).then(({ data }) => setViews(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.views) || 0]))))
-  }, [def.kind])
+  }, [def.kind, showViews])
 
   const items = useMemo(() => {
     if (!rows) return []
@@ -556,7 +557,7 @@ function ContentManager({ def }: { def: KindDef }) {
           <option value="title">Title (A–Z)</option>
           <option value="topic">Topic (A–Z)</option>
           <option value="updatedDate">Updated date (newest first)</option>
-          <option value="views">Views (highest first)</option>
+          {showViews && <option value="views">Views (highest first)</option>}
         </select>}
         <div className="adm-seg adm-seg--sm">
           {(['all', 'updated', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'updated' ? 'Updated' : 'Hidden'}</button>)}
@@ -568,12 +569,12 @@ function ContentManager({ def }: { def: KindDef }) {
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
             return (
-              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (x._visible ? '' : ' is-hidden')}>
-                {(def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}</span>}
+              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (x._visible ? '' : ' is-hidden')}>
+                {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}</span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
-                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={views ? views[x._slug] || 0 : undefined} />
+                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
@@ -713,6 +714,7 @@ const EX_KEY: Record<string, string> = { 'Basics': 'basics', 'Cover and summary'
 /* ---------------- homepage ---------------- */
 
 function HomepageManager() {
+  const showViews = canViewCounts()
   const { changes, stage, revision } = useDrafts()
   const [chooser, setChooser] = useState<string | null>(null)
   const [chooseKind, setChooseKind] = useState<'article' | 'episode'>('article')
@@ -792,7 +794,7 @@ function HomepageManager() {
                   ))}
                 </div>
                 <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooseKind(k); setChooser(slot); setChooseQuery('') }}>Choose what to feature{I.right}</button></div>
-                <small className="adm-help adm-slot-help">{mode === 'popular' ? ((pop[k] || []).length ? `Most viewed in the last 30 days (${pop[k][0].views} views for the top one).` : 'No views counted yet — showing the latest until visitors start reading.') : mode === 'latest' ? `Newest ${k === 'article' ? 'blog post' : 'episode'} not already shown.` : ''}</small>
+                <small className="adm-help adm-slot-help">{mode === 'popular' ? (showViews ? ((pop[k] || []).length ? `Most viewed in the last 30 days (${pop[k][0].views} views for the top one).` : 'No views counted yet — showing the latest until visitors start reading.') : 'Automatically selected by popularity.') : mode === 'latest' ? `Newest ${k === 'article' ? 'blog post' : 'episode'} not already shown.` : ''}</small>
               </div>
             )
           })}
@@ -818,7 +820,7 @@ function HomepageManager() {
         </div>
         <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
       </section>
-      <section className="adm-card">
+      {showViews && <section className="adm-card">
         <div className="adm-card-head"><div><h2>Most popular right now</h2><p>Page views over the last 30 days, counted once per visitor session.</p></div>
           <div className="adm-seg adm-seg--sm">
             {([['both', 'Both'], ['article', 'Blog'], ['episode', 'Podcast']] as const).map(([m, l]) => <button key={m} type="button" className={popKind === m ? 'is-on' : ''} onClick={() => setPopKind(m)}>{l}</button>)}
@@ -839,7 +841,7 @@ function HomepageManager() {
         {(['article', 'episode'] as const).some((k) => (popKind === 'both' || popKind === k) && (pop[k] || []).length > 5) && (
           <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>
         )}
-      </section>
+      </section>}
     </>
   )
 }

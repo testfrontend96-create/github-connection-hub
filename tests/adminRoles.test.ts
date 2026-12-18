@@ -1,5 +1,12 @@
 import { expect, test } from 'bun:test'
-import { roleCanEdit, roleCanManageTeam } from '../src/admin/role'
+import { roleCanEdit, roleCanManageTeam, roleCanViewCounts } from '../src/admin/role'
+
+test('Only Admins see view counts', () => {
+  expect(roleCanViewCounts('admin')).toBe(true)
+  for (const role of ['editor', 'viewer', 'none'] as const) {
+    expect(roleCanViewCounts(role)).toBe(false)
+  }
+})
 
 test('Admins edit content and manage the team', () => {
   expect(roleCanEdit('admin')).toBe(true)
