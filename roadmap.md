@@ -27,6 +27,7 @@
 - [x] Verify the latest feed episode and artwork render on the Podcast page.
 
 # Admin refinements
+- [x] Move FAQ into Insights and end Hub with Instagram posts followed by Social Media; verified navigation and existing editing controls on desktop, tablet and phone.
 - [x] Vertically center list pictures and standardize list-appropriate sort dropdowns; verified alphabetical ordering across nine lists at desktop, tablet and phone widths.
 - [x] Add an Instagram posts list and Admin-only Hub opening counts; verify both homepage post placements, bot exclusion and Admin live-preview exclusion.
 - [x] Three permission levels (Admin, Editor, Viewer): only Admins see Team; access to the Admin page is by explicit grant only, with no automatic company-email access.

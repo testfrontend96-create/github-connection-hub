@@ -249,11 +249,10 @@ function Dashboard({ session }: { session: Session }) {
   )
 }
 
-const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems']]
+const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems'], ['faq', 'FAQ']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
-  ['biohacker', 'Top Biohackers'], ['report', 'Reports'], ['faq', 'FAQ'], ['social', 'Social Platforms'],
-  ['instagram', 'Instagram posts'],
+  ['biohacker', 'Top Biohackers'], ['report', 'Reports'],
 ]
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
@@ -280,7 +279,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'instagram' ? <InstagramPosts /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
     </div>
   )
 }
@@ -879,6 +878,8 @@ function HomepageManager() {
           <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>
         )}
       </section>}
+      <InstagramPosts />
+      <ContentManager def={KIND_DEFS.find(d => d.kind === 'social')!} />
     </>
   )
 }
