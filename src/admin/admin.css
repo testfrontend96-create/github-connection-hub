@@ -430,7 +430,7 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 /* Blog metadata stays aligned while topics follow their titles. */
 .adm-row--article{--adm-list-thumb-width:88px}
 .adm-row--article>.adm-thumb{width:var(--adm-list-thumb-width);height:58px}
-.adm-content-list>.adm-row{--adm-list-thumb-width:88px}
+.adm-content-list>.adm-row{--adm-list-thumb-width:88px;padding-block:10px}
 .adm-content-list>.adm-row>.adm-thumb{width:88px;height:58px;margin-block:-8px}
 .adm-content-list>.adm-row--article>.adm-thumb{margin-block:0}
 .adm-content-list>.adm-row--episode{--adm-list-thumb-width:112px}
