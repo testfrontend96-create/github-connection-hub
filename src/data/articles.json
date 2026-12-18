@@ -168,7 +168,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-1-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/nootropics-for-longevity-reviews",
   "topics": [
-   "cognition"
+   "nootropics"
   ],
   "entities": [
    "nootropics",
@@ -190,7 +190,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/collagen-peptides",
   "topics": [
-   "nutrition"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -234,7 +234,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/11/1.-Cover-—-Fish-Oil-Supplements-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/fish-oil-myths-heart-health-longevity",
   "topics": [
-   "nutrition"
+   "inflammation"
   ],
   "entities": [
       "omega-3",
@@ -331,7 +331,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/Peptides-for-Energy-and-Longevity_-What-the-Science-Actually-Says-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/peptides-for-energy-and-longevity",
   "topics": [
-   "longevity"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -377,7 +377,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/10/Peptides-101_-BPC-157-CJC-1295-Whats-Hype-vs.-Whats-Real-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/peptides-101-bpc-157-cjc-1295",
   "topics": [
-   "recovery"
+   "peptides"
   ],
   "entities": [
    "bpc-157",
@@ -462,7 +462,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/09/Best-Supplements-for-Gut-Microbiome-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-supplements-for-gut-microbiome-diversity",
   "topics": [
-   "nutrition"
+   "supplements"
   ],
   "entities": [
       "omega-3",
@@ -600,7 +600,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/Best-Nootropics-for-Focus-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/best-nootropics-for-focus-ranked-and-reviewed",
   "topics": [
-   "cognition"
+   "nootropics"
   ],
   "entities": [
       "creatine",
@@ -621,7 +621,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/Affordable-supplements-popular-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/affordable-supplements-popular-in-the-biohacking-community",
   "topics": [
-   "nutrition"
+   "supplements"
   ],
   "entities": [
       "omega-3",
@@ -670,7 +670,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/supplements-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-supplements-for-longevity",
   "topics": [
-   "longevity"
+   "supplements"
   ],
   "entities": [
       "vitamin-d",
@@ -722,7 +722,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/08/The-Science-of-NAD-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/the-science-of-nad-benefits-risks",
   "topics": [
-   "longevity"
+   "mitochondria"
   ],
   "entities": [
       "nad",
@@ -899,7 +899,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/06/Recovery-Stacks-1024x683-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/10-best-biohacking-stacks",
   "topics": [
-   "nutrition"
+   "supplements"
   ],
   "entities": [
       "sauna-heat-therapy",
@@ -1158,7 +1158,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/04/Biohacking-Beauty-Tips-to-Look-Pretty-Naturally​-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/simple-daily-habits-for-biohacking-beauty",
   "topics": [
-   "skincare"
+   "aesthetics"
   ],
   "entities": [
       "sleep-hygiene-protocol",
@@ -1298,7 +1298,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/03/10-Best-Biohacking-Fitness-Equipment-in-2026-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/home-workout-equipment",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [],
   "answers": "Top Home Workout Equipment",
@@ -1408,7 +1408,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/Electrical-Muscle-Stimulation-for-Fitness-and-Pain-Relief-scaled-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/electrical-muscle-stimulation",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [],
   "answers": "How Does Electrical Muscle Stimulation Work​",
@@ -1445,7 +1445,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/5-Biohacks-to-Trigger-Autophagy-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/5-biohacks-to-trigger-autophagy",
   "topics": [
-   "longevity"
+   "fasting"
   ],
   "entities": [
       "autophagy",
@@ -1545,7 +1545,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/what-are-electrolytes-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/what-are-electrolytes",
   "topics": [
-   "nutrition"
+   "supplements"
   ],
   "entities": [
       "magnesium",
@@ -1567,7 +1567,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/collagen-peptides-vs-collagen-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/collagen-and-collagen-peptides-for-skin",
   "topics": [
-   "skincare"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -1588,7 +1588,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/02/1.-Cover-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-studied-peptides-for-biohackers",
   "topics": [
-   "recovery"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -1611,7 +1611,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/Peptide-Stack-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/peptide-combos-for-biohacking",
   "topics": [
-   "recovery"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -1653,7 +1653,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2026/01/hypermax_w1-1-optimized.jpeg",
   "sourceUrl": "https://www.biohackers.world/blog/what-is-ewot",
   "topics": [
-   "performance"
+   "mitochondria"
   ],
   "entities": [],
   "answers": "What is EWOT — Guide for Beginners",
@@ -1746,7 +1746,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/sepppt_12-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/gene-therapy-cell-therapy-and-crispr",
   "topics": [
-   "longevity"
+   "genetics"
   ],
   "entities": [
    "gene-therapy",
@@ -1943,7 +1943,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/12/2.-Best-Peptides-for-Sleep-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-peptides-for-sleep",
   "topics": [
-   "sleep"
+   "peptides"
   ],
   "entities": [
    "peptides",
@@ -2000,7 +2000,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/woman-tying-her-hair-medium-shot-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/top-peptides-for-hair-growth",
   "topics": [
-   "skincare"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -2020,7 +2020,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/11/10-Best-Peptides-for-Energy-optimized.webp",
   "sourceUrl": "https://www.biohackers.world/blog/best-peptides-for-energy",
   "topics": [
-   "performance"
+   "peptides"
   ],
   "entities": [
       "peptides",
@@ -2058,7 +2058,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/10/science-engineer-using-microscope-analyze-dna-sample-laboratory-woman-biologist-working-with-microscopic-glass-lens-lab-tool-computer-wearing-protective-goggles-gloves-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/top-rated-dna-tests",
   "topics": [
-   "tracking"
+   "genetics"
   ],
   "entities": [
    "genetic-counseling",
@@ -2196,7 +2196,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/09/collection-pills-brain-boost-memory-improvement-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/nootropics-in-biohacking-definition-examples-and-benefits",
   "topics": [
-   "cognition"
+   "nootropics"
   ],
   "entities": [
       "omega-3",
@@ -2270,7 +2270,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/08/exterior-portrait-black-man-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/walking-meditation",
   "topics": [
-   "cognition"
+   "meditation"
   ],
   "entities": [
       "blood-pressure",
@@ -2450,7 +2450,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/06/woman-digital-disconnecting-home-by-doing-yoga-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohackers-guide-to-yoga",
   "topics": [
-   "cognition"
+   "meditation"
   ],
   "entities": [
       "breathwork",
@@ -2490,7 +2490,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/young-woman-exercising-with-her-headphones-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/metcon-workouts",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [
       "protein-intake",
@@ -2538,7 +2538,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/622dd49c818cad3d55168615a0ec3a1d-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-secrets-for-hair",
   "topics": [
-   "skincare"
+   "aesthetics"
   ],
   "entities": [
       "red-light-therapy",
@@ -2558,7 +2558,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/diet-concept-composition-with-cutlery-measuring-tape-alarm-clock-color-background-copy-space-top-view-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/intermittent-fasting",
   "topics": [
-   "metabolic-health"
+   "fasting"
   ],
   "entities": [
       "protein-intake",
@@ -2584,7 +2584,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/05/horizontal-shot-active-slim-woman-stretches-legs-demonstrates-her-flexibility-listens-audio-track-wireless-headphones-wears-tracksuit-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/full-body-stretching-exersices",
   "topics": [
-   "recovery"
+   "fitness"
   ],
   "entities": [],
   "answers": "Full-Body Stretching Exersices and Tips",
@@ -2682,7 +2682,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-5-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/face-massage",
   "topics": [
-   "skincare"
+   "aesthetics"
   ],
   "entities": [
    "facial-massage",
@@ -2728,7 +2728,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-3-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-for-posture",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [],
   "answers": "How to Improve Posture: Biohacking Strategies and Exercises for Better Health",
@@ -2790,7 +2790,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover3-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/breathwork-biohacking",
   "topics": [
-   "cognition"
+   "meditation"
   ],
   "entities": [
       "breathwork",
@@ -2811,7 +2811,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/04/cover-2-1024x427-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohack-meditation",
   "topics": [
-   "cognition"
+   "meditation"
   ],
   "entities": [
       "breathwork",
@@ -2893,7 +2893,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/03/young-woman-doing-yoga-lotus-position-home-1-scaled-optimized.jpg",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-meditation",
   "topics": [
-   "cognition"
+   "meditation"
   ],
   "entities": [
       "cold-exposure",
@@ -3025,7 +3025,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-10-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/height-biohacking-techniques-nutrition-exercises",
   "topics": [
-   "performance"
+   "aesthetics"
   ],
   "entities": [],
   "answers": "How To Grow Taller and Increase Height",
@@ -3121,7 +3121,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2025/02/cover3-4-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/how-to-strengthen-muscle-growth-using-biohacking-methods",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [
       "protein-intake",
@@ -3244,7 +3244,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2024/12/cover3-4-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/fitness-and-biohacking",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [
       "cold-exposure",
@@ -3324,7 +3324,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover3-5-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/best-biohacking-supplements",
   "topics": [
-   "nutrition"
+   "supplements"
   ],
   "entities": [
       "mitochondria",
@@ -3413,7 +3413,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2024/11/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/botanical-biohacking",
   "topics": [
-   "nutrition"
+   "supplements"
   ],
   "entities": [],
   "answers": "Best Botanical Biohacking Practices",
@@ -3802,7 +3802,7 @@
   "image": "https://www.biohackers.world/wp-content/uploads/2024/03/cover3-1-optimized.png",
   "sourceUrl": "https://www.biohackers.world/blog/biohacking-bliss-unleashing-the-transformative-power-of-sports-for-body-and-soul",
   "topics": [
-   "performance"
+   "fitness"
   ],
   "entities": [],
   "answers": "Physical Health With Biohacking Techniques",
