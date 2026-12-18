@@ -445,6 +445,7 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-instagram-card .adm-card-head>div{width:100%;min-width:0}
 .adm-instagram-card .adm-card-head p{max-width:none}
 .adm-list.adm-instagram-list{gap:0}
+.adm-list.adm-content-list{gap:0}
 .adm-list:has(>.adm-row--article){gap:0}
 .adm-instagram-list>.adm-row{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:6px 4px}
 .adm-instagram-list .adm-thumb{width:72px;height:60px}
