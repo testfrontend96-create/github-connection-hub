@@ -838,7 +838,7 @@ function HomepageManager() {
                 <div className="adm-seg adm-seg--sm adm-seg--fill">
                   {(['latest', 'popular', 'pinned'] as const).map((m) => (
                     <button key={m} type="button" className={mode === m ? 'is-on' : ''} onClick={() => set(slot, m === 'pinned' ? { mode: 'pinned', item_kind: k, item_slug: f?.item_slug || it?._slug } : { mode: m, item_kind: null, item_slug: null })}>
-                      {m === 'latest' ? 'Latest' : m === 'popular' ? 'Most popular' : 'Starred'}
+                      {m === 'latest' ? 'Latest' : m === 'popular' ? 'Popular' : 'Starred'}
                     </button>
                   ))}
                 </div>
