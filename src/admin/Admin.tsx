@@ -617,13 +617,13 @@ function ContentManager({ def }: { def: KindDef }) {
                   {def.kind === 'article' ? <span className="adm-article-heading"><button type="button" className="adm-row-title" onClick={() => open(x)}><b>{def.title(x) || <em>Untitled</em>}</b></button><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <button type="button" className="adm-row-title" onClick={() => open(x)}><b>{def.title(x) || <em>Untitled</em>}</b></button>}
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
-                  {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
+                  {x._origin === 'new' && <span className="adm-tag">Added</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
                 </div>
                 <span className="adm-row-tags adm-row-tags--out">
-                  {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
+                  {x._origin === 'new' && <span className="adm-tag">Added</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
