@@ -544,7 +544,7 @@ function ContentManager({ def }: { def: KindDef }) {
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
       <div className="adm-toolbar">
-        <input className="adm-field adm-search" placeholder={`Search ${def.label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />
         {def.kind !== 'article' && <EditorFilter value={editor} onChange={setEditor} />}
         {def.kind === 'article' && <select className="adm-field adm-article-sort" aria-label="Sort articles" value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
           <option value="author">Author (A–Z)</option>
@@ -744,7 +744,7 @@ function HomepageManager() {
 
   if (chooser === 'social') return <section className="adm-card">
     <div className="adm-card-head"><div><h2>Choose content · Social media card</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Hub</button></div>
-    <div className="adm-toolbar"><input className="adm-field adm-search" aria-label="Search social media posts" placeholder="Search Instagram posts…" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
+    <div className="adm-toolbar"><input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
     <ul className="adm-list">{instagramTop(instagram.posts.length).filter(post => [post.alt, post.timestamp].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(post => <li className="adm-row" key={post.id}>
       <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span><div className="adm-row-main adm-row-static"><b>{post.alt || `Post from @${instagram.account.handle}`}</b><span>Instagram · {post.timestamp.slice(0, 10)}</span></div>
       <button type="button" className="adm-pill" onClick={() => { setSocial({ mode: 'pinned', postId: post.id }); setChooser(null) }}>Select</button>
@@ -756,7 +756,7 @@ function HomepageManager() {
     <div className="adm-toolbar"><div className="adm-seg adm-seg--sm" role="group" aria-label="Content type">
       {([['article', 'Blog article'], ['episode', 'Podcast episode']] as const).map(([kk, ll]) => <button key={kk} type="button" className={chooseKind === kk ? 'is-on' : ''} onClick={() => setChooseKind(kk)}>{ll}</button>)}
     </div>
-    <input className="adm-field adm-search" aria-label="Search content to feature" placeholder="Search all content…" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
+    <input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={chooseQuery} onChange={e => setChooseQuery(e.target.value)} /></div>
     <ul className="adm-list">{lists[chooseKind].filter(x => [x.title, x.guest, x.date].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(x => <li className="adm-row" key={x._slug}>
       <span className="adm-thumb">{x.image ? <Img src={x.image} maxW={240} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
       <button type="button" className="adm-pill" onClick={() => { set(chooser, { mode: 'pinned', item_kind: chooseKind, item_slug: x._slug }); setChooser(null) }}>Select</button>

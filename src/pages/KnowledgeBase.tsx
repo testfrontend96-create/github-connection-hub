@@ -73,11 +73,11 @@ export default function KnowledgeBase() {
         <HubSectionNav activeHref="/knowledge-base" />
       </PageHead>
 
-      <section className="section--tight" style={{ paddingTop: 40 }}><div className="wrap">
+      <section className="section--tight"><div className="wrap">
         <div className={'kb-shell kb-shell--' + statsLayout}><div className="kb-shell-main">
         <div className="content-filter-bar">
           <div className="kb-search-row">
-            <SearchField label="Filter Insights" placeholder="Filter entries — try HRV, magnesium, fasting…" value={q} onChange={setQ} />
+            <SearchField label="Search" placeholder="Search" value={q} onChange={setQ} />
             <p className="content-result-count" aria-live="polite"><span className="kb-count-desktop">Showing {hits.length} of {sorted.length} entries</span><span className="kb-count-mobile">{hits.length} of {sorted.length}</span></p>
           </div>
         </div>

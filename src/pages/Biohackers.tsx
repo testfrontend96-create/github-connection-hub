@@ -29,7 +29,7 @@ export default function Biohackers() {
       </PageHead>
       <section className="section dir" data-noun="biohackers"><div className="wrap dir-wrap">
         <div className="dir-bar">
-          <SearchField label="Search biohackers by name" placeholder="Search by name" value={q} onChange={setQ} onClear={() => setQ('')} />
+          <SearchField label="Search" placeholder="Search" value={q} onChange={setQ} onClear={() => setQ('')} />
           <div className="dir-controls">
             <div className="seg" role="group" aria-label="Sort by name">
               <button type="button" aria-pressed={sort === 'az'} onClick={() => setSort('az')}>A–Z</button>

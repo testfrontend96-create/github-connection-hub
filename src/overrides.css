@@ -217,7 +217,9 @@ a.tile:hover { border-color: rgba(255, 255, 255, .24); }
   #main:has(.blog-listing, .dir[data-noun="biohackers"]) > .page-head .lede { width: 100%; }
 }
 .blog-listing { padding-top: 28px; }
-#main:has(.blog-listing) > .blog-listing { padding-top: 20px; }
+#main:has(.blog-listing) > .blog-listing,
+#main:has(.kb-shell) > .section--tight,
+#main:has(.dir[data-noun="biohackers"]) > .dir { padding-top: 20px; }
 .blog-listing .content-filter-bar .content-search { max-width: none; }
 .blog-search-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .blog-listing .blog-search-row .content-search { flex: 1 1 0; min-width: 0; }
@@ -1378,7 +1380,6 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .kb-counts--rail .kb-count { flex-direction: row; padding: 8px 12px; }
 }
 @media (max-width: 600px) {
-  #main:has(.kb-shell) > .section--tight { padding-top: 18px !important; }
   .kb-counts-head { display: none; }
   .kb-search-row { margin-bottom: 16px; gap: 10px; }
   .kb-search-row .content-search { width: auto; }

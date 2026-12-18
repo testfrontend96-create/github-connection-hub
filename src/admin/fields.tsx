@@ -69,7 +69,7 @@ function Chips({ options, value, onChange, custom, single }: { options: Opt[]; v
   const toggle = (v: string) => onChange(toggleChip(value, v, single))
   return (
     <div>
-      {all.length > 12 && <input className="adm-field adm-field--sm" placeholder="Filter…" value={q} onChange={(e) => setQ(e.target.value)} />}
+      {all.length > 12 && <input className="adm-field adm-field--sm" aria-label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />}
       <div className="adm-chips">
         {shown.map(([v, l]) => (
           <button type="button" key={v} aria-pressed={value.includes(v)} className={'adm-chip' + (value.includes(v) ? ' is-on' : '')} onClick={() => toggle(v)}>

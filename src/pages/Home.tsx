@@ -124,7 +124,7 @@ export default function Home() {
           <HubSectionNav activeHref="/" />
           <form role="search" onSubmit={event => { event.preventDefault(); setHubOpen(true) }}
             onFocusCapture={event => { if ((event.target as HTMLElement).tagName === 'INPUT') { (event.target as HTMLElement).blur(); setHubOpen(true) } }}>
-            <SearchField label="Search the Hub" placeholder="Search the Hub…" value={query} onChange={v => { setQuery(v); setHubOpen(true) }} />
+            <SearchField label="Search" placeholder="Search" value={query} onChange={v => { setQuery(v); setHubOpen(true) }} />
           </form>
           {hubOpen && <HubSearch initial={query} onClose={() => { setHubOpen(false); setQuery('') }} />}
         </div>

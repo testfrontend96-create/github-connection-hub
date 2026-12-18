@@ -24,7 +24,7 @@ export default function Podcast() {
       <section className="section blog-listing podcast-listing"><div className="wrap">
         <div className="content-filter-bar">
           <div className="podcast-search-row">
-            <SearchField label="Search podcast episodes" placeholder="Search episodes or guests…" value={query} onChange={setQuery} />
+            <SearchField label="Search" placeholder="Search" value={query} onChange={setQuery} />
             <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'episode' : 'episodes'}</p>
           </div>
           <div className="chip-row" aria-label="Episode topics">

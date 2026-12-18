@@ -72,7 +72,7 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
       <div className="hs-panel" style={{ backdropFilter: 'blur(40px) saturate(1.8)', WebkitBackdropFilter: 'blur(40px) saturate(1.8)' }}>
         <form className="hs-bar" onSubmit={submit} role="search">
           <IconSearch />
-          <input ref={inputRef} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search articles, episodes, biohackers, supplements, compounds…" aria-label="Search the Hub" />
+          <input ref={inputRef} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" aria-label="Search" />
           <button type="button" className="hs-close" aria-label="Close search" onClick={onClose}><IconClose /></button>
         </form>
 

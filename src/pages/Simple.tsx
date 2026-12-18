@@ -63,7 +63,7 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
     <>
       <PageHead compact title="Search" lede="Search across supplements, compounds, biomarkers, protocols, articles, episodes and How To guides." />
       <section className="section blog-listing search-page"><div className="wrap">
-        <SearchField label="Search the Hub" placeholder="Try HRV, magnesium, fasting…" value={q} onChange={setQ} />
+        <SearchField label="Search" placeholder="Search" value={q} onChange={setQ} />
         <div className="grid g3" style={{ marginTop: 28 }}>
           {hits.map((h, i) => (
             <Link key={i} className="card" to={h.u}><span className={`tag tag--${h.kind}`}>{KIND_LABEL[h.kind] || h.kind[0].toUpperCase() + h.kind.slice(1)}</span><h3>{h.t}</h3><p>{h.d}</p></Link>

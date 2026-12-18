@@ -54,7 +54,7 @@ export default function Blog() {
       <section className="section blog-listing"><div className="wrap">
         <div className="content-filter-bar">
           <div className="blog-search-row">
-            <SearchField label="Search blog articles" placeholder="Search articles…" value={query} onChange={changeQuery} />
+            <SearchField label="Search" placeholder="Search" value={query} onChange={changeQuery} />
             <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'article' : 'articles'}</p>
           </div>
           <div className="chip-row" aria-label="Article topics">
