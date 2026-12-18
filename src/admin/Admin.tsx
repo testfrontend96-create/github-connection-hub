@@ -629,21 +629,25 @@ function ContentManager({ def }: { def: KindDef }) {
               <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (x._visible ? '' : ' is-hidden')}>
                 {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}{times[x._slug] ? <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatDuration(times[x._slug])}</span> : null}</span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
-                <button type="button" className="adm-row-main" onClick={() => open(x)}>
-                  {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
+                <div className="adm-row-main adm-row-main--expand">
+                  <button type="button" className="adm-row-expand" onClick={() => setExpanded(expanded === x._slug ? null : x._slug)} aria-expanded={expanded === x._slug} aria-label={`Show more details for ${def.title(x) || 'Untitled'}`} />
+                  {def.kind === 'article' ? <span className="adm-article-heading"><button type="button" className="adm-row-title" onClick={() => open(x)}><b>{def.title(x) || <em>Untitled</em>}</b></button><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <button type="button" className="adm-row-title" onClick={() => open(x)}><b>{def.title(x) || <em>Untitled</em>}</b></button>}
                   <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
-                </button>
+                </div>
                 <span className="adm-row-tags adm-row-tags--out">
                   {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
                 <span className="adm-row-tools">
+                  <button type="button" className="adm-icon-btn" onClick={() => open(x)} aria-label="Edit" data-tip="Edit this item">{I.pencil}</button>
+                  <button type="button" className="adm-icon-btn" onClick={() => toggleVisible(x)} data-tip={x._visible ? 'Shown on the site. Click to hide it' : 'Hidden from the site. Click to show it'} aria-label="Toggle visibility">{x._visible ? I.eye : I.eyeOff}</button>
+                  <button type="button" className="adm-icon-btn adm-danger" onClick={() => remove(x)} aria-label="Delete" data-tip="Delete this item">{I.trash}</button>
                   {def.star && (
                     <span className="adm-star-wrap">
                       <button type="button" className={'adm-icon-btn adm-star' + (stars.length ? ' is-on' : '')} data-tip={stars.length ? 'Featured on the Hub. Click to change' : 'Feature on the Hub'}
@@ -658,9 +662,6 @@ function ContentManager({ def }: { def: KindDef }) {
                     </span>
                   )}
                   {def.url && x._visible && <a className="adm-icon-btn" href={hubPath(def.url(x._slug))} target="_blank" rel="noreferrer" data-tip="Open this page on the site" aria-label="View on site">{I.ext}</a>}
-                  <button type="button" className="adm-icon-btn" onClick={() => toggleVisible(x)} data-tip={x._visible ? 'Shown on the site. Click to hide it' : 'Hidden from the site. Click to show it'} aria-label="Toggle visibility">{x._visible ? I.eye : I.eyeOff}</button>
-                  <button type="button" className="adm-icon-btn" onClick={() => open(x)} aria-label="Edit" data-tip="Edit this item">{I.pencil}</button>
-                  <button type="button" className="adm-icon-btn adm-danger" onClick={() => remove(x)} aria-label="Delete" data-tip="Delete this item">{I.trash}</button>
                   <button type="button" className={'adm-icon-btn adm-xbtn' + (expanded === x._slug ? ' is-open' : '')} onClick={() => setExpanded(expanded === x._slug ? null : x._slug)} aria-expanded={expanded === x._slug} aria-label="More details" data-tip={expanded === x._slug ? 'Hide details' : 'Show more details'}>{I.down}</button>
                 </span>
                 {expanded === x._slug && <RowDetails def={def} x={x} />}

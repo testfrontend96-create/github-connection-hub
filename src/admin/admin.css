@@ -118,6 +118,14 @@
 .adm-row-main .adm-pre{white-space:pre-wrap;color:rgba(16,18,32,.8)}
 .adm-row-main>.adm-link{align-self:flex-start;max-width:100%}
 button.adm-row-main:hover b{text-decoration:underline;text-underline-offset:3px}
+.adm-row-main--expand{position:relative;align-self:stretch;justify-content:center}
+.adm-row-expand{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;border-radius:4px}
+.adm-row-main--expand>span{pointer-events:none}
+.adm-row-title{position:relative;z-index:1;pointer-events:auto;align-self:flex-start;display:block;max-width:100%;min-width:0;text-align:left;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.adm-row-title b{display:block}
+.adm-row-title:hover b{text-decoration:underline;text-underline-offset:3px}
+.adm-row-expand:focus-visible,.adm-row-title:focus-visible{outline:2px solid var(--a-accent);outline-offset:2px}
+
 .adm-row-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .adm-tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:rgba(10,132,255,.16);color:#0A63C9;white-space:nowrap}
 .adm-tag--muted{background:rgba(16,18,32,.08);color:var(--a-muted)}
