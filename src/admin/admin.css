@@ -53,6 +53,7 @@
 /* view switcher */
 .adm-switch-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .adm-full .adm-switch-row{margin:0}
+.adm-switch-row.adm-switch-row--below{margin:14px 0 0}
 .adm-account-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto;max-width:100%}
 .adm-account-tools>.adm-pill{height:38px}
 .adm-account-menu{position:relative;min-width:0;max-width:100%;z-index:50}

@@ -151,7 +151,7 @@ export default function Admin() {
 type View = 'panel' | 'split' | 'live'
 type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history'
 
-function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user'] }) {
+function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user, mode = 'all' }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user']; mode?: 'all' | 'account' | 'controls' }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
   const [requests] = useCount('admin_requests')
   const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email || '') as string
@@ -175,13 +175,13 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }:
     }
   }, [accountOpen])
   return (
-    <div className="adm-switch-row">
-      <div className="adm-seg">
-        {items.map(([k, l, ic]) => <button key={k} type="button" className={view === k ? 'is-on' : ''} onClick={() => setView(k)}>{ic}<span>{l}</span></button>)}
+    <div className={`adm-switch-row${mode === 'controls' ? ' adm-switch-row--below' : ''}`}>
+      {mode !== 'account' && <><div className="adm-seg">
+        {items.map(([k, l, ic]) => <button key={k} type="button" aria-label={l} className={view === k ? 'is-on' : ''} onClick={() => setView(k)}>{ic}<span>{l}</span></button>)}
       </div>
       {view === 'split' && <button type="button" className="adm-pill" onClick={() => setSwapped(!swapped)}>{I.swap} Swap sides</button>}
-      <a className="adm-pill" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a>
-      <div className="adm-account-tools">
+      <a className="adm-pill" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a></>}
+      {mode !== 'controls' && <div className="adm-account-tools">
         {canManageTeam() && <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => { setTab('admins'); if (view === 'live') setView('panel') }}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>}
         <div className="adm-account-menu" ref={accountRef}>
           <button type="button" className="adm-pill adm-user-button" ref={accountButtonRef} aria-expanded={accountOpen} aria-controls="adm-account-options" onClick={() => setAccountOpen(!accountOpen)}>
@@ -193,7 +193,7 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }:
             <button type="button" onClick={signOut}>{I.logout} Sign out</button>
           </div>}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -223,7 +223,8 @@ function Dashboard({ session }: { session: Session }) {
   const [view, setView] = useState<View>('panel')
   const [swapped, setSwapped] = useState(false)
   const [tab, setTab] = useState<Tab>('home')
-  const body = <PanelBody session={session} tab={tab} setTab={setTab} />
+  const controls = <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} mode="controls" />
+  const body = <PanelBody session={session} tab={tab} setTab={setTab} controls={controls} />
   if (view === 'live') return (
     <main className="adm adm-full"><ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} /><LivePane /></main>
   )
@@ -231,7 +232,7 @@ function Dashboard({ session }: { session: Session }) {
     const panel = <div className="adm-split-panel">{body}</div>
     return (
       <main className="adm adm-full">
-        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} />
+        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} mode="account" />
         <div className="adm-split">{swapped ? <><LivePane />{panel}</> : <>{panel}<LivePane /></>}</div>
       </main>
     )
@@ -240,7 +241,7 @@ function Dashboard({ session }: { session: Session }) {
     <main className="adm adm-page">
       <div className="adm-glow" aria-hidden />
       <div className="adm-wrap">
-        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} />
+        <ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} mode="account" />
         {body}
       </div>
     </main>
@@ -253,7 +254,7 @@ const TABS: [Tab, string][] = [
   ['biohacker', 'Top Biohackers'], ['report', 'Reports'], ['faq', 'FAQ'], ['social', 'Social Media'],
 ]
 
-function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
+function PanelBody({ session, tab, setTab, controls }: { session: Session; tab: Tab; setTab: (t: Tab) => void; controls: React.ReactNode }) {
   const u = session.user
   const [inbox, setInbox] = useCount('submissions')
   const def = KIND_DEFS.find((d) => d.kind === tab)
@@ -272,6 +273,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
           {adminRole() === 'viewer' && <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span>}
         </div>
       </header>
+      {controls}
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
