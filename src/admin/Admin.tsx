@@ -26,7 +26,7 @@ import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
 import { pendingCountAfterToggle } from './inboxCount'
-import { sortAdminArticles, type ArticleSort } from './articleSort'
+import { adminSortOptions, sortAdminArticles, type ArticleSort } from './articleSort'
 import { formatDuration } from '../lib/activeTime'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
@@ -418,34 +418,13 @@ function changedParts(def: KindDef, h: any): string[] {
   return out.length ? out : changeTypes(h)
 }
 function EditorFilter({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
-  const [open, setOpen] = useState(false)
   const [admins, setAdmins] = useState<any[]>([])
-  const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => { supabase.rpc('list_admins').then(({ data }) => setAdmins((data || []).filter((a: any) => a.has_access))) }, [])
-  useEffect(() => {
-    if (!open) return
-    const off = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
-    document.addEventListener('mousedown', off); return () => document.removeEventListener('mousedown', off)
-  }, [open])
-  const cur = admins.find((a) => a.email.toLowerCase() === value)
-  const face = (a: any) => a.avatar ? <Img src={a.avatar} alt="" referrerPolicy="no-referrer" /> : <i className="adm-mpill-ph">{I.user}</i>
   return (
-    <span className="adm-star-wrap adm-ed" ref={ref}>
-      <button type="button" className={'adm-pill' + (cur ? ' is-on' : '')} aria-expanded={open} onClick={() => setOpen(!open)}>
-        {cur ? <>{face(cur)}{(cur.name || cur.email).split(' ')[0]}</> : 'Sort by editor'} {I.down}
-      </button>
-      {open && (
-        <span className="adm-menu adm-ed-menu">
-          <span className="adm-ed-label">Sort by editor</span>
-          <button type="button" className={!value ? 'is-on' : ''} onClick={() => { onChange(null); setOpen(false) }}>Everyone</button>
-          {admins.map((a) => (
-            <button key={a.email} type="button" className={value === a.email.toLowerCase() ? 'is-on' : ''} onClick={() => { onChange(a.email.toLowerCase()); setOpen(false) }}>
-              {face(a)}<span><b>{a.name || a.email.split('@')[0]}</b><small>{a.email}</small></span>
-            </button>
-          ))}
-        </span>
-      )}
-    </span>
+    <select className="adm-field adm-article-sort" aria-label="Filter by editor" value={value || ''} onChange={e => onChange(e.target.value || null)}>
+      <option value="">All editors</option>
+      {admins.map(a => <option key={a.email} value={a.email.toLowerCase()}>{a.name || a.email}</option>)}
+    </select>
   )
 }
 
@@ -506,7 +485,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const { rows, reload } = useRows(def.kind)
   const { features, set: setFeature } = useFeatures()
   const [q, setQ] = useState('')
-  const [articleSort, setArticleSort] = useState<ArticleSort>('publishDate')
+  const [articleSort, setArticleSort] = useState<ArticleSort>(['article', 'episode', 'howto', 'report'].includes(def.kind) ? 'publishDate' : def.kind === 'entity' ? 'updatedDate' : 'title')
   const [filter, setFilter] = useState<'all' | 'updated' | 'hidden'>('all')
   const [editing, setEditing] = useState<any | null>(null)
   const [starMenu, setStarMenu] = useState<string | null>(null)
@@ -548,12 +527,14 @@ function ContentManager({ def }: { def: KindDef }) {
   })
 
   const rowOf = (slug: string) => rows?.find((r) => r.slug === slug)
-  const shown = def.kind === 'article' ? sortAdminArticles(filtered, articleSort, x => ({
+  const topicNames = new Map(KINDS.topic.base().map((t: any) => [t.slug, t.name]))
+  const shown = sortAdminArticles(filtered, articleSort, x => ({
     slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
-    topic: def.sub(x), publishDate: def.date?.(x),
+    topic: (x.topics || []).map((t: string) => topicNames.get(t) || t).join(', '), publishDate: def.date?.(x),
+    guest: x.guest, category: def.sub(x),
     views: views?.[x._slug] || 0,
-    updatedDate: x._origin === 'built-in' ? '' : rowOf(x._slug)?.updated_at,
-  })) : filtered
+    updatedDate: rowOf(x._slug)?.updated_at || (def.kind === 'entity' ? def.date?.(x) : ''),
+  }))
   const write = async (slug: string, patch: Partial<ContentRow>, action: string) => {
     const before = rowOf(slug) || null
     const base = before || { kind: def.kind, slug, data: {}, visible: defaultContentVisibility(def.kind), deleted: false }
@@ -611,14 +592,9 @@ function ContentManager({ def }: { def: KindDef }) {
       <div className="adm-toolbar">
         <input className="adm-field adm-search" aria-label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />
         {def.kind !== 'article' && <EditorFilter value={editor} onChange={setEditor} />}
-        {def.kind === 'article' && <select className="adm-field adm-article-sort" aria-label="Sort articles" value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
-          <option value="author">Author (A–Z)</option>
-          <option value="publishDate">Publish date (newest first)</option>
-          <option value="title">Title (A–Z)</option>
-          <option value="topic">Topic (A–Z)</option>
-          <option value="updatedDate">Updated date (newest first)</option>
-          {showViews && <option value="views">Views (highest first)</option>}
-        </select>}
+        <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
+          {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
         <div className="adm-seg adm-seg--sm">
           {(['all', 'updated', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'updated' ? 'Updated' : 'Hidden'}</button>)}
         </div>
