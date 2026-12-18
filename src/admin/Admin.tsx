@@ -564,7 +564,7 @@ function ContentManager({ def }: { def: KindDef }) {
             const img = def.image?.(x)
             return (
               <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : '') + (x._visible ? '' : ' is-hidden')}>
-                {def.kind === 'article' && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}{(views[x._slug] || 0).toLocaleString('en-US')}</span>}</span>}
+                {def.kind === 'article' && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}</span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
