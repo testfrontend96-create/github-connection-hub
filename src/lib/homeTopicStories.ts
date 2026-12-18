@@ -1,5 +1,13 @@
 type Story = { u?: string }
 
+export const HOME_TOPIC_SECTIONS: [string, string][] = [
+  ['peptides', 'Peptides'],
+  ['longevity', 'Longevity'],
+  ['sleep', 'Sleep'],
+  ['cognition', 'Mind'],
+  ['supplements', 'Supplements'],
+]
+
 // Keep the owner's lead choice local to its homepage Topic section.
 export function prioritizeTopicStories<T extends Story>(stories: T[], topic: string): T[] {
   if (topic !== 'longevity') return stories

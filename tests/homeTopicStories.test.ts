@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'bun:test'
-import { prioritizeTopicStories, selectTopicStories } from '../src/lib/homeTopicStories'
+import { HOME_TOPIC_SECTIONS, prioritizeTopicStories, selectTopicStories } from '../src/lib/homeTopicStories'
+
+it('shows only the five requested homepage Topic sections in order', () => {
+  expect(HOME_TOPIC_SECTIONS).toEqual([
+    ['peptides', 'Peptides'],
+    ['longevity', 'Longevity'],
+    ['sleep', 'Sleep'],
+    ['cognition', 'Mind'],
+    ['supplements', 'Supplements'],
+  ])
+})
 
 const stories = [
   { u: '/knowledge/blood-pressure' },

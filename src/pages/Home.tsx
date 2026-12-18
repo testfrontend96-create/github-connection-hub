@@ -12,7 +12,7 @@ import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
 import { resolveHero, resolveSocialHero, startHereValue } from '../lib/homeSelection'
 import { selectHomePeople } from '../lib/homePeople'
-import { selectTopicStories } from '../lib/homeTopicStories'
+import { HOME_TOPIC_SECTIONS, selectTopicStories } from '../lib/homeTopicStories'
 import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
 import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
 import blogTileMobile from '../assets/home/blog-tile-mobile.png.asset.json'
@@ -22,7 +22,7 @@ import { KnowledgePicture } from '../components/KnowledgePicture'
 import { useTopicRankingVersion } from '../lib/topicRanking'
 import { trackInstagramOpen } from '../lib/instagramTracking'
 import {
-  feed, problems, FRONT_PILLARS, PILLARS, T, E, articles, howtos, faqs, social,
+  feed, problems, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip,
 } from '../lib/data'
 
@@ -88,7 +88,7 @@ export default function Home() {
 
   // pillar sections
   const pillarUsed = new Set<string>()
-  const pillarSections = FRONT_PILLARS.map(([slug, label], n) => {
+  const pillarSections = HOME_TOPIC_SECTIONS.map(([slug, label], n) => {
     const t = T[slug]
     const pool = items.filter((i) => (i.topics || []).includes(slug))
     if (pool.length < 2) return null
