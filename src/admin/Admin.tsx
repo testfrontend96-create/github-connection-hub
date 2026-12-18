@@ -589,7 +589,7 @@ function ContentManager({ def }: { def: KindDef }) {
         <div>
           <h2>{def.label}</h2>
           <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>
-          {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Save changes to show a report publicly.</p>}
+          {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
         </div>
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
@@ -698,7 +698,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
     <Modal wide fullScreen={def.kind === 'article'} className={def.kind === 'entity' ? 'adm-modal--entry' : ''} title={_new ? `New ${def.singular}` : `Edit ${def.singular}`} onClose={onClose}
       footer={<>
         {err && <p className="adm-err adm-grow">{err}</p>}
-        {!err && <span className="adm-grow adm-hint">{_origin === 'edited' ? 'This item has edits saved over the original.' : _new ? 'New items stay unpublished until Save changes.' : 'Apply edits, then publish with Save changes.'}</span>}
+        {!err && <span className="adm-grow adm-hint">{_origin === 'edited' ? 'This item has edits saved over the original.' : _new ? 'New items stay unpublished until Publish changes.' : 'Apply edits, then publish with Publish changes.'}</span>}
         {onRestore && <button type="button" className="adm-pill" onClick={onRestore}>{I.restore} Restore original</button>}
         <button type="button" className="adm-pill" onClick={onClose}>Cancel</button>
         {def.kind === 'article' && <button type="button" className="adm-pill" disabled={busy} onClick={() => {

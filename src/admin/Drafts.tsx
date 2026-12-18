@@ -30,7 +30,7 @@ export function DraftProvider({ children }: { children: ReactNode }) {
       <span key={revision} className={!busy && !changes.length && !error ? 'adm-save-status--saved' : undefined} role="status">{busy ? 'Saving changes…' : changes.length ? `${changes.length} unpublished change${changes.length === 1 ? '' : 's'}` : 'Changes saved'}</span>
       {error && <span className="adm-err" role="alert">{error}</span>}
       <div><button type="button" className="adm-pill" disabled={!changes.length || busy} onClick={() => { setChanges([]); setError(''); setRevision(x => x + 1) }}>Discard changes</button>
-      <button type="button" className="adm-btn" disabled={!changes.length || busy} onClick={publish}>Save changes</button></div>
+      <button type="button" className="adm-btn" disabled={!changes.length || busy} onClick={publish}>Publish changes</button></div>
     </div>
   return <DraftContext.Provider value={{ changes, stage: c => setChanges(prev => stageChange(prev, c)), revision, saveBar }}>
     <fieldset className="adm-workspace" disabled={busy}>{children}</fieldset>
