@@ -251,7 +251,7 @@ function Dashboard({ session }: { session: Session }) {
 const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
-  ['biohacker', 'Top Biohackers'], ['report', 'Reports'], ['faq', 'FAQ'], ['social', 'Social Media'],
+  ['biohacker', 'Top Biohackers'], ['report', 'Reports'], ['faq', 'FAQ'], ['social', 'Social Platforms'],
   ['instagram', 'Instagram posts'],
 ]
 

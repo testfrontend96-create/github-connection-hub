@@ -82,8 +82,9 @@
 .adm-head-tools{display:flex;flex-wrap:wrap;gap:8px}
 .adm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .adm-body{position:relative}
-.adm-savebar{min-height:0;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:16px;padding:12px 16px;background:var(--a-panel);border:1px solid var(--a-line2);border-radius:14px;color:var(--a-text)}
+.adm-savebar{min-height:0;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:16px;padding:4px 0;background:var(--a-panel);color:var(--a-text);font-size:13px}
 .adm-savebar>div{display:flex;gap:8px}
+.adm-savebar button{padding:5px 12px;font-size:12px;line-height:1.5;box-shadow:none}
 .adm-workspace{border:0;margin:0;padding:0;min-width:0}
 .adm-choose-row{display:flex;gap:8px;align-items:center;margin-top:auto}
 .adm-choose-row>.adm-pill{flex:1;justify-content:center;height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0}
