@@ -27,6 +27,7 @@ import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
 import { pendingCountAfterToggle } from './inboxCount'
 import { adminSortOptions, sortAdminArticles, type ArticleSort } from './articleSort'
+import { DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { formatDuration } from '../lib/activeTime'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
@@ -486,7 +487,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const { features, set: setFeature } = useFeatures()
   const [q, setQ] = useState('')
   const [articleSort, setArticleSort] = useState<ArticleSort>(['article', 'episode', 'howto', 'report'].includes(def.kind) ? 'publishDate' : def.kind === 'entity' ? 'updatedDate' : 'title')
-  const [filter, setFilter] = useState<'all' | 'updated' | 'hidden'>('all')
+  const [filter, setFilter] = useState<ContentFilter>(DEFAULT_CONTENT_FILTER)
   const [editing, setEditing] = useState<any | null>(null)
   const [starMenu, setStarMenu] = useState<string | null>(null)
   const [limit, setLimit] = useState(60)
@@ -518,8 +519,7 @@ function ContentManager({ def }: { def: KindDef }) {
     return sorted
   }, [rows, def])
   const filtered = items.filter((x) => {
-    if (filter === 'updated' && x._origin !== 'edited') return false
-    if (filter === 'hidden' && x._visible) return false
+    if (!matchesContentFilter(x._visible, filter)) return false
     if (editor && lastBy[x._slug] !== editor) return false
     if (!q) return true
     const s = (def.title(x) + ' ' + def.sub(x)).toLowerCase()
@@ -596,7 +596,7 @@ function ContentManager({ def }: { def: KindDef }) {
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <div className="adm-seg adm-seg--sm">
-          {(['all', 'updated', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'updated' ? 'Updated' : 'Hidden'}</button>)}
+          {(['all', 'active', 'hidden'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}</button>)}
         </div>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : (
