@@ -45,6 +45,7 @@
 - [x] Split profile chips into separate Topics and evidence-marked Focus containers.
 
 # Homepage refinements
+- [ ] Import and verify December 18’s pomegranate and Urolithin A Instagram carousel in both homepage placements on desktop and phone.
 - [x] Import and verify December 17’s ergothioneine mushroom Instagram carousel in both homepage placements on desktop and phone.
 - [x] Import and verify the December 16 Iceland cod-liver-oil Instagram carousel with its full original artwork in both homepage placements on desktop and phone.
 - [x] Import the December 14 cold-water swimming Instagram carousel with its original picture; verify both homepage placements on desktop and phone.
