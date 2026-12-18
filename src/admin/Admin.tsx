@@ -600,11 +600,11 @@ function ContentManager({ def }: { def: KindDef }) {
             const img = def.image?.(x)
             return (
               <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (x._visible ? '' : ' is-hidden')}>
-                {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}</span>}
+                {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views">{views && <span data-tip="Page views, last 30 days" aria-label={`${(views[x._slug] || 0).toLocaleString('en-US')} views, last 30 days`}>{I.eye}<span className="adm-view-count">{(views[x._slug] || 0).toLocaleString('en-US')}</span></span>}{times[x._slug] ? <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatDuration(times[x._slug])}</span> : null}</span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <button type="button" className="adm-row-main" onClick={() => open(x)}>
                   {def.kind === 'article' ? <span className="adm-article-heading"><b>{def.title(x) || <em>Untitled</em>}</b><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <b>{def.title(x) || <em>Untitled</em>}</b>}
-                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} time={showViews && (def.kind === 'article' || def.kind === 'episode') ? times[x._slug] : undefined} />
+                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {x._origin !== 'built-in' && !(def.kind === 'article' && x._origin === 'edited') && <span className="adm-tag">{x._origin === 'new' ? 'Added' : 'Updated'}</span>}
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
