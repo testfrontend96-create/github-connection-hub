@@ -39,15 +39,22 @@ it('breaks equal view counts by title then slug without changing the original li
 it('offers appropriate fields for each list, without inventing authors or publication dates', () => {
   expect(adminSortOptions('article', true).map(x => x[0])).toEqual(['author', 'publishDate', 'title', 'topic', 'updatedDate', 'views'])
   expect(adminSortOptions('episode', true).map(x => x[0])).toEqual(['publishDate', 'title', 'topic', 'guest', 'updatedDate', 'views'])
-  expect(adminSortOptions('entity', true).map(x => x[0])).toEqual(['title', 'topic', 'category', 'updatedDate'])
-  expect(adminSortOptions('biohacker', true).map(x => x[0])).toEqual(['title', 'topic', 'category', 'updatedDate'])
+  expect(adminSortOptions('entity', true).map(x => x[0])).toEqual(['title', 'topic', 'category', 'updatedDate', 'views'])
+  expect(adminSortOptions('biohacker', true).map(x => x[0])).toEqual(['title', 'topic', 'category', 'updatedDate', 'views'])
   expect(adminSortOptions('report', true).map(x => x[0])).toEqual(['publishDate', 'title', 'topic', 'category', 'updatedDate'])
-  expect(adminSortOptions('topic', true).map(x => x[0])).toEqual(['title', 'updatedDate'])
+  expect(adminSortOptions('topic', true).map(x => x[0])).toEqual(['title', 'updatedDate', 'views'])
   expect(adminSortOptions('faq', true).map(x => x[0])).toEqual(['title', 'updatedDate'])
   expect(adminSortOptions('social', true).map(x => x[0])).toEqual(['title', 'updatedDate'])
 })
 it('keeps views sorting Admin-only for both Blog and Podcast', () => {
   for (const kind of ['article', 'episode']) expect(adminSortOptions(kind, false).some(x => x[0] === 'views')).toBe(false)
+})
+it('offers views sorting to Admins for every list whose items have their own page', () => {
+  for (const kind of ['entity', 'biohacker', 'topic', 'problem']) {
+    expect(adminSortOptions(kind, true).some(x => x[0] === 'views')).toBe(true)
+    expect(adminSortOptions(kind, false).some(x => x[0] === 'views')).toBe(false)
+  }
+  for (const kind of ['howto', 'faq', 'report', 'social']) expect(adminSortOptions(kind, true).some(x => x[0] === 'views')).toBe(false)
 })
 it('sorts podcast guests alphabetically with missing guests last', () => {
   const episodes = [{slug:'b',guest:'Zoe'}, {slug:'c'}, {slug:'a',guest:'Amy'}]

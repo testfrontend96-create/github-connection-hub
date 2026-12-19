@@ -1,3 +1,5 @@
+import { hasUsageStats } from './usageStats'
+
 export type ArticleSort = 'author' | 'publishDate' | 'title' | 'topic' | 'updatedDate' | 'views' | 'guest' | 'category'
 export type ArticleSortValues = { author?: string; publishDate?: string; title?: string; topic?: string; updatedDate?: string; views?: number; guest?: string; category?: string; slug: string }
 
@@ -12,7 +14,7 @@ export function adminSortOptions(kind: string, showViews: boolean): [ArticleSort
   if (kind === 'report') options.push(['category', 'Format (A–Z)'])
   if (kind === 'biohacker') options.push(['category', 'Role (A–Z)'])
   options.push(['updatedDate', 'Updated date (newest first)'])
-  if (showViews && ['article', 'episode'].includes(kind)) options.push(['views', 'Views (highest first)'])
+  if (showViews && hasUsageStats(kind)) options.push(['views', 'Views (highest first)'])
   return options
 }
 

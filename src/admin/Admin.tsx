@@ -31,7 +31,7 @@ import { adminSortOptions, sortAdminArticles, type ArticleSort } from './article
 import { DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
 import { featureChooserFromParams, featureChooserParams } from './featureChooser'
-import { formatTimeStatistic, formatViewStatistic } from './usageStats'
+import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
 import { AdminSearch } from './AdminSearch'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
@@ -511,7 +511,7 @@ function ContentManager({ def }: { def: KindDef }) {
   const [times, setTimes] = useState<Record<string, number>>({})
   const showViews = canViewCounts()
   useEffect(() => {
-    if (!showViews || (def.kind !== 'article' && def.kind !== 'episode')) return
+    if (!showViews || !hasUsageStats(def.kind)) return
     supabase.rpc('page_time_stats', { _kind: def.kind }).then(({ data }) => setTimes(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.avg_seconds) || 0]))))
     supabase.rpc('popular_items', { _kind: def.kind, _limit: 5000 }).then(({ data }) => setViews(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.views) || 0]))))
   }, [def.kind, showViews])
@@ -610,13 +610,13 @@ function ContentManager({ def }: { def: KindDef }) {
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
             return (
-              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (x._visible ? '' : ' is-hidden')}>
-                {showViews && (def.kind === 'article' || def.kind === 'episode') && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug].toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
+              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
+                {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug].toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <div className="adm-row-main adm-row-main--expand">
                   <button type="button" className="adm-row-expand" onClick={() => setExpanded(expanded === x._slug ? null : x._slug)} aria-expanded={expanded === x._slug} aria-label={`Show more details for ${def.title(x) || 'Untitled'}`} />
                   {def.kind === 'article' ? <span className="adm-article-heading"><button type="button" className="adm-row-title" onClick={() => open(x)}><b>{def.title(x) || <em>Untitled</em>}</b></button><span className="adm-mpill adm-article-topic" data-tip="Hub topic">{def.sub(x) || 'No topic'}</span></span> : <button type="button" className="adm-row-title" onClick={() => open(x)}><b>{def.title(x) || <em>Untitled</em>}</b></button>}
-                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} views={showViews && views ? views[x._slug] || 0 : undefined} />
+                  <RowMeta def={def} x={x} updated={rowOf(x._slug)?.updated_at} />
                 <span className="adm-row-tags adm-row-tags--in">
                   {!x._visible && <span className="adm-tag adm-tag--muted">Hidden</span>}
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
