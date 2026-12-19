@@ -253,7 +253,7 @@ function Dashboard({ session }: { session: Session }) {
   )
 }
 
-const KB_TABS: [Tab, string][] = [['topic', 'Topics'], ['entity', 'Entries'], ['howto', 'How To'], ['faq', 'FAQ'], ['problem', 'Problems']]
+const KB_TABS: [Tab, string][] = [['topic', 'Topics'], ['entity', 'Entries'], ['howto', 'How To'], ['faq', 'FAQ']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
   ['biohacker', 'Top Biohackers'], ['report', 'Reports'],
@@ -870,6 +870,7 @@ function HomepageManager() {
         </div>
         <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
       </section>
+      <ContentManager def={KIND_DEFS.find(d => d.kind === 'problem')!} />
       {showViews && <section className="adm-card">
         <div className="adm-card-head"><div><h2>Most popular right now</h2><p>Page views over the last 30 days, counted once per visitor session.</p></div>
           <div className="adm-seg adm-seg--sm">
