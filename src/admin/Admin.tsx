@@ -580,7 +580,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <div className="adm-seg adm-seg--sm">
-          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}{def.kind === 'biohacker' ? ` ${rows ? filterCounts[f] : '—'}` : ''}</button>)}
+          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}{def.kind === 'biohacker' && <span className="adm-filter-count">{rows ? filterCounts[f] : '—'}</span>}</button>)}
         </div>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : (
