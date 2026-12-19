@@ -282,7 +282,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         </div>
       </header>
       <nav className="adm-tabs" aria-label="Sections">
-        {TABS.map(([k, l]) => <button key={k} type="button" className={(k === 'entity' ? isInsights : tab === k) ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
+        {TABS.map(([k, l]) => <button key={k} type="button" className={(k === 'entity' ? isInsights : tab === k) ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k === 'entity' ? 'topic' : k)}>{l}</button>)}
       </nav>
       {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
     </div>
