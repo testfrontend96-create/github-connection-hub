@@ -28,7 +28,7 @@ import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
 import { pendingCountAfterToggle } from './inboxCount'
 import { adminSortOptions, sortAdminArticles, type ArticleSort } from './articleSort'
-import { DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
+import { contentFilterCounts, DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
 import { featureChooserFromParams, featureChooserParams } from './featureChooser'
 import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
@@ -500,6 +500,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
     return sorted
   }, [rows, def])
+  const filterCounts = contentFilterCounts(items)
   const filtered = items.filter((x) => {
     if (!matchesContentFilter(x._visible, filter)) return false
     if (editor && lastBy[x._slug] !== editor) return false
@@ -566,7 +567,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
       <div className="adm-card-head">
         <div>
           <h2>{insightsTabs ? 'Insights' : def.label}</h2>
-          <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>
+          {def.kind !== 'biohacker' && <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>}
           {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
         </div>
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
@@ -579,7 +580,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <div className="adm-seg adm-seg--sm">
-          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}</button>)}
+          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}{def.kind === 'biohacker' ? ` ${rows ? filterCounts[f] : '—'}` : ''}</button>)}
         </div>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : (
