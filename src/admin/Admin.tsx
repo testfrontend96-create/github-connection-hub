@@ -253,7 +253,7 @@ function Dashboard({ session }: { session: Session }) {
   )
 }
 
-const KB_TABS: [Tab, string][] = [['entity', 'Entries'], ['topic', 'Topics'], ['howto', 'How To'], ['problem', 'Problems'], ['faq', 'FAQ']]
+const KB_TABS: [Tab, string][] = [['topic', 'Topics'], ['entity', 'Entries'], ['howto', 'How To'], ['faq', 'FAQ'], ['problem', 'Problems']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
   ['biohacker', 'Top Biohackers'], ['report', 'Reports'],
