@@ -567,7 +567,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
       <div className="adm-card-head">
         <div>
           <h2>{insightsTabs ? 'Insights' : def.label}</h2>
-          {def.kind !== 'biohacker' && <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>}
+          {def.star && <p>Star an item to feature it in the Hub hero</p>}
           {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
         </div>
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
@@ -580,7 +580,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <div className="adm-seg adm-seg--sm">
-          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}{def.kind === 'biohacker' && <span className="adm-filter-count">{rows ? filterCounts[f] : '—'}</span>}</button>)}
+          {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}<span className="adm-filter-count">{rows ? filterCounts[f] : '—'}</span></button>)}
         </div>
       </div>
       {!rows ? <p className="adm-hint">Loading…</p> : (
