@@ -264,6 +264,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
   const u = session.user
   const [inbox, setInbox] = useCount('submissions')
   const def = KIND_DEFS.find((d) => d.kind === tab)
+  const isInsights = KB_TABS.some(([kind]) => kind === tab)
   return (
     <div className="adm-body">
       <header className="adm-head">
@@ -281,9 +282,9 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         </div>
       </header>
       <nav className="adm-tabs" aria-label="Sections">
-        {TABS.map(([k, l]) => k === 'entity' ? <KbTab key={k} tab={tab} setTab={setTab} /> : <button key={k} type="button" className={tab === k ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
+        {TABS.map(([k, l]) => <button key={k} type="button" className={(k === 'entity' ? isInsights : tab === k) ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
     </div>
   )
 }
@@ -311,30 +312,6 @@ function InstagramPosts() {
     </li>)}</ul>
     {posts.length > limit && <button type="button" className="adm-pill adm-more" onClick={() => setLimit(current => nextInstagramLimit(current, posts.length))}>Show next {Math.min(INSTAGRAM_EXPAND_SIZE, posts.length - limit)} posts</button>}
   </section>
-}
-
-function KbTab({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const off = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
-    document.addEventListener('mousedown', off); return () => document.removeEventListener('mousedown', off)
-  }, [open])
-  const cur = KB_TABS.find(([k]) => k === tab)
-  return (
-    <span className="adm-star-wrap adm-kb-tab" ref={ref}
-      onPointerEnter={e => { if (e.pointerType === 'mouse') setOpen(true) }}
-      onPointerLeave={e => { if (e.pointerType === 'mouse') setOpen(false) }}
-      onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); ref.current?.querySelector('button')?.focus() } }}>
-      <button type="button" className={cur ? 'adm-pill is-on' : 'adm-pill'} aria-expanded={open} onClick={() => setOpen(!open)}>Insights{cur && cur[0] !== 'entity' ? ` · ${cur[1]}` : ''} {I.down}</button>
-      {open && (
-        <span className="adm-menu">
-          {KB_TABS.map(([k, l]) => <button key={k} type="button" className={tab === k ? 'is-on' : ''} onClick={() => { setTab(k); setOpen(false) }}>{l}</button>)}
-        </span>
-      )}
-    </span>
-  )
 }
 
 function useCount(table: 'submissions' | 'admin_requests') {
@@ -486,7 +463,7 @@ function RowDetails({ def, x }: { def: KindDef; x: any }) {
   )
 }
 
-function ContentManager({ def }: { def: KindDef }) {
+function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: React.ReactNode }) {
   const { stage } = useDrafts()
   const { rows, reload } = useRows(def.kind)
   const { features, set: setFeature } = useFeatures()
@@ -588,12 +565,13 @@ function ContentManager({ def }: { def: KindDef }) {
     <section className="adm-card">
       <div className="adm-card-head">
         <div>
-          <h2>{def.label}</h2>
+          <h2>{insightsTabs ? 'Insights' : def.label}</h2>
           <p>{items.length} {def.singular}{items.length === 1 ? '' : 's'} · {items.filter((x) => x._origin === 'edited').length} updated · {items.filter((x) => x._origin === 'new').length} added{def.star ? ' · Star an item to feature it in the Hub hero' : ''}</p>
           {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
         </div>
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
+      {insightsTabs}
       <div className="adm-toolbar">
         <AdminSearch value={q} onChange={setQ} />
         {def.kind !== 'article' && <EditorFilter value={editor} onChange={setEditor} />}

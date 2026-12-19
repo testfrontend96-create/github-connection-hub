@@ -360,9 +360,7 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-mpill-ph{display:inline-grid;place-items:center;background:rgba(16,18,32,.12);font-style:normal}
 .adm-mpill-ph svg{width:10px;height:10px}
 .adm .adm-meta-rest{color:var(--a-muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.adm-kb-tab>.adm-pill{display:inline-flex;align-items:center;gap:6px}
-.adm-kb-tab{display:inline-flex}
-.adm-kb-tab .adm-menu{left:0;right:auto;top:100%}
+.adm-insights-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 /* dark tooltips */
 .adm-tip{background:#1C1C21!important;color:#fff!important;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 32px -10px rgba(0,0,0,.8)!important}
 .adm-tip--who{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px 8px 8px;max-width:300px}
@@ -391,8 +389,6 @@ html:has(.adm-modal-wrap--full),body:has(.adm-modal-wrap--full){overflow:hidden;
 .adm-row-main{flex:1 1 0}
 .adm-tip{max-width:300px;text-wrap:balance;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .adm-tip--who{display:flex!important;-webkit-line-clamp:unset}
-.adm-tabs>.adm-kb-tab>.adm-pill{height:38px}
-.adm-kb-tab .adm-menu button.is-on{background:rgba(16,18,32,.1);color:#101220}
 .adm-xhist{border-top:1px solid var(--a-line);padding-top:10px}
 .adm-xhist-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .adm-xhist-head>span{font-size:12px;font-weight:600;color:var(--a-muted)}
