@@ -19,6 +19,7 @@ import { I } from './icons'
 import { DraftProvider, useDrafts } from './Drafts'
 import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
+import { Analytics } from './Analytics'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
 import { setAdminRole, adminRole, canManageTeam, canViewCounts, type AdminRole } from './role'
@@ -154,7 +155,7 @@ export default function Admin() {
 /* ---------------- workspace ---------------- */
 
 type View = 'panel' | 'split' | 'live'
-type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history' | 'instagram'
+type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history' | 'analytics' | 'instagram'
 
 function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user'] }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
@@ -278,13 +279,14 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
         <div className="adm-head-tools">
           <button type="button" className={tab === 'inbox' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('inbox')}>{I.inbox} Inbox{inbox ? <b className="adm-count">{inbox}</b> : null}</button>
           <button type="button" className={tab === 'history' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('history')}>{I.history} History</button>
+          {canViewCounts() && <button type="button" className={tab === 'analytics' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab('analytics')}>{I.chart} Analytics</button>}
           {adminRole() === 'viewer' && <span className="adm-role-badge" data-tip="You can look around but not change anything. Ask an admin to make you an editor.">Viewer · Read only</span>}
         </div>
       </header>
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => <button key={k} type="button" className={(k === 'entity' ? isInsights : tab === k) ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k === 'entity' ? 'topic' : k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'analytics' && canViewCounts() ? <Analytics /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
     </div>
   )
 }

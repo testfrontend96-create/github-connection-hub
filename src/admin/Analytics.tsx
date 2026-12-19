@@ -1,0 +1,85 @@
+// Admin-only overview of the Hub's own visit records: views and time spent per page.
+import { useEffect, useMemo, useState } from 'react'
+import { supabase } from '../integrations/supabase/client'
+import { A, E, EP, H, PR, T } from '../lib/data'
+import { hubPath } from '../lib/hubAddress'
+import { formatDuration } from '../lib/activeTime'
+import { AdminSearch } from './AdminSearch'
+import { formatTimeStatistic, formatViewStatistic } from './usageStats'
+import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+
+const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
+const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
+
+export function Analytics() {
+  const [days, setDays] = useState(30)
+  const [data, setData] = useState<AnalyticsData | null>(null)
+  const [error, setError] = useState('')
+  const [q, setQ] = useState('')
+  const [section, setSection] = useState('')
+  useEffect(() => {
+    let live = true
+    setError('')
+    supabase.rpc('hub_analytics', { _days: days }).then(({ data, error }) => {
+      if (!live) return
+      if (error || !data) setError(error?.message || 'Analytics are available to Admins only.')
+      else setData(data as unknown as AnalyticsData)
+    })
+    return () => { live = false }
+  }, [days])
+  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug) })), [data])
+  const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
+  const shown = pages.filter((p) => (!section || p.kind === section) && `${p.title} ${p.path} ${SECTION_LABEL[p.kind] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const peak = Math.max(1, ...(data?.daily || []).map((d) => d.views))
+  const t = data?.totals
+  return <section className="adm-card adm-analytics">
+    <div className="adm-card-head">
+      <div><h2>Analytics</h2><p>Pages people visited on the Hub and how long they stayed, most viewed first. Automated visitors are left out.</p></div>
+      <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => setDays(n)}>{l}</button>)}</div>
+    </div>
+    {error && <p className="adm-err">{error}</p>}
+    {!data && !error && <p className="adm-hint">Loading…</p>}
+    {data && t && <>
+      <dl className="adm-an-totals">
+        <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>
+        <div><dt>Pages visited</dt><dd>{formatViewStatistic(t.pages)}</dd></div>
+        <div><dt>Average time on a page</dt><dd>{formatTimeStatistic(t.avg_seconds)}</dd></div>
+        <div><dt>Total time spent</dt><dd>{t.total_seconds > 0 ? longTime(t.total_seconds) : '—'}</dd></div>
+      </dl>
+      <div className="adm-an-block">
+        <h3>Views per day</h3>
+        <div className="adm-an-chart" role="img" aria-label={`Views per day for the last ${data.days} days`}>
+          {data.daily.map((d) => <span key={d.day} data-tip={`${d.day} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${Math.round((d.views / peak) * 100)}%` }} /></span>)}
+        </div>
+        <div className="adm-an-axis"><span>{data.daily[0]?.day}</span><span>{data.daily[data.daily.length - 1]?.day}</span></div>
+      </div>
+      {sections.length > 0 && <div className="adm-an-block">
+        <h3>By section</h3>
+        <div className="adm-an-sections">
+          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} onClick={() => setSection('')}><b>All</b><span>{formatViewStatistic(t.views)} views</span></button>
+          {sections.map((s) => <button key={s.kind} type="button" className={section === s.kind ? 'is-on' : ''} aria-pressed={section === s.kind} onClick={() => setSection(section === s.kind ? '' : s.kind)}>
+            <b>{s.label}</b><span>{formatViewStatistic(s.views)} views · {s.pages} {s.pages === 1 ? 'page' : 'pages'}</span>
+          </button>)}
+        </div>
+      </div>}
+      <div className="adm-an-block">
+        <h3>Pages</h3>
+        <AdminSearch value={q} onChange={setQ} />
+        <div className="adm-an-scroll">
+          <table className="adm-an-table">
+            <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Average time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
+            <tbody>{shown.map((p) => <tr key={`${p.kind}:${p.slug}`}>
+              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small></td>
+              <td>{SECTION_LABEL[p.kind] || p.kind}</td>
+              <td className="num">{formatViewStatistic(p.views)}</td>
+              <td className="num">{formatTimeStatistic(p.avg_seconds ?? undefined)}</td>
+              <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>
+              <td className="num">{p.last_view ? p.last_view.slice(0, 10) : '—'}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        {!shown.length && <p className="adm-hint">{pages.length ? 'No pages match.' : 'No visits recorded in this period yet.'}</p>}
+      </div>
+    </>}
+  </section>
+}

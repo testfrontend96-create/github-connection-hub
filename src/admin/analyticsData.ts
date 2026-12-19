@@ -1,0 +1,48 @@
+/** Shapes the Hub's own visit records for the Admin Analytics page. */
+export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; avg_seconds: number | null; total_seconds: number; last_view: string | null }
+export type AnalyticsDay = { day: string; views: number; seconds: number }
+export type AnalyticsData = {
+  days: number
+  totals: { views: number; pages: number; visits: number; total_seconds: number; avg_seconds: number }
+  pages: AnalyticsPage[]
+  daily: AnalyticsDay[]
+}
+
+export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]
+
+export const SECTION_LABEL: Record<string, string> = {
+  page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Top Biohackers', problem: 'Problems',
+}
+const MAIN_PAGE: Record<string, string> = {
+  home: 'Hub', blog: 'Blog', podcast: 'Podcast', 'knowledge-base': 'Insights', biohackers: 'Top Biohackers',
+  reports: 'Reports', social: 'Social', about: 'About', search: 'Search',
+}
+const DETAIL_PATH: Record<string, string> = { article: 'articles', episode: 'podcast', entity: 'knowledge', biohacker: 'biohackers', topic: 'topics', problem: 'problems' }
+
+/** The public address of a measured page, relative to the Hub. */
+export function analyticsPath(kind: string, slug: string): string {
+  if (kind === 'page') return slug === 'home' ? '/' : `/${slug}`
+  return `/${DETAIL_PATH[kind] || kind}/${slug}`
+}
+
+/** A readable name: the item's own title when it is known, else the main page name or the address. */
+export function analyticsTitle(kind: string, slug: string, known?: { title?: string; name?: string }): string {
+  if (kind === 'page') return MAIN_PAGE[slug] || slug
+  return known?.title || known?.name || slug
+}
+
+/** Most viewed first; equal views fall back to total time spent, then a stable name order. */
+export function sortAnalyticsPages(pages: AnalyticsPage[]): AnalyticsPage[] {
+  return [...pages].sort((a, b) => b.views - a.views || b.total_seconds - a.total_seconds || `${a.kind}:${a.slug}`.localeCompare(`${b.kind}:${b.slug}`))
+}
+
+/** Views and time per section, biggest first. */
+export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label: string; views: number; pages: number; seconds: number }[] {
+  const out = new Map<string, { kind: string; label: string; views: number; pages: number; seconds: number }>()
+  for (const p of pages) {
+    const s = out.get(p.kind) || { kind: p.kind, label: SECTION_LABEL[p.kind] || p.kind, views: 0, pages: 0, seconds: 0 }
+    s.views += p.views; s.pages += 1; s.seconds += p.total_seconds
+    out.set(p.kind, s)
+  }
+  return [...out.values()].sort((a, b) => b.views - a.views || b.seconds - a.seconds)
+}

@@ -372,6 +372,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      hub_analytics: { Args: { _days?: number }; Returns: Json }
       hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
       instagram_open_stats: {
         Args: Record<PropertyKey, never>
