@@ -36,6 +36,16 @@ describe('Admin analytics', () => {
     expect(sections.map((x) => x.label)).toEqual(['Main pages', 'Blog', 'Podcast', 'Insights', 'Biohackers'])
   })
 
+  it('includes topic pages in Insights instead of a separate Topics section', () => {
+    const entry = page('entity', 'zinc', 5, 20)
+    const topic = page('topic', 'supplements', 7, 30)
+    expect(analyticsSectionKind(topic)).toBe('entity')
+    expect(analyticsSections([entry, topic])).toEqual([
+      { kind: 'entity', label: 'Insights', views: 12, pages: 2, seconds: 50 },
+      { kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 },
+    ])
+  })
+
   it('keeps Biohackers available when no visits have been recorded', () => {
     expect(analyticsSections([])).toEqual([{ kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 }])
   })

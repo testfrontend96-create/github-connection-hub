@@ -49,9 +49,11 @@ export function sortAnalyticsPages(pages: AnalyticsPage[]): AnalyticsPage[] {
 
 const SECTION_ORDER = ['page', 'article', 'episode', 'entity', 'biohacker', 'topic', 'problem']
 
-/** Group the Biohackers directory with its individual profile pages. */
+/** Group related directory and detail pages under their Admin Analytics section. */
 export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>): string {
-  return page.kind === 'page' && page.slug === 'biohackers' ? 'biohacker' : page.kind
+  if (page.kind === 'page' && page.slug === 'biohackers') return 'biohacker'
+  if (page.kind === 'topic') return 'entity'
+  return page.kind
 }
 
 /** Views and time per section, in navigation order rather than by popularity. */

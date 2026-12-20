@@ -72,6 +72,9 @@
 .adm-filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;margin-left:3px;padding:1px 6px;border-radius:6px;background:rgba(16,18,32,.03);color:var(--a-muted);font-size:11px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.4}
 .adm-seg--sm button{padding:6px 12px;font-size:12.5px}
 .adm-seg--fill{display:flex;width:100%}.adm-seg--fill button{flex:1;justify-content:center;padding:6px 6px}
+.adm-history-filter{display:flex;margin:0 0 16px}
+.adm-history-filter>.adm-seg{height:auto;min-height:38px;flex-wrap:wrap}
+.adm-history-filter>.adm-seg button.is-on{background:rgba(16,18,32,.12);color:#101220}
 
 /* header */
 .adm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;border:1px solid var(--a-line);background:var(--a-fill);

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../integrations/supabase/client'
 import { useDrafts } from './Drafts'
 import { AdminSearch } from './AdminSearch'
+import { HISTORY_SECTIONS, matchesHistorySection, parseHistorySection } from './historyFilter'
 
 const LABELS: Record<string, string> = {
   title: 'Title', name: 'Name', excerpt: 'Description', description: 'Description', summary: 'Description', intro: 'Description', body: 'Body text',
@@ -50,6 +52,8 @@ export function History() {
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(60)
   const [error, setError] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const section = parseHistorySection(searchParams.get('section'))
   useEffect(() => {
     supabase.from('activity_log').select('*').order('created_at', { ascending: false }).limit(limit).then(({ data, error }) => {
       if (error) setError(error.message)
@@ -60,16 +64,27 @@ export function History() {
     const table = h.kind === 'home' ? h.action === 'feature' ? 'home_features' : 'site_settings' : 'content_items'
     stage({ table, kind: table === 'content_items' ? h.kind : undefined, key: h.slug, operation: h.before ? 'upsert' : 'delete', value: table === 'site_settings' ? h.before?.value : historyUndoValue(h) })
   }
+  const chooseSection = (value: string) => setSearchParams((previous) => {
+    const next = new URLSearchParams(previous)
+    if (value) next.set('section', value)
+    else next.delete('section')
+    return next
+  })
+  const visibleRows = rows.filter(h => matchesHistorySection(h.kind, section) && [h.actor_email, h.action, h.kind, h.slug, ...changeTypes(h)].join(' ').toLowerCase().includes(q.toLowerCase()))
   return <section className="adm-card">
     <div className="adm-card-head"><div><h2>History</h2><p>Published website changes, with the editor and time.</p></div></div>
+    <div className="adm-history-filter"><div className="adm-seg adm-seg--sm" role="group" aria-label="History section">
+      {HISTORY_SECTIONS.map(([value, label]) => <button key={value || 'all'} type="button" className={section === value ? 'is-on' : ''} aria-pressed={section === value} onClick={() => chooseSection(value)}>{label}</button>)}
+    </div></div>
     <AdminSearch value={q} onChange={setQ} />
     {error && <p className="adm-err">{error}</p>}
-    <ul className="adm-list">{rows.filter(h => [h.actor_email, h.action, h.kind, h.slug, ...changeTypes(h)].join(' ').toLowerCase().includes(q.toLowerCase())).map(h => <li key={h.id} className="adm-row">
+    <ul className="adm-list">{visibleRows.map(h => <li key={h.id} className="adm-row">
       <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Hub' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>
       {changeTypes(h).length > 0 && <span className="adm-change-tags">{changeTypes(h).map(t => <em key={t}>{t} {['Created', 'Removed', 'Restored', 'Shown on site', 'Hidden from site'].includes(t) ? '' : 'changed'}</em>)}</span>}</div>
       {(h.after || h.before) && <button className="adm-pill" type="button" onClick={() => undo(h)}>Undo</button>}
     </li>)}</ul>
     {!rows.length && <p className="adm-hint">No published changes yet.</p>}
+    {rows.length > 0 && !visibleRows.length && <p className="adm-hint">No published changes match.</p>}
     {rows.length === limit && <button type="button" className="adm-pill adm-more" onClick={() => setLimit(x => x + 60)}>Load older changes</button>}
   </section>
 }

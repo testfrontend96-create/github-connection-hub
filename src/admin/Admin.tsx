@@ -367,6 +367,13 @@ function shortDate(v?: string) {
   const d = new Date(v)
   return isNaN(+d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
+function lastUpdated(v?: string) {
+  if (!v) return '—'
+  const d = new Date(v)
+  if (isNaN(+d)) return '—'
+  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return `${day}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
+}
 function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updated?: string; views?: number; time?: number }) {
   const pub = shortDate(def.date?.(x))
   const upd = x._origin !== 'built-in' ? shortDate(updated) : ''
@@ -636,7 +643,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
       {shown.length > limit && <button type="button" className="adm-pill adm-more" onClick={() => setLimit(limit + 60)}>Show more ({shown.length - limit} left)</button>}
       {rows && !shown.length && <p className="adm-hint">Nothing matches.</p>}
       {editing && (
-        <Editor def={def} item={editing} existing={new Set(items.map((x) => x._slug))}
+        <Editor def={def} item={editing} existing={new Set(items.map((x) => x._slug))} updatedAt={editing._new ? undefined : rowOf(editing._slug)?.updated_at}
           onClose={closeEditor}
           onRestore={editing._origin === 'edited' ? () => restore(editing._slug) : undefined}
           onSave={async (slug, data) => {
@@ -649,7 +656,7 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
   )
 }
 
-function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: KindDef; item: any; existing: Set<string>; onClose: () => void; onSave: (slug: string, data: any) => Promise<void>; onRestore?: () => void }) {
+function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: { def: KindDef; item: any; existing: Set<string>; updatedAt?: string; onClose: () => void; onSave: (slug: string, data: any) => Promise<void>; onRestore?: () => void }) {
   const { _slug, _origin, _visible, _deleted, _new, ...initial } = item
   const [v, setV] = useState<any>(() => def.kind === 'article' && !initial.sources && initial.sourceUrl ? { ...initial, sources: [initial.sourceUrl] } : initial)
   const [slug, setSlug] = useState<string>(_slug || '')
@@ -680,7 +687,7 @@ function Editor({ def, item, existing, onClose, onSave, onRestore }: { def: Kind
     <Modal wide fullScreen={def.kind === 'article'} className={def.kind === 'entity' ? 'adm-modal--entry' : ''} title={_new ? `New ${def.singular}` : `Edit ${def.singular}`} onClose={onClose}
       footer={<>
         {err && <p className="adm-err adm-grow">{err}</p>}
-        {!err && <span className="adm-grow adm-hint">{_origin === 'edited' ? 'This item has edits saved over the original.' : _new ? 'New items stay unpublished until Publish changes.' : 'Apply edits, then publish with Publish changes.'}</span>}
+        {!err && <span className="adm-grow adm-hint">{_new ? 'New items stay unpublished until Publish changes.' : `Last updated: ${lastUpdated(updatedAt)}`}</span>}
         {onRestore && <button type="button" className="adm-pill" onClick={onRestore}>{I.restore} Restore original</button>}
         <button type="button" className="adm-pill" onClick={onClose}>Cancel</button>
         {def.kind === 'article' && <button type="button" className="adm-pill" disabled={busy} onClick={() => {
