@@ -75,8 +75,7 @@ export function History() {
     <div className="adm-card-head"><div><h2>History</h2><p>Published website changes, with the editor and time.</p></div></div>
     <div className="adm-history-filter"><div className="adm-seg adm-seg--sm" role="group" aria-label="History section">
       {HISTORY_SECTIONS.map(([value, label]) => <button key={value || 'all'} type="button" className={section === value ? 'is-on' : ''} aria-pressed={section === value} onClick={() => chooseSection(value)}>{label}</button>)}
-    </div></div>
-    <AdminSearch value={q} onChange={setQ} />
+    </div><AdminSearch value={q} onChange={setQ} /></div>
     {error && <p className="adm-err">{error}</p>}
     <ul className="adm-list">{visibleRows.map(h => <li key={h.id} className="adm-row">
       <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Hub' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>
