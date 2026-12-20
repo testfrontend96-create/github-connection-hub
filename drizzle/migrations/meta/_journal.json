@@ -113,6 +113,20 @@
       "when": 1797795283670,
       "tag": "0015_hub_analytics_median_time",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797796051997,
+      "tag": "0016_analytics_traffic_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797796194172,
+      "tag": "0017_filter_referrers_before_limit",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,39 @@
+/** Page-arrival attribution, not visitor identity or first-session attribution. */
+export const TRAFFIC_SOURCES = ['direct', 'search', 'internal', 'social', 'referral', 'campaign', 'unknown'] as const
+export type TrafficSource = typeof TRAFFIC_SOURCES[number]
+export type TrafficArrival = { source: TrafficSource; referrer: string }
+export const SOURCE_LABEL: Record<TrafficSource, string> = {
+  direct: 'Direct', search: 'Search engines', internal: 'On-site navigation', social: 'Social media', referral: 'External referrals', campaign: 'Campaign links', unknown: 'Unknown (older records)',
+}
+const searchHost = /(^|\.)(google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})|bing\.com|duckduckgo\.com|search\.yahoo\.com|search\.brave\.com|ecosia\.org|yandex\.(com|[a-z]{2})|baidu\.com)$/i
+const socialHost = /(^|\.)(instagram\.com|facebook\.com|fb\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|t\.co|linkedin\.com|lnkd\.in|tiktok\.com|pinterest\.com|reddit\.com)$/i
+const sameSite = (a: string, b: string) => a === b || ([a, b].every(h => h === 'biohackers.world' || h.endsWith('.biohackers.world')))
+
+export function classifyTrafficArrival(url: string, referrer: string, previousPath = ''): TrafficArrival {
+  try {
+    const current = new URL(url)
+    if (previousPath) return { source: 'internal', referrer: previousPath.split(/[?#]/)[0].slice(0, 500) }
+    if (current.searchParams.has('utm_source') || current.searchParams.has('utm_medium')) {
+      const medium = current.searchParams.get('utm_medium') || ''
+      const source = current.searchParams.get('utm_source') || ''
+      const channel = /^(organic|cpc|ppc|paidsearch)$/i.test(medium) ? 'search' : /social/i.test(medium) || /^(instagram|facebook|youtube|twitter|linkedin|tiktok)$/i.test(source) ? 'social' : 'campaign'
+      return { source: channel, referrer: source.replace(/[^a-z0-9._-]/gi, '').slice(0, 100) }
+    }
+    if (!referrer) return { source: 'direct', referrer: '' }
+    const from = new URL(referrer)
+    if (sameSite(from.hostname, current.hostname)) return { source: 'internal', referrer: from.pathname.slice(0, 500) }
+    return { source: searchHost.test(from.hostname) ? 'search' : socialHost.test(from.hostname) ? 'social' : 'referral', referrer: from.hostname.slice(0, 500) }
+  } catch { return { source: 'unknown', referrer: '' } }
+}
+
+let currentPath = ''
+let previousBrowserPath = ''
+let arrival: TrafficArrival = { source: 'unknown', referrer: '' }
+/** Run before the page's view/time effects; repeated renders retain the arrival. */
+export function beginTrafficArrival(path: string) {
+  if (path === currentPath) return
+  arrival = classifyTrafficArrival(window.location.href, document.referrer, previousBrowserPath)
+  currentPath = path
+  previousBrowserPath = window.location.pathname
+}
+export const currentTrafficArrival = () => ({ ...arrival })

@@ -4,6 +4,7 @@ import { supabase } from '../integrations/supabase/client'
 import { A, E, EP, H, PR, T } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
+import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
@@ -17,16 +18,18 @@ export function Analytics() {
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('')
+  const [source, setSource] = useState<TrafficSource | ''>('')
   useEffect(() => {
     let live = true
     setError('')
-    supabase.rpc('hub_analytics', { _days: days }).then(({ data, error }) => {
+    setData(null)
+    supabase.rpc('hub_analytics_sources', { _days: days, _source: source || null }).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setError(error?.message || 'Analytics are available to Admins only.')
       else setData(data as unknown as AnalyticsData)
     })
     return () => { live = false }
-  }, [days])
+  }, [days, source])
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${SECTION_LABEL[analyticsSectionKind(p)] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
@@ -34,12 +37,26 @@ export function Analytics() {
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
-      <div><h2>Analytics</h2><p>Pages people visited on the Hub and how long they stayed, most viewed first. Automated visitors are left out.</p></div>
+      <div><h2>Analytics</h2><p>Pages people visited on the Hub and how long they stayed, most viewed first. Known automated visitors are filtered out.</p></div>
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => setDays(n)}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}
     {!data && !error && <p className="adm-hint">Loading…</p>}
     {data && t && <>
+      <div className="adm-an-block">
+        <h3>Traffic sources</h3>
+        <p className="adm-hint">Source of each page arrival, including navigation from another Hub or main-site page. Older records are Unknown. Direct can include bookmarks, email or apps that do not share a referrer.</p>
+        <div className="adm-an-sections" role="group" aria-label="Traffic source">
+          <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => setSource('')}><b>All sources</b><span>{(data.sources || []).reduce((n, s) => n + s.views, 0)} views</span></button>
+          {TRAFFIC_SOURCES.map((s) => {
+            const views = data.sources?.find(r => r.source === s)?.views || 0
+            const total = (data.sources || []).reduce((n, r) => n + r.views, 0)
+            return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => setSource(s)}><b>{SOURCE_LABEL[s]}</b><span>{views} views · {total ? Math.round(views / total * 100) : 0}%</span></button>
+          })}
+        </div>
+        {!!data.referrers?.length && <details className="adm-an-block"><summary>Referring sites and pages (top 100)</summary><ul>{data.referrers.filter(r => !source || r.source === source).map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul></details>}
+        {source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
+      </div>
       <dl className="adm-an-totals">
         <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>
         <div><dt>Pages visited</dt><dd>{formatViewStatistic(t.pages)}</dd></div>

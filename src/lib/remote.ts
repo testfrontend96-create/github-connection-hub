@@ -1,4 +1,5 @@
 import { isLikelyBot, shouldCountView, type ViewKind } from './viewTarget'
+import { currentTrafficArrival } from './trafficSource'
 // Content edits made in the admin panel, loaded before the site renders.
 // Built-in JSON stays the base; rows here add, replace, hide or delete items.
 import { supabase } from '../integrations/supabase/client'
@@ -175,7 +176,7 @@ export function trackView(kind: ViewKind, slug: string) {
   const now = Date.now()
   if (!shouldCountView(sessionStorage.getItem(key), now)) return
   sessionStorage.setItem(key, String(now))
-  supabase.from('page_views').insert({ kind, slug }).then(() => {})
+  supabase.from('page_views').insert({ kind, slug, ...currentTrafficArrival() }).then(() => {})
 }
 
 /** Saves a public form entry (Update list, newsletter) for the admin Inbox. */

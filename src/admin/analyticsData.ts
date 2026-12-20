@@ -1,4 +1,5 @@
 /** Shapes the Hub's own visit records for the Admin Analytics page. */
+import type { TrafficSource } from '../lib/trafficSource'
 export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; median_seconds: number | null; total_seconds: number; last_view: string | null }
 export type AnalyticsDay = { day: string; views: number; seconds: number }
 export type AnalyticsData = {
@@ -6,6 +7,8 @@ export type AnalyticsData = {
   totals: { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }
   pages: AnalyticsPage[]
   daily: AnalyticsDay[]
+  sources: { source: TrafficSource; views: number }[]
+  referrers: { source: TrafficSource; referrer: string; views: number }[]
 }
 
 export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]

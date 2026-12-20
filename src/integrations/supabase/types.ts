@@ -222,8 +222,10 @@ export type Database = {
           id: number
           kind: string
           recorded_at: string
+          referrer: string
           seconds: number
           slug: string
+          source: string
           visit: string
         }
         ComputedFields: never
@@ -231,16 +233,20 @@ export type Database = {
           id?: never
           kind: string
           recorded_at?: string
+          referrer?: string
           seconds: number
           slug: string
+          source?: string
           visit: string
         }
         Update: {
           id?: never
           kind?: string
           recorded_at?: string
+          referrer?: string
           seconds?: number
           slug?: string
+          source?: string
           visit?: string
         }
         Relationships: []
@@ -249,20 +255,26 @@ export type Database = {
         Row: {
           id: number
           kind: string
+          referrer: string
           slug: string
+          source: string
           viewed_at: string
         }
         ComputedFields: never
         Insert: {
           id?: number
           kind: string
+          referrer?: string
           slug: string
+          source?: string
           viewed_at?: string
         }
         Update: {
           id?: number
           kind?: string
+          referrer?: string
           slug?: string
+          source?: string
           viewed_at?: string
         }
         Relationships: []
@@ -373,6 +385,10 @@ export type Database = {
         Returns: boolean
       }
       hub_analytics: { Args: { _days?: number }; Returns: Json }
+      hub_analytics_sources: {
+        Args: { _days?: number; _source?: string }
+        Returns: Json
+      }
       hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
       instagram_open_stats: {
         Args: Record<PropertyKey, never>

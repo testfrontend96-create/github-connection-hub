@@ -7,6 +7,7 @@ import Seo from './components/Seo'
 import { checkForNewContent } from './lib/remote'
 import { applyWaitingContent, useContentVersion } from './lib/liveContent'
 import { trackPageTime } from './lib/pageTime'
+import { beginTrafficArrival } from './lib/trafficSource'
 import { recordPageView, recordRankingView, refreshTopicRanking } from './lib/topicRanking'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
@@ -60,6 +61,7 @@ function AdminLoading() {
 
 function PublicLayout() {
   const { key, pathname, search } = useLocation()
+  useLayoutEffect(() => { beginTrafficArrival(pathname) }, [pathname])
   // Pages show what is already loaded at once; each switch also checks for newer
   // content in the background, and the page redraws in place when it arrives.
   const contentVersion = useContentVersion()

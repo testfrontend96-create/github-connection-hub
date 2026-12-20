@@ -1,3 +1,7 @@
+# Analytics traffic sources
+- [x] Record page-arrival sources on new views and timing records, with old records left Unknown.
+- [x] Verify Admin-only source breakdown, page filtering, medians and mobile display.
+
 # Usage statistics and search clearing
 - [x] Reset all saved Hub page-view and active-time records without changing content or Instagram opening counts; both tables verified empty.
 - [x] Keep Admin view and time icons visible with dashes when no statistics are available; verified in the signed-in Admin Blog list.
