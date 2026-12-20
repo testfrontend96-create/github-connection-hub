@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
+import { analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
 
 const page = (kind: string, slug: string, views: number, total_seconds = 0): AnalyticsPage => ({ kind, slug, views, visits: 0, median_seconds: null, total_seconds, last_view: null })
 
 describe('Admin analytics', () => {
+  it('uses equal whole-view ticks from zero that cover the busiest day', () => {
+    expect(analyticsViewScale([{ views: 73 }, { views: 2 }])).toEqual([0, 20, 40, 60, 80])
+    expect(analyticsViewScale([{ views: 201 }])).toEqual([0, 100, 200, 300, 400])
+    expect(analyticsViewScale([{ views: 1 }])).toEqual([0, 1, 2, 3, 4])
+    expect(analyticsViewScale([])).toEqual([0, 1, 2, 3, 4])
+  })
   it('sorts pages by number of views, most viewed first', () => {
     const sorted = sortAnalyticsPages([page('article', 'a', 3), page('page', 'home', 40), page('episode', 'e', 0, 90), page('topic', 't', 12)])
     expect(sorted.map((p) => p.views)).toEqual([40, 12, 3, 0])

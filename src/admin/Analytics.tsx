@@ -7,7 +7,7 @@ import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -33,7 +33,9 @@ export function Analytics() {
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${SECTION_LABEL[analyticsSectionKind(p)] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
-  const peak = Math.max(1, ...(data?.daily || []).map((d) => d.views))
+  const viewScale = analyticsViewScale(data?.daily || [])
+  const peak = viewScale[viewScale.length - 1]
+  const dateTicks = [...new Set([0, Math.floor(((data?.daily.length || 1) - 1) / 2), (data?.daily.length || 1) - 1])]
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
@@ -65,10 +67,16 @@ export function Analytics() {
       </dl>
       <div className="adm-an-block">
         <h3>Views per day</h3>
-        <div className="adm-an-chart" role="img" aria-label={`Views per day for the last ${data.days} days`}>
-          {data.daily.map((d) => <span key={d.day} data-tip={`${d.day} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${Math.round((d.views / peak) * 100)}%` }} /></span>)}
+        <div className="adm-an-chart-frame" role="img" aria-label={`Views per day for the last ${data.days} days. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
+          <span className="adm-an-y-label">Views</span>
+          <div className="adm-an-y-scale">{[...viewScale].reverse().map(n => <span key={n}>{n.toLocaleString()}</span>)}</div>
+          <div className="adm-an-chart">
+            <div className="adm-an-grid" aria-hidden="true">{viewScale.map(n => <span key={n} />)}</div>
+            {data.daily.map((d) => <span key={d.day} data-tip={`${d.day} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
+          </div>
+          <div className="adm-an-axis">{dateTicks.map(i => data.daily[i] && <span key={i} style={{ left: `${((i + .5) / data.daily.length) * 100}%` }}>{data.daily[i].day}</span>)}</div>
+          <span className="adm-an-x-label">Date</span>
         </div>
-        <div className="adm-an-axis"><span>{data.daily[0]?.day}</span><span>{data.daily[data.daily.length - 1]?.day}</span></div>
       </div>
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>

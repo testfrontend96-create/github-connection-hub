@@ -13,6 +13,14 @@ export type AnalyticsData = {
 
 export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]
 
+/** Four equal, whole-view intervals with a readable ceiling above the busiest day. */
+export function analyticsViewScale(daily: Pick<AnalyticsDay, 'views'>[]): number[] {
+  const target = Math.max(1, ...daily.map(d => d.views)) / 4
+  const magnitude = 10 ** Math.floor(Math.log10(target))
+  const step = Math.max(1, ([1, 2, 5, 10].find(n => n * magnitude >= target) || 10) * magnitude)
+  return [0, 1, 2, 3, 4].map(n => n * step)
+}
+
 export const SECTION_LABEL: Record<string, string> = {
   page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Biohackers', problem: 'Problems',
 }
