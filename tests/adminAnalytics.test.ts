@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
 
-const page = (kind: string, slug: string, views: number, total_seconds = 0): AnalyticsPage => ({ kind, slug, views, visits: 0, avg_seconds: null, total_seconds, last_view: null })
+const page = (kind: string, slug: string, views: number, total_seconds = 0): AnalyticsPage => ({ kind, slug, views, visits: 0, median_seconds: null, total_seconds, last_view: null })
 
 describe('Admin analytics', () => {
   it('sorts pages by number of views, most viewed first', () => {

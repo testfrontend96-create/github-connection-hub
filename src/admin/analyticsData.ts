@@ -1,9 +1,9 @@
 /** Shapes the Hub's own visit records for the Admin Analytics page. */
-export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; avg_seconds: number | null; total_seconds: number; last_view: string | null }
+export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; median_seconds: number | null; total_seconds: number; last_view: string | null }
 export type AnalyticsDay = { day: string; views: number; seconds: number }
 export type AnalyticsData = {
   days: number
-  totals: { views: number; pages: number; visits: number; total_seconds: number; avg_seconds: number }
+  totals: { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }
   pages: AnalyticsPage[]
   daily: AnalyticsDay[]
 }

@@ -43,7 +43,7 @@ export function Analytics() {
       <dl className="adm-an-totals">
         <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>
         <div><dt>Pages visited</dt><dd>{formatViewStatistic(t.pages)}</dd></div>
-        <div><dt>Average time on a page</dt><dd>{formatTimeStatistic(t.avg_seconds)}</dd></div>
+        <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(t.median_seconds ?? undefined)}</dd></div>
         <div><dt>Total time spent</dt><dd>{t.total_seconds > 0 ? longTime(t.total_seconds) : '—'}</dd></div>
       </dl>
       <div className="adm-an-block">
@@ -67,12 +67,12 @@ export function Analytics() {
         <AdminSearch value={q} onChange={setQ} />
         <div className="adm-an-scroll">
           <table className="adm-an-table">
-            <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Average time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
+            <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{shown.map((p) => <tr key={`${p.kind}:${p.slug}`}>
               <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small></td>
               <td>{SECTION_LABEL[analyticsSectionKind(p)] || p.kind}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
-              <td className="num">{formatTimeStatistic(p.avg_seconds ?? undefined)}</td>
+              <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
               <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>
               <td className="num">{p.last_view ? p.last_view.slice(0, 10) : '—'}</td>
             </tr>)}</tbody>
