@@ -461,7 +461,7 @@ function RowDetails({ def, x }: { def: KindDef; x: any }) {
   )
 }
 
-function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: React.ReactNode }) {
+function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef; insightsTabs?: React.ReactNode; embedded?: boolean }) {
   const { stage } = useDrafts()
   const { rows, reload } = useRows(def.kind)
   const { features, set: setFeature } = useFeatures()
@@ -550,13 +550,13 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
   }
 
   return (
-    <section className="adm-card">
+    <section className={embedded ? 'adm-content-embedded' : 'adm-card'}>
       <div className="adm-card-head">
-        <div>
+        {!embedded && <div>
           <h2>{insightsTabs ? 'Insights' : def.label}</h2>
           {def.star && <p>Star an item to feature it in the Hub hero</p>}
           {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
-        </div>
+        </div>}
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
       {insightsTabs}
@@ -828,14 +828,14 @@ function HomepageManager() {
         </div>
       </section>
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>“Start here” card</h2><p>The card in the hero that lists the problem pages.</p></div></div>
+        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and chips, and manage the problem pages below.</p></div></div>
         <div className="adm-form">
           <label className="adm-wide"><span className="adm-label">Heading</span><input className="adm-field" value={start.title || ''} placeholder="What are you interested in?" onChange={(e) => setStart({ ...start, title: e.target.value })} /></label>
           <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Optional short line under the heading" onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>
         </div>
         <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
+        <ContentManager def={KIND_DEFS.find(d => d.kind === 'problem')!} embedded />
       </section>
-      <ContentManager def={KIND_DEFS.find(d => d.kind === 'problem')!} />
       {showViews && <section className="adm-card">
         <div className="adm-card-head"><div><h2>Most popular right now</h2><p>Page views over the last 30 days, counted once per visitor session.</p></div>
           <div className="adm-seg adm-seg--sm">

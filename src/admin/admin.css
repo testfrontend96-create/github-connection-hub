@@ -110,6 +110,7 @@
 
 /* cards & lists */
 .adm-card{border:1px solid var(--a-line);background:rgba(16,18,32,.025);border-radius:22px;padding:12px 24px 24px;margin-bottom:18px}
+.adm-content-embedded{margin-top:24px;padding-top:20px;border-top:1px solid var(--a-line)}
 .adm-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
 .adm-card-head h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .adm-card-head p{color:var(--a-muted);font-size:14px;margin-top:4px;max-width:640px}
