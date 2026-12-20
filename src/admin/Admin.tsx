@@ -827,8 +827,8 @@ function HomepageManager() {
             <small className="adm-help adm-slot-help">{socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
           </div>
         </div>
-      {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Most popular right now" aria-disabled={!popularSelected}>
-        <div className="adm-card-head"><div><h2>Most popular right now</h2><p>Page views over the last 30 days. Select Popular on a hero card to activate this section.</p></div>
+      {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Popular" aria-disabled={!popularSelected}>
+        <div className="adm-card-head"><div><h2>Popular</h2><p>Page views over the last 30 days. Select Popular on a hero card to activate this section.</p></div>
           <div className="adm-seg adm-seg--sm">
             {([['both', 'Both'], ['article', 'Blog'], ['episode', 'Podcast']] as const).map(([m, l]) => <button key={m} type="button" className={popKind === m ? 'is-on' : ''} onClick={() => setPopKind(m)}>{l}</button>)}
           </div></div>
