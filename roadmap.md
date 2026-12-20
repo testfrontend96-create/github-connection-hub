@@ -138,3 +138,7 @@
 # Reports administration
 - [x] Add Reports editing with shared staged publishing and hidden-by-default visibility.
 - [x] Verify public pages exclude hidden reports and Admin editing preserves their hidden status; real save, reload, cleanup and desktop/phone checks passed.
+
+# Social hero popularity
+- [x] Add Popular to the Social media card and an independently activated Instagram posts list.
+- [x] Share opening-based selection with the public Hub, preserving staging and Admin-only counts; ten tests and desktop/phone browser checks passed, including real no-data fallback and mocked ranking; no content changes published.

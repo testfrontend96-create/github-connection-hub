@@ -742,13 +742,18 @@ function HomepageManager() {
   const { rows: eRows } = useRows('episode')
   const [pop, setPop] = useState<Record<string, { slug: string; views: number }[]>>({})
   const [popAll, setPopAll] = useState(false)
+  const [socialPopularity, setSocialPopularity] = useState<string[]>([])
+  const [socialCounts, setSocialCounts] = useState<Record<string, number> | null>(null)
+  const [socialPopularityError, setSocialPopularityError] = useState(false)
   const activePopularity = popularSections(features)
-  const popularSelected = activePopularity.article || activePopularity.episode
   const [startBase, setStartBase] = useState<Partial<StartHere> | undefined>()
   const [socialBase, setSocialBase] = useState<SocialHeroSelection | undefined>()
   const socialRow = changes.find(c => c.table === 'site_settings' && c.key === 'social_hero')
   const socialSelection: SocialHeroSelection = (socialRow ? socialRow.operation === 'delete' ? undefined : socialRow.value : socialBase) || { mode: 'latest' }
-  const socialPost = resolveSocialHero(instagram.posts, socialSelection)
+  const socialActive = socialSelection.mode === 'popular'
+  const popularSelected = activePopularity.article || activePopularity.episode || socialActive
+  const socialPost = resolveSocialHero(instagram.posts, socialSelection, socialPopularity)
+  const popularPosts = socialPopularity.map(id => instagram.posts.find(post => post.id === id)).filter(Boolean)
   const setSocial = (value: SocialHeroSelection) => stage({ table: 'site_settings', key: 'social_hero', operation: 'upsert', value })
   const startRow = changes.find(c => c.table === 'site_settings' && c.key === 'start_here')
   const start = startHereValue(startRow ? startRow.operation === 'delete' ? undefined : startRow.value : startBase, problemList.map(p => p._slug))
@@ -756,9 +761,16 @@ function HomepageManager() {
   useEffect(() => {
     Promise.all([supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 })])
       .then(([a, e]) => setPop({ article: (a.data as any) || [], episode: (e.data as any) || [] }))
+    supabase.rpc('popular_instagram_posts').then(({ data, error }) => {
+      setSocialPopularityError(!!error)
+      if (data) setSocialPopularity(data.map(post => post.post_id))
+    })
+    if (showViews) supabase.rpc('instagram_open_stats').then(({ data, error }) => {
+      setSocialCounts(error || !data ? null : Object.fromEntries(data.map(post => [post.post_id, Number(post.opens)])))
+    })
     supabase.from('site_settings').select('value').eq('key', 'start_here').maybeSingle().then(({ data }) => setStartBase(data?.value as any))
     supabase.from('site_settings').select('value').eq('key', 'social_hero').maybeSingle().then(({ data }) => setSocialBase(data?.value as SocialHeroSelection | undefined))
-  }, [revision])
+  }, [revision, showViews])
   const lists = useMemo(() => ({
     article: aRows ? mergeRows(KINDS.article.base(), aRows, KINDS.article.key).sort((a: any, b: any) => (a.date < b.date ? 1 : -1)) : [],
     episode: eRows ? mergeRows(KINDS.episode.base(), eRows, KINDS.episode.key).sort((a: any, b: any) => (a.date < b.date ? 1 : -1)) : [],
@@ -822,14 +834,15 @@ function HomepageManager() {
             <span className="adm-hint adm-slot-date">{socialPost?.timestamp.slice(0, 10) || ''}</span>
             <div className="adm-seg adm-seg--sm adm-seg--fill" role="group" aria-label="Social media card selection">
               <button type="button" className={socialSelection.mode === 'latest' ? 'is-on' : ''} onClick={() => setSocial({ mode: 'latest' })}>Latest</button>
+              <button type="button" className={socialActive ? 'is-on' : ''} onClick={() => setSocial({ mode: 'popular' })}>Popular</button>
               <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Selected post</button>
             </div>
             <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooser('social'); setChooseQuery('') }}>Choose featured{I.right}</button></div>
-            <small className="adm-help adm-slot-help">{socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
+            <small className="adm-help adm-slot-help">{socialActive ? (socialPopularityError ? 'Popularity could not be refreshed. Try reopening Hub.' : popularPosts.length ? 'Most opened Instagram post from the Hub in the last 30 days.' : 'No Hub openings yet — showing the latest imported post.') : socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
           </div>
         </div>
       {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Popular" aria-disabled={!popularSelected}>
-        <div className="adm-card-head"><div><h2>Popular</h2><p>Page views over the last 30 days. Popular in Lead story or Blog card activates Blog posts; Popular in Podcast card activates Podcast episodes.</p></div></div>
+        <div className="adm-card-head"><div><h2>Popular</h2><p>Activity over the last 30 days. Popular in Lead story or Blog card activates Blog posts; Podcast card activates Podcast episodes; Social media card activates Instagram posts. Instagram counts are Hub openings, not Instagram views.</p></div></div>
         <div className="adm-pop">
           {(['article', 'episode'] as const).map((k) => (
             <fieldset className="adm-pop-section" key={k} disabled={!activePopularity[k]} aria-label={k === 'article' ? 'Blog posts' : 'Podcast episodes'} aria-disabled={!activePopularity[k]}>
@@ -843,6 +856,16 @@ function HomepageManager() {
               {(pop[k] || []).length > 5 && <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>}
             </fieldset>
           ))}
+          <fieldset className="adm-pop-section" disabled={!socialActive} aria-label="Popular Instagram posts" aria-disabled={!socialActive}>
+            <span className="adm-kicker">Instagram posts</span>
+            {popularPosts.length ? <ol className="adm-pop-list">{popularPosts.slice(0, popAll ? 10 : 5).map((post, i) => <li key={post.id}>
+              <span className="adm-pop-n">{i + 1}</span>
+              <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span>
+              <span className="adm-pop-title" data-tip={post.alt}>{post.alt || `Post from @${instagram.account.handle}`}</span>
+              <span className="adm-mpill" data-tip="Post openings from the Hub, last 30 days">{I.eye}{socialCounts?.[post.id] == null ? '—' : socialCounts[post.id].toLocaleString('en-US')}</span>
+            </li>)}</ol> : <p className="adm-hint">{socialPopularityError ? 'Could not load popular posts. Try reopening Hub.' : 'No Hub openings yet.'}</p>}
+            {popularPosts.length > 5 && <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>}
+          </fieldset>
         </div>
       </fieldset>}
       </section>

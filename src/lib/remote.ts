@@ -52,7 +52,7 @@ const withTimeout = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
 async function fetchRemote(previous: Loaded | null, functionsMs: number): Promise<{ loaded: Loaded; complete: boolean }> {
   const all: ContentRow[] = []
   const page = async (from: number) => supabase.from('content_items').select('kind,slug,data,visible,deleted,sort,updated_at').range(from, from + 999)
-  const [first, feats, sets, popA, popE, feed, platform, apple] = await Promise.all([
+  const [first, feats, sets, popA, popE, feed, platform, apple, popSocial] = await Promise.all([
     withTimeout(page(0), 3000),
     withTimeout(supabase.from('home_features').select('slot,mode,item_kind,item_slug'), 3000),
     withTimeout(supabase.from('site_settings').select('key,value'), 3000),
@@ -62,6 +62,7 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number): Promis
     withTimeout(supabase.functions.invoke('platform-links', { method: 'GET' }), functionsMs),
     // Apple sometimes refuses server requests, so the browser asks Apple directly too.
     withTimeout(fetch(APPLE_LOOKUP_URL).then((r) => (r.ok ? r.text() : '{}')).then(parseAppleLinkCatalog).catch(() => ({})), Math.min(functionsMs, 4500)),
+    withTimeout(supabase.rpc('popular_instagram_posts'), 3000),
   ])
   let rowsComplete = !!first?.data
   if (first?.data) {
@@ -84,6 +85,7 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number): Promis
     popular: {
       article: popA?.data ? (popA.data as any[]).map((r) => r.slug) : previous?.popular.article ?? [],
       episode: popE?.data ? (popE.data as any[]).map((r) => r.slug) : previous?.popular.episode ?? [],
+      social: popSocial?.data ? popSocial.data.map(r => r.post_id) : previous?.popular.social ?? [],
     },
     feedEpisodes: Array.isArray(episodes) && episodes.length ? episodes : previous?.feedEpisodes ?? [],
     links: serverLinks ? withBrowserAppleLinks(serverLinks, apple ?? {}) : withBrowserAppleLinks(previous?.links ?? {}, apple ?? {}),
@@ -167,7 +169,7 @@ export const remoteRows = (kind: string) => remote.rows.filter((r) => r.kind ===
 export const feedEpisodes = () => remote.feedEpisodes
 export const homeFeature = (slot: string) => remote.features.find((f) => f.slot === slot)
 export const siteSetting = <T = any,>(key: string): T | undefined => remote.settings[key]
-export const popular = (kind: 'article' | 'episode') => remote.popular[kind] ?? []
+export const popular = (kind: 'article' | 'episode' | 'social') => remote.popular[kind] ?? []
 
 /** Records one page view for "most popular" (fire-and-forget). */
 export function trackView(kind: ViewKind, slug: string) {

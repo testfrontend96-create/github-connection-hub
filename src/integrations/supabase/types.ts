@@ -433,6 +433,12 @@ export type Database = {
           visits: number
         }[]
       }
+      popular_instagram_posts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          post_id: string
+        }[]
+      }
       popular_items: {
         Args: { _kind: string; _limit?: number }
         Returns: {

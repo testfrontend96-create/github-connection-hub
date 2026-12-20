@@ -88,7 +88,7 @@ export default function Home() {
   const startHere = startHereValue(siteSetting('start_here'), problems.map(p => p.slug))
   const brief = take((i) => i.k !== 'entity', 5)
   const latest = [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((a) => !used.has(`/articles/${a.slug}`)).slice(0, 2)
-  const instagramPost = resolveSocialHero(instagram.posts, siteSetting('social_hero'))
+  const instagramPost = resolveSocialHero(instagram.posts, siteSetting('social_hero'), popular('social'))
 
   // explainers: Term of the month (peptides) + three
   const feat = E['peptides']
