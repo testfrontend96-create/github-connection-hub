@@ -23,8 +23,10 @@ describe('Admin analytics', () => {
     expect(analyticsTitle('entity', 'gone')).toBe('gone')
   })
 
-  it('totals views per section, biggest first', () => {
+  it('totals views per section in the requested navigation order regardless of views', () => {
     const s = analyticsSections([page('article', 'a', 3), page('article', 'b', 4), page('page', 'home', 40)])
     expect(s.map((x) => [x.label, x.views, x.pages])).toEqual([['Main pages', 40, 1], ['Blog', 7, 2]])
+    const sections = analyticsSections([page('biohacker', 'b', 100), page('entity', 'e', 90), page('episode', 'p', 80), page('article', 'a', 70), page('page', 'home', 1)])
+    expect(sections.map((x) => x.label)).toEqual(['Main pages', 'Blog', 'Podcast', 'Insights', 'Biohackers'])
   })
 })

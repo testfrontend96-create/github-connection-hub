@@ -11,7 +11,7 @@ export type AnalyticsData = {
 export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]
 
 export const SECTION_LABEL: Record<string, string> = {
-  page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Top Biohackers', problem: 'Problems',
+  page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Biohackers', problem: 'Problems',
 }
 const MAIN_PAGE: Record<string, string> = {
   home: 'Hub', blog: 'Blog', podcast: 'Podcast', 'knowledge-base': 'Insights', biohackers: 'Top Biohackers',
@@ -36,7 +36,9 @@ export function sortAnalyticsPages(pages: AnalyticsPage[]): AnalyticsPage[] {
   return [...pages].sort((a, b) => b.views - a.views || b.total_seconds - a.total_seconds || `${a.kind}:${a.slug}`.localeCompare(`${b.kind}:${b.slug}`))
 }
 
-/** Views and time per section, biggest first. */
+const SECTION_ORDER = ['page', 'article', 'episode', 'entity', 'biohacker', 'topic', 'problem']
+
+/** Views and time per section, in navigation order rather than by popularity. */
 export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label: string; views: number; pages: number; seconds: number }[] {
   const out = new Map<string, { kind: string; label: string; views: number; pages: number; seconds: number }>()
   for (const p of pages) {
@@ -44,5 +46,6 @@ export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label
     s.views += p.views; s.pages += 1; s.seconds += p.total_seconds
     out.set(p.kind, s)
   }
-  return [...out.values()].sort((a, b) => b.views - a.views || b.seconds - a.seconds)
+  const rank = (kind: string) => { const i = SECTION_ORDER.indexOf(kind); return i < 0 ? SECTION_ORDER.length : i }
+  return [...out.values()].sort((a, b) => rank(a.kind) - rank(b.kind) || a.label.localeCompare(b.label))
 }
