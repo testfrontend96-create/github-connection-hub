@@ -34,6 +34,7 @@ import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } fr
 import { featureChooserFromParams, featureChooserParams } from './featureChooser'
 import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
 import { AdminSearch } from './AdminSearch'
+import { popularSections } from './popularSections'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -740,9 +741,9 @@ function HomepageManager() {
   const { rows: aRows } = useRows('article')
   const { rows: eRows } = useRows('episode')
   const [pop, setPop] = useState<Record<string, { slug: string; views: number }[]>>({})
-  const [popKind, setPopKind] = useState<'both' | 'article' | 'episode'>('both')
   const [popAll, setPopAll] = useState(false)
-  const popularSelected = features.some(f => ['lead', 'blog', 'podcast'].includes(f.slot) && f.mode === 'popular')
+  const activePopularity = popularSections(features)
+  const popularSelected = activePopularity.article || activePopularity.episode
   const [startBase, setStartBase] = useState<Partial<StartHere> | undefined>()
   const [socialBase, setSocialBase] = useState<SocialHeroSelection | undefined>()
   const socialRow = changes.find(c => c.table === 'site_settings' && c.key === 'social_hero')
@@ -828,13 +829,10 @@ function HomepageManager() {
           </div>
         </div>
       {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Popular" aria-disabled={!popularSelected}>
-        <div className="adm-card-head"><div><h2>Popular</h2><p>Page views over the last 30 days. Select Popular on a hero card to activate this section.</p></div>
-          <div className="adm-seg adm-seg--sm">
-            {([['both', 'Both'], ['article', 'Blog'], ['episode', 'Podcast']] as const).map(([m, l]) => <button key={m} type="button" className={popKind === m ? 'is-on' : ''} onClick={() => setPopKind(m)}>{l}</button>)}
-          </div></div>
-        <div className={'adm-pop' + (popKind === 'both' ? '' : ' adm-pop--one')}>
-          {(['article', 'episode'] as const).filter((k) => popKind === 'both' || popKind === k).map((k) => (
-            <div key={k}>
+        <div className="adm-card-head"><div><h2>Popular</h2><p>Page views over the last 30 days. Popular in Lead story or Blog card activates Blog posts; Popular in Podcast card activates Podcast episodes.</p></div></div>
+        <div className="adm-pop">
+          {(['article', 'episode'] as const).map((k) => (
+            <fieldset className="adm-pop-section" key={k} disabled={!activePopularity[k]} aria-label={k === 'article' ? 'Blog posts' : 'Podcast episodes'} aria-disabled={!activePopularity[k]}>
               <span className="adm-kicker">{k === 'article' ? 'Blog posts' : 'Podcast episodes'}</span>
               {(pop[k] || []).length ? <ol className="adm-pop-list">{pop[k].slice(0, popAll ? 10 : 5).map((p, i) => {
                 const x: any = lists[k].find((y: any) => y._slug === p.slug)
@@ -842,12 +840,10 @@ function HomepageManager() {
                   <span className="adm-pop-title" data-tip={x?.title || p.slug}>{x?.title || p.slug}</span>
                   <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{Number(p.views).toLocaleString('en-US')}</span></li>
               })}</ol> : <p className="adm-hint">No views yet.</p>}
-            </div>
+              {(pop[k] || []).length > 5 && <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>}
+            </fieldset>
           ))}
         </div>
-        {(['article', 'episode'] as const).some((k) => (popKind === 'both' || popKind === k) && (pop[k] || []).length > 5) && (
-          <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>
-        )}
       </fieldset>}
       </section>
       <section className="adm-card">

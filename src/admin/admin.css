@@ -551,8 +551,11 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-list-dot::before{content:'';display:block;width:6px;height:6px;margin:0 auto;border-radius:999px;background:currentColor}
 .adm-list>.adm-pill{margin-top:4px}
 .adm-hero-popularity{border:0;border-top:1px solid var(--a-line);padding:20px 0 0;margin:24px 0 0;min-width:0;transition:opacity .15s}
-.adm-hero-popularity:disabled{opacity:.4;filter:grayscale(1)}
-.adm-hero-popularity:disabled button{cursor:default}
+.adm-hero-popularity:disabled>.adm-card-head{opacity:.4}
+.adm-pop-section{border:0;padding:0;margin:0;min-width:0;transition:opacity .15s}
+.adm-pop-section:disabled{opacity:.4;filter:grayscale(1)}
+.adm-pop-section>.adm-more{margin:14px auto 0;display:flex}
+.adm-pop-section:disabled button{cursor:default}
 .adm-hero-popularity>.adm-more{margin:14px auto 0;display:flex}
 .adm-pop--one{grid-template-columns:1fr}
 .adm-pop .adm-pop-list{list-style:none;padding:0;margin:10px 0 0;gap:4px}
