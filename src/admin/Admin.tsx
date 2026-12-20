@@ -409,17 +409,6 @@ function changedParts(def: KindDef, h: any): string[] {
   for (const f of def.fields) if (JSON.stringify(getAt(a, f.k) ?? null) !== JSON.stringify(getAt(b, f.k) ?? null)) out.push(f.label)
   return out.length ? out : changeTypes(h)
 }
-function EditorFilter({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
-  const [admins, setAdmins] = useState<any[]>([])
-  useEffect(() => { supabase.rpc('list_admins').then(({ data }) => setAdmins((data || []).filter((a: any) => a.has_access))) }, [])
-  return (
-    <select className="adm-field adm-article-sort" aria-label="Filter by editor" value={value || ''} onChange={e => onChange(e.target.value || null)}>
-      <option value="">All editors</option>
-      {admins.map(a => <option key={a.email} value={a.email.toLowerCase()}>{a.name || a.email}</option>)}
-    </select>
-  )
-}
-
 function RowHistory({ def, slug }: { def: KindDef; slug: string }) {
   const [rows, setRows] = useState<any[] | null>(null)
   const [names, setNames] = useState<Record<string, string>>({})
@@ -483,16 +472,6 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
   const [starMenu, setStarMenu] = useState<string | null>(null)
   const [limit, setLimit] = useState(60)
   const [expanded, setExpanded] = useState<string | null>(null)
-  const [editor, setEditor] = useState<string | null>(null)
-  const [lastBy, setLastBy] = useState<Record<string, string>>({})
-  useEffect(() => {
-    if (def.kind === 'article') return
-    supabase.from('activity_log').select('slug,actor_email,created_at').eq('kind', def.kind).order('created_at', { ascending: false }).limit(5000).then(({ data }) => {
-      const m: Record<string, string> = {}
-      for (const r of data || []) if (r.slug && r.actor_email && !m[r.slug]) m[r.slug] = r.actor_email.toLowerCase()
-      setLastBy(m)
-    })
-  }, [def.kind])
   const [views, setViews] = useState<Record<string, number> | null>(null)
   const [times, setTimes] = useState<Record<string, number>>({})
   const showViews = canViewCounts()
@@ -512,7 +491,6 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
   const filterCounts = contentFilterCounts(items)
   const filtered = items.filter((x) => {
     if (!matchesContentFilter(x._visible, filter)) return false
-    if (editor && lastBy[x._slug] !== editor) return false
     if (!q) return true
     const s = (def.title(x) + ' ' + def.sub(x)).toLowerCase()
     return s.includes(q.toLowerCase())
@@ -584,7 +562,6 @@ function ContentManager({ def, insightsTabs }: { def: KindDef; insightsTabs?: Re
       {insightsTabs}
       <div className="adm-toolbar">
         <AdminSearch value={q} onChange={setQ} />
-        {def.kind !== 'article' && <EditorFilter value={editor} onChange={setEditor} />}
         <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
