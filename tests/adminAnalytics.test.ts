@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyticsPath, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
+import { analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
 
 const page = (kind: string, slug: string, views: number, total_seconds = 0): AnalyticsPage => ({ kind, slug, views, visits: 0, avg_seconds: null, total_seconds, last_view: null })
 
@@ -25,8 +25,20 @@ describe('Admin analytics', () => {
 
   it('totals views per section in the requested navigation order regardless of views', () => {
     const s = analyticsSections([page('article', 'a', 3), page('article', 'b', 4), page('page', 'home', 40)])
-    expect(s.map((x) => [x.label, x.views, x.pages])).toEqual([['Main pages', 40, 1], ['Blog', 7, 2]])
+    expect(s.map((x) => [x.label, x.views, x.pages])).toEqual([['Main pages', 40, 1], ['Blog', 7, 2], ['Biohackers', 0, 0]])
     const sections = analyticsSections([page('biohacker', 'b', 100), page('entity', 'e', 90), page('episode', 'p', 80), page('article', 'a', 70), page('page', 'home', 1)])
     expect(sections.map((x) => x.label)).toEqual(['Main pages', 'Blog', 'Podcast', 'Insights', 'Biohackers'])
+  })
+
+  it('keeps Biohackers available when no visits have been recorded', () => {
+    expect(analyticsSections([])).toEqual([{ kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 }])
+  })
+
+  it('includes the Biohackers directory and profiles in the same section', () => {
+    const directory = page('page', 'biohackers', 8, 60)
+    const profile = page('biohacker', 'someone', 3, 20)
+    expect([directory, profile].map(analyticsSectionKind)).toEqual(['biohacker', 'biohacker'])
+    expect(analyticsSections([directory, profile])).toEqual([{ kind: 'biohacker', label: 'Biohackers', views: 11, pages: 2, seconds: 80 }])
+    expect(analyticsPath(directory.kind, directory.slug)).toBe('/biohackers')
   })
 })

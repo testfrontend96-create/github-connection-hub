@@ -38,13 +38,20 @@ export function sortAnalyticsPages(pages: AnalyticsPage[]): AnalyticsPage[] {
 
 const SECTION_ORDER = ['page', 'article', 'episode', 'entity', 'biohacker', 'topic', 'problem']
 
+/** Group the Biohackers directory with its individual profile pages. */
+export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>): string {
+  return page.kind === 'page' && page.slug === 'biohackers' ? 'biohacker' : page.kind
+}
+
 /** Views and time per section, in navigation order rather than by popularity. */
 export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label: string; views: number; pages: number; seconds: number }[] {
   const out = new Map<string, { kind: string; label: string; views: number; pages: number; seconds: number }>()
+  out.set('biohacker', { kind: 'biohacker', label: SECTION_LABEL.biohacker, views: 0, pages: 0, seconds: 0 })
   for (const p of pages) {
-    const s = out.get(p.kind) || { kind: p.kind, label: SECTION_LABEL[p.kind] || p.kind, views: 0, pages: 0, seconds: 0 }
+    const kind = analyticsSectionKind(p)
+    const s = out.get(kind) || { kind, label: SECTION_LABEL[kind] || kind, views: 0, pages: 0, seconds: 0 }
     s.views += p.views; s.pages += 1; s.seconds += p.total_seconds
-    out.set(p.kind, s)
+    out.set(kind, s)
   }
   const rank = (kind: string) => { const i = SECTION_ORDER.indexOf(kind); return i < 0 ? SECTION_ORDER.length : i }
   return [...out.values()].sort((a, b) => rank(a.kind) - rank(b.kind) || a.label.localeCompare(b.label))

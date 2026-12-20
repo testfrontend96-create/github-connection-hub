@@ -6,7 +6,7 @@ import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -29,7 +29,7 @@ export function Analytics() {
   }, [days])
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
-  const shown = pages.filter((p) => (!section || p.kind === section) && `${p.title} ${p.path} ${SECTION_LABEL[p.kind] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${SECTION_LABEL[analyticsSectionKind(p)] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
   const peak = Math.max(1, ...(data?.daily || []).map((d) => d.views))
   const t = data?.totals
   return <section className="adm-card adm-analytics">
@@ -70,7 +70,7 @@ export function Analytics() {
             <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Average time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{shown.map((p) => <tr key={`${p.kind}:${p.slug}`}>
               <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small></td>
-              <td>{SECTION_LABEL[p.kind] || p.kind}</td>
+              <td>{SECTION_LABEL[analyticsSectionKind(p)] || p.kind}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
               <td className="num">{formatTimeStatistic(p.avg_seconds ?? undefined)}</td>
               <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>
