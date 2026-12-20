@@ -742,6 +742,7 @@ function HomepageManager() {
   const [pop, setPop] = useState<Record<string, { slug: string; views: number }[]>>({})
   const [popKind, setPopKind] = useState<'both' | 'article' | 'episode'>('both')
   const [popAll, setPopAll] = useState(false)
+  const popularSelected = features.some(f => ['lead', 'blog', 'podcast'].includes(f.slot) && f.mode === 'popular')
   const [startBase, setStartBase] = useState<Partial<StartHere> | undefined>()
   const [socialBase, setSocialBase] = useState<SocialHeroSelection | undefined>()
   const socialRow = changes.find(c => c.table === 'site_settings' && c.key === 'social_hero')
@@ -826,18 +827,8 @@ function HomepageManager() {
             <small className="adm-help adm-slot-help">{socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
           </div>
         </div>
-      </section>
-      <section className="adm-card">
-        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and chips, and manage the problem pages below.</p></div></div>
-        <div className="adm-form">
-          <label className="adm-wide"><span className="adm-label">Heading</span><input className="adm-field" value={start.title || ''} placeholder="What are you interested in?" onChange={(e) => setStart({ ...start, title: e.target.value })} /></label>
-          <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Optional short line under the heading" onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>
-        </div>
-        <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
-        <ContentManager def={KIND_DEFS.find(d => d.kind === 'problem')!} embedded />
-      </section>
-      {showViews && <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Most popular right now</h2><p>Page views over the last 30 days, counted once per visitor session.</p></div>
+      {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Most popular right now" aria-disabled={!popularSelected}>
+        <div className="adm-card-head"><div><h2>Most popular right now</h2><p>Page views over the last 30 days. Select Popular on a hero card to activate this section.</p></div>
           <div className="adm-seg adm-seg--sm">
             {([['both', 'Both'], ['article', 'Blog'], ['episode', 'Podcast']] as const).map(([m, l]) => <button key={m} type="button" className={popKind === m ? 'is-on' : ''} onClick={() => setPopKind(m)}>{l}</button>)}
           </div></div>
@@ -857,7 +848,18 @@ function HomepageManager() {
         {(['article', 'episode'] as const).some((k) => (popKind === 'both' || popKind === k) && (pop[k] || []).length > 5) && (
           <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>
         )}
-      </section>}
+      </fieldset>}
+      </section>
+      <section className="adm-card">
+        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and chips, and manage the problem pages below.</p></div></div>
+        <div className="adm-form">
+          <label className="adm-wide"><span className="adm-label">Heading</span><input className="adm-field" value={start.title || ''} placeholder="What are you interested in?" onChange={(e) => setStart({ ...start, title: e.target.value })} /></label>
+          <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Optional short line under the heading" onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>
+        </div>
+        <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
+        <ContentManager def={KIND_DEFS.find(d => d.kind === 'problem')!} embedded />
+      </section>
+
       <InstagramPosts />
       <ContentManager def={KIND_DEFS.find(d => d.kind === 'social')!} />
     </>
