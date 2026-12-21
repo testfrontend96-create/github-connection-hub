@@ -158,8 +158,8 @@
 .home .board--heading-only .bento .prob-chips a:hover { background: var(--white); border-color: var(--card-hover); }
 .home .board--heading-only .bento .tile--lead::after { background: var(--lead-photo-fade); }
 .home .board--heading-only .bento { margin-top: 16px; }
-.home .board--heading-only .bento > .tile,
-.home .board--heading-only .bento > a.tile:hover { border-color: var(--white); }
+.home .board--heading-only .bento > .tile { border-color: var(--line); }
+.home .board--heading-only .bento > a.tile:hover { border-color: var(--card-hover); }
 @media (max-width: 900px) {
   .home .board--heading-only .hub-masthead form { margin-top: 16px; }
   .home .board--heading-only .hub-masthead .content-search { background: var(--content-glass-light); border-color: var(--line); }
