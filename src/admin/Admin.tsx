@@ -891,7 +891,8 @@ function HomepageManager() {
       <section className="adm-card">
         <div className="adm-card-head adm-hero-head"><h2>Hub hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div>
         <div className="adm-toolbar">
-          <label className="adm-switch adm-switch--heading-only"><input type="checkbox" role="switch" checked={!layout.headingOnly} disabled={!layoutBase || layoutError} onChange={e => setLayout(!e.target.checked)} /><span aria-hidden="true" />Hero background: {layout.headingOnly ? 'Light' : 'Dark'}</label>
+          {layoutBase || layoutRow ? <label className="adm-switch adm-switch--heading-only"><input type="checkbox" role="switch" checked={!layout.headingOnly} disabled={!layoutBase || layoutError} onChange={e => setLayout(!e.target.checked)} /><span aria-hidden="true" />Hero background: {layout.headingOnly ? 'Light' : 'Dark'}</label>
+            : <span className="adm-switch" role="status">Hero background: {layoutError ? 'Unavailable' : 'Loading…'}</span>}
           <small className="adm-help">{layoutError ? 'Background setting could not be loaded. Reopen Hub to retry.' : 'Light keeps the dark background in the heading; Dark extends it behind the hero cards.'}</small>
         </div>
         <div className="adm-slots">
