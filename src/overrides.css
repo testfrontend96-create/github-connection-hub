@@ -2372,12 +2372,12 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 }
 
 /* Open profile slots keep the same footprint without an image or link. */
-.pcard-open { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #f2f2f4; }
-.pcard-open .pcard-media { background: transparent; }
-.pcard-open .pcard-body { min-height: 92px; }
+.pcard-open { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.pcard-open .pcard-media { background: #f2f2f4; }
+.pcard-open .pcard-body { min-height: 92px; background: var(--white); }
 .pcard-open .pcard-name { color: #55555b; }
-.pcard-open .pcard-submit { align-self: center; margin-top: 4px; border-color: var(--line); background: #f2f2f4; color: #6d6d73; }
-.pcard-open .pcard-submit:hover { border-color: #d4d4d9; background: #eeeef0; }
+.pcard-open .pcard-submit { align-self: center; margin-top: 4px; border-color: var(--line); background: var(--white); color: #6d6d73; }
+.pcard-open .pcard-submit:hover { border-color: #d4d4d9; background: #f7f7f9; }
 @media (max-width: 780px) { .pcard-open .pcard-submit { width: 100%; padding: 0 10px; font-size: 14px; white-space: nowrap; } }
 
 /* Card labels sit on the artwork at every viewport, leaving the copy below it. */

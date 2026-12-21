@@ -58,7 +58,7 @@ export default function Biohackers() {
           })}
         </div>
         <p className="dir-note">Profiles are compiled from public sources; each profile page lists its sources and photo credit.</p>
-        <UpdateList open={submissionOpen} onOpen={() => setSubmissionOpen(true)} />
+        {submissionOpen && <UpdateList open onOpen={() => setSubmissionOpen(true)} />}
       </div></section>
     </>
   )
