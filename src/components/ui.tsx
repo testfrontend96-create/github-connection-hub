@@ -140,10 +140,12 @@ export function PersonPhoto({ b, cls, eager = false }: { b: Any; cls: string; ea
   return <span className={`${cls} ${cls}--none`} aria-hidden="true"><b>{initials(b.name)}</b></span>
 }
 
-export function OpenBiohackerCard() {
+export function OpenBiohackerCard({ onSubmitProfile }: { onSubmitProfile?: () => void }) {
   return <article className="pcard pcard--open"><div className="pcard-open">
     <span className="pcard-media" aria-hidden="true" />
-    <span className="pcard-body"><h3 className="pcard-name">Open</h3></span>
+    <span className="pcard-body"><h3 className="pcard-name">Open</h3>
+      {onSubmitProfile && <button type="button" className="ul-open pcard-submit" onClick={onSubmitProfile}>Submit profile</button>}
+    </span>
   </div></article>
 }
 

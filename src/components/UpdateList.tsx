@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { useHueTracking } from './chrome'
 import { submitEntry } from '../lib/remote'
@@ -16,8 +16,14 @@ const schema = z.object({
 type Form = z.infer<typeof schema>
 const EMPTY: Form = { firstName: '', lastName: '', link: '', action: 'Add', description: '', name: '', email: '' }
 
-export function UpdateList() {
-  const [open, setOpen] = useState(false)
+export function UpdateList({ open: controlledOpen, onOpen }: { open?: boolean; onOpen?: () => void } = {}) {
+  const [internalOpen, setInternalOpen] = useState(false)
+  const open = controlledOpen ?? internalOpen
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const reveal = () => { setInternalOpen(true); onOpen?.() }
+  useEffect(() => {
+    if (open) wrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [open])
   const [f, setF] = useState<Form>(EMPTY)
   const [err, setErr] = useState<Partial<Record<keyof Form, string>>>({})
   const [done, setDone] = useState<string | null>(null)
@@ -49,9 +55,9 @@ export function UpdateList() {
   )
 
   return (
-    <div className="ul-wrap">
+    <div className="ul-wrap" ref={wrapRef}>
       {!open ? (
-        <button type="button" className="ul-open" onClick={() => setOpen(true)}>Add Biohacker</button>
+        <button type="button" className="ul-open" onClick={reveal}>Add Biohacker</button>
       ) : (
         <div className="art-news art-news--full ul-box" ref={ref}>
           <div className="art-news-intro">

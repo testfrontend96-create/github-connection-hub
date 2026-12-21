@@ -14,6 +14,7 @@ export default function Biohackers() {
   const famous = useMemo(() => hackers.filter((b) => !b.speaker), [])
   const [q, setQ] = useState('')
   const [sort, setSort] = useState<'az' | 'za'>('az')
+  const [submissionOpen, setSubmissionOpen] = useState(false)
 
   const needle = fold(q.trim())
   const list = sortBiohackerEntries(famous
@@ -37,7 +38,7 @@ export default function Biohackers() {
         <p className="dir-count"><span className="dir-count-context">Showing </span>{list.length} {list.length === 1 ? 'biohacker' : 'biohackers'}{q && <span className="dir-count-context">{` matching “${q}”`}</span>}</p>
         <div className="pgrid">
           {list.map((b) => {
-            if (isOpenBiohacker(b)) return <OpenBiohackerCard key={b.slug} />
+            if (isOpenBiohacker(b)) return <OpenBiohackerCard key={b.slug} onSubmitProfile={() => setSubmissionOpen(true)} />
             const focus = (b.focus || []).filter((x: string) => x in E)
             return (
               <article key={b.slug} className="pcard">
@@ -57,7 +58,7 @@ export default function Biohackers() {
           })}
         </div>
         <p className="dir-note">Profiles are compiled from public sources; each profile page lists its sources and photo credit.</p>
-        <UpdateList />
+        <UpdateList open={submissionOpen} onOpen={() => setSubmissionOpen(true)} />
       </div></section>
     </>
   )
