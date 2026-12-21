@@ -1,3 +1,7 @@
+# Analytics Pacific Time
+- [x] Group views and active time by Pacific calendar days, format last-view dates consistently, and show a time-zone note.
+- [x] Verify midnight and daylight-saving boundaries, existing data, and signed-in Analytics; four date tests, six SQL checks, and real 7/30/90-day desktop/phone checks passed.
+
 # Analytics traffic sources
 - [x] Record page-arrival sources on new views and timing records, with old records left Unknown.
 - [x] Verify Admin-only source breakdown, page filtering, medians and mobile display.

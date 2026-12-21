@@ -7,7 +7,7 @@ import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsDate, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -39,7 +39,7 @@ export function Analytics() {
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
-      <div><h2>Analytics</h2><p>Pages people visited on the Hub and how long they stayed, most viewed first. Known automated visitors are filtered out.</p></div>
+      <div><h2>Analytics</h2><p>Pages people visited on the Hub and how long they stayed, most viewed first. Known automated visitors are filtered out.</p><p className="adm-hint">All dates and daily totals use Pacific Time (PST/PDT), with automatic daylight saving adjustments.</p></div>
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => setDays(n)}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}
@@ -67,7 +67,7 @@ export function Analytics() {
       </dl>
       <div className="adm-an-block">
         <h3>Views per day</h3>
-        <div className="adm-an-chart-frame" role="img" aria-label={`Views per day for the last ${data.days} days. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
+        <div className="adm-an-chart-frame" role="img" aria-label={`Views per day for the last ${data.days} days in Pacific Time. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
           <span className="adm-an-y-label">Views</span>
           <div className="adm-an-y-scale">{[...viewScale].reverse().map(n => <span key={n}>{n.toLocaleString()}</span>)}</div>
           <div className="adm-an-chart">
@@ -75,7 +75,7 @@ export function Analytics() {
             {data.daily.map((d) => <span key={d.day} data-tip={`${d.day} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
           </div>
           <div className="adm-an-axis">{dateTicks.map(i => data.daily[i] && <span key={i} style={{ left: `${((i + .5) / data.daily.length) * 100}%` }}>{data.daily[i].day}</span>)}</div>
-          <span className="adm-an-x-label">Date</span>
+          <span className="adm-an-x-label">Date (Pacific Time)</span>
         </div>
       </div>
       {sections.length > 0 && <div className="adm-an-block">
@@ -99,7 +99,7 @@ export function Analytics() {
               <td className="num">{formatViewStatistic(p.views)}</td>
               <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
               <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>
-              <td className="num">{p.last_view ? p.last_view.slice(0, 10) : '—'}</td>
+              <td className="num">{p.last_view ? analyticsDate(p.last_view) : '—'}</td>
             </tr>)}</tbody>
           </table>
         </div>

@@ -13,6 +13,19 @@ export type AnalyticsData = {
 
 export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]
 
+export const ANALYTICS_TIME_ZONE = 'America/Los_Angeles'
+
+/** Format timestamps in the same Pacific calendar used by the Analytics aggregates. */
+export function analyticsDate(timestamp: string): string {
+  const date = new Date(timestamp)
+  if (!Number.isFinite(date.getTime())) return '—'
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: ANALYTICS_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(date)
+  const part = (type: string) => parts.find(p => p.type === type)?.value
+  return `${part('year')}-${part('month')}-${part('day')}`
+}
+
 /** Four equal, whole-view intervals with a readable ceiling above the busiest day. */
 export function analyticsViewScale(daily: Pick<AnalyticsDay, 'views'>[]): number[] {
   const target = Math.max(1, ...daily.map(d => d.views)) / 4
