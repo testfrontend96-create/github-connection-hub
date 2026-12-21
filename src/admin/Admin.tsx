@@ -842,7 +842,7 @@ function HomepageManager() {
           </div>
         </div>
       {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Popular" aria-disabled={!popularSelected}>
-        <div className="adm-card-head"><div><h2>Popular</h2><p>Activity over the last 30 days. Popular in Lead story or Blog card activates Blog posts; Podcast card activates Podcast episodes; Social media card activates Instagram posts. Instagram counts are Hub openings, not Instagram views.</p></div></div>
+        <div className="adm-card-head"><div><h2>Popular</h2><p>Last 30 days · Lists follow each card’s Popular setting · Instagram counts Hub openings.</p></div></div>
         <div className="adm-pop">
           {(['article', 'episode'] as const).map((k) => (
             <fieldset className="adm-pop-section" key={k} disabled={!activePopularity[k]} aria-label={k === 'article' ? 'Blog posts' : 'Podcast episodes'} aria-disabled={!activePopularity[k]}>
