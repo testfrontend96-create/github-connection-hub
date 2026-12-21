@@ -154,3 +154,6 @@
 # Social hero popularity
 - [x] Add Popular to the Social media card and an independently activated Instagram posts list.
 - [x] Share opening-based selection with the public Hub, preserving staging and Admin-only counts; ten tests and desktop/phone browser checks passed, including real no-data fallback and mocked ranking; no content changes published.
+
+# Hub Hero background
+- [x] Add a staged heading-only background toggle; match Blog's heading boundary on desktop, tablet and phone, preserve readable cards, and cancel reverted toggles. Tests and review pass; nothing published during checks.

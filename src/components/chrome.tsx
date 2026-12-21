@@ -62,7 +62,11 @@ export function TopNav() {
       // the bar only needs its own fill once the dark heading band has scrolled
       // out from behind it — over the band it stays transparent so the band reads whole
       const band = document.querySelector('#main > .page-head, #main > .board, #main > .home > .board')
-      const bandBottom = band instanceof HTMLElement ? band.getBoundingClientRect().bottom : -Infinity
+      const bandBottom = band instanceof HTMLElement
+        ? band.classList.contains('board--heading-only')
+          ? band.getBoundingClientRect().top + (parseFloat(getComputedStyle(band).getPropertyValue('--hub-heading-height')) || 0)
+          : band.getBoundingClientRect().bottom
+        : -Infinity
       const spacer = document.querySelector('.tn-spacer')
       const spacerBottom = spacer instanceof HTMLElement ? spacer.getBoundingClientRect().bottom : 0
       header.classList.toggle('is-over-band', Math.max(bandBottom, spacerBottom) > header.getBoundingClientRect().bottom + 8)

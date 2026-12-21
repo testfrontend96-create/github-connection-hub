@@ -4,6 +4,10 @@ export const START_HERE_DEFAULTS = {
 }
 export type StartHere = { title: string; body: string; chips: string[] }
 export type SocialHeroSelection = { mode: 'latest' | 'popular' | 'pinned'; postId?: string }
+export type HeroLayout = { headingOnly: boolean }
+export function heroLayoutValue(value?: Partial<HeroLayout>): HeroLayout {
+  return { headingOnly: value?.headingOnly === true }
+}
 export function resolveSocialHero<T extends { id: string; timestamp: string; image?: string; alt?: string; permalink?: string }>(posts: T[], selection?: SocialHeroSelection, popularity: readonly string[] = []): T | undefined {
   return (selection?.mode === 'pinned' ? posts.find(post => post.id === selection.postId)
     : selection?.mode === 'popular' ? popularity.map(id => posts.find(post => post.id === id)).find(Boolean) : undefined)

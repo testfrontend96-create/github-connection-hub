@@ -21,7 +21,7 @@ import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { Analytics } from './Analytics'
 import { askDelete, ConfirmHost } from './Confirm'
-import { resolveHero, resolveSocialHero, startHereValue, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
+import { resolveHero, resolveSocialHero, startHereValue, heroLayoutValue, type HeroLayout, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
 import { setAdminRole, adminRole, canManageTeam, canViewCounts, type AdminRole } from './role'
 import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { oauthBrokerFor } from '../lib/oauthBroker'
@@ -818,6 +818,12 @@ function HomepageManager() {
   const activePopularity = popularSections(features)
   const [startBase, setStartBase] = useState<Partial<StartHere> | undefined>()
   const [socialBase, setSocialBase] = useState<SocialHeroSelection | undefined>()
+  const [layoutBase, setLayoutBase] = useState<HeroLayout>()
+  const [layoutError, setLayoutError] = useState(false)
+  const layoutRow = changes.find(c => c.table === 'site_settings' && c.key === 'hero_layout')
+  const layout = heroLayoutValue(layoutRow ? layoutRow.value : layoutBase)
+  const setLayout = (headingOnly: boolean) => stage({ table: 'site_settings', key: 'hero_layout', operation: 'upsert', value: { headingOnly } },
+    { table: 'site_settings', key: 'hero_layout', operation: 'upsert', value: heroLayoutValue(layoutBase) })
   const socialRow = changes.find(c => c.table === 'site_settings' && c.key === 'social_hero')
   const socialSelection: SocialHeroSelection = (socialRow ? socialRow.operation === 'delete' ? undefined : socialRow.value : socialBase) || { mode: 'latest' }
   const socialActive = socialSelection.mode === 'popular'
@@ -842,6 +848,10 @@ function HomepageManager() {
     })
     supabase.from('site_settings').select('value').eq('key', 'start_here').maybeSingle().then(({ data }) => setStartBase(data?.value as any))
     supabase.from('site_settings').select('value').eq('key', 'social_hero').maybeSingle().then(({ data }) => setSocialBase(data?.value as SocialHeroSelection | undefined))
+    supabase.from('site_settings').select('value').eq('key', 'hero_layout').maybeSingle().then(({ data, error }) => {
+      setLayoutError(!!error)
+      if (!error) setLayoutBase(heroLayoutValue(data?.value as Partial<HeroLayout> | undefined))
+    })
   }, [revision, showViews])
   const lists = useMemo(() => ({
     article: aRows ? mergeRows(KINDS.article.base(), aRows, KINDS.article.key).sort((a: any, b: any) => (a.date < b.date ? 1 : -1)) : [],
@@ -875,6 +885,10 @@ function HomepageManager() {
     <>
       <section className="adm-card">
         <div className="adm-card-head adm-hero-head"><h2>Hub hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div>
+        <div className="adm-toolbar">
+          <label className="adm-switch"><input type="checkbox" role="switch" checked={layout.headingOnly} disabled={!layoutBase || layoutError} onChange={e => setLayout(e.target.checked)} /><span aria-hidden="true" />Heading-only background</label>
+          <small className="adm-help">{layoutError ? 'Background setting could not be loaded. Reopen Hub to retry.' : 'End the blue/black background below the heading, like the other pages.'}</small>
+        </div>
         <div className="adm-slots">
           {(['lead', 'blog', 'podcast'] as const).map((slot) => {
             const f = features.find((x) => x.slot === slot)

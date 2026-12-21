@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { MoreLink, SearchField } from '../components/controls'
 import { HubSearch } from '../components/HubSearch'
@@ -10,7 +10,7 @@ import { FaqList } from '../components/FaqList'
 import { BalancedStoryGrid } from '../components/BalancedStoryGrid'
 import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
-import { resolveHero, resolveSocialHero, startHereValue } from '../lib/homeSelection'
+import { resolveHero, resolveSocialHero, startHereValue, heroLayoutValue } from '../lib/homeSelection'
 import { selectHomePeople } from '../lib/homePeople'
 import { HOME_TOPIC_SECTIONS, selectTopicStories } from '../lib/homeTopicStories'
 import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
@@ -65,6 +65,24 @@ function Tile({ item, cls }: { item: any; cls: string }) {
 export default function Home() {
   useTopicRankingVersion()
   const heroRef = useHueTracking()
+  const { headingOnly } = heroLayoutValue(siteSetting('hero_layout'))
+  useLayoutEffect(() => {
+    const board = heroRef.current
+    const nav = board?.querySelector('.hub-section-nav')
+    if (!board || !(nav instanceof HTMLElement) || !headingOnly) return
+    const measure = () => {
+      // Match the directory band's bottom padding, compensating for its
+      // visual navigation offset on desktop and phones.
+      const inset = window.innerWidth > 900 ? 12.625 : window.innerWidth > 600 ? 17 : 11.3125
+      board.style.setProperty('--hub-heading-height', `${nav.getBoundingClientRect().bottom - board.getBoundingClientRect().top + inset}px`)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(board)
+    observer.observe(nav)
+    measure()
+    window.addEventListener('resize', measure)
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure) }
+  }, [headingOnly, heroRef])
   const [query, setQuery] = useState('')
   const [hubOpen, setHubOpen] = useState(false)
   const navigate = useNavigate()
@@ -126,7 +144,7 @@ export default function Home() {
 
   return (
     <div className="home">
-      <section className="board on-dark hub-hue" ref={heroRef}>
+      <section className={`board on-dark hub-hue${headingOnly ? ' board--heading-only' : ''}`} ref={heroRef}>
         <div className="wrap">
         <div className="hub-masthead">
           <h1>Biohacking Hub</h1>

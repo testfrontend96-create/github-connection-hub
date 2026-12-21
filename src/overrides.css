@@ -131,6 +131,20 @@
   -webkit-mask-image: var(--hub-hue-mask); mask-image: var(--hub-hue-mask);
 }
 .hub-hue.is-lit::after { opacity: 1; }
+.board.board--heading-only {
+  background: linear-gradient(to bottom, var(--ink) 0 var(--hub-heading-height), var(--white) var(--hub-heading-height) 100%);
+}
+.board--heading-only.hub-hue::before,
+.board--heading-only.hub-hue::after { bottom: auto; height: var(--hub-heading-height); }
+/* Retain readable dark card surfaces independently of the white page. */
+.home .board--heading-only .bento > .tile { background-color: var(--ink); }
+@media (max-width: 900px) {
+  .home .board--heading-only .hub-masthead form { margin-top: 16px; }
+  .home .board--heading-only .hub-masthead .content-search { background: var(--content-glass-light); border-color: var(--line); }
+  .home .board--heading-only .hub-masthead .content-search input { color: var(--ink); }
+  .home .board--heading-only .hub-masthead .content-search input::placeholder,
+  .home .board--heading-only .hub-masthead .content-search svg { color: var(--muted); }
+}
 @media (hover: none) { .hub-hue::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hub-hue::after { transition: none; } }
 
