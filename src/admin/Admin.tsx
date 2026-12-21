@@ -835,7 +835,7 @@ function HomepageManager() {
             <div className="adm-seg adm-seg--sm adm-seg--fill" role="group" aria-label="Social media card selection">
               <button type="button" className={socialSelection.mode === 'latest' ? 'is-on' : ''} onClick={() => setSocial({ mode: 'latest' })}>Latest</button>
               <button type="button" className={socialActive ? 'is-on' : ''} onClick={() => setSocial({ mode: 'popular' })}>Popular</button>
-              <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Selected post</button>
+              <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Starred</button>
             </div>
             <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooser('social'); setChooseQuery('') }}>Choose featured{I.right}</button></div>
             <small className="adm-help adm-slot-help">{socialActive ? (socialPopularityError ? 'Popularity could not be refreshed. Try reopening Hub.' : popularPosts.length ? 'Most opened Instagram post from the Hub in the last 30 days.' : 'No Hub openings yet — showing the latest imported post.') : socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
