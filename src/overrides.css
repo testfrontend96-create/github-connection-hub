@@ -2369,7 +2369,7 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .pcard-open .pcard-media { background: transparent; }
 .pcard-open .pcard-body { min-height: 92px; }
 .pcard-open .pcard-name { color: #55555b; }
-.pcard-open .pcard-submit { align-self: flex-start; margin-top: 4px; border-color: var(--line); background: #f2f2f4; color: #6d6d73; }
+.pcard-open .pcard-submit { align-self: center; margin-top: 4px; border-color: var(--line); background: #f2f2f4; color: #6d6d73; }
 .pcard-open .pcard-submit:hover { border-color: #d4d4d9; background: #eeeef0; }
 @media (max-width: 780px) { .pcard-open .pcard-submit { width: 100%; padding: 0 10px; font-size: 14px; white-space: nowrap; } }
 
