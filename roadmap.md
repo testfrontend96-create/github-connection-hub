@@ -161,3 +161,7 @@
 # Open Biohackers entries
 - [x] Add the per-entry Open option and grey non-clickable cards, preserving saved details.
 - [x] Verify staging, reverting, directory search and desktop/phone rendering; four tests and browser checks passed, with no changes published.
+
+# Heading-only presentation refinements
+- [x] Add a small gap above the hero cards only in Heading-only mode, with white card outlines.
+- [x] Use a black enabled Heading-only switch; desktop, tablet and phone checks passed, with no settings published.

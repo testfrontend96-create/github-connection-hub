@@ -138,6 +138,9 @@
 .board--heading-only.hub-hue::after { bottom: auto; height: var(--hub-heading-height); }
 /* Retain readable dark card surfaces independently of the white page. */
 .home .board--heading-only .bento > .tile { background-color: var(--ink); }
+.home .board--heading-only .bento { margin-top: 16px; }
+.home .board--heading-only .bento > .tile,
+.home .board--heading-only .bento > a.tile:hover { border-color: var(--white); }
 @media (max-width: 900px) {
   .home .board--heading-only .hub-masthead form { margin-top: 16px; }
   .home .board--heading-only .hub-masthead .content-search { background: var(--content-glass-light); border-color: var(--line); }
