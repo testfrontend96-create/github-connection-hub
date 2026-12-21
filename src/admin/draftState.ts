@@ -6,8 +6,24 @@ export type DraftChange = {
   value?: any
 }
 export const changeKey = (c: DraftChange) => `${c.table}:${c.kind || ''}:${c.key}`
-export function stageChange(changes: DraftChange[], change: DraftChange): DraftChange[] {
-  return [...changes.filter(c => changeKey(c) !== changeKey(change)), change]
+function comparable(change: DraftChange): unknown {
+  if (change.operation === 'delete') return null
+  const value = { ...change.value }
+  delete value.updated_at
+  if (change.table === 'home_features' && value.mode !== 'pinned') {
+    value.item_kind = null; value.item_slug = null
+  }
+  if (change.table === 'site_settings' && change.key === 'social_hero' && value.mode !== 'pinned') delete value.postId
+  return value
+}
+function stableValue(value: any): string {
+  if (Array.isArray(value)) return `[${value.map(stableValue).join(',')}]`
+  if (value && typeof value === 'object') return `{${Object.keys(value).filter(k => value[k] !== undefined).sort().map(k => `${JSON.stringify(k)}:${stableValue(value[k])}`).join(',')}}`
+  return JSON.stringify(value)
+}
+export function stageChange(changes: DraftChange[], change: DraftChange, published?: DraftChange): DraftChange[] {
+  const remaining = changes.filter(c => changeKey(c) !== changeKey(change))
+  return published && stableValue(comparable(change)) === stableValue(comparable(published)) ? remaining : [...remaining, change]
 }
 export function overlayRows<T extends Record<string, any>>(rows: T[], changes: DraftChange[], table: DraftChange['table'], kind?: string): T[] {
   let out = [...rows]

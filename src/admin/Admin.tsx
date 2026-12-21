@@ -339,7 +339,7 @@ function useRows(kind: Kind) {
     setRows((data as ContentRow[]) || [])
   }, [kind, revision])
   useEffect(() => { reload() }, [reload])
-  return { rows: rows ? overlayRows(rows, changes, 'content_items', kind) : null, reload }
+  return { rows: rows ? overlayRows(rows, changes, 'content_items', kind) : null, publishedRows: rows, reload }
 }
 
 function useFeatures() {
@@ -353,7 +353,8 @@ function useFeatures() {
   const features = overlayRows(base, changes, 'home_features')
   const set = async (slot: string, patch: Partial<HomeFeature>) => {
     const cur = features.find(f => f.slot === slot) || { slot, mode: 'latest', item_kind: null, item_slug: null }
-    stage({ table: 'home_features', key: slot, operation: 'upsert', value: { ...cur, ...patch } })
+    stage({ table: 'home_features', key: slot, operation: 'upsert', value: { ...cur, ...patch } },
+      { table: 'home_features', key: slot, operation: 'upsert', value: base.find(f => f.slot === slot) || { slot, mode: 'latest', item_kind: null, item_slug: null } })
   }
   return { features, set, reload }
 }
@@ -466,7 +467,7 @@ function RowDetails({ def, x }: { def: KindDef; x: any }) {
 function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef; insightsTabs?: React.ReactNode; embedded?: boolean }) {
   const { stage } = useDrafts()
   const reorderable = def.kind === 'social' || def.kind === 'problem'
-  const { rows, reload } = useRows(def.kind)
+  const { rows, publishedRows, reload } = useRows(def.kind)
   const { features, set: setFeature } = useFeatures()
   const [q, setQ] = useState('')
   const [articleSort, setArticleSort] = useState<ArticleSort | 'displayOrder'>(def.kind === 'problem' ? 'displayOrder' : ['article', 'episode', 'howto', 'report'].includes(def.kind) ? 'publishDate' : def.kind === 'entity' ? 'updatedDate' : 'title')
@@ -502,6 +503,17 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   })
 
   const rowOf = (slug: string) => rows?.find((r) => r.slug === slug)
+  const publishedChange = (slug: string, includeSort = false) => {
+    const saved = publishedRows?.find(r => r.slug === slug)
+    const builtIn = KINDS[def.kind].base().some(x => KINDS[def.kind].key(x) === slug)
+    const value: Partial<ContentRow> = saved ? { ...saved } : { kind: def.kind, slug, data: {}, visible: defaultContentVisibility(def.kind), deleted: false }
+    if (includeSort && value.sort == null && (saved || builtIn)) {
+      const originalItems = mergeRows(KINDS[def.kind].base(), publishedRows || [], KINDS[def.kind].key, true, defaultContentVisibility(def.kind))
+      value.sort = sortSocialPlatforms(originalItems, publishedRows || []).findIndex(x => x._slug === slug)
+    }
+    return { table: 'content_items' as const, kind: def.kind, key: slug, operation: saved || builtIn ? 'upsert' as const : 'delete' as const,
+      value }
+  }
   const topicNames = new Map(KINDS.topic.base().map((t: any) => [t.slug, t.name]))
   const shown = def.kind === 'social' || articleSort === 'displayOrder' ? filtered : sortAdminArticles(filtered, articleSort, x => ({
     slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
@@ -513,7 +525,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const write = async (slug: string, patch: Partial<ContentRow>, action: string) => {
     const before = rowOf(slug) || null
     const base = before || { kind: def.kind, slug, data: {}, visible: defaultContentVisibility(def.kind), deleted: false }
-    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'upsert', value: { ...base, ...patch, kind: def.kind, slug } })
+    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'upsert', value: { ...base, ...patch, kind: def.kind, slug } }, publishedChange(slug, 'sort' in base || 'sort' in patch))
     return true
   }
   const toggleVisible = (x: any) => write(x._slug, { visible: !x._visible, data: rowOf(x._slug)?.data || {} }, x._visible ? 'hide' : 'show')
@@ -530,12 +542,12 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const remove = async (x: any) => {
     if (!(await askDelete(def.title(x), 'It will disappear from the site once you save your changes. You can undo this from History.'))) return
     if (x._origin === 'new') {
-      stage({ table: 'content_items', kind: def.kind, key: x._slug, operation: 'delete' })
+      stage({ table: 'content_items', kind: def.kind, key: x._slug, operation: 'delete' }, publishedChange(x._slug))
     } else await write(x._slug, { deleted: true, data: rowOf(x._slug)?.data || {} }, 'delete')
   }
   const restore = async (slug: string) => {
     if (!confirm('Discard all edits and return to the original version?')) return
-    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'delete' }); closeEditor()
+    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'delete' }, publishedChange(slug)); closeEditor()
   }
 
   const starredSlots = (slug: string) => (def.star || []).filter((s) => { const f = features.find((x) => x.slot === s); return f?.mode === 'pinned' && f.item_slug === slug })
@@ -812,10 +824,12 @@ function HomepageManager() {
   const popularSelected = activePopularity.article || activePopularity.episode || socialActive
   const socialPost = resolveSocialHero(instagram.posts, socialSelection, socialPopularity)
   const popularPosts = socialPopularity.map(id => instagram.posts.find(post => post.id === id)).filter(Boolean)
-  const setSocial = (value: SocialHeroSelection) => stage({ table: 'site_settings', key: 'social_hero', operation: 'upsert', value })
+  const setSocial = (value: SocialHeroSelection) => stage({ table: 'site_settings', key: 'social_hero', operation: 'upsert', value },
+    { table: 'site_settings', key: 'social_hero', operation: 'upsert', value: socialBase || { mode: 'latest' } })
   const startRow = changes.find(c => c.table === 'site_settings' && c.key === 'start_here')
   const start = startHereValue(startRow ? startRow.operation === 'delete' ? undefined : startRow.value : startBase, problemList.map(p => p._slug))
-  const setStart = (value: StartHere) => stage({ table: 'site_settings', key: 'start_here', operation: 'upsert', value })
+  const setStart = (value: StartHere) => stage({ table: 'site_settings', key: 'start_here', operation: 'upsert', value },
+    { table: 'site_settings', key: 'start_here', operation: 'upsert', value: startHereValue(startBase, problemList.map(p => p._slug)) })
   useEffect(() => {
     Promise.all([supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 })])
       .then(([a, e]) => setPop({ article: (a.data as any) || [], episode: (e.data as any) || [] }))

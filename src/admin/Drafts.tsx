@@ -4,7 +4,7 @@ import { supabase } from '../integrations/supabase/client'
 import { stageChange, type DraftChange } from './draftState'
 import { forgetSavedContent } from '../lib/remote'
 
-const DraftContext = createContext({ changes: [] as DraftChange[], stage: (_c: DraftChange) => {}, revision: 0, saveBar: null as ReactNode })
+const DraftContext = createContext({ changes: [] as DraftChange[], stage: (_c: DraftChange, _published?: DraftChange) => {}, revision: 0, saveBar: null as ReactNode })
 export const useDrafts = () => useContext(DraftContext)
 export function DraftProvider({ children }: { children: ReactNode }) {
   const [changes, setChanges] = useState<DraftChange[]>([])
@@ -40,7 +40,7 @@ export function DraftProvider({ children }: { children: ReactNode }) {
       <span key={revision} className={!busy && !changes.length && !error ? 'adm-save-status--saved' : undefined} role="status">{busy ? 'Saving changes…' : changes.length ? `${changes.length} unpublished change${changes.length === 1 ? '' : 's'}` : 'Changes saved'}</span>
       {error && <span className="adm-err" role="alert">{error}</span>}
     </div>, document.body) : null
-  return <DraftContext.Provider value={{ changes, stage: c => { setSaved(false); setChanges(prev => stageChange(prev, c)) }, revision, saveBar }}>
+  return <DraftContext.Provider value={{ changes, stage: (c, published) => { setSaved(false); setError(''); setChanges(prev => stageChange(prev, c, published)) }, revision, saveBar }}>
     <fieldset className="adm-workspace" disabled={busy}>{children}</fieldset>
   </DraftContext.Provider>
 }
