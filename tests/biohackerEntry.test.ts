@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'bun:test'
-import { biohackerEntryName, isOpenBiohacker } from '../src/lib/biohackerEntry'
+import { biohackerEntryName, isOpenBiohacker, sortBiohackerEntries } from '../src/lib/biohackerEntry'
 import { stageChange, type DraftChange } from '../src/admin/draftState'
 
 describe('Open Biohackers entries', () => {
+  it('keeps Open placeholders at the end of both alphabetical orders without sorting them', () => {
+    const entries = [{ name: 'Zoe', open: true }, { name: 'Zara' }, { name: 'Adam', open: true }, { name: 'Alice' }, { name: 'Morgan' }]
+    const key = (entry: { name: string }) => entry.name.toLowerCase()
+    expect(sortBiohackerEntries(entries, 'az', key).map(x => x.name)).toEqual(['Alice', 'Morgan', 'Zara', 'Zoe', 'Adam'])
+    expect(sortBiohackerEntries(entries, 'za', key).map(x => x.name)).toEqual(['Zara', 'Morgan', 'Alice', 'Zoe', 'Adam'])
+    expect(entries.map(x => x.name)).toEqual(['Zoe', 'Zara', 'Adam', 'Alice', 'Morgan'])
+  })
   it('only displays Open for entries explicitly marked Open', () => {
     expect(biohackerEntryName({ name: 'Jane Smith', open: true })).toBe('Open')
     expect(isOpenBiohacker({ open: true })).toBe(true)

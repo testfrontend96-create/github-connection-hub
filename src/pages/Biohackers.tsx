@@ -6,7 +6,7 @@ import { IconArrow } from '../components/icons'
 import { UpdateList } from '../components/UpdateList'
 import { SearchField } from '../components/controls'
 import { hackers, E, personSortKey, clip } from '../lib/data'
-import { biohackerEntryName, isOpenBiohacker } from '../lib/biohackerEntry'
+import { biohackerEntryName, isOpenBiohacker, sortBiohackerEntries } from '../lib/biohackerEntry'
 
 const fold = (s: string) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -16,12 +16,8 @@ export default function Biohackers() {
   const [sort, setSort] = useState<'az' | 'za'>('az')
 
   const needle = fold(q.trim())
-  const list = famous
-    .filter((b) => !needle || fold(biohackerEntryName(b)).includes(needle))
-    .sort((a, b) => {
-      const r = personSortKey({ name: biohackerEntryName(a) }).localeCompare(personSortKey({ name: biohackerEntryName(b) }))
-      return sort === 'za' ? -r : r
-    })
+  const list = sortBiohackerEntries(famous
+    .filter((b) => !needle || fold(biohackerEntryName(b)).includes(needle)), sort, personSortKey)
 
   return (
     <>
