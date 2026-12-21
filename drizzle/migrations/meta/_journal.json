@@ -141,6 +141,13 @@
       "when": 1797823418458,
       "tag": "0019_analytics_pacific_days",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797824517529,
+      "tag": "0020_analytics_all_referrers",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,6 @@
 // Admin-only overview of the Hub's own visit records: views and time spent per page.
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../integrations/supabase/client'
 import { A, E, EP, H, PR, T } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
@@ -7,12 +8,15 @@ import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsDate, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsDate, analyticsPage, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
 
 export function Analytics() {
+  const [params, setParams] = useSearchParams()
+  const setPage = (key: string, n: number) => setParams(previous => { const next = new URLSearchParams(previous); next.set(key, String(n)); return next }, { replace: true })
+  const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true })
   const [days, setDays] = useState(30)
   const [data, setData] = useState<AnalyticsData | null>(null)
   const [error, setError] = useState('')
@@ -33,30 +37,36 @@ export function Analytics() {
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${SECTION_LABEL[analyticsSectionKind(p)] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const paged = analyticsPage(shown, Number(params.get('analyticsPage') || 1))
+  const referrers = analyticsPage((data?.referrers || []).filter(r => !source || r.source === source), Number(params.get('referrerPage') || 1))
+  const pagination = (result: ReturnType<typeof analyticsPage>, key: string, label: string) => result.total > 0 && <nav className="adm-an-pagination" aria-label={`${label} pagination`}>
+    <span>{result.start}–{result.end} of {result.total}</span>
+    {result.count > 1 && <><button type="button" className="adm-pill" disabled={result.page === 1} onClick={() => setPage(key, result.page - 1)}>Previous</button><span>Page {result.page} of {result.count}</span><button type="button" className="adm-pill" disabled={result.page === result.count} onClick={() => setPage(key, result.page + 1)}>Next</button></>}
+  </nav>
   const viewScale = analyticsViewScale(data?.daily || [])
   const peak = viewScale[viewScale.length - 1]
   const dateTicks = [...new Set([0, Math.floor(((data?.daily.length || 1) - 1) / 2), (data?.daily.length || 1) - 1])]
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
-      <div><h2>Analytics</h2><p>Pages people visited on the Hub and how long they stayed, most viewed first. Known automated visitors are filtered out.</p><p className="adm-hint">All dates and daily totals use Pacific Time (PST/PDT), with automatic daylight saving adjustments.</p></div>
-      <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => setDays(n)}>{l}</button>)}</div>
+      <div><h2>Analytics</h2></div>
+      <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}
     {!data && !error && <p className="adm-hint">Loading…</p>}
     {data && t && <>
       <div className="adm-an-block">
         <h3>Traffic sources</h3>
-        <p className="adm-hint">Source of each page arrival, including navigation from another Hub or main-site page. Older records are Unknown. Direct can include bookmarks, email or apps that do not share a referrer.</p>
-        <div className="adm-an-sections" role="group" aria-label="Traffic source">
-          <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => setSource('')}><b>All sources</b><span>{(data.sources || []).reduce((n, s) => n + s.views, 0)} views</span></button>
+        <p className="adm-hint">Source of each page arrival, including navigation from another Hub or main-site page. Direct can include bookmarks, email or apps that do not share a referrer.</p>
+        <div className="adm-an-sections adm-an-sources" role="group" aria-label="Traffic source">
+          <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => { resetPages(); setSource('') }}><b>All sources</b><span>{(data.sources || []).reduce((n, s) => n + s.views, 0)} views</span></button>
           {TRAFFIC_SOURCES.map((s) => {
             const views = data.sources?.find(r => r.source === s)?.views || 0
             const total = (data.sources || []).reduce((n, r) => n + r.views, 0)
-            return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => setSource(s)}><b>{SOURCE_LABEL[s]}</b><span>{views} views · {total ? Math.round(views / total * 100) : 0}%</span></button>
+            return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => { resetPages(); setSource(s) }}><b>{SOURCE_LABEL[s]}</b><span>{views} views · {total ? Math.round(views / total * 100) : 0}%</span></button>
           })}
         </div>
-        {!!data.referrers?.length && <details className="adm-an-block"><summary>Referring sites and pages (top 100)</summary><ul>{data.referrers.filter(r => !source || r.source === source).map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul></details>}
+        {!!referrers.total && <details className="adm-an-block"><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details>}
         {source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
       </div>
       <dl className="adm-an-totals">
@@ -81,19 +91,19 @@ export function Analytics() {
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>
         <div className="adm-an-sections">
-          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} onClick={() => setSection('')}><b>All</b><span>{formatViewStatistic(t.views)} views</span></button>
-          {sections.map((s) => <button key={s.kind} type="button" className={section === s.kind ? 'is-on' : ''} aria-pressed={section === s.kind} onClick={() => setSection(section === s.kind ? '' : s.kind)}>
+          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} onClick={() => { resetPages(); setSection('') }}><b>All</b><span>{formatViewStatistic(t.views)} views</span></button>
+          {sections.map((s) => <button key={s.kind} type="button" className={section === s.kind ? 'is-on' : ''} aria-pressed={section === s.kind} onClick={() => { resetPages(); setSection(section === s.kind ? '' : s.kind) }}>
             <b>{s.label}</b><span>{formatViewStatistic(s.views)} views · {s.pages} {s.pages === 1 ? 'page' : 'pages'}</span>
           </button>)}
         </div>
       </div>}
       <div className="adm-an-block">
         <h3>Pages</h3>
-        <AdminSearch value={q} onChange={setQ} />
+        <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         <div className="adm-an-scroll">
           <table className="adm-an-table">
             <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
-            <tbody>{shown.map((p) => <tr key={`${p.kind}:${p.slug}`}>
+            <tbody>{paged.items.map((p) => <tr key={`${p.kind}:${p.slug}`}>
               <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small></td>
               <td>{SECTION_LABEL[analyticsSectionKind(p)] || p.kind}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
@@ -103,6 +113,7 @@ export function Analytics() {
             </tr>)}</tbody>
           </table>
         </div>
+        {pagination(paged, 'analyticsPage', 'Pages')}
         {!shown.length && <p className="adm-hint">{pages.length ? 'No pages match.' : 'No visits recorded in this period yet.'}</p>}
       </div>
     </>}

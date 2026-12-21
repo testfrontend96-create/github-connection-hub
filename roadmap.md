@@ -1,3 +1,7 @@
+# Analytics display and pagination
+- [x] Simplify requested text, compact source filters, and paginate all pages and referring sites by 100.
+- [x] Verify pagination, filtering, full tracking, and desktop/mobile layout; 17 tests passed, real Analytics returned 145 pages, and 205-entry fixtures verified both paginated lists.
+
 # Analytics Pacific Time
 - [x] Group views and active time by Pacific calendar days, format last-view dates consistently, and show a time-zone note.
 - [x] Verify midnight and daylight-saving boundaries, existing data, and signed-in Analytics; four date tests, six SQL checks, and real 7/30/90-day desktop/phone checks passed.

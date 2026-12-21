@@ -3,7 +3,7 @@ export const TRAFFIC_SOURCES = ['direct', 'search', 'internal', 'social', 'refer
 export type TrafficSource = typeof TRAFFIC_SOURCES[number]
 export type TrafficArrival = { source: TrafficSource; referrer: string }
 export const SOURCE_LABEL: Record<TrafficSource, string> = {
-  direct: 'Direct', search: 'Search engines', internal: 'On-site navigation', social: 'Social media', referral: 'External referrals', campaign: 'Campaign links', unknown: 'Unknown (older records)',
+  direct: 'Direct', search: 'Search engines', internal: 'On-site navigation', social: 'Social media', referral: 'External referrals', campaign: 'Campaign links', unknown: 'Unknown (old data)',
 }
 const searchHost = /(^|\.)(google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})|bing\.com|duckduckgo\.com|search\.yahoo\.com|search\.brave\.com|ecosia\.org|yandex\.(com|[a-z]{2})|baidu\.com)$/i
 const socialHost = /(^|\.)(instagram\.com|facebook\.com|fb\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|t\.co|linkedin\.com|lnkd\.in|tiktok\.com|pinterest\.com|reddit\.com)$/i

@@ -693,6 +693,11 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-an-sections button b{font-size:13.5px;font-weight:600}
 .adm-an-sections button span{font-size:12px;color:var(--a-muted);font-variant-numeric:tabular-nums}
 .adm-an-sections button.is-on{background:rgba(16,18,32,.12);border-color:transparent}
+.adm-an-sources{flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:4px}
+.adm-an-sources button{flex:1 0 auto;padding:8px 10px;white-space:nowrap}
+.adm-an-sources button b{font-size:12px}
+.adm-an-sources button span{font-size:11px}
+.adm-an-pagination{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--a-muted)}
 .adm-an-scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--a-line);border-radius:16px;background:#fff}
 .adm-an-table{width:100%;border-collapse:collapse;font-size:13.5px}
 .adm-an-table th{text-align:left;font-size:12px;font-weight:600;color:var(--a-muted);padding:10px 14px;border-bottom:1px solid var(--a-line);white-space:nowrap}

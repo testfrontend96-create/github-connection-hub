@@ -13,6 +13,14 @@ export type AnalyticsData = {
 
 export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]
 
+/** Display every matching entry in screenfuls of 100, without limiting tracking. */
+export function analyticsPage<T>(items: T[], requested: number) {
+  const count = Math.max(1, Math.ceil(items.length / 100))
+  const page = Math.min(count, Math.max(1, Number.isFinite(requested) ? Math.floor(requested) : 1))
+  const start = (page - 1) * 100
+  return { items: items.slice(start, start + 100), page, count, start: items.length ? start + 1 : 0, end: Math.min(start + 100, items.length), total: items.length }
+}
+
 export const ANALYTICS_TIME_ZONE = 'America/Los_Angeles'
 
 /** Format timestamps in the same Pacific calendar used by the Analytics aggregates. */
