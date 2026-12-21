@@ -35,10 +35,10 @@ export function DraftProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event('hub-admin-saved'))
   }
   const saveBar = changes.length || busy || error || saved ? createPortal(<div className={`adm adm-savebar${saved && !changes.length && !busy && !error ? ' adm-savebar--saved' : ''}`} role="region" aria-label="Publish changes">
-      <span key={revision} className={!busy && !changes.length && !error ? 'adm-save-status--saved' : undefined} role="status">{busy ? 'Saving changes…' : changes.length ? `${changes.length} unpublished change${changes.length === 1 ? '' : 's'}` : 'Changes saved'}</span>
-      {error && <span className="adm-err" role="alert">{error}</span>}
       {(changes.length > 0 || busy || !!error) && <div><button type="button" className="adm-pill" disabled={!changes.length || busy} onClick={() => { setChanges([]); setError(''); setSaved(false); setRevision(x => x + 1) }}>Discard changes</button>
       <button type="button" className="adm-btn" disabled={!changes.length || busy} onClick={publish}>Publish changes</button></div>}
+      <span key={revision} className={!busy && !changes.length && !error ? 'adm-save-status--saved' : undefined} role="status">{busy ? 'Saving changes…' : changes.length ? `${changes.length} unpublished change${changes.length === 1 ? '' : 's'}` : 'Changes saved'}</span>
+      {error && <span className="adm-err" role="alert">{error}</span>}
     </div>, document.body) : null
   return <DraftContext.Provider value={{ changes, stage: c => { setSaved(false); setChanges(prev => stageChange(prev, c)) }, revision, saveBar }}>
     <fieldset className="adm-workspace" disabled={busy}>{children}</fieldset>
