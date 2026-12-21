@@ -259,7 +259,7 @@ function Dashboard({ session }: { session: Session }) {
 const KB_TABS: [Tab, string][] = [['topic', 'Topics'], ['entity', 'Entries'], ['howto', 'How To'], ['faq', 'FAQ']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
-  ['biohacker', 'Top Biohackers'], ['report', 'Reports'],
+  ['biohacker', 'Biohackers'], ['report', 'Reports'],
 ]
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {
