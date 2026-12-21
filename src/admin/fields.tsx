@@ -201,7 +201,7 @@ export function FieldInput({ f, value, onChange, folder, rich }: { f: Field; val
     case 'number': return <input className="adm-field adm-number" type="number" inputMode="numeric" min={0} value={value ?? ''} onChange={(e) => onChange(e.target.value === '' ? undefined : Number(e.target.value))} placeholder={ph} />
     case 'date': return <DateField value={value} onChange={onChange} />
     case 'url': return <input className="adm-field" type="url" value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={ph} />
-    case 'bool': return <label className="adm-switch"><input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /><span /> {value ? 'Yes' : 'No'}</label>
+    case 'bool': return <label className="adm-switch"><input type="checkbox" aria-label={f.label} checked={!!value} onChange={(e) => onChange(e.target.checked)} /><span /> {value ? 'Yes' : 'No'}</label>
     case 'list': return <ListField value={value || []} onChange={onChange} min={(f as any).min ?? 1} add={(f as any).add || 'Add'} ph={ph} bullet={(f as any).bullet} />
     case 'image': return <ImageField value={value || ''} onChange={onChange} folder={folder} />
     case 'select': return (

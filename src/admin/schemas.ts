@@ -141,6 +141,7 @@ export const KIND_DEFS: KindDef[] = [
     fields: [
       { k: 'image', label: 'Photo', type: 'image', cls: 'adm-writer-photo', group: { title: 'Profile', sub: 'Photo, name and role shown at the top of the profile.', ex: 'bh-profile' } },
       { k: 'name', label: 'Name', type: 'text', required: true, ph: 'e.g. Jane Smith' },
+      { k: 'open', label: 'Open', type: 'bool', wide: true, help: 'Show a grey card named Open instead of the profile. Saved profile details are preserved.' },
       { k: 'title', label: 'Role', type: 'text', ph: 'e.g. Longevity researcher' },
       { k: 'imageCredit', label: 'Photo credit', type: 'text', ph: 'e.g. Jane Smith / CC BY-SA 4.0' },
       { k: 'known', label: 'Known for', type: 'textarea', wide: true, ph: 'One or two sentences on what they are known for.', group: { title: 'About', sub: 'The short intro and the About paragraphs.', ex: 'bh-about' } },

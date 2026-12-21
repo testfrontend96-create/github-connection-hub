@@ -4,7 +4,8 @@ import { MoreLink, SearchField } from '../components/controls'
 import { HubSearch } from '../components/HubSearch'
 import { HubSectionNav, useHueTracking } from '../components/chrome'
 import { guideUrl } from '../lib/browsing'
-import { Story, Motif, ArticleCard, Tag, PersonPhoto } from '../components/ui'
+import { Story, Motif, ArticleCard, Tag, PersonPhoto, OpenBiohackerCard } from '../components/ui'
+import { isOpenBiohacker } from '../lib/biohackerEntry'
 import { SocLogo } from '../components/social'
 import { FaqList } from '../components/FaqList'
 import { BalancedStoryGrid } from '../components/BalancedStoryGrid'
@@ -246,6 +247,7 @@ export default function Home() {
           <div className="sec-head"><h2>Top biohackers</h2><p className="q">The people shaping the field</p><MoreLink to="/biohackers">All profiles</MoreLink></div>
           <div className="pgrid" style={{ paddingBottom: 30 }}>
             {frontPeople.map((b) => {
+              if (isOpenBiohacker(b)) return <OpenBiohackerCard key={b.slug} />
               const focus = (b.focus || []).filter((x: string) => x in E)
               return (
                 <article key={b.slug} className="pcard">

@@ -2342,6 +2342,12 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none;
 }
 
+/* Open profile slots keep the same footprint without an image or link. */
+.pcard-open { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #e5e5e7; }
+.pcard-open .pcard-media { background: transparent; }
+.pcard-open .pcard-body { min-height: 92px; }
+.pcard-open .pcard-name { color: #55555b; }
+
 /* Card labels sit on the artwork at every viewport, leaving the copy below it. */
 .card-thumb:has(.card-tag--overlay), .home-entry-picture:has(.home-entry-tag--overlay) { position: relative; }
 .card-tag--overlay, .story-tag--overlay, .home-entry-tag--overlay {

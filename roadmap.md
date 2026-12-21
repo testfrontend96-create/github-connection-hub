@@ -157,3 +157,7 @@
 
 # Hub Hero background
 - [x] Add a staged heading-only background toggle; match Blog's heading boundary on desktop, tablet and phone, preserve readable cards, and cancel reverted toggles. Tests and review pass; nothing published during checks.
+
+# Open Biohackers entries
+- [x] Add the per-entry Open option and grey non-clickable cards, preserving saved details.
+- [x] Verify staging, reverting, directory search and desktop/phone rendering; four tests and browser checks passed, with no changes published.

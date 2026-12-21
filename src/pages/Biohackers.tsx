@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HubSectionNav, PageHead } from '../components/chrome'
-import { PersonPhoto, Mention } from '../components/ui'
+import { PersonPhoto, Mention, OpenBiohackerCard } from '../components/ui'
 import { IconArrow } from '../components/icons'
 import { UpdateList } from '../components/UpdateList'
 import { SearchField } from '../components/controls'
 import { hackers, E, personSortKey, clip } from '../lib/data'
+import { biohackerEntryName, isOpenBiohacker } from '../lib/biohackerEntry'
 
 const fold = (s: string) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -16,9 +17,9 @@ export default function Biohackers() {
 
   const needle = fold(q.trim())
   const list = famous
-    .filter((b) => !needle || fold(b.name).includes(needle))
+    .filter((b) => !needle || fold(biohackerEntryName(b)).includes(needle))
     .sort((a, b) => {
-      const r = personSortKey(a).localeCompare(personSortKey(b))
+      const r = personSortKey({ name: biohackerEntryName(a) }).localeCompare(personSortKey({ name: biohackerEntryName(b) }))
       return sort === 'za' ? -r : r
     })
 
@@ -40,6 +41,7 @@ export default function Biohackers() {
         <p className="dir-count"><span className="dir-count-context">Showing </span>{list.length} {list.length === 1 ? 'biohacker' : 'biohackers'}{q && <span className="dir-count-context">{` matching “${q}”`}</span>}</p>
         <div className="pgrid">
           {list.map((b) => {
+            if (isOpenBiohacker(b)) return <OpenBiohackerCard key={b.slug} />
             const focus = (b.focus || []).filter((x: string) => x in E)
             return (
               <article key={b.slug} className="pcard">

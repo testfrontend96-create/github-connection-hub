@@ -525,7 +525,12 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const write = async (slug: string, patch: Partial<ContentRow>, action: string) => {
     const before = rowOf(slug) || null
     const base = before || { kind: def.kind, slug, data: {}, visible: defaultContentVisibility(def.kind), deleted: false }
-    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'upsert', value: { ...base, ...patch, kind: def.kind, slug } }, publishedChange(slug, 'sort' in base || 'sort' in patch))
+    const published = publishedChange(slug, 'sort' in base || 'sort' in patch)
+    if (def.kind === 'biohacker' && action === 'edit' && patch.data && published.operation === 'upsert') {
+      const original = KINDS.biohacker.base().find(x => KINDS.biohacker.key(x) === slug)
+      published.value = { ...published.value, data: { ...original, ...published.value.data } }
+    }
+    stage({ table: 'content_items', kind: def.kind, key: slug, operation: 'upsert', value: { ...base, ...patch, kind: def.kind, slug } }, published)
     return true
   }
   const toggleVisible = (x: any) => write(x._slug, { visible: !x._visible, data: rowOf(x._slug)?.data || {} }, x._visible ? 'hide' : 'show')

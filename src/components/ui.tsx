@@ -140,6 +140,13 @@ export function PersonPhoto({ b, cls, eager = false }: { b: Any; cls: string; ea
   return <span className={`${cls} ${cls}--none`} aria-hidden="true"><b>{initials(b.name)}</b></span>
 }
 
+export function OpenBiohackerCard() {
+  return <article className="pcard pcard--open"><div className="pcard-open">
+    <span className="pcard-media" aria-hidden="true" />
+    <span className="pcard-body"><h3 className="pcard-name">Open</h3></span>
+  </div></article>
+}
+
 // Breadcrumbs follow the visitor's actual path through the Hub (session trail),
 // falling back to the page's own hierarchy when it was opened directly.
 const TRAIL_KEY = 'hub:trail'

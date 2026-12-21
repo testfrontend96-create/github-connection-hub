@@ -10,6 +10,10 @@ function comparable(change: DraftChange): unknown {
   if (change.operation === 'delete') return null
   const value = { ...change.value }
   delete value.updated_at
+  if (change.table === 'content_items' && change.kind === 'biohacker' && value.data) {
+    value.data = { ...value.data }
+    if (value.data.open !== true) delete value.data.open
+  }
   if (change.table === 'home_features' && value.mode !== 'pinned') {
     value.item_kind = null; value.item_slug = null
   }
