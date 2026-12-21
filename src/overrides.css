@@ -1517,6 +1517,13 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 .ep-layout--v3 .ep-about { margin-top: 48px; border-top: 0; padding-top: 0; }
 .ep-layout--v3 .ep-about .prof-h { margin: 0 0 16px; }
 .ep-layout--v3 .ep-about .prose p { font-size: 17px; line-height: 1.65; margin: 0 0 14px; max-width: 68ch; }
+.ep-layout--v3 .ep-about .prose > :is(ul, ol) { max-width: 68ch; margin: 0 0 14px; }
+.ep-layout--v3 .ep-about .prose > ul { padding-left: 0; }
+.ep-layout--v3 .ep-about .prose > ol { padding-left: 24px; }
+.ep-layout--v3 .ep-about .prose > :is(p, ul, ol):last-child { margin-bottom: 0; }
+.ep-layout--v3 .ep-about .prose li { font-size: 17px; line-height: 1.65; margin-bottom: 8px; }
+.ep-layout--v3 .ep-about .prose > ul > li { padding-left: 26px; }
+.ep-layout--v3 .ep-about .prose > ol > li { padding-left: 4px; }
 .ep-layout--v3 .ep-about .prof-list li { font-size: 16px; }
 .ep-rail { align-self: stretch; min-width: 0; }
 .ep-rail-inner { position: sticky; top: 132px; display: flex; flex-direction: column; }

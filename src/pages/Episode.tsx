@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react'
 import { trackView } from '../lib/remote'
 import podLogoB from '../assets/biohack-your-world-logo-black.png.asset.json'
 import { Link, useParams } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { Mention } from '../components/ui'
 import { PlayButton } from '../components/Player'
 import { EP, E, T, pretty } from '../lib/data'
 import { episodeLabel, listenLinks } from '../lib/browsing'
+import { parseEpisodeDescription } from '../lib/episodeDescription'
 import { platformLinksVersion, subscribePlatformLinks } from '../lib/platformCatalog'
 import NotFound from './NotFound'
 import ExampleHighlight from '../components/ExampleHighlight'
@@ -56,7 +57,11 @@ export default function Episode() {
             <div className="ep-about">
               <div className="ep-date-mobile">{pretty(p.date)}</div>
               <h2 className="prof-h">About this episode</h2>
-              <div className="prose">{p.description.split('\n\n').map((para: string, i: number) => <p key={i}>{para}</p>)}</div>
+              <div className="prose">{parseEpisodeDescription(p.description).map((block, i) => {
+                if (block.type === 'paragraph') return <p key={i}>{block.lines.map((line, j) => <Fragment key={j}>{j > 0 && <br />}{line}</Fragment>)}</p>
+                const items = block.items.map((item, j) => <li key={j}>{item}</li>)
+                return block.type === 'ordered-list' ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>
+              })}</div>
               {p.takeaways?.length > 0 && (<div className="answer-box art-highlights"><p className="eyebrow">Key takeaways</p><ul>{p.takeaways.map((t: string, i: number) => <li key={i}>{t}</li>)}</ul></div>)}
             </div>
           </div>
