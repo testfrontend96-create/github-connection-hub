@@ -378,7 +378,7 @@ function lastUpdated(v?: string) {
 }
 function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updated?: string; views?: number; time?: number }) {
   const pub = shortDate(def.date?.(x))
-  const upd = x._origin !== 'built-in' ? shortDate(updated) : ''
+  const upd = def.kind !== 'social' && x._origin !== 'built-in' ? shortDate(updated) : ''
   const a = def.author?.(x)
   const first = (a?.name || '').trim().split(/\s+/)[0]
   const isArticle = def.kind === 'article'
@@ -465,10 +465,11 @@ function RowDetails({ def, x }: { def: KindDef; x: any }) {
 
 function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef; insightsTabs?: React.ReactNode; embedded?: boolean }) {
   const { stage } = useDrafts()
+  const reorderable = def.kind === 'social' || def.kind === 'problem'
   const { rows, reload } = useRows(def.kind)
   const { features, set: setFeature } = useFeatures()
   const [q, setQ] = useState('')
-  const [articleSort, setArticleSort] = useState<ArticleSort>(['article', 'episode', 'howto', 'report'].includes(def.kind) ? 'publishDate' : def.kind === 'entity' ? 'updatedDate' : 'title')
+  const [articleSort, setArticleSort] = useState<ArticleSort | 'displayOrder'>(def.kind === 'problem' ? 'displayOrder' : ['article', 'episode', 'howto', 'report'].includes(def.kind) ? 'publishDate' : def.kind === 'entity' ? 'updatedDate' : 'title')
   const [filter, setFilter] = useState<ContentFilter>(DEFAULT_CONTENT_FILTER)
   const [editing, setEditing] = useState<any | null>(null)
   const [starMenu, setStarMenu] = useState<string | null>(null)
@@ -490,7 +491,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
     const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true, defaultContentVisibility(def.kind)).map(x =>
       def.kind === 'article' ? { ...x, detail: mergeArticleDetail(builtInDetail(x._slug), x.detail) } : x)
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
-    return def.kind === 'social' ? sortSocialPlatforms(sorted, rows) : sorted
+    return reorderable ? sortSocialPlatforms(sorted, rows) : sorted
   }, [rows, def])
   const filterCounts = contentFilterCounts(items)
   const filtered = items.filter((x) => {
@@ -502,7 +503,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
 
   const rowOf = (slug: string) => rows?.find((r) => r.slug === slug)
   const topicNames = new Map(KINDS.topic.base().map((t: any) => [t.slug, t.name]))
-  const shown = def.kind === 'social' ? filtered : sortAdminArticles(filtered, articleSort, x => ({
+  const shown = def.kind === 'social' || articleSort === 'displayOrder' ? filtered : sortAdminArticles(filtered, articleSort, x => ({
     slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
     topic: (x.topics || []).map((t: string) => topicNames.get(t) || t).join(', '), publishDate: def.date?.(x),
     guest: x.guest, category: def.sub(x),
@@ -577,7 +578,8 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
       {insightsTabs}
       <div className="adm-toolbar">
         <AdminSearch value={q} onChange={setQ} />
-        {def.kind !== 'social' && <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
+        {def.kind !== 'social' && <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort | 'displayOrder'); setLimit(60) }}>
+          {def.kind === 'problem' && <option value="displayOrder">Display order</option>}
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>}
         <div className="adm-seg adm-seg--sm">
@@ -590,7 +592,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
             return (
-              <li key={x._slug} data-platform-slug={def.kind === 'social' ? x._slug : undefined} className={'adm-row' + (platformDrag?.slug === x._slug ? ' is-dragging' : '') + (platformDrag?.target === x._slug && platformDrag.slug !== x._slug ? ' is-drag-target' : '') + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
+              <li key={x._slug} data-platform-slug={reorderable ? x._slug : undefined} className={'adm-row' + (platformDrag?.slug === x._slug ? ' is-dragging' : '') + (platformDrag?.target === x._slug && platformDrag.slug !== x._slug ? ' is-drag-target' : '') + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
                 {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug].toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <div className="adm-row-main adm-row-main--expand">
@@ -607,10 +609,11 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
                 <span className="adm-row-tools">
-                  {def.kind === 'social' && <>
+                  {reorderable && <>
                     <button type="button" className="adm-icon-btn adm-drag-handle" aria-label={`Reorder ${def.title(x)}`} data-tip="Drag to reorder; keyboard: up/down arrows"
                       onPointerDown={e => {
                         if (e.button !== 0) return
+                        if (def.kind === 'problem') setArticleSort('displayOrder')
                         e.preventDefault()
                         e.currentTarget.focus()
                         e.currentTarget.setPointerCapture(e.pointerId)
@@ -641,6 +644,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
                       onKeyDown={e => {
                         if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
                           e.preventDefault()
+                          if (def.kind === 'problem') setArticleSort('displayOrder')
                           movePlatform(x._slug, e.key === 'ArrowUp' ? -1 : 1)
                         }
                       }}>
@@ -790,7 +794,7 @@ function HomepageManager() {
   const [chooseKind, setChooseKind] = useState<'article' | 'episode'>('article')
   const [chooseQuery, setChooseQuery] = useState('')
   const { rows: pRows } = useRows('problem')
-  const problemList = useMemo(() => mergeRows(KINDS.problem.base(), pRows || [], KINDS.problem.key), [pRows])
+  const problemList = useMemo(() => sortSocialPlatforms(mergeRows(KINDS.problem.base(), pRows || [], KINDS.problem.key), pRows || []), [pRows])
   const { features, set } = useFeatures()
   const { rows: aRows } = useRows('article')
   const { rows: eRows } = useRows('episode')
@@ -924,12 +928,11 @@ function HomepageManager() {
       </fieldset>}
       </section>
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and chips, and manage the problem pages below.</p></div></div>
+        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and text. Drag the handles to order problems, then Publish changes.</p></div></div>
         <div className="adm-form">
           <label className="adm-wide"><span className="adm-label">Heading</span><input className="adm-field" value={start.title || ''} placeholder="What are you interested in?" onChange={(e) => setStart({ ...start, title: e.target.value })} /></label>
           <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Optional short line under the heading" onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>
         </div>
-        <div className="adm-wide"><span className="adm-label">Problem chips</span><FieldInput folder="home" f={{ k: 'chips', label: 'Problem chips', type: 'chips', options: () => problemList.map(p => [p._slug, p.name]) }} value={start.chips} onChange={chips => setStart({ ...start, chips })} /></div>
         <ContentManager def={KIND_DEFS.find(d => d.kind === 'problem')!} embedded />
       </section>
 

@@ -10,7 +10,9 @@ export function resolveSocialHero<T extends { id: string; timestamp: string; ima
     || [...posts].sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0]
 }
 export function startHereValue(value: Partial<StartHere> | undefined, problemSlugs: string[]): StartHere {
-  return { ...START_HERE_DEFAULTS, ...value, chips: value?.chips ?? problemSlugs }
+  const selected = value?.chips ?? problemSlugs
+  const chips = [...problemSlugs.filter(slug => selected.includes(slug)), ...selected.filter(slug => !problemSlugs.includes(slug))]
+  return { ...START_HERE_DEFAULTS, ...value, chips }
 }
 export function resolveHero(features: any[], lists: Record<string, any[]>, popularity: Record<string, string[]>) {
   const used = new Set<string>()

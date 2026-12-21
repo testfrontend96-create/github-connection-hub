@@ -97,7 +97,7 @@ export function rebuildContent() {
   // Every card needs artwork: fall back to the first body image, then a shared placeholder.
   for (const a of articles) if (!a.image) a.image = (a.detail?.blocks || []).find((b: Any) => b?.t === 'img' && b.src)?.src || articlePlaceholder
   for (const p of episodes) if (!p.image) p.image = episodePlaceholder
-  fill(problems, live('problem'))
+  fill(problems, sortSocialPlatforms(live('problem'), remoteRows('problem')))
   fill(reports, live('report').sort(byDateDesc))
   fill(howtos, live('howto'))
   for (const list of [articles, episodes, reports, howtos]) for (const x of list) x.title = sentenceCase(x.title || '')
