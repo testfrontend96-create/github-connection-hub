@@ -35,7 +35,7 @@ import { featureChooserFromParams, featureChooserParams } from './featureChooser
 import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
 import { AdminSearch } from './AdminSearch'
 import { popularSections } from './popularSections'
-import { sortSocialPlatforms, moveSocialPlatform } from '../lib/socialOrder'
+import { sortSocialPlatforms, moveSocialPlatform, dragSocialPlatform } from '../lib/socialOrder'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -472,6 +472,8 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const [filter, setFilter] = useState<ContentFilter>(DEFAULT_CONTENT_FILTER)
   const [editing, setEditing] = useState<any | null>(null)
   const [starMenu, setStarMenu] = useState<string | null>(null)
+  const [platformDrag, setPlatformDrag] = useState<{slug: string; target: string} | null>(null)
+  const platformDragRef = useRef<{slug: string; target: string} | null>(null)
   const [limit, setLimit] = useState(60)
   const [expanded, setExpanded] = useState<string | null>(null)
   const [views, setViews] = useState<Record<string, number> | null>(null)
@@ -516,6 +518,9 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const toggleVisible = (x: any) => write(x._slug, { visible: !x._visible, data: rowOf(x._slug)?.data || {} }, x._visible ? 'hide' : 'show')
   const movePlatform = (slug: string, direction: -1 | 1) => {
     const next = moveSocialPlatform(items, slug, direction)
+    savePlatformOrder(next)
+  }
+  const savePlatformOrder = (next: typeof items) => {
     if (next === items) return
     next.forEach((item, sort) => {
       if (rowOf(item._slug)?.sort !== sort) write(item._slug, { sort }, 'reorder')
@@ -565,7 +570,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
           <h2>{insightsTabs ? 'Insights' : def.label}</h2>
           {def.star && <p>Star an item to feature it in the Hub hero</p>}
           {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
-          {def.kind === 'social' && <p>Use the arrows to set display order, then Publish changes.</p>}
+          {def.kind === 'social' && <p>Drag the handles to set display order, then Publish changes.</p>}
         </div>}
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
@@ -585,7 +590,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
             const stars = starredSlots(x._slug)
             const img = def.image?.(x)
             return (
-              <li key={x._slug} className={'adm-row' + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
+              <li key={x._slug} data-platform-slug={def.kind === 'social' ? x._slug : undefined} className={'adm-row' + (platformDrag?.slug === x._slug ? ' is-dragging' : '') + (platformDrag?.target === x._slug && platformDrag.slug !== x._slug ? ' is-drag-target' : '') + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
                 {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug].toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <div className="adm-row-main adm-row-main--expand">
@@ -603,8 +608,44 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
                 </span>
                 <span className="adm-row-tools">
                   {def.kind === 'social' && <>
-                    <button type="button" className="adm-icon-btn" onClick={() => movePlatform(x._slug, -1)} disabled={items[0]?._slug === x._slug} aria-label={`Move ${def.title(x)} up`} data-tip="Move platform up">{I.up}</button>
-                    <button type="button" className="adm-icon-btn" onClick={() => movePlatform(x._slug, 1)} disabled={items[items.length - 1]?._slug === x._slug} aria-label={`Move ${def.title(x)} down`} data-tip="Move platform down">{I.down}</button>
+                    <button type="button" className="adm-icon-btn adm-drag-handle" aria-label={`Reorder ${def.title(x)}`} data-tip="Drag to reorder; keyboard: up/down arrows"
+                      onPointerDown={e => {
+                        if (e.button !== 0) return
+                        e.preventDefault()
+                        e.currentTarget.focus()
+                        e.currentTarget.setPointerCapture(e.pointerId)
+                        platformDragRef.current = { slug: x._slug, target: x._slug }
+                        setPlatformDrag(platformDragRef.current)
+                      }}
+                      onPointerMove={e => {
+                        const drag = platformDragRef.current
+                        if (!drag) return
+                        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-platform-slug]')
+                        const slug = target?.getAttribute('data-platform-slug')
+                        if (slug && target?.closest('.adm-content-list') === e.currentTarget.closest('.adm-content-list')) {
+                          platformDragRef.current = { ...drag, target: slug }
+                          setPlatformDrag(platformDragRef.current)
+                        }
+                        if (e.clientY < 70) window.scrollBy(0, -16)
+                        else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 16)
+                      }}
+                      onPointerUp={e => {
+                        const drag = platformDragRef.current
+                        platformDragRef.current = null
+                        setPlatformDrag(null)
+                        if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+                        if (drag) savePlatformOrder(dragSocialPlatform(items, drag.slug, drag.target))
+                      }}
+                      onPointerCancel={() => { platformDragRef.current = null; setPlatformDrag(null) }}
+                      onLostPointerCapture={() => { platformDragRef.current = null; setPlatformDrag(null) }}
+                      onKeyDown={e => {
+                        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                          e.preventDefault()
+                          movePlatform(x._slug, e.key === 'ArrowUp' ? -1 : 1)
+                        }
+                      }}>
+                      <svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true">{[5, 10, 15].flatMap(cy => [6, 12].map(cx => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.5" />))}</svg>
+                    </button>
                   </>}
                   <button type="button" className="adm-icon-btn" onClick={() => open(x)} aria-label="Edit" data-tip="Edit this item">{I.pencil}</button>
                   <button type="button" className="adm-icon-btn" onClick={() => toggleVisible(x)} data-tip={x._visible ? 'Shown on the site. Click to hide it' : 'Hidden from the site. Click to show it'} aria-label="Toggle visibility">{x._visible ? I.eye : I.eyeOff}</button>

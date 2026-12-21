@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test'
-import { sortSocialPlatforms, moveSocialPlatform } from '../src/lib/socialOrder'
+import { sortSocialPlatforms, moveSocialPlatform, dragSocialPlatform } from '../src/lib/socialOrder'
 import { mergeRows, keyOf } from '../src/lib/overrides'
 import { overlayRows, stageChange, type DraftChange } from '../src/admin/draftState'
 
@@ -30,4 +30,12 @@ test('Staged order preserves saved edits and visibility; discard restores public
   const publicItems = mergeRows(base, staged, x => keyOf(x.name))
   expect(sortSocialPlatforms(publicItems, staged).map(x => x.name)).toEqual(['Instagram', 'X'])
   expect(publicItems[0].url).toBe('https://instagram.com')
+})
+test('Dragging can move across multiple rows in either direction without losing hidden items', () => {
+  const platforms = [...base, { name: 'LinkedIn' }]
+  expect(dragSocialPlatform(platforms, 'instagram', 'linkedin').map(x => x.name)).toEqual(['Facebook', 'X', 'LinkedIn', 'Instagram'])
+  expect(dragSocialPlatform(platforms, 'linkedin', 'instagram').map(x => x.name)).toEqual(['LinkedIn', 'Instagram', 'Facebook', 'X'])
+  expect(dragSocialPlatform(platforms, 'instagram', 'instagram')).toBe(platforms)
+  expect(dragSocialPlatform(platforms, 'missing', 'facebook')).toBe(platforms)
+  expect(dragSocialPlatform(platforms, 'instagram', 'missing')).toBe(platforms)
 })
