@@ -14,7 +14,10 @@ describe('Hero popularity lists', () => {
   it('allows both lists to be active from matching cards', () => {
     expect(popularSections([{ slot: 'lead', mode: 'popular' }, { slot: 'podcast', mode: 'popular' }])).toEqual({ article: true, episode: true })
   })
-  it('keeps lists inactive for Latest, Starred or unrelated selections', () => {
+  it('hides both content lists when no card uses Popular', () => {
+    expect(popularSections([{ slot: 'lead', mode: 'latest' }, { slot: 'blog', mode: 'pinned' }, { slot: 'podcast', mode: 'latest' }])).toEqual({ article: false, episode: false })
+  })
+  it('keeps lists inactive for Latest, Featured or unrelated selections', () => {
     expect(popularSections([{ slot: 'lead', mode: 'latest' }, { slot: 'blog', mode: 'pinned' }, { slot: 'social', mode: 'popular' }])).toEqual({ article: false, episode: false })
   })
 })

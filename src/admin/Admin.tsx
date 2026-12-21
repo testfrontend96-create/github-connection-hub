@@ -897,11 +897,11 @@ function HomepageManager() {
             <small className="adm-help adm-slot-help">{socialActive ? (socialPopularityError ? 'Popularity could not be refreshed. Try reopening Hub.' : popularPosts.length ? 'Most opened Instagram post from the Hub in the last 30 days.' : 'No Hub openings yet — showing the latest imported post.') : socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
           </div>
         </div>
-      {showViews && <fieldset className="adm-hero-popularity" disabled={!popularSelected} aria-label="Popular" aria-disabled={!popularSelected}>
+      {showViews && popularSelected && <fieldset className="adm-hero-popularity" aria-label="Popular">
         <div className="adm-card-head"><div><h2>Popular</h2><p>Last 30 days · Lists follow each card’s Popular setting · Instagram counts Hub openings.</p></div></div>
         <div className="adm-pop">
-          {(['article', 'episode'] as const).map((k) => (
-            <fieldset className="adm-pop-section" key={k} disabled={!activePopularity[k]} aria-label={k === 'article' ? 'Blog posts' : 'Podcast episodes'} aria-disabled={!activePopularity[k]}>
+          {(['article', 'episode'] as const).filter(k => activePopularity[k]).map((k) => (
+            <fieldset className="adm-pop-section" key={k} aria-label={k === 'article' ? 'Blog posts' : 'Podcast episodes'}>
               <span className="adm-kicker">{k === 'article' ? 'Blog posts' : 'Podcast episodes'}</span>
               {(pop[k] || []).length ? <ol className="adm-pop-list">{pop[k].slice(0, popAll ? 10 : 5).map((p, i) => {
                 const x: any = lists[k].find((y: any) => y._slug === p.slug)
@@ -912,7 +912,7 @@ function HomepageManager() {
               {(pop[k] || []).length > 5 && <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>}
             </fieldset>
           ))}
-          <fieldset className="adm-pop-section" disabled={!socialActive} aria-label="Popular Instagram posts" aria-disabled={!socialActive}>
+          {socialActive && <fieldset className="adm-pop-section" aria-label="Popular Instagram posts">
             <span className="adm-kicker">Instagram posts</span>
             {popularPosts.length ? <ol className="adm-pop-list">{popularPosts.slice(0, popAll ? 10 : 5).map((post, i) => <li key={post.id}>
               <span className="adm-pop-n">{i + 1}</span>
@@ -921,7 +921,7 @@ function HomepageManager() {
               <span className="adm-mpill" data-tip="Post openings from the Hub, last 30 days">{I.eye}{socialCounts?.[post.id] == null ? '—' : socialCounts[post.id].toLocaleString('en-US')}</span>
             </li>)}</ol> : <p className="adm-hint">{socialPopularityError ? 'Could not load popular posts. Try reopening Hub.' : 'No Hub openings yet.'}</p>}
             {popularPosts.length > 5 && <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>}
-          </fieldset>
+          </fieldset>}
         </div>
       </fieldset>}
       </section>
