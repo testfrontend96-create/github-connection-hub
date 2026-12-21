@@ -1,25 +1,19 @@
-# SEO review
+# SEO review — Biohacking Hub (public pages, Admin excluded)
 
-2 findings are failing. All listed findings below come from current scans.
+2 of 9 findings are failing.
 
 | Finding | Level | State |
 | --- | --- | --- |
 | Crawler rules need attention | mid | failing |
 | Sitemap needs attention | mid | failing |
-| Public pages explain the Hub and its content | mid | passing |
-| No supported search-growth action | low | passing |
-| Page metadata describes the Hub | low | passing |
-| Share previews describe the Hub | low | passing |
-| Structured data is in place | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
 | Search engines see your fully-rendered pages | low | passing |
 | Page basics are set | low | passing |
+| Site icon is set up for search | low | passing |
+| Home page search metadata is set | low | passing |
+| Social preview basics are set | low | passing |
 
-## Important before changing anything
+Both failing findings are the same point: the sitemap and crawler rules name `www.biohackers.world/hub`, while the check expects `biohacking-hub.lovable.app`. On December 17 you chose to keep `www.biohackers.world/hub` as the address search engines should use, and fixing these would switch it to the Lovable address.
 
-Both failures are domain-mismatch warnings: the scanner expects `biohacking-hub.lovable.app`, while the crawler rules and sitemap intentionally use your chosen public address, `https://www.biohackers.world/hub`.
-
-Your saved requirement says that the Hub is live at that address and should be open to search engines there. The current page metadata uses that address too, and the Lovable-hosted page redirects visitors to it.
-
-Applying the scanner's requested fixes would switch the sitemap to the Lovable address rather than your public website. I recommend leaving these settings unchanged unless you want to change the address used for search discovery. These flags alone do not prove a problem with Google indexing, and I have not marked them fixed.
+The deeper checks of page wording, per-page titles and structured data were last run on December 17 and passed then; they have not been re-run on today's version. These checks read the pages themselves and do not show whether Google has indexed them or how they rank.
