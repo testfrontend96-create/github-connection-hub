@@ -250,8 +250,13 @@ export function sitemapEntries(): SitemapEntry[] {
   ]
 }
 
+/** Host the sitemap and robots.txt are served from and list (chosen by the owner 2026-12-21);
+ *  the Hub runs at this host's root, so no mount prefix. Canonical links stay on SITE_ORIGIN. */
+export const SITEMAP_ORIGIN = 'https://biohacking-hub.lovable.app'
+export const sitemapUrl = (path: string) => `${SITEMAP_ORIGIN}${path === '/' ? '/' : path.replace(/\/+$/, '')}`
+
 export function sitemapXml(entries: SitemapEntry[]): string {
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  const rows = entries.map(({ path, lastmod }) => `  <url><loc>${esc(absoluteUrl(path))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
+  const rows = entries.map(({ path, lastmod }) => `  <url><loc>${esc(sitemapUrl(path))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`
 }
