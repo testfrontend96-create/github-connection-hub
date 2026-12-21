@@ -34,6 +34,13 @@ export function analyticsDate(timestamp: string): string {
   return `${part('year')}-${part('month')}-${part('day')}`
 }
 
+/** Publication calendar dates are already dates; only timestamps need Pacific conversion. */
+export function analyticsPublishDate(kind: string, date?: string): string | undefined {
+  if (!['article', 'episode'].includes(kind) || !date) return undefined
+  const formatted = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : analyticsDate(date)
+  return formatted === '—' ? undefined : formatted
+}
+
 /** Four equal, whole-view intervals with a readable ceiling above the busiest day. */
 export function analyticsViewScale(daily: Pick<AnalyticsDay, 'views'>[]): number[] {
   const target = Math.max(1, ...daily.map(d => d.views)) / 4

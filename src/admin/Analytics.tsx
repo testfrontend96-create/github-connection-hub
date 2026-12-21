@@ -8,7 +8,7 @@ import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, analyticsDate, analyticsPage, analyticsPath, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, analyticsDate, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -34,7 +34,7 @@ export function Analytics() {
     })
     return () => { live = false }
   }, [days, source])
-  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
+  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), publishDate: analyticsPublishDate(p.kind, KNOWN[p.kind]?.[p.slug]?.date), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
   const paged = analyticsPage(shown, Number(params.get('analyticsPage') || 1))
@@ -104,7 +104,7 @@ export function Analytics() {
           <table className="adm-an-table">
             <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{paged.items.map((p) => <tr key={`${p.kind}:${p.slug}`}>
-              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small></td>
+              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small>{p.publishDate && <small>Published <time dateTime={p.publishDate}>{p.publishDate}</time></small>}</td>
               <td>{p.sectionLabel}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
               <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
