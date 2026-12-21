@@ -136,8 +136,27 @@
 }
 .board--heading-only.hub-hue::before,
 .board--heading-only.hub-hue::after { bottom: auto; height: var(--hub-heading-height); }
-/* Retain readable dark card surfaces independently of the white page. */
-.home .board--heading-only .bento > .tile { background-color: var(--ink); }
+/* Heading-only mode uses light card surfaces independently of the dark heading. */
+.home .board--heading-only .bento > .tile,
+.home .board--heading-only .bento > a.tile:hover {
+  background: var(--white); color: var(--ink);
+  --lead-preview-text: var(--muted);
+  --lead-photo-fade: linear-gradient(180deg, transparent, color-mix(in srgb, var(--white), transparent 10%) 55%, var(--white));
+}
+.home .board--heading-only .bento .tile h2,
+.home .board--heading-only .bento .tile h3,
+.home .board--heading-only .bento .tile .meta b,
+.home .board--heading-only .bento .brief a { color: var(--ink); }
+.home .board--heading-only .bento .tile p,
+.home .board--heading-only .bento .tile .meta,
+.home .board--heading-only .bento .tile .kick,
+.home .board--heading-only .bento .episode-numbers { color: var(--muted); }
+.home .board--heading-only .bento .brief li { border-color: var(--line); }
+.home .board--heading-only .bento .brief li::before,
+.home .board--heading-only .bento .podcast-label { color: var(--deep); }
+.home .board--heading-only .bento .prob-chips a { background: var(--bone); color: var(--ink); border-color: var(--line); }
+.home .board--heading-only .bento .prob-chips a:hover { background: var(--white); border-color: var(--card-hover); }
+.home .board--heading-only .bento .tile--lead::after { background: var(--lead-photo-fade); }
 .home .board--heading-only .bento { margin-top: 16px; }
 .home .board--heading-only .bento > .tile,
 .home .board--heading-only .bento > a.tile:hover { border-color: var(--white); }

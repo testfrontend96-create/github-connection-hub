@@ -165,3 +165,7 @@
 # Heading-only presentation refinements
 - [x] Add a small gap above the hero cards only in Heading-only mode, with white card outlines.
 - [x] Use a black enabled Heading-only switch; desktop, tablet and phone checks passed, with no settings published.
+
+# Heading-only white hero boxes
+- [x] Replace dark hero box surfaces and lead photo fade with white only in Heading-only mode, maintaining readable text.
+- [x] Verify default and enabled modes on desktop, tablet and phone; white backgrounds, fade, text and preserved heading height checked.
