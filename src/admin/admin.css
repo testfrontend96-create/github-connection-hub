@@ -693,7 +693,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-an-sections button b{font-size:13.5px;font-weight:600}
 .adm-an-sections button span{font-size:12px;color:var(--a-muted);font-variant-numeric:tabular-nums}
 .adm-an-sections button.is-on{background:rgba(16,18,32,.12);border-color:transparent}
-.adm-an-sources{flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:4px}
+.adm-an-sources{flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:10px}
 .adm-an-sources button{flex:1 0 auto;padding:8px 10px;white-space:nowrap}
 .adm-an-sources button b{font-size:12px}
 .adm-an-sources button span{font-size:11px}
