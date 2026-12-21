@@ -875,12 +875,11 @@ function HomepageManager() {
                 <span className="adm-hint adm-slot-date">{it?.date || ''}</span>
                 <div className="adm-seg adm-seg--sm adm-seg--fill">
                   {(['latest', 'popular', 'pinned'] as const).map((m) => (
-                    <button key={m} type="button" className={mode === m ? 'is-on' : ''} onClick={() => set(slot, m === 'pinned' ? { mode: 'pinned', item_kind: k, item_slug: f?.item_slug || it?._slug } : { mode: m, item_kind: null, item_slug: null })}>
-                      {m === 'latest' ? 'Latest' : m === 'popular' ? 'Popular' : 'Starred'}
+                    <button key={m} type="button" className={mode === m ? 'is-on' : ''} onClick={() => { if (m === 'pinned') { setChooseKind(k); setChooser(slot); setChooseQuery('') } else set(slot, { mode: m, item_kind: null, item_slug: null }) }}>
+                      {m === 'latest' ? 'Latest' : m === 'popular' ? 'Popular' : 'Featured'}
                     </button>
                   ))}
                 </div>
-                <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooseKind(k); setChooser(slot); setChooseQuery('') }}>Choose featured{I.right}</button></div>
                 <small className="adm-help adm-slot-help">{mode === 'popular' ? (showViews ? ((pop[k] || []).length ? `Most viewed in the last 30 days (${pop[k][0].views} views for the top one).` : 'No views counted yet — showing the latest until visitors start reading.') : 'Automatically selected by popularity.') : mode === 'latest' ? `Newest ${k === 'article' ? 'blog post' : 'episode'} not already shown.` : ''}</small>
               </div>
             )
@@ -893,9 +892,8 @@ function HomepageManager() {
             <div className="adm-seg adm-seg--sm adm-seg--fill" role="group" aria-label="Social media card selection">
               <button type="button" className={socialSelection.mode === 'latest' ? 'is-on' : ''} onClick={() => setSocial({ mode: 'latest' })}>Latest</button>
               <button type="button" className={socialActive ? 'is-on' : ''} onClick={() => setSocial({ mode: 'popular' })}>Popular</button>
-              <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Starred</button>
+              <button type="button" className={socialSelection.mode === 'pinned' ? 'is-on' : ''} onClick={() => { setChooser('social'); setChooseQuery('') }}>Featured</button>
             </div>
-            <div className="adm-choose-row"><button type="button" className="adm-pill" onClick={() => { setChooser('social'); setChooseQuery('') }}>Choose featured{I.right}</button></div>
             <small className="adm-help adm-slot-help">{socialActive ? (socialPopularityError ? 'Popularity could not be refreshed. Try reopening Hub.' : popularPosts.length ? 'Most opened Instagram post from the Hub in the last 30 days.' : 'No Hub openings yet — showing the latest imported post.') : socialSelection.mode === 'latest' ? 'Newest imported Instagram post.' : 'Selected Instagram post.'}</small>
           </div>
         </div>
