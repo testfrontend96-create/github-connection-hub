@@ -25,6 +25,7 @@ import instagramNovember10 from '../assets/instagram/DflFz4MjWeH.webp.asset.json
 import instagramNovember9 from '../assets/instagram/DfihBiqDfu5.webp.asset.json'
 import { KINDS, upgradeRows, defaultContentVisibility, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
+import { sortSocialPlatforms } from './socialOrder'
 import { remoteRows } from './remote'
 import { guideUrl } from './browsing'
 import { sentenceCase } from './sentenceCase'
@@ -101,7 +102,7 @@ export function rebuildContent() {
   fill(howtos, live('howto'))
   for (const list of [articles, episodes, reports, howtos]) for (const x of list) x.title = sentenceCase(x.title || '')
   fill(faqs, live('faq'))
-  fill(social, live('social'))
+  fill(social, sortSocialPlatforms(live('social'), remoteRows('social')))
   fill(events, live('event'))
   // biohackers: speaker roster + famous figures (famous only when slug is new)
   fill(hackers, live('biohacker'))

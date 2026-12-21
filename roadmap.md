@@ -1,3 +1,7 @@
+# Social platform ordering
+- [x] Add platform move controls and shared public ordering through staged publishing.
+- [x] Verify movement, data preservation, discard and desktop/phone controls; ten tests and browser checks passed, including shared public ordering.
+
 # Analytics display and pagination
 - [x] Simplify requested text, compact source filters, and paginate all pages and referring sites by 100.
 - [x] Verify pagination, filtering, full tracking, and desktop/mobile layout; 17 tests passed, real Analytics returned 145 pages, and 205-entry fixtures verified both paginated lists.

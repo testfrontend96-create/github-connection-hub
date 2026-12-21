@@ -35,6 +35,7 @@ import { featureChooserFromParams, featureChooserParams } from './featureChooser
 import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
 import { AdminSearch } from './AdminSearch'
 import { popularSections } from './popularSections'
+import { sortSocialPlatforms, moveSocialPlatform } from '../lib/socialOrder'
 import { H, instagram, instagramTop } from '../lib/data'
 import './admin.css'
 
@@ -487,7 +488,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
     const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true, defaultContentVisibility(def.kind)).map(x =>
       def.kind === 'article' ? { ...x, detail: mergeArticleDetail(builtInDetail(x._slug), x.detail) } : x)
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
-    return sorted
+    return def.kind === 'social' ? sortSocialPlatforms(sorted, rows) : sorted
   }, [rows, def])
   const filterCounts = contentFilterCounts(items)
   const filtered = items.filter((x) => {
@@ -499,7 +500,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
 
   const rowOf = (slug: string) => rows?.find((r) => r.slug === slug)
   const topicNames = new Map(KINDS.topic.base().map((t: any) => [t.slug, t.name]))
-  const shown = sortAdminArticles(filtered, articleSort, x => ({
+  const shown = def.kind === 'social' ? filtered : sortAdminArticles(filtered, articleSort, x => ({
     slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
     topic: (x.topics || []).map((t: string) => topicNames.get(t) || t).join(', '), publishDate: def.date?.(x),
     guest: x.guest, category: def.sub(x),
@@ -513,6 +514,13 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
     return true
   }
   const toggleVisible = (x: any) => write(x._slug, { visible: !x._visible, data: rowOf(x._slug)?.data || {} }, x._visible ? 'hide' : 'show')
+  const movePlatform = (slug: string, direction: -1 | 1) => {
+    const next = moveSocialPlatform(items, slug, direction)
+    if (next === items) return
+    next.forEach((item, sort) => {
+      if (rowOf(item._slug)?.sort !== sort) write(item._slug, { sort }, 'reorder')
+    })
+  }
   const remove = async (x: any) => {
     if (!(await askDelete(def.title(x), 'It will disappear from the site once you save your changes. You can undo this from History.'))) return
     if (x._origin === 'new') {
@@ -557,15 +565,16 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
           <h2>{insightsTabs ? 'Insights' : def.label}</h2>
           {def.star && <p>Star an item to feature it in the Hub hero</p>}
           {def.kind === 'report' && <p>Reports start hidden. Use the visibility control, then Publish changes to show a report publicly.</p>}
+          {def.kind === 'social' && <p>Use the arrows to set display order, then Publish changes.</p>}
         </div>}
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
       {insightsTabs}
       <div className="adm-toolbar">
         <AdminSearch value={q} onChange={setQ} />
-        <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
+        {def.kind !== 'social' && <select className="adm-field adm-article-sort" aria-label={def.kind === 'article' ? 'Sort articles' : `Sort ${def.label}`} value={articleSort} onChange={e => { setArticleSort(e.target.value as ArticleSort); setLimit(60) }}>
           {adminSortOptions(def.kind, showViews).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-        </select>
+        </select>}
         <div className="adm-seg adm-seg--sm">
           {(['active', 'hidden', 'all'] as const).map((f) => <button key={f} type="button" className={filter === f ? 'is-on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : f === 'active' ? 'Active' : 'Hidden'}<span className="adm-filter-count">{rows ? filterCounts[f] : '—'}</span></button>)}
         </div>
@@ -593,6 +602,10 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
                   {stars.map((s) => <span key={s} className="adm-tag adm-tag--star">{SLOT_LABEL[s]}</span>)}
                 </span>
                 <span className="adm-row-tools">
+                  {def.kind === 'social' && <>
+                    <button type="button" className="adm-icon-btn" onClick={() => movePlatform(x._slug, -1)} disabled={items[0]?._slug === x._slug} aria-label={`Move ${def.title(x)} up`} data-tip="Move platform up">{I.up}</button>
+                    <button type="button" className="adm-icon-btn" onClick={() => movePlatform(x._slug, 1)} disabled={items[items.length - 1]?._slug === x._slug} aria-label={`Move ${def.title(x)} down`} data-tip="Move platform down">{I.down}</button>
+                  </>}
                   <button type="button" className="adm-icon-btn" onClick={() => open(x)} aria-label="Edit" data-tip="Edit this item">{I.pencil}</button>
                   <button type="button" className="adm-icon-btn" onClick={() => toggleVisible(x)} data-tip={x._visible ? 'Shown on the site. Click to hide it' : 'Hidden from the site. Click to show it'} aria-label="Toggle visibility">{x._visible ? I.eye : I.eyeOff}</button>
                   <button type="button" className="adm-icon-btn adm-danger" onClick={() => remove(x)} aria-label="Delete" data-tip="Delete this item">{I.trash}</button>
