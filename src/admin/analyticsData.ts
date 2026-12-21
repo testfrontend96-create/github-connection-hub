@@ -77,6 +77,13 @@ export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>)
   return page.kind
 }
 
+/** Detail labels identify Insights entry types without splitting the section filter. */
+export function analyticsSectionLabel(page: Pick<AnalyticsPage, 'kind' | 'slug'>, entryTypeLabel?: string): string {
+  if (page.kind === 'topic') return 'Insights - Topic'
+  if (page.kind === 'entity' && entryTypeLabel) return `Insights - ${entryTypeLabel}`
+  return SECTION_LABEL[analyticsSectionKind(page)] || page.kind
+}
+
 /** Views and time per section, in navigation order rather than by popularity. */
 export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label: string; views: number; pages: number; seconds: number }[] {
   const out = new Map<string, { kind: string; label: string; views: number; pages: number; seconds: number }>()

@@ -2,13 +2,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../integrations/supabase/client'
-import { A, E, EP, H, PR, T } from '../lib/data'
+import { A, E, EP, H, KIND_LABEL, PR, T } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, SECTION_LABEL, analyticsDate, analyticsPage, analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, analyticsDate, analyticsPage, analyticsPath, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -34,9 +34,9 @@ export function Analytics() {
     })
     return () => { live = false }
   }, [days, source])
-  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug) })), [data])
+  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
-  const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${SECTION_LABEL[analyticsSectionKind(p)] || ''}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
   const paged = analyticsPage(shown, Number(params.get('analyticsPage') || 1))
   const referrers = analyticsPage((data?.referrers || []).filter(r => !source || r.source === source), Number(params.get('referrerPage') || 1))
   const pagination = (result: ReturnType<typeof analyticsPage>, key: string, label: string) => result.total > 0 && <nav className="adm-an-pagination" aria-label={`${label} pagination`}>
@@ -105,7 +105,7 @@ export function Analytics() {
             <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{paged.items.map((p) => <tr key={`${p.kind}:${p.slug}`}>
               <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small></td>
-              <td>{SECTION_LABEL[analyticsSectionKind(p)] || p.kind}</td>
+              <td>{p.sectionLabel}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
               <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
               <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>

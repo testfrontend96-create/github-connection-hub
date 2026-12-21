@@ -1,9 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { analyticsPath, analyticsSectionKind, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
+import { analyticsPath, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsPage } from '../src/admin/analyticsData'
 
 const page = (kind: string, slug: string, views: number, total_seconds = 0): AnalyticsPage => ({ kind, slug, views, visits: 0, median_seconds: null, total_seconds, last_view: null })
 
 describe('Admin analytics', () => {
+  it('labels Insights detail rows by entry type while retaining other section names', () => {
+    expect(analyticsSectionLabel(page('topic', 'sleep', 1))).toBe('Insights - Topic')
+    for (const type of ['Protocol', 'Supplement', 'Compound', 'Biomarker', 'Concept', 'Device', 'Diagnostic', 'Environmental']) {
+      expect(analyticsSectionLabel(page('entity', 'entry', 1), type)).toBe(`Insights - ${type}`)
+    }
+    expect(analyticsSectionLabel(page('entity', 'missing', 1))).toBe('Insights')
+    expect(analyticsSectionLabel(page('article', 'article', 1))).toBe('Blog')
+    expect(analyticsSectionLabel(page('page', 'knowledge-base', 1))).toBe('Main pages')
+  })
   it('uses equal whole-view ticks from zero that cover the busiest day', () => {
     expect(analyticsViewScale([{ views: 73 }, { views: 2 }])).toEqual([0, 20, 40, 60, 80])
     expect(analyticsViewScale([{ views: 201 }])).toEqual([0, 100, 200, 300, 400])
