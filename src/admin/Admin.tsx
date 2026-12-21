@@ -891,8 +891,8 @@ function HomepageManager() {
       <section className="adm-card">
         <div className="adm-card-head adm-hero-head"><h2>Hub hero</h2><p>Choose what each hero card shows. Starring an item in Blog or Podcast pins it here too.</p></div>
         <div className="adm-toolbar">
-          <label className="adm-switch adm-switch--heading-only"><input type="checkbox" role="switch" checked={layout.headingOnly} disabled={!layoutBase || layoutError} onChange={e => setLayout(e.target.checked)} /><span aria-hidden="true" />Heading-only background</label>
-          <small className="adm-help">{layoutError ? 'Background setting could not be loaded. Reopen Hub to retry.' : 'End the blue/black background below the heading, like the other pages.'}</small>
+          <label className="adm-switch adm-switch--heading-only"><input type="checkbox" role="switch" checked={!layout.headingOnly} disabled={!layoutBase || layoutError} onChange={e => setLayout(!e.target.checked)} /><span aria-hidden="true" />Hero background: {layout.headingOnly ? 'Light' : 'Dark'}</label>
+          <small className="adm-help">{layoutError ? 'Background setting could not be loaded. Reopen Hub to retry.' : 'Light keeps the dark background in the heading; Dark extends it behind the hero cards.'}</small>
         </div>
         <div className="adm-slots">
           {(['lead', 'blog', 'podcast'] as const).map((slot) => {
