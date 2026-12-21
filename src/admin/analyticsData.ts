@@ -50,13 +50,13 @@ export function analyticsViewScale(daily: Pick<AnalyticsDay, 'views'>[]): number
 }
 
 export const SECTION_LABEL: Record<string, string> = {
-  page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Biohackers', problem: 'Problems',
+  page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Biohackers', problem: 'Interests',
 }
 const MAIN_PAGE: Record<string, string> = {
   home: 'Hub', blog: 'Blog', podcast: 'Podcast', 'knowledge-base': 'Insights', biohackers: 'Top Biohackers',
   reports: 'Reports', social: 'Social', about: 'About', search: 'Search',
 }
-const DETAIL_PATH: Record<string, string> = { article: 'articles', episode: 'podcast', entity: 'knowledge', biohacker: 'biohackers', topic: 'topics', problem: 'problems' }
+const DETAIL_PATH: Record<string, string> = { article: 'articles', episode: 'podcast', entity: 'knowledge', biohacker: 'biohackers', topic: 'topics', problem: 'interests' }
 
 /** The public address of a measured page, relative to the Hub. */
 export function analyticsPath(kind: string, slug: string): string {

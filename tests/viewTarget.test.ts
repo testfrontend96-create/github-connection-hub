@@ -9,7 +9,8 @@ describe('view tracking', () => {
     expect(viewTarget('/knowledge/creatine')).toEqual({ kind: 'entity', slug: 'creatine' })
     expect(viewTarget('/biohackers/jane-doe')).toEqual({ kind: 'biohacker', slug: 'jane-doe' })
     expect(viewTarget('/topics/sleep')).toEqual({ kind: 'topic', slug: 'sleep' })
-    expect(viewTarget('/problems/low-energy')).toEqual({ kind: 'problem', slug: 'low-energy' })
+    expect(viewTarget('/interests/low-energy')).toEqual({ kind: 'problem', slug: 'low-energy' })
+    expect(viewTarget('/problems/low-energy')).toBeNull()
   })
   it('leaves article, episode, admin and unknown pages to their own handling', () => {
     for (const p of ['/articles/a', '/podcast/ep-1', '/admin', '/nope', '/knowledge/Bad_Slug']) expect(viewTarget(p)).toBeNull()

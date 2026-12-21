@@ -169,3 +169,8 @@
 # Heading-only white hero boxes
 - [x] Replace dark hero box surfaces and lead photo fade with white only in Heading-only mode, maintaining readable text.
 - [x] Verify default and enabled modes on desktop, tablet and phone; white backgrounds, fade, text and preserved heading height checked.
+
+# Interests rename
+- [x] Rename public and Admin labels and links; preserve existing content and stats.
+- [x] Move detail pages to /interests/:slug, redirect old addresses, and update canonical URLs and sitemap.
+- [x] Verify public links, redirects, Admin editing, Analytics and tests.

@@ -960,7 +960,7 @@ function HomepageManager() {
       </fieldset>}
       </section>
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and text. Drag the handles to order problems, then Publish changes.</p></div></div>
+        <div className="adm-card-head"><div><h2>What are you interested in?</h2><p>Set the Hub card’s heading and text. Drag the handles to order interests, then Publish changes.</p></div></div>
         <div className="adm-form">
           <label className="adm-wide"><span className="adm-label">Heading</span><input className="adm-field" value={start.title || ''} placeholder="What are you interested in?" onChange={(e) => setStart({ ...start, title: e.target.value })} /></label>
           <label className="adm-wide"><span className="adm-label">Text</span><textarea className="adm-field" rows={2} value={start.body || ''} placeholder="Optional short line under the heading" onChange={(e) => setStart({ ...start, body: e.target.value })} /></label>

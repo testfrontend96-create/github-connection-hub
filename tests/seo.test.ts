@@ -32,6 +32,17 @@ describe('page head data', () => {
     expect(seo.jsonLd[0]['@type']).toBe('PodcastEpisode')
     expect(seo.description.length).toBeGreaterThan(20)
   })
+  it('uses Interests URLs for page metadata and sitemap without old Problems addresses', () => {
+    const seo = pageSeo('/interests/low-energy')
+    expect(seo.noindex).toBeFalsy()
+    expect(seo.path).toBe('/interests/low-energy')
+    expect(absoluteUrl(seo.path)).toBe('https://www.biohackers.world/hub/interests/low-energy')
+    expect(sitemapEntries().map(e => e.path)).toContain('/interests/low-energy')
+    expect(sitemapEntries().some(e => e.path.startsWith('/problems/'))).toBe(false)
+    const xml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
+    expect(xml).toContain('/interests/low-energy')
+    expect(xml).not.toContain('/problems/')
+  })
   it('points filtered directory views at the directory itself', () => {
     expect(pageSeo('/knowledge-base', '?type=faq').path).toBe('/knowledge-base')
     expect(pageSeo('/blog/', '?topic=sleep').path).toBe('/blog')

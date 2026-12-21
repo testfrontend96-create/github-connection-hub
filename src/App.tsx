@@ -45,6 +45,11 @@ function LegacyHowTo() {
   return <Navigate replace to={`/knowledge-base?type=howto${hash}`} />
 }
 
+function LegacyProblem() {
+  const { pathname, search, hash } = useLocation()
+  return <Navigate replace to={`${pathname.replace(/^\/problems\//, '/interests/')}${search}${hash}`} />
+}
+
 const Admin = lazy(() => import('./admin/Admin'))
 
 function AdminLoading() {
@@ -112,7 +117,8 @@ export default function App() {
           <Route path="/biohackers/:slug" element={<Profile />} />
           <Route path="/social" element={<Social />} />
           <Route path="/faq" element={<Navigate replace to="/knowledge-base?type=faq" />} />
-          <Route path="/problems/:slug" element={<Problem />} />
+          <Route path="/interests/:slug" element={<Problem />} />
+          <Route path="/problems/:slug" element={<LegacyProblem />} />
           <Route path="/reports" element={<Simple which="reports" />} />
           <Route path="/howto" element={<LegacyHowTo />} />
           <Route path="/about" element={<Simple which="about" />} />

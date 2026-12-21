@@ -70,7 +70,7 @@ export function History() {
     else next.delete('section')
     return next
   })
-  const visibleRows = rows.filter(h => matchesHistorySection(h.kind, section) && [h.actor_email, h.action, h.kind, h.slug, ...changeTypes(h)].join(' ').toLowerCase().includes(q.toLowerCase()))
+  const visibleRows = rows.filter(h => matchesHistorySection(h.kind, section) && [h.actor_email, h.action, h.kind === 'problem' ? 'interest' : h.kind, h.slug, ...changeTypes(h)].join(' ').toLowerCase().includes(q.toLowerCase()))
   return <section className="adm-card">
     <div className="adm-card-head"><div><h2>History</h2><p>Published website changes, with the editor and time.</p></div></div>
     <div className="adm-history-filter"><div className="adm-seg adm-seg--sm" role="group" aria-label="History section">
@@ -78,7 +78,7 @@ export function History() {
     </div><AdminSearch value={q} onChange={setQ} /></div>
     {error && <p className="adm-err">{error}</p>}
     <ul className="adm-list">{visibleRows.map(h => <li key={h.id} className="adm-row">
-      <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Hub' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>
+      <div className="adm-row-main adm-row-static"><b>{h.action} · {h.kind === 'home' ? 'Hub' : h.kind === 'problem' ? 'interest' : h.kind} · {h.slug}</b><span>{h.actor_email || 'System'} · {new Date(h.created_at).toLocaleString()}</span>
       {changeTypes(h).length > 0 && <span className="adm-change-tags">{changeTypes(h).map(t => <em key={t}>{t} {['Created', 'Removed', 'Restored', 'Shown on site', 'Hidden from site'].includes(t) ? '' : 'changed'}</em>)}</span>}</div>
       {(h.after || h.before) && <button className="adm-pill" type="button" onClick={() => undo(h)}>Undo</button>}
     </li>)}</ul>

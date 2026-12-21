@@ -158,7 +158,7 @@ export function recordTrail(path: string) {
   if (path === '/') { sessionStorage.setItem(TRAIL_KEY, '[]'); return }
   // Opening a section from the navigation starts a fresh trail, so an older
   // article never lingers behind a podcast episode.
-  if (DIR_LABELS[path] || /^\/(topics|problems)$/.test(path)) { sessionStorage.setItem(TRAIL_KEY, JSON.stringify([path])); return }
+  if (DIR_LABELS[path] || /^\/(topics|interests)$/.test(path)) { sessionStorage.setItem(TRAIL_KEY, JSON.stringify([path])); return }
   let trail = readJSON<string[]>(TRAIL_KEY, [])
   const i = trail.indexOf(path)
   trail = i >= 0 ? trail.slice(0, i + 1) : [...trail, path].slice(-6)

@@ -185,7 +185,7 @@ const STATIC: Record<string, { title: string; description: string; section?: str
   '/biohackers': { title: 'Top Biohackers: Experts & Speakers', description: 'Profiles of leading biohackers, longevity researchers and Biohackers World speakers, with their focus areas, backgrounds and links.', section: 'Top Biohackers' },
   '/social': { title: 'Follow Biohackers World', description: 'Find Biohackers World on Instagram, YouTube, podcasts and other social platforms for daily biohacking tips and conference updates.', section: 'Social' },
   '/reports': { title: 'Biohacking Reports & Industry Statistics', description: 'Industry statistics, original surveys and conference reports from Biohackers World.', section: 'Reports' },
-  '/about': { title: 'How the Biohacking Hub Works', description: 'The Biohacking Hub is organised around problems and goals, topics, and individual knowledge entries, so you can start from what you want to fix.', section: 'How the Hub works' },
+  '/about': { title: 'How the Biohacking Hub Works', description: 'The Biohacking Hub is organised around interests and goals, topics, and individual knowledge entries, so you can start from what you want to fix.', section: 'How the Hub works' },
   '/search': { title: 'Search', description: 'Search across supplements, compounds, biomarkers, protocols, articles, episodes and how-to guides.', noindex: true },
 }
 
@@ -224,7 +224,7 @@ export function pageSeo(pathname: string, search = ''): PageSeo {
     const description = seoDescription(t.summary || t.tagline)
     return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs(['Insights', '/knowledge-base'], [clean(t.name), path])] })
   }
-  if (section === 'problems') {
+  if (section === 'interests') {
     const pr = PR[slug]
     if (!pr) return missing(path)
     const title = `${pr.name}: Causes, Signs & What Helps`
@@ -242,7 +242,7 @@ export function sitemapEntries(): SitemapEntry[] {
   return [
     ...['/', '/blog', '/podcast', '/knowledge-base', '/biohackers', '/social', '/reports', '/about'].map((path) => ({ path })),
     ...topics.map((t) => ({ path: `/topics/${t.slug}` })),
-    ...problems.map((p) => ({ path: `/problems/${p.slug}` })),
+    ...problems.map((p) => ({ path: `/interests/${p.slug}` })),
     ...articles.map((a) => ({ path: `/articles/${a.slug}`, lastmod: day(a.date) })),
     ...episodes.map((p) => ({ path: `/podcast/${p.slug}`, lastmod: day(p.date) })),
     ...entities.map((e) => ({ path: `/knowledge/${e.slug}`, lastmod: day(e.updated) })),

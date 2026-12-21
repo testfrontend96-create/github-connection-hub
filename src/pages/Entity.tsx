@@ -58,7 +58,7 @@ export default function Entity() {
             {tl.length > 0 && <div className="side-block"><h4>Topics</h4>{tl.map((s: string) => <Link key={s} className="side-link" to={`/topics/${s}`}><span className="t">{T[s].name}</span><span>→</span></Link>)}</div>}
             {rel.length > 0 && <div className="side-block"><h4>Connected entities</h4>{rel.map((s: string) => <Link key={s} className="side-link" to={`/knowledge/${s}`}><span className="t">{E[s].name}</span><Tag kind={E[s].type} /></Link>)}</div>}
             {meas.length > 0 && <div className="side-block"><h4>{measLabel}</h4>{meas.map((s) => <Link key={s} className="side-link" to={`/knowledge/${s}`}><span className="t">{E[s].name}</span><span>→</span></Link>)}</div>}
-            {e._problems.length > 0 && <div className="side-block" style={{ background: 'var(--surface)', border: 0 }}><h4>Helps with</h4>{e._problems.map((s: string) => <Link key={s} className="side-link" to={`/problems/${s}`} style={{ borderColor: 'rgba(0,0,0,.07)' }}><span className="t">{PR[s].name}</span><span>→</span></Link>)}</div>}
+            {e._problems.length > 0 && <div className="side-block" style={{ background: 'var(--surface)', border: 0 }}><h4>Helps with</h4>{e._problems.map((s: string) => <Link key={s} className="side-link" to={`/interests/${s}`} style={{ borderColor: 'rgba(0,0,0,.07)' }}><span className="t">{PR[s].name}</span><span>→</span></Link>)}</div>}
             <div className="side-block"><h4>Entry details</h4>
               <a className="side-link" style={{ cursor: 'default' }}><span className="t">Type</span><Tag kind={e.type} /></a>
               {pretty(e.updated) && <a className="side-link" style={{ cursor: 'default' }}><span className="t">Updated</span><span>{pretty(e.updated)}</span></a>}

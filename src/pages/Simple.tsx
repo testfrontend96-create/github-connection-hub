@@ -39,7 +39,7 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
           <div className="prose">
             <p>Most health sites file everything by format — a blog here, a podcast there, a glossary somewhere else. The Biohacking Hub is built on three levels instead:</p>
             <ul>
-              <li><strong>Level 1 — Problems and goals.</strong> Poor sleep, brain fog, chronic stress, low energy, slow recovery, metabolic drift. Where most people actually start.</li>
+              <li><strong>Level 1 — Interests and goals.</strong> Poor sleep, brain fog, chronic stress, low energy, slow recovery, metabolic drift. Where most people actually start.</li>
               <li><strong>Level 2 — Topics.</strong> Sleep, longevity, cognition, metabolic health, skincare, nutrition. The subject areas that hold related knowledge together.</li>
               <li><strong>Level 3 — Knowledge entities.</strong> Individual supplements, compounds, biomarkers, protocols and concepts. Each is a page; each page is a node with edges to everything related.</li>
             </ul>

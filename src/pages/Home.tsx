@@ -164,10 +164,10 @@ export default function Home() {
             <div className="lead-head"><h2>{lead.t}</h2></div>
             <p>{clip(lead.d, 180)}</p>
           </Link>
-          <div className="tile tile--problems" id="problems">
+          <div className="tile tile--problems" id="interests">
             <h3 style={{ fontSize: '1.1rem' }}>{startHere.title}</h3>
             {startHere.body?.trim() && <p>{startHere.body}</p>}
-            <div className="prob-chips">{startHere.chips.map(slug => problems.find(p => p.slug === slug)).filter(Boolean).map((p) => <Link key={p.slug} to={`/problems/${p.slug}`}>{p.name}</Link>)}</div>
+            <div className="prob-chips">{startHere.chips.map(slug => problems.find(p => p.slug === slug)).filter(Boolean).map((p) => <Link key={p.slug} to={`/interests/${p.slug}`}>{p.name}</Link>)}</div>
           </div>
           <div className="tile tile--brief">
             <h3 style={{ fontSize: '1.1rem' }}>Five things to know</h3>

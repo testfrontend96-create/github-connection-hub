@@ -172,13 +172,13 @@ export const KIND_DEFS: KindDef[] = [
     ],
   },
   {
-    kind: 'problem', label: 'Problems', singular: 'problem',
-    title: (x) => x.name, sub: (x) => x.question || '', url: (s) => `/problems/${s}`,
+    kind: 'problem', label: 'Interests', singular: 'interest',
+    title: (x) => x.name, sub: (x) => x.question || '', url: (s) => `/interests/${s}`,
     fields: [
-      { k: 'name', label: 'Name', type: 'text', required: true, wide: true, ph: 'e.g. Low energy', group: { title: 'Basics', sub: 'Problem name, question and tagline in the page heading.' } },
+      { k: 'name', label: 'Name', type: 'text', required: true, wide: true, ph: 'e.g. Low energy', group: { title: 'Basics', sub: 'Interest name, question and tagline in the page heading.' } },
       { k: 'question', label: 'Question', type: 'text', wide: true, ph: 'e.g. Why am I always tired?' },
       { k: 'tagline', label: 'Tagline', type: 'text', wide: true, ph: 'A short line under the question' },
-      { k: 'summary', label: 'Summary', type: 'textarea', wide: true, ph: 'One or two sentences about the problem.', group: { title: 'Overview', sub: 'Summary, common signs and likely causes.' } },
+      { k: 'summary', label: 'Summary', type: 'textarea', wide: true, ph: 'One or two sentences about the interest.', group: { title: 'Overview', sub: 'Summary, common signs and likely causes.' } },
       { k: 'signs', label: 'Signs', type: 'list', min: 3, add: 'Add sign', bullet: true, wide: true, ph: 'A common sign' },
       { k: 'causes', label: 'Causes', type: 'list', min: 3, add: 'Add cause', bullet: true, wide: true, ph: 'A likely cause' },
       { k: 'topics', label: 'Topics', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Connections', sub: 'Topics and Insights entries linked from the page.' } },

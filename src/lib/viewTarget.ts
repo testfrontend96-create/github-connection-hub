@@ -22,7 +22,7 @@ const PAGES: Record<string, string> = {
   '/': 'home', '/blog': 'blog', '/podcast': 'podcast', '/knowledge-base': 'knowledge-base',
   '/biohackers': 'biohackers', '/reports': 'reports', '/social': 'social', '/about': 'about', '/search': 'search',
 }
-const DETAIL: Record<string, ViewKind> = { knowledge: 'entity', biohackers: 'biohacker', topics: 'topic', problems: 'problem' }
+const DETAIL: Record<string, ViewKind> = { knowledge: 'entity', biohackers: 'biohacker', topics: 'topic', interests: 'problem' }
 
 /** Article and episode pages record their own views, so they return null here. */
 export function viewTarget(path: string): ViewTarget | null {
