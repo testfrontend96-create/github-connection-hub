@@ -60,6 +60,7 @@ export function analyticsPath(kind: string, slug: string): string {
 /** A readable name: the item's own title when it is known, else the main page name or the address. */
 export function analyticsTitle(kind: string, slug: string, known?: { title?: string; name?: string }): string {
   if (kind === 'page') return MAIN_PAGE[slug] || slug
+  if (kind === 'biohacker') return known?.name || slug
   return known?.title || known?.name || slug
 }
 
