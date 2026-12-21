@@ -51,7 +51,7 @@ export function UpdateList() {
   return (
     <div className="ul-wrap">
       {!open ? (
-        <button type="button" className="ul-open" onClick={() => setOpen(true)}>Update list</button>
+        <button type="button" className="ul-open" onClick={() => setOpen(true)}>Add Biohacker</button>
       ) : (
         <div className="art-news art-news--full ul-box" ref={ref}>
           <div className="art-news-intro">
