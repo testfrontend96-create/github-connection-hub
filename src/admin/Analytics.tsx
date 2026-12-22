@@ -123,7 +123,7 @@ export function Analytics() {
           </button>)}
         </div>
       </div>}
-      {!source && (!section || section === 'hub') && <div className="adm-an-block">
+      {!source && section === 'hub' && <div className="adm-an-block">
         <h3>Hub activity</h3>
         <p className="adm-hint">Outbound opens from the Hub, separate from page views and time on page.</p>
         {activityError && <p className="adm-err">{activityError}</p>}
