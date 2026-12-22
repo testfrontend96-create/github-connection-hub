@@ -89,9 +89,8 @@ export function sortAnalyticsPages(pages: AnalyticsPage[]): AnalyticsPage[] {
 
 const SECTION_ORDER = ['page', 'article', 'episode', 'entity', 'biohacker', 'topic', 'problem']
 
-/** Group related directory and detail pages under their Admin Analytics section. */
+/** Keep directories in Main pages and group related detail pages together. */
 export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>): string {
-  if (page.kind === 'page' && page.slug === 'biohackers') return 'biohacker'
   if (page.kind === 'topic') return 'entity'
   return page.kind
 }

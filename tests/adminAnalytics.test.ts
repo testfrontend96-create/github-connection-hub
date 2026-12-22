@@ -65,11 +65,18 @@ describe('Admin analytics', () => {
     expect(analyticsSections([])).toEqual([{ kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 }])
   })
 
-  it('includes the Biohackers directory and profiles in the same section', () => {
+  it('keeps the Biohackers directory in Main pages and profiles in Biohackers', () => {
     const directory = page('page', 'biohackers', 8, 60)
     const profile = page('biohacker', 'someone', 3, 20)
-    expect([directory, profile].map(analyticsSectionKind)).toEqual(['biohacker', 'biohacker'])
-    expect(analyticsSections([directory, profile])).toEqual([{ kind: 'biohacker', label: 'Biohackers', views: 11, pages: 2, seconds: 80 }])
+    expect([directory, profile].map(analyticsSectionKind)).toEqual(['page', 'biohacker'])
+    expect(analyticsSectionLabel(directory)).toBe('Main pages')
+    expect(analyticsSectionLabel(profile)).toBe('Biohackers')
+    expect([directory, profile].filter(p => analyticsSectionKind(p) === 'page')).toEqual([directory])
+    expect([directory, profile].filter(p => analyticsSectionKind(p) === 'biohacker')).toEqual([profile])
+    expect(analyticsSections([directory, profile])).toEqual([
+      { kind: 'page', label: 'Main pages', views: 8, pages: 1, seconds: 60 },
+      { kind: 'biohacker', label: 'Biohackers', views: 3, pages: 1, seconds: 20 },
+    ])
     expect(analyticsPath(directory.kind, directory.slug)).toBe('/biohackers')
   })
 })
