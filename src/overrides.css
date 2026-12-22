@@ -2409,10 +2409,10 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 640px) {
   .page-head-title { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; position: relative; z-index: 3; }
   .page-head-title > h1 { flex: 1; min-width: 0; margin: 0; }
-  .mobile-search-trigger { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; margin-block: -18px; padding: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(255,255,255,.055); color: rgba(255,255,255,.82); cursor: pointer; }
-  .mobile-search-trigger:hover, .mobile-search-trigger[aria-expanded="true"] { background: rgba(255,255,255,.12); color: var(--white); }
+  .mobile-search-trigger { display: inline-flex; align-items: center; flex: none; justify-content: flex-end; width: 36px; height: 36px; margin-block: -18px; padding: 0; border: 0; border-radius: 8px; background: none; color: rgba(255,255,255,.82); cursor: pointer; }
+  .mobile-search-trigger:hover, .mobile-search-trigger[aria-expanded="true"] { color: var(--white); }
   .mobile-search-trigger:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
-  .mobile-search-trigger svg { width: 18px; height: 18px; }
+  .mobile-search-trigger svg { width: 23px; height: 23px; }
   /* The icon adds no height to the title row (negative block margins), so the band keeps its pre-icon height.
      The titles are nudged off their row's centre line; the icon follows so it sits level with the letters. */
   .home .hub-masthead .mobile-search-trigger { transform: translateY(6.25px); }
@@ -2422,14 +2422,17 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
   .biohackers-search.is-open .dir-search { display: flex; width: 100%; }
   .content-result-count, .kb-shell .content-result-count, .dir-count, .kb-count b { display: none; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head .page-head-title > h1 { padding-right: 48px; }
-  #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { right: 68px; }
+  #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { right: 74px; }
 @media (max-width: 600px) {
-  #main > .page-head .page-head-title > .mobile-search-trigger { position: relative; top: -8.5px; }
+  /* Same screen height as the Hub page's icon, so it never jumps between pages. */
+  #main > .page-head .page-head-title > .mobile-search-trigger { position: relative; top: -4.91px; }
 }
 /* Between phone and tablet the artwork keeps its own column, so the title row stays in the first one instead of spanning into a new row. */
 @media (min-width: 601px) and (max-width: 640px) {
   #main:has(.podcast-listing, .kb-head-icon) > .page-head .page-head-title { grid-column: 1; grid-row: 1; }
   #main:has(.podcast-listing, .kb-head-icon) > .page-head .page-head-title > h1 { padding-right: 0; }
+  #main:has(.podcast-listing, .kb-head-icon) > .page-head :is(.pod-logo, .kb-head-icon) { right: auto; }
+  #main > .page-head .page-head-title > .mobile-search-trigger { position: relative; top: -1.75px; }
 }
 /* Narrow phones: shrink the Hub title just enough to share its single line with the icon, keeping the row's height. */
 @media (max-width: 600px) {
