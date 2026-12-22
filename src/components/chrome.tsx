@@ -129,7 +129,7 @@ export function TopNav() {
         </div>}
       </header>
       {/* anchored to the page, not the fixed header: scrolls away with the heading band */}
-      {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
+      {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && pathname !== '/search' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
           <HubSectionNav activeHref={active?.[0]} />
           <Button className="hub-nav-integrated-search" aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search</span></Button>
@@ -163,14 +163,16 @@ export function useHueTracking() {
   return ref
 }
 
-export function PageHead({ accent, title, lede, children, compact = false }: {
-  accent?: string; crumbs?: [string, string | null][]; title?: string; lede?: string; children?: ReactNode; compact?: boolean
+export function PageHead({ accent, title, lede, children, compact = false, searchAction }: {
+  accent?: string; crumbs?: [string, string | null][]; title?: string; lede?: string; children?: ReactNode; compact?: boolean; searchAction?: ReactNode
 }) {
   const ref = useHueTracking()
   return (
     <section className={`page-head hub-hue${compact ? ' page-head--compact' : ''}`} ref={ref} style={accent ? { ['--sc' as any]: accent } : undefined}>
       <div className="wrap">
-        {title && <h1 className="display">{title}</h1>}
+        {title && (searchAction
+          ? <div className="page-head-title"><h1 className="display">{title}</h1>{searchAction}</div>
+          : <h1 className="display">{title}</h1>)}
         {lede && <p className="lede">{lede}</p>}
         {children}
       </div>

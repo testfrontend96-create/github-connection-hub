@@ -14,12 +14,21 @@ export function MoreLink({ to, href, children }: { to?: string; href?: string; c
     : <Link className="section-cta" to={to || '#'}>{body}</Link>
 }
 
-export function SearchField({ value, onChange, label, placeholder, onClear }: {
-  value: string; onChange: (value: string) => void; label: string; placeholder: string; onClear?: () => void
+export function SearchField({ value, onChange, label, placeholder, onClear, autoFocus = false }: {
+  value: string; onChange: (value: string) => void; label: string; placeholder: string; onClear?: () => void; autoFocus?: boolean
 }) {
   return <label className="dir-search content-search">
     <IconSearch />
-    <input type="search" aria-label={label} placeholder={placeholder} value={value} onChange={event => onChange(event.target.value)} />
+    <input type="search" aria-label={label} placeholder={placeholder} value={value} autoFocus={autoFocus} onChange={event => onChange(event.target.value)} />
     {value && <button className="dir-clear" type="button" aria-label="Clear search" onClick={() => (onClear ? onClear() : onChange(''))}><IconClose /></button>}
   </label>
+}
+
+export function MobileSearchButton({ open, onToggle, controls }: {
+  open: boolean; onToggle: () => void; controls: string
+}) {
+  return <button className="mobile-search-trigger" type="button" aria-label={open ? 'Close search' : 'Search'}
+    aria-expanded={open} aria-controls={controls} onClick={onToggle}>
+    {open ? <IconClose /> : <IconSearch />}
+  </button>
 }

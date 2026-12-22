@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { EpisodeCard } from '../components/ui'
-import { Button, SearchField } from '../components/controls'
+import { Button, MobileSearchButton, SearchField } from '../components/controls'
 import { episodes, PILLARS, T } from '../lib/data'
 import { filterEpisodes } from '../lib/browsing'
 import podLogo from '../assets/biohack-your-world-logo-white.svg.asset.json'
@@ -11,20 +11,22 @@ import { Img } from '../components/Img'
 export default function Podcast() {
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') || '')
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   useEffect(() => { const v = params.get('q'); if (v !== null) setQuery(v) }, [params])
   const [topic, setTopic] = useState(() => { const t = params.get('topic'); return t && T[t] ? t : 'all' })
   const hits = filterEpisodes(episodes, query, topic)
   return (
     <>
       <PageHead compact accent="#5757D7" title="Podcast"
-        lede="Conversations with researchers, physicians and practitioners on the science of biohacking.">
+        lede="Conversations with researchers, physicians and practitioners on the science of biohacking."
+        searchAction={<MobileSearchButton open={mobileSearchOpen} onToggle={() => setMobileSearchOpen(!mobileSearchOpen)} controls="podcast-mobile-search" />}>
         <span className="pod-logo"><Img src={podLogo.url} alt="Biohack Your World podcast" /></span>
         <HubSectionNav activeHref="/podcast" />
       </PageHead>
       <section className="section blog-listing podcast-listing"><div className="wrap">
         <div className="content-filter-bar">
-          <div className="podcast-search-row">
-            <SearchField label="Search" placeholder="Search" value={query} onChange={setQuery} />
+          <div id="podcast-mobile-search" className={`podcast-search-row mobile-search-panel${mobileSearchOpen ? ' is-open' : ''}`}>
+            <SearchField key={String(mobileSearchOpen)} autoFocus={mobileSearchOpen} label="Search" placeholder="Search" value={query} onChange={setQuery} />
             <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'episode' : 'episodes'}</p>
           </div>
           <div className="chip-row" aria-label="Episode topics">

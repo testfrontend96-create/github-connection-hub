@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { Tag, Mention } from '../components/ui'
-import { SearchField } from '../components/controls'
+import { MobileSearchButton, SearchField } from '../components/controls'
 import { KnowledgePicture as EntryPicture } from '../components/KnowledgePicture'
 import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
 import { filterKnowledge, knowledgeEntryKey } from '../lib/browsing'
@@ -27,6 +27,7 @@ export default function KnowledgeBase() {
   const rankingVersion = useTopicRankingVersion()
   const [params, setParams] = useSearchParams()
   const [q, setQ] = useState(params.get('q') || '')
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   useEffect(() => { const v = params.get('q'); if (v !== null) setQ(v) }, [params])
   const { hash } = useLocation()
   const kind = KINDS.includes(params.get('type') || '') ? params.get('type') || 'all' : 'all'
@@ -60,7 +61,8 @@ export default function KnowledgeBase() {
 
   return (    <>
       <PageHead compact accent="#4243B0" title="Insights"
-        lede="Decode the science of your potential">
+        lede="Decode the science of your potential"
+        searchAction={<MobileSearchButton open={mobileSearchOpen} onToggle={() => setMobileSearchOpen(!mobileSearchOpen)} controls="insights-mobile-search" />}>
         <svg className="kb-head-icon" viewBox="0 0 824 824" fill="none" aria-hidden="true">
           <path fill="currentColor" d="M370.8 710.357C359.127 699.828 352.146 686.667 349.857 670.873H474.143C471.855 686.667 464.873 699.828 453.2 710.357C441.527 720.885 427.793 726.15 412 726.15C396.207 726.15 382.473 720.885 370.8 710.357ZM311.833 640.103V605.77H512.167V640.103H311.833Z" />
           <path fill="currentColor" d="M216.987 433.973C235.756 466.704 269.391 493.713 301.893 515H530.107V480.667H311.85C285.986 462.127 258.072 439.467 244.11 412.687C230.148 385.907 223.167 357.067 223.167 326.167C223.167 273.522 241.478 228.889 278.1 192.267C314.722 155.644 359.356 137 412 137L420 103C343.5 103 296.983 124.63 253.723 167.89C210.463 211.15 188.833 263.909 188.833 326.167C188.833 365.307 198.218 401.242 216.987 433.973Z" />
@@ -76,8 +78,8 @@ export default function KnowledgeBase() {
       <section className="section--tight"><div className="wrap">
         <div className={'kb-shell kb-shell--' + statsLayout}><div className="kb-shell-main">
         <div className="content-filter-bar">
-          <div className="kb-search-row">
-            <SearchField label="Search" placeholder="Search" value={q} onChange={setQ} />
+          <div id="insights-mobile-search" className={`kb-search-row mobile-search-panel${mobileSearchOpen ? ' is-open' : ''}`}>
+            <SearchField key={String(mobileSearchOpen)} autoFocus={mobileSearchOpen} label="Search" placeholder="Search" value={q} onChange={setQ} />
             <p className="content-result-count" aria-live="polite"><span className="kb-count-desktop">Showing {hits.length} of {sorted.length} entries</span><span className="kb-count-mobile">{hits.length} of {sorted.length}</span></p>
           </div>
         </div>

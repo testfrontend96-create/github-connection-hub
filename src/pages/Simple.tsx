@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { PageHead } from '../components/chrome'
+import { HubSectionNav, PageHead } from '../components/chrome'
 import { Mention, ArticleCard, EpisodeCard, EntityCard } from '../components/ui'
 import { reports, howtos, entities, articles, episodes, pretty, clip, KIND_LABEL } from '../lib/data'
-import { SearchField } from '../components/controls'
+import { MobileSearchButton, SearchField } from '../components/controls'
 import { guideUrl } from '../lib/browsing'
 
 export default function Simple({ which }: { which: 'reports' | 'about' | 'search' }) {
   const [params, setParams] = useSearchParams()
   const q = params.get('q') || ''
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const setQ = (value: string) => setParams(value ? { q: value } : {}, { replace: true, preventScrollReset: true })
   if (which === 'reports') {
     return (
@@ -61,9 +62,14 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
   ].slice(0, 60)
   return (
     <>
-      <PageHead compact title="Search" lede="Search across supplements, compounds, biomarkers, protocols, articles, episodes and How To guides." />
+      <PageHead compact title="Search" lede="Search across supplements, compounds, biomarkers, protocols, articles, episodes and How To guides."
+        searchAction={<MobileSearchButton open={mobileSearchOpen} onToggle={() => setMobileSearchOpen(!mobileSearchOpen)} controls="search-page-mobile-search" />}>
+        <HubSectionNav />
+      </PageHead>
       <section className="section blog-listing search-page"><div className="wrap">
-        <SearchField label="Search" placeholder="Search" value={q} onChange={setQ} />
+        <div id="search-page-mobile-search" className={`mobile-search-panel${mobileSearchOpen ? ' is-open' : ''}`}>
+          <SearchField key={String(mobileSearchOpen)} autoFocus={mobileSearchOpen} label="Search" placeholder="Search" value={q} onChange={setQ} />
+        </div>
         <div className="grid g3" style={{ marginTop: 28 }}>
           {hits.map((h, i) => (
             <Link key={i} className="card" to={h.u}><span className={`tag tag--${h.kind}`}>{KIND_LABEL[h.kind] || h.kind[0].toUpperCase() + h.kind.slice(1)}</span><h3>{h.t}</h3><p>{h.d}</p></Link>

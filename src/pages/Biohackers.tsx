@@ -4,7 +4,7 @@ import { HubSectionNav, PageHead } from '../components/chrome'
 import { PersonPhoto, Mention, OpenBiohackerCard } from '../components/ui'
 import { IconArrow } from '../components/icons'
 import { UpdateList } from '../components/UpdateList'
-import { SearchField } from '../components/controls'
+import { MobileSearchButton, SearchField } from '../components/controls'
 import { hackers, E, personSortKey, clip } from '../lib/data'
 import { biohackerEntryName, isOpenBiohacker, sortBiohackerEntries } from '../lib/biohackerEntry'
 
@@ -13,6 +13,7 @@ const fold = (s: string) => (s || '').toLowerCase().normalize('NFD').replace(/[Ì
 export default function Biohackers() {
   const famous = useMemo(() => hackers.filter((b) => !b.speaker), [])
   const [q, setQ] = useState('')
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [sort, setSort] = useState<'az' | 'za'>('az')
   const [submissionOpen, setSubmissionOpen] = useState(false)
 
@@ -22,12 +23,15 @@ export default function Biohackers() {
 
   return (
     <>
-      <PageHead compact accent="#5757D7" title="Top Biohackers" lede="The best-known names in biohacking and longevity.">
+      <PageHead compact accent="#5757D7" title="Top Biohackers" lede="The best-known names in biohacking and longevity."
+        searchAction={<MobileSearchButton open={mobileSearchOpen} onToggle={() => setMobileSearchOpen(!mobileSearchOpen)} controls="biohackers-mobile-search" />}>
         <HubSectionNav activeHref="/biohackers" />
       </PageHead>
       <section className="section dir" data-noun="biohackers"><div className="wrap dir-wrap">
         <div className="dir-bar">
-          <SearchField label="Search" placeholder="Search" value={q} onChange={setQ} onClear={() => setQ('')} />
+          <div id="biohackers-mobile-search" className={`biohackers-search mobile-search-panel${mobileSearchOpen ? ' is-open' : ''}`}>
+            <SearchField key={String(mobileSearchOpen)} autoFocus={mobileSearchOpen} label="Search" placeholder="Search" value={q} onChange={setQ} onClear={() => setQ('')} />
+          </div>
           <div className="dir-controls">
             <div className="seg" role="group" aria-label="Sort by name">
               <button type="button" aria-pressed={sort === 'az'} onClick={() => setSort('az')}>Aâ€“Z</button>

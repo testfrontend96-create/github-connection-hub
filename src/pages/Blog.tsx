@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigationType, useSearchParams } from 'react-rou
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { ArticleCard, AuthorHover } from '../components/ui'
 import { articles, PILLARS, T, clip, pretty } from '../lib/data'
-import { Button, SearchField } from '../components/controls'
+import { Button, MobileSearchButton, SearchField } from '../components/controls'
 import { articleTopic, BLOG_INITIAL_ARTICLE_COUNT, filterArticles, moreBlogArticles } from '../lib/browsing'
 import { readBlogVisit, saveBlogVisit } from '../lib/blogVisit'
 import { changeBlogQuery, changeBlogTopic } from '../lib/blogFilters'
@@ -17,6 +17,7 @@ export default function Blog() {
   const navigationType = useNavigationType()
   const [saved] = useState(() => navigationType === 'POP' ? readBlogVisit(sessionStorage, key) : undefined)
   const [query, setQuery] = useState(saved?.query ?? params.get('q') ?? '')
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const topicParam = params.get('topic')
   const validTopic = (value?: string | null) => value && T[value] ? value : 'all'
   const [topic, setTopic] = useState(validTopic(saved?.topic ?? topicParam))
@@ -48,13 +49,14 @@ export default function Blog() {
   const [lead, ...rest] = hits.slice(0, shown)
   return (
     <>
-      <PageHead compact title="Blog" lede="Insights: the source to unleash your potential">
+      <PageHead compact title="Blog" lede="Insights: the source to unleash your potential"
+        searchAction={<MobileSearchButton open={mobileSearchOpen} onToggle={() => setMobileSearchOpen(!mobileSearchOpen)} controls="blog-mobile-search" />}>
         <HubSectionNav activeHref="/blog" />
       </PageHead>
       <section className="section blog-listing"><div className="wrap">
         <div className="content-filter-bar">
-          <div className="blog-search-row">
-            <SearchField label="Search" placeholder="Search" value={query} onChange={changeQuery} />
+          <div id="blog-mobile-search" className={`blog-search-row mobile-search-panel${mobileSearchOpen ? ' is-open' : ''}`}>
+            <SearchField key={String(mobileSearchOpen)} autoFocus={mobileSearchOpen} label="Search" placeholder="Search" value={query} onChange={changeQuery} />
             <p className="content-result-count" aria-live="polite">{hits.length} {hits.length === 1 ? 'article' : 'articles'}</p>
           </div>
           <div className="chip-row" aria-label="Article topics">

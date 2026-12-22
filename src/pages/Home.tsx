@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { MoreLink, SearchField } from '../components/controls'
+import { MobileSearchButton, MoreLink, SearchField } from '../components/controls'
 import { HubSearch } from '../components/HubSearch'
 import { HubSectionNav, useHueTracking } from '../components/chrome'
 import { guideUrl } from '../lib/browsing'
@@ -148,7 +148,7 @@ export default function Home() {
       <section className={`board on-dark hub-hue${headingOnly ? ' board--heading-only' : ''}`} ref={heroRef}>
         <div className="wrap">
         <div className="hub-masthead">
-          <h1>Biohacking Hub</h1>
+          <div className="page-head-title"><h1>Biohacking Hub</h1><MobileSearchButton open={hubOpen} onToggle={() => setHubOpen(!hubOpen)} controls="hub-search-dialog" /></div>
           <HubSectionNav activeHref="/" />
           <form role="search" onSubmit={event => { event.preventDefault(); setHubOpen(true) }}
             onFocusCapture={event => { if ((event.target as HTMLElement).tagName === 'INPUT') { (event.target as HTMLElement).blur(); setHubOpen(true) } }}>
