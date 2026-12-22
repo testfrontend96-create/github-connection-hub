@@ -32,6 +32,7 @@ import { adminSortOptions, sortAdminArticles, type ArticleSort } from './article
 import { contentFilterCounts, DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
 import { featureChooserFromParams, featureChooserParams } from './featureChooser'
+import { adminTabFromParams, adminTabParams, type AdminTab } from './navigation'
 import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
 import { AdminSearch } from './AdminSearch'
 import { popularSections } from './popularSections'
@@ -157,7 +158,7 @@ export default function Admin() {
 /* ---------------- workspace ---------------- */
 
 type View = 'panel' | 'split' | 'live'
-type Tab = 'home' | Kind | 'inbox' | 'admins' | 'history' | 'analytics' | 'instagram'
+type Tab = AdminTab
 
 function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user'] }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
@@ -231,7 +232,10 @@ function Dashboard({ session }: { session: Session }) {
   const { saveBar } = useDrafts()
   const [view, setView] = useState<View>('panel')
   const [swapped, setSwapped] = useState(false)
-  const [tab, setTab] = useState<Tab>('home')
+  const [params, setParams] = useSearchParams()
+  const selectedTab = adminTabFromParams(params)
+  const tab = (selectedTab === 'analytics' && !canViewCounts()) || (selectedTab === 'admins' && !canManageTeam()) ? 'home' : selectedTab
+  const setTab = (next: Tab) => setParams(previous => adminTabParams(previous, next))
   const body = <PanelBody session={session} tab={tab} setTab={setTab} />
   if (view === 'live') return (
     <main className="adm adm-full"><ViewSwitcher view={view} setView={setView} swapped={swapped} setSwapped={setSwapped} tab={tab} setTab={setTab} user={session.user} />{saveBar}<LivePane /></main>

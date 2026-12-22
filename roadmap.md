@@ -1,3 +1,6 @@
+# Admin page URLs
+- [x] Keep the selected Admin page in the URL; verified refresh across all main sections and Insights tabs, Analytics statistics, and browser Back/Forward.
+
 # Hub analytics grouping
 - [x] Keep Hub activity out of All so its original views, median time, total time and page table remain immediately visible.
 - [x] Group Social and Search pages under Hub; report Instagram and social-platform opens separately from page views.
