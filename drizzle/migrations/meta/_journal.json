@@ -148,6 +148,13 @@
       "when": 1797824517529,
       "tag": "0020_analytics_all_referrers",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797914755195,
+      "tag": "0021_analytics_hourly_day",
+      "breakpoints": true
     }
   ]
 }

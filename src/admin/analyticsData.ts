@@ -2,16 +2,18 @@
 import type { TrafficSource } from '../lib/trafficSource'
 export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; median_seconds: number | null; total_seconds: number; last_view: string | null }
 export type AnalyticsDay = { day: string; views: number; seconds: number }
+export type AnalyticsHour = { hour: string; views: number; seconds: number }
 export type AnalyticsData = {
   days: number
   totals: { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }
   pages: AnalyticsPage[]
   daily: AnalyticsDay[]
+  hourly: AnalyticsHour[]
   sources: { source: TrafficSource; views: number }[]
   referrers: { source: TrafficSource; referrer: string; views: number }[]
 }
 
-export const ANALYTICS_PERIODS: [number, string][] = [[7, '7 days'], [30, '30 days'], [90, '90 days']]
+export const ANALYTICS_PERIODS: [number, string][] = [[1, '1 day'], [7, '7 days'], [30, '30 days'], [90, '90 days']]
 
 /** Display every matching entry in screenfuls of 100, without limiting tracking. */
 export function analyticsPage<T>(items: T[], requested: number) {
@@ -32,6 +34,15 @@ export function analyticsDate(timestamp: string): string {
   }).formatToParts(date)
   const part = (type: string) => parts.find(p => p.type === type)?.value
   return `${part('year')}-${part('month')}-${part('day')}`
+}
+
+/** Label an hourly Analytics bar in the same Pacific calendar as its total. */
+export function analyticsHour(timestamp: string): string {
+  const date = new Date(timestamp)
+  if (!Number.isFinite(date.getTime())) return '—'
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: ANALYTICS_TIME_ZONE, hour: 'numeric', hour12: true,
+  }).format(date)
 }
 
 /** Publication calendar dates are already dates; only timestamps need Pacific conversion. */

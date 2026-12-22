@@ -8,7 +8,7 @@ import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, analyticsDate, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { ANALYTICS_PERIODS, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -43,9 +43,15 @@ export function Analytics() {
     <span>{result.start}–{result.end} of {result.total}</span>
     {result.count > 1 && <><button type="button" className="adm-pill" disabled={result.page === 1} onClick={() => setPage(key, result.page - 1)}>Previous</button><span>Page {result.page} of {result.count}</span><button type="button" className="adm-pill" disabled={result.page === result.count} onClick={() => setPage(key, result.page + 1)}>Next</button></>}
   </nav>
-  const viewScale = analyticsViewScale(data?.daily || [])
+  const hourly = data?.days === 1
+  const chartRows = hourly
+    ? (data.hourly || []).map(d => ({ key: d.hour, label: analyticsHour(d.hour), date: analyticsDate(d.hour), views: d.views }))
+    : (data?.daily || []).map(d => ({ key: d.day, label: d.day, date: '', views: d.views }))
+  const viewScale = analyticsViewScale(chartRows)
   const peak = viewScale[viewScale.length - 1]
-  const dateTicks = [...new Set([0, Math.floor(((data?.daily.length || 1) - 1) / 2), (data?.daily.length || 1) - 1])]
+  const chartTicks = [...new Set(hourly
+    ? [0, 6, 12, 18, chartRows.length - 1]
+    : [0, Math.floor((chartRows.length - 1) / 2), chartRows.length - 1])].filter(i => i >= 0 && i < chartRows.length)
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
@@ -76,16 +82,18 @@ export function Analytics() {
         <div><dt>Total time spent</dt><dd>{t.total_seconds > 0 ? longTime(t.total_seconds) : '—'}</dd></div>
       </dl>
       <div className="adm-an-block">
-        <h3>Views per day</h3>
-        <div className="adm-an-chart-frame" role="img" aria-label={`Views per day for the last ${data.days} days in Pacific Time. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
+        <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>
+        <div className="adm-an-chart-frame" role="img" aria-label={hourly
+          ? `Views per hour for 1 day in Pacific Time. Hour on the x axis; Views on the y axis, from 0 to ${peak}.`
+          : `Views per day for the last ${data.days} days in Pacific Time. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
           <span className="adm-an-y-label">Views</span>
           <div className="adm-an-y-scale">{[...viewScale].reverse().map(n => <span key={n}>{n.toLocaleString()}</span>)}</div>
           <div className="adm-an-chart">
             <div className="adm-an-grid" aria-hidden="true">{viewScale.map(n => <span key={n} />)}</div>
-            {data.daily.map((d) => <span key={d.day} data-tip={`${d.day} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
+            {chartRows.map((d) => <span key={d.key} data-tip={`${[d.date, d.label].filter(Boolean).join(' · ')} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
           </div>
-          <div className="adm-an-axis">{dateTicks.map(i => data.daily[i] && <span key={i} style={{ left: `${((i + .5) / data.daily.length) * 100}%` }}>{data.daily[i].day}</span>)}</div>
-          <span className="adm-an-x-label">Date (Pacific Time)</span>
+          <div className="adm-an-axis">{chartTicks.map(i => <span key={i} style={{ left: `${((i + .5) / chartRows.length) * 100}%` }}>{chartRows[i].label}</span>)}</div>
+          <span className="adm-an-x-label">{hourly ? 'Hour' : 'Date'} (Pacific Time)</span>
         </div>
       </div>
       {sections.length > 0 && <div className="adm-an-block">
