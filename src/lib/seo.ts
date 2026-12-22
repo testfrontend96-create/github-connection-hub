@@ -250,10 +250,9 @@ export function sitemapEntries(): SitemapEntry[] {
   ]
 }
 
-/** Host the sitemap and robots.txt are served from and list (chosen by the owner 2026-12-21);
- *  the Hub runs at this host's root, so no mount prefix. Canonical links stay on SITE_ORIGIN. */
-export const SITEMAP_ORIGIN = 'https://biohacking-hub.lovable.app'
-export const sitemapUrl = (path: string) => `${SITEMAP_ORIGIN}${path === '/' ? '/' : path.replace(/\/+$/, '')}`
+/** The sitemap lists each page at its public, canonical address (www.biohackers.world/hub/...),
+ *  the same address as the page's canonical link, so search engines accept the entries. */
+export const sitemapUrl = (path: string) => absoluteUrl(path)
 
 export function sitemapXml(entries: SitemapEntry[]): string {
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

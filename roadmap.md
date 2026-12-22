@@ -182,3 +182,10 @@
 - [x] Rename public and Admin labels and links; preserve existing content and stats.
 - [x] Move detail pages to /interests/:slug, redirect old addresses, and update canonical URLs and sitemap.
 - [x] Verify public links, redirects, Admin editing, Analytics and tests.
+
+# SEO specialist fixes
+- [x] Sitemap and robots.txt Sitemap line list www.biohackers.world/hub addresses; sitemap regenerated (468 pages), tests pass.
+- [x] 301 redirect list for all 181 blog posts saved to Files (hub-blog-301-redirects.csv); every old address checked live. Applying it happens on the main site (WordPress/Cloudflare).
+- [ ] Install GTM, Hyros and Yespo: waits on the IDs/snippets asked for in chat.
+- [ ] noindex header on /hub: added by the main site's forwarding, not this project; waits on the main-site owner.
+- [ ] Server-rendered pages for every visitor (TanStack Start upgrade): waits on the owner's go-ahead; bots on the Lovable host already get rendered pages, unverified through the /hub forwarding.

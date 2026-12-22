@@ -8,7 +8,7 @@
 
 # Search and sharing head data
 - Resolve every public page's title, description, canonical address, share image and structured data in `seo.ts` from the visited path, applied once by `components/Seo.tsx`; filtered or search views canonicalise to their directory, so pages never set head tags themselves (article previews excepted).
-- Keep the public origin for canonical links in `SITE_ORIGIN` and add the `HUB_PATH` prefix only in `absoluteUrl`; the sitemap and robots.txt list the root-hosted `SITEMAP_ORIGIN` (`sitemapUrl`), so page paths stay unprefixed and the prefix appears once; regenerate `public/sitemap.xml` with `bun scripts/generate-sitemap.ts` so it lists live content, with dates only from each item's own record.
+- Keep the public origin for canonical links in `SITE_ORIGIN` and add the `HUB_PATH` prefix only in `absoluteUrl`; the sitemap (`sitemapUrl`) and the robots.txt Sitemap line use the same canonical `absoluteUrl` addresses, since search engines ignore entries on another host; regenerate `public/sitemap.xml` with `bun scripts/generate-sitemap.ts` so it lists live content, with dates only from each item's own record.
 - Gate all search listing on `SEARCH_LISTING_OPEN` (`robotsFor`); it is open, so `public/sitemap.xml` ships and robots.txt names it. Closing it again also needs the static robots tag back in `index.html`, so nothing is indexed under a temporary address.
 
 # Live content
