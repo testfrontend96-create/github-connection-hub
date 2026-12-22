@@ -1,3 +1,7 @@
+# Hub analytics grouping
+- [x] Group Social and Search pages under Hub; report Instagram and social-platform opens separately from page views.
+- [x] Verify tracking eligibility, Admin-only aggregation, filtering and desktop/phone display.
+
 # Social platform ordering
 - [x] Add platform move controls and shared public ordering through staged publishing.
 - [x] Verify movement, data preservation, discard and desktop/phone controls; ten tests and browser checks passed, including shared public ordering.

@@ -2,13 +2,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../integrations/supabase/client'
-import { A, E, EP, H, KIND_LABEL, PR, T } from '../lib/data'
+import { A, E, EP, H, KIND_LABEL, PR, T, instagram, social } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
-import { ANALYTICS_PERIODS, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData } from './analyticsData'
+import { socialPlatformId } from '../lib/socialTracking'
+import { ANALYTICS_PERIODS, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -19,6 +20,8 @@ export function Analytics() {
   const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true })
   const [days, setDays] = useState(30)
   const [data, setData] = useState<AnalyticsData | null>(null)
+  const [activity, setActivity] = useState<HubActivity[] | null>(null)
+  const [activityError, setActivityError] = useState('')
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('')
@@ -34,6 +37,16 @@ export function Analytics() {
     })
     return () => { live = false }
   }, [days, source])
+  useEffect(() => {
+    let live = true
+    setActivityError('')
+    supabase.rpc('hub_activity_analytics', { _days: days }).then(({ data, error }) => {
+      if (!live) return
+      if (error || !data) setActivityError(error?.message || 'Hub activity is available to Admins only.')
+      else setActivity((data as unknown as HubActivityData).activity || [])
+    })
+    return () => { live = false }
+  }, [days])
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), publishDate: analyticsPublishDate(p.kind, KNOWN[p.kind]?.[p.slug]?.date), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
@@ -52,6 +65,11 @@ export function Analytics() {
   const chartTicks = [...new Set(hourly
     ? [0, 6, 12, 18, chartRows.length - 1]
     : [0, Math.floor((chartRows.length - 1) / 2), chartRows.length - 1])].filter(i => i >= 0 && i < chartRows.length)
+  const activityCounts = new Map((activity || []).map(row => [`${row.kind}:${row.slug}`, row]))
+  const activityRows = [
+    ...instagram.posts.map(post => ({ key: `instagram:${post.id}`, title: post.alt || `Post from @${instagram.account.handle}`, type: 'Instagram post', url: post.permalink, ...activityCounts.get(`instagram:${post.id}`) })),
+    ...social.map(platform => { const slug = socialPlatformId(platform); return { key: `social:${slug}`, title: platform.name, type: 'Social platform', url: platform.url, ...activityCounts.get(`social:${slug}`) } }),
+  ].filter(row => `${row.title} ${row.type}`.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => (b.opens || 0) - (a.opens || 0) || a.title.localeCompare(b.title))
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
@@ -104,6 +122,24 @@ export function Analytics() {
             <b>{s.label}</b><span>{formatViewStatistic(s.views)} views · {s.pages} {s.pages === 1 ? 'page' : 'pages'}</span>
           </button>)}
         </div>
+      </div>}
+      {!source && (!section || section === 'hub') && <div className="adm-an-block">
+        <h3>Hub activity</h3>
+        <p className="adm-hint">Outbound opens from the Hub, separate from page views and time on page.</p>
+        {activityError && <p className="adm-err">{activityError}</p>}
+        {!activity && !activityError && <p className="adm-hint">Loading…</p>}
+        {activity && <div className="adm-an-scroll">
+          <table className="adm-an-table">
+            <thead><tr><th>Item</th><th>Type</th><th className="num">Opens</th><th className="num">Last opened</th></tr></thead>
+            <tbody>{activityRows.map(row => <tr key={row.key}>
+              <td><a href={row.url} target="_blank" rel="noreferrer">{row.title}</a></td>
+              <td>{row.type}</td>
+              <td className="num">{(row.opens || 0).toLocaleString('en-US')}</td>
+              <td className="num">{row.last_open ? analyticsDate(row.last_open) : '—'}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>}
+        {activity && !activityRows.length && <p className="adm-hint">No Hub activity matches.</p>}
       </div>}
       <div className="adm-an-block">
         <h3>Pages</h3>

@@ -62,6 +62,15 @@ describe('Admin analytics', () => {
     expect([home, interest, directory].filter(p => analyticsSectionKind(p) === 'hub')).toEqual([home, interest])
   })
 
+  it('groups Social and Search with the Hub homepage and Interests', () => {
+    const home = page('page', 'home', 20, 100)
+    const social = page('page', 'social', 6, 30)
+    const search = page('page', 'search', 4, 20)
+    expect([home, social, search].map(analyticsSectionKind)).toEqual(['hub', 'hub', 'hub'])
+    expect([social, search].map(analyticsSectionLabel)).toEqual(['Hub', 'Hub'])
+    expect(analyticsSections([home, social, search])).toContainEqual({ kind: 'hub', label: 'Hub', views: 30, pages: 3, seconds: 150 })
+  })
+
   it('includes topic pages in Insights instead of a separate Topics section', () => {
     const entry = page('entity', 'zinc', 5, 20)
     const topic = page('topic', 'supplements', 7, 30)

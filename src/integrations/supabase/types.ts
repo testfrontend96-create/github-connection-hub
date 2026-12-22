@@ -323,6 +323,25 @@ export type Database = {
         }
         Relationships: []
       }
+      social_openings: {
+        Row: {
+          opened_at: string
+          platform: string
+          visit: string
+        }
+        ComputedFields: never
+        Insert: {
+          opened_at?: string
+          platform: string
+          visit: string
+        }
+        Update: {
+          opened_at?: string
+          platform?: string
+          visit?: string
+        }
+        Relationships: []
+      }
       submissions: {
         Row: {
           created_at: string
@@ -384,6 +403,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      hub_activity_analytics: { Args: { _days?: number }; Returns: Json }
       hub_analytics: { Args: { _days?: number }; Returns: Json }
       hub_analytics_sources: {
         Args: { _days?: number; _source?: string }
@@ -456,6 +476,15 @@ export type Database = {
           _agent: string
           _automated: boolean
           _post_id: string
+          _visit: string
+        }
+        Returns: undefined
+      }
+      record_social_open: {
+        Args: {
+          _agent: string
+          _automated: boolean
+          _platform: string
           _visit: string
         }
         Returns: undefined

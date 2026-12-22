@@ -22,6 +22,7 @@ import { Img } from '../components/Img'
 import { KnowledgePicture } from '../components/KnowledgePicture'
 import { useTopicRankingVersion } from '../lib/topicRanking'
 import { trackInstagramOpen } from '../lib/instagramTracking'
+import { socialPlatformId, trackSocialOpen } from '../lib/socialTracking'
 import {
   feed, problems, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip,
@@ -293,7 +294,7 @@ export default function Home() {
           <div className="sec-head"><h2>Social</h2><p className="q">Connect with the community wherever you already are</p><MoreLink to="/social">All platforms</MoreLink></div>
           <div className="social" style={{ paddingBottom: 30 }}>
             {social.map((s) => (
-              <a key={s.name} className="soc" href={s.url}><span className="soc-head"><SocLogo name={s.name} /><b>{s.name}</b></span><i>{s.handle}</i><span>{s.blurb}</span></a>
+              <a key={s.name} className="soc" href={s.url} onClick={() => trackSocialOpen(socialPlatformId(s))}><span className="soc-head"><SocLogo name={s.name} /><b>{s.name}</b></span><i>{s.handle}</i><span>{s.blurb}</span></a>
             ))}
           </div>
         </section>
