@@ -61,7 +61,7 @@ export function analyticsViewScale(daily: Pick<AnalyticsDay, 'views'>[]): number
 }
 
 export const SECTION_LABEL: Record<string, string> = {
-  page: 'Main pages', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Biohackers', problem: 'Interests',
+  page: 'Main pages', hub: 'Hub', article: 'Blog', episode: 'Podcast', entity: 'Insights', topic: 'Topics', biohacker: 'Biohackers',
 }
 const MAIN_PAGE: Record<string, string> = {
   home: 'Hub', blog: 'Blog', podcast: 'Podcast', 'knowledge-base': 'Insights', biohackers: 'Top Biohackers',
@@ -87,11 +87,12 @@ export function sortAnalyticsPages(pages: AnalyticsPage[]): AnalyticsPage[] {
   return [...pages].sort((a, b) => b.views - a.views || b.total_seconds - a.total_seconds || `${a.kind}:${a.slug}`.localeCompare(`${b.kind}:${b.slug}`))
 }
 
-const SECTION_ORDER = ['page', 'article', 'episode', 'entity', 'biohacker', 'topic', 'problem']
+const SECTION_ORDER = ['page', 'hub', 'article', 'episode', 'entity', 'biohacker', 'topic']
 
 /** Keep directories in Main pages and group related detail pages together. */
 export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>): string {
   if (page.kind === 'topic') return 'entity'
+  if (page.kind === 'problem' || (page.kind === 'page' && page.slug === 'home')) return 'hub'
   return page.kind
 }
 
@@ -105,6 +106,7 @@ export function analyticsSectionLabel(page: Pick<AnalyticsPage, 'kind' | 'slug'>
 /** Views and time per section, in navigation order rather than by popularity. */
 export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label: string; views: number; pages: number; seconds: number }[] {
   const out = new Map<string, { kind: string; label: string; views: number; pages: number; seconds: number }>()
+  out.set('hub', { kind: 'hub', label: SECTION_LABEL.hub, views: 0, pages: 0, seconds: 0 })
   out.set('biohacker', { kind: 'biohacker', label: SECTION_LABEL.biohacker, views: 0, pages: 0, seconds: 0 })
   for (const p of pages) {
     const kind = analyticsSectionKind(p)

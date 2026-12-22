@@ -18,6 +18,7 @@ describe('Admin analytics', () => {
     expect(analyticsSectionLabel(page('entity', 'missing', 1))).toBe('Insights')
     expect(analyticsSectionLabel(page('article', 'article', 1))).toBe('Blog')
     expect(analyticsSectionLabel(page('page', 'knowledge-base', 1))).toBe('Main pages')
+    expect(analyticsSectionLabel(page('page', 'home', 1))).toBe('Hub')
   })
   it('uses equal whole-view ticks from zero that cover the busiest day', () => {
     expect(analyticsViewScale([{ views: 73 }, { views: 2 }])).toEqual([0, 20, 40, 60, 80])
@@ -46,9 +47,19 @@ describe('Admin analytics', () => {
 
   it('totals views per section in the requested navigation order regardless of views', () => {
     const s = analyticsSections([page('article', 'a', 3), page('article', 'b', 4), page('page', 'home', 40)])
-    expect(s.map((x) => [x.label, x.views, x.pages])).toEqual([['Main pages', 40, 1], ['Blog', 7, 2], ['Biohackers', 0, 0]])
+    expect(s.map((x) => [x.label, x.views, x.pages])).toEqual([['Hub', 40, 1], ['Blog', 7, 2], ['Biohackers', 0, 0]])
     const sections = analyticsSections([page('biohacker', 'b', 100), page('entity', 'e', 90), page('episode', 'p', 80), page('article', 'a', 70), page('page', 'home', 1)])
-    expect(sections.map((x) => x.label)).toEqual(['Main pages', 'Blog', 'Podcast', 'Insights', 'Biohackers'])
+    expect(sections.map((x) => x.label)).toEqual(['Hub', 'Blog', 'Podcast', 'Insights', 'Biohackers'])
+  })
+
+  it('groups the Hub homepage and Interests under Hub without a separate Interests section', () => {
+    const home = page('page', 'home', 20, 100)
+    const interest = page('problem', 'low-energy', 5, 30)
+    const directory = page('page', 'blog', 8, 40)
+    expect([home, interest, directory].map(analyticsSectionKind)).toEqual(['hub', 'hub', 'page'])
+    expect(analyticsSections([home, interest, directory])).toContainEqual({ kind: 'hub', label: 'Hub', views: 25, pages: 2, seconds: 130 })
+    expect(analyticsSections([home, interest, directory]).map(s => s.label)).not.toContain('Interests')
+    expect([home, interest, directory].filter(p => analyticsSectionKind(p) === 'hub')).toEqual([home, interest])
   })
 
   it('includes topic pages in Insights instead of a separate Topics section', () => {
@@ -56,13 +67,17 @@ describe('Admin analytics', () => {
     const topic = page('topic', 'supplements', 7, 30)
     expect(analyticsSectionKind(topic)).toBe('entity')
     expect(analyticsSections([entry, topic])).toEqual([
+      { kind: 'hub', label: 'Hub', views: 0, pages: 0, seconds: 0 },
       { kind: 'entity', label: 'Insights', views: 12, pages: 2, seconds: 50 },
       { kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 },
     ])
   })
 
-  it('keeps Biohackers available when no visits have been recorded', () => {
-    expect(analyticsSections([])).toEqual([{ kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 }])
+  it('keeps Hub and Biohackers available when no visits have been recorded', () => {
+    expect(analyticsSections([])).toEqual([
+      { kind: 'hub', label: 'Hub', views: 0, pages: 0, seconds: 0 },
+      { kind: 'biohacker', label: 'Biohackers', views: 0, pages: 0, seconds: 0 },
+    ])
   })
 
   it('keeps the Biohackers directory in Main pages and profiles in Biohackers', () => {
@@ -75,6 +90,7 @@ describe('Admin analytics', () => {
     expect([directory, profile].filter(p => analyticsSectionKind(p) === 'biohacker')).toEqual([profile])
     expect(analyticsSections([directory, profile])).toEqual([
       { kind: 'page', label: 'Main pages', views: 8, pages: 1, seconds: 60 },
+      { kind: 'hub', label: 'Hub', views: 0, pages: 0, seconds: 0 },
       { kind: 'biohacker', label: 'Biohackers', views: 3, pages: 1, seconds: 20 },
     ])
     expect(analyticsPath(directory.kind, directory.slug)).toBe('/biohackers')
