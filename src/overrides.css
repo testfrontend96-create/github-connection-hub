@@ -2426,4 +2426,13 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 @media (max-width: 600px) {
   #main > .page-head .page-head-title > .mobile-search-trigger { position: relative; top: -8.5px; }
 }
+/* Between phone and tablet the artwork keeps its own column, so the title row stays in the first one instead of spanning into a new row. */
+@media (min-width: 601px) and (max-width: 640px) {
+  #main:has(.podcast-listing, .kb-head-icon) > .page-head .page-head-title { grid-column: 1; grid-row: 1; }
+  #main:has(.podcast-listing, .kb-head-icon) > .page-head .page-head-title > h1 { padding-right: 0; }
+}
+/* Narrow phones: shrink the Hub title just enough to share its single line with the icon, keeping the row's height. */
+@media (max-width: 600px) {
+  .home .hub-masthead .page-head-title > h1 { font-size: min(37.62px, calc((100vw - 96px) / 7.75)); line-height: 39.501px; white-space: nowrap; }
+}
 }
