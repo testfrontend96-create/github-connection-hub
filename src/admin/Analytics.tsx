@@ -2,13 +2,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../integrations/supabase/client'
-import { A, E, EP, H, KIND_LABEL, PR, T, instagram, social } from '../lib/data'
+import { A, E, EP, H, KIND_LABEL, PR, T, faqs, instagram, social } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
+import { combinedHubRows, type HubRow } from './hubAnalytics'
 import { ANALYTICS_PERIODS, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
@@ -40,6 +41,7 @@ export function Analytics() {
   useEffect(() => {
     let live = true
     setActivityError('')
+    setActivity(null)
     supabase.rpc('hub_activity_analytics', { _days: days }).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setActivityError(error?.message || 'Hub activity is available to Admins only.')
@@ -65,11 +67,16 @@ export function Analytics() {
   const chartTicks = [...new Set(hourly
     ? [0, 6, 12, 18, chartRows.length - 1]
     : [0, Math.floor((chartRows.length - 1) / 2), chartRows.length - 1])].filter(i => i >= 0 && i < chartRows.length)
-  const activityCounts = new Map((activity || []).map(row => [`${row.kind}:${row.slug}`, row]))
-  const activityRows = [
-    ...instagram.posts.map(post => ({ key: `instagram:${post.id}`, title: post.alt || `Post from @${instagram.account.handle}`, type: 'Instagram post', url: post.permalink, ...activityCounts.get(`instagram:${post.id}`) })),
-    ...social.map(platform => { const slug = socialPlatformId(platform); return { key: `social:${slug}`, title: platform.name, type: 'Social platform', url: platform.url, ...activityCounts.get(`social:${slug}`) } }),
-  ].filter(row => `${row.title} ${row.type}`.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => (b.opens || 0) - (a.opens || 0) || a.title.localeCompare(b.title))
+  const hubCatalog: HubRow[] = [
+    { key: 'page:home', title: 'Hub', type: 'Hub page', url: '/' },
+    { key: 'page:search', title: 'Search', type: 'Search', url: '/search' },
+    ...Object.values(PR).map((interest: any) => ({ key: `problem:${interest.slug}`, title: interest.title || interest.name || interest.slug, type: 'Interest', url: `/interests/${interest.slug}` })),
+    ...instagram.posts.map(post => ({ key: `instagram:${post.id}`, title: post.alt || `Post from @${instagram.account.handle}`, type: 'Instagram post', url: post.permalink, external: true })),
+    ...social.map(platform => ({ key: `social:${socialPlatformId(platform)}`, title: platform.name, type: 'Social media platform', url: platform.url, external: true })),
+    ...faqs.map(faq => ({ key: `faq:${faq.q}:/`, title: faq.q, type: 'FAQ', url: '/' })),
+  ]
+  const hubRows = combinedHubRows(pages, activity || [], hubCatalog, !!source).filter(row => `${row.title} ${row.type} ${row.url}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const hubPaged = analyticsPage(hubRows, Number(params.get('analyticsPage') || 1))
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
@@ -123,30 +130,24 @@ export function Analytics() {
           </button>)}
         </div>
       </div>}
-      {!source && section === 'hub' && <div className="adm-an-block">
-        <h3>Hub activity</h3>
-        <p className="adm-hint">Outbound opens from the Hub, separate from page views and time on page.</p>
-        {activityError && <p className="adm-err">{activityError}</p>}
-        {!activity && !activityError && <p className="adm-hint">Loading…</p>}
-        {activity && <div className="adm-an-scroll">
-          <table className="adm-an-table">
-            <thead><tr><th>Item</th><th>Type</th><th className="num">Opens</th><th className="num">Last opened</th></tr></thead>
-            <tbody>{activityRows.map(row => <tr key={row.key}>
-              <td><a href={row.url} target="_blank" rel="noreferrer">{row.title}</a></td>
-              <td>{row.type}</td>
-              <td className="num">{(row.opens || 0).toLocaleString('en-US')}</td>
-              <td className="num">{row.last_open ? analyticsDate(row.last_open) : '—'}</td>
-            </tr>)}</tbody>
-          </table>
-        </div>}
-        {activity && !activityRows.length && <p className="adm-hint">No Hub activity matches.</p>}
-      </div>}
       <div className="adm-an-block">
-        <h3>Pages</h3>
+        <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
+        {section === 'hub' && <><p className="adm-hint">Page views and time alongside Instagram opens, FAQ expansions and social platform opens.</p>{source && <p className="adm-hint">Opens and expansions have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
         <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         <div className="adm-an-scroll">
           <table className="adm-an-table">
-            <thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
+            {section === 'hub' ? <>
+              <thead><tr><th>Item</th><th>Type</th><th className="num">Views</th><th className="num">Opens / expansions</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last activity</th></tr></thead>
+              <tbody>{hubPaged.items.map(row => <tr key={row.key}>
+                <td><a href={row.external ? row.url : hubPath(row.url)} target="_blank" rel="noreferrer">{row.title}</a>{!row.external && <small>{row.url}</small>}</td>
+                <td>{row.type}</td>
+                <td className="num">{formatViewStatistic(row.views)}</td>
+                <td className="num">{formatViewStatistic(row.opens)}</td>
+                <td className="num">{formatTimeStatistic(row.median_seconds)}</td>
+                <td className="num">{row.total_seconds > 0 ? longTime(row.total_seconds) : '—'}</td>
+                <td className="num">{row.last ? analyticsDate(row.last) : '—'}</td>
+              </tr>)}</tbody>
+            </> : <><thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{paged.items.map((p) => <tr key={`${p.kind}:${p.slug}`}>
               <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small>{p.publishDate && <small>Published <time dateTime={p.publishDate}>{p.publishDate}</time></small>}</td>
               <td>{p.sectionLabel}</td>
@@ -154,11 +155,11 @@ export function Analytics() {
               <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
               <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>
               <td className="num">{p.last_view ? analyticsDate(p.last_view) : '—'}</td>
-            </tr>)}</tbody>
+            </tr>)}</tbody></>}
           </table>
         </div>
-        {pagination(paged, 'analyticsPage', 'Pages')}
-        {!shown.length && <p className="adm-hint">{pages.length ? 'No pages match.' : 'No visits recorded in this period yet.'}</p>}
+        {pagination(section === 'hub' ? hubPaged : paged, 'analyticsPage', section === 'hub' ? 'Hub activity' : 'Pages')}
+        {!(section === 'hub' ? hubRows : shown).length && <p className="adm-hint">{pages.length ? 'No pages match.' : 'No visits recorded in this period yet.'}</p>}
       </div>
     </>}
   </section>

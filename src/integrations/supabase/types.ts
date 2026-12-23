@@ -135,6 +135,28 @@ export type Database = {
         }
         Relationships: []
       }
+      faq_openings: {
+        Row: {
+          opened_at: string
+          page: string
+          question: string
+          visit: string
+        }
+        ComputedFields: never
+        Insert: {
+          opened_at?: string
+          page: string
+          question: string
+          visit: string
+        }
+        Update: {
+          opened_at?: string
+          page?: string
+          question?: string
+          visit?: string
+        }
+        Relationships: []
+      }
       home_features: {
         Row: {
           item_kind: string | null
@@ -467,6 +489,16 @@ export type Database = {
         }[]
       }
       publish_admin_changes: { Args: { changes: Json }; Returns: undefined }
+      record_faq_open: {
+        Args: {
+          _agent: string
+          _automated: boolean
+          _page: string
+          _question: string
+          _visit: string
+        }
+        Returns: undefined
+      }
       record_hub_view: {
         Args: { _kind: string; _slug: string }
         Returns: undefined

@@ -17,6 +17,7 @@ import { imageSrc } from '../lib/images'
 import { readArticlePreview } from '../lib/articlePreview'
 import { rankArticleTags } from '../lib/articleTagRelevance'
 import { ArticleTags } from '../components/ArticleTags'
+import { trackFaqOpen } from '../lib/faqTracking'
 
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
@@ -211,7 +212,7 @@ function Faq({ items }: { items: { q: string; a: string }[] }) {
       <h2 id="art-faq-h">Frequently asked questions</h2>
       {items.map((f, i) => (
         <details key={i} className="art-faq-item" open={i === 0}>
-          <summary>{f.q}</summary>
+          <summary onClick={event => { if (!(event.currentTarget.parentElement as HTMLDetailsElement).open) trackFaqOpen(f.q) }}>{f.q}</summary>
           <p>{f.a}</p>
         </details>
       ))}

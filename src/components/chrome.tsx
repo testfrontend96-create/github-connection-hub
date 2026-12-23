@@ -207,7 +207,7 @@ export function Footer() {
             <a href={ACADEMY_URL}>Academy</a>
             <a href={`${BRAND_URL}/community`}>Community</a>
             <a href={`${BRAND_URL}/shop`}>Biohack Store</a>
-            <Link to="/blog">Blog</Link>
+            <Link to="/">Biohacking Hub</Link>
             <a href={`${BRAND_URL}/about-us`}>About Us</a>
           </div>
         </div>

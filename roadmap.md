@@ -1,3 +1,8 @@
+# Combined Hub Analytics
+- [x] Combine Hub page metrics and interactions in one paginated table; desktop/phone and All statistics verified.
+- [x] Track deliberate FAQ expansions across public accordions with Admin-only counts; 12 tests and all three public accordion paths verified.
+- [x] Rename shared footer Blog link to Biohacking Hub and verify.
+
 # Admin page URLs
 - [x] Keep the selected Admin page in the URL; verified refresh across all main sections and Insights tabs, Analytics statistics, and browser Back/Forward.
 

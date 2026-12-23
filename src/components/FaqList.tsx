@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Mention } from './ui'
 import { IconArrow } from './icons'
 import { E, A } from '../lib/data'
+import { trackFaqOpen } from '../lib/faqTracking'
 
 export type FaqItem = { q: string; a: string; topic: string; entities: string[]; href?: string; entity?: string }
 
@@ -15,7 +16,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
     const art = mentions.flatMap(x => E[x]._articles || []).find(a => a in A)
     const answerId = `${id}-${i}`
     return <li key={`${it.q}-${i}`} className={'fq' + (isOpen ? ' is-open' : '')}>
-      <button className="fq-q" type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => setOpen(isOpen ? null : it.q)}>
+      <button className="fq-q" type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => { if (!isOpen) trackFaqOpen(it.q); setOpen(isOpen ? null : it.q) }}>
         <span className="fq-text">{it.q}</span><span className="fq-topic">{it.topic}</span><span className="fq-icon" aria-hidden="true" />
       </button>
       <div className="fq-a" id={answerId} role="region" aria-hidden={!isOpen}><div className="fq-a-in">

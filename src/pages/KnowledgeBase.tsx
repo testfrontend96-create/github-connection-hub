@@ -7,6 +7,7 @@ import { KnowledgePicture as EntryPicture } from '../components/KnowledgePicture
 import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib/data'
 import { filterKnowledge, knowledgeEntryKey } from '../lib/browsing'
 import { useTopicRankingVersion } from '../lib/topicRanking'
+import { trackFaqOpen } from '../lib/faqTracking'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'device', 'diagnostic', 'environmental', 'howto', 'faq']
 const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'device', 'diagnostic', 'environmental', 'concept', 'howto', 'faq']
@@ -87,7 +88,7 @@ export default function KnowledgeBase() {
           {hits.map((e) => e.type === 'howto' || e.type === 'faq' ? (
             <article key={knowledgeEntryKey(e)} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
               <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
-                onClick={() => setOpenSlug(openSlug === e.slug ? null : e.slug)}>
+                onClick={() => { if (e.type === 'faq' && openSlug !== e.slug) trackFaqOpen(e.name); setOpenSlug(openSlug === e.slug ? null : e.slug) }}>
                 {e.type !== 'faq' && <EntryPicture entry={e} />}
                 <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div><div className="erow-side">
                   <Tag kind={e.type} />
