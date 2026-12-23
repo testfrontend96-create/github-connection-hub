@@ -7,7 +7,7 @@ export type HubRow = {
 export type HubPage = AnalyticsPage & { title: string; path: string }
 export const hubActivityKey = (row: Pick<HubActivity, 'kind' | 'slug' | 'path'>) => `${row.kind}:${row.slug}${row.kind === 'faq' ? `:${row.path}` : ''}`
 
-/** Mix interactions and pages without pretending that an expansion is a page view. */
+/** FAQ views count deliberate expansions; outbound opens remain separate from views. */
 export function combinedHubRows(pages: HubPage[], activity: HubActivity[], catalog: HubRow[], sourceFiltered = false): HubRow[] {
   const rows = new Map(catalog.map(row => [row.key, { ...row }]))
   for (const page of pages.filter(p => analyticsSectionKind(p) === 'hub')) {
@@ -17,7 +17,12 @@ export function combinedHubRows(pages: HubPage[], activity: HubActivity[], catal
   for (const event of activity) {
     const key = hubActivityKey(event)
     const row = rows.get(key) || { key, title: event.slug, type: event.kind === 'faq' ? 'FAQ' : event.kind === 'instagram' ? 'Instagram post' : 'Social media platform', url: event.path || '/', external: event.kind !== 'faq' }
-    rows.set(key, { ...row, opens: sourceFiltered ? undefined : event.opens, last: sourceFiltered ? undefined : event.last_open })
+    rows.set(key, { ...row,
+      ...(event.kind === 'faq'
+        ? { views: sourceFiltered ? undefined : event.opens, opens: undefined }
+        : { opens: sourceFiltered ? undefined : event.opens }),
+      last: sourceFiltered ? undefined : event.last_open,
+    })
   }
   return [...rows.values()].sort((a, b) => (b.views || b.opens || 0) - (a.views || a.opens || 0) || a.title.localeCompare(b.title) || a.key.localeCompare(b.key))
 }

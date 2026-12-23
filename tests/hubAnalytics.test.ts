@@ -14,7 +14,7 @@ describe('Combined Hub table', () => {
     expect(rows.map(r => r.type).sort()).toEqual(['FAQ', 'Instagram post', 'Interest', 'Search', 'Social media platform'])
     expect(rows.find(r => r.type === 'Interest')).toMatchObject({ views: 12, median_seconds: 10, total_seconds: 60 })
     expect(rows.find(r => r.type === 'Instagram post')).toMatchObject({ opens: 7 })
-    expect(rows.find(r => r.type === 'FAQ')?.views).toBeUndefined()
+    expect(rows.find(r => r.type === 'FAQ')).toMatchObject({ views: 3, opens: undefined })
     expect(rows.filter(r => r.key === 'problem:low-energy')).toHaveLength(1)
   })
   test('does not invent interaction traffic sources or time statistics', () => {
@@ -27,5 +27,12 @@ describe('Combined Hub table', () => {
     const rows = combinedHubRows([{ ...page, kind: 'article' }], ['/', '/articles/test'].map(path => ({ kind: 'faq' as const, slug: 'Same question', path, opens: 1, last_open: null })), [])
     expect(rows).toHaveLength(2)
     expect(new Set(rows.map(r => r.key)).size).toBe(2)
+    expect(rows.every(r => r.views === 1 && r.opens === undefined)).toBe(true)
+  })
+  test('does not attribute FAQ expansion views to a selected traffic source', () => {
+    const rows = combinedHubRows([], [{ kind: 'faq', slug: 'Question', path: '/', opens: 2, last_open: '2026-12-23' }], [], true)
+    expect(rows[0].views).toBeUndefined()
+    expect(rows[0].opens).toBeUndefined()
+    expect(rows[0].last).toBeUndefined()
   })
 })
