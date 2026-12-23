@@ -1,5 +1,6 @@
 import { isLikelyBot, shouldCountView, type ViewKind } from './viewTarget'
-import { currentTrafficArrival, pageViewArrival } from './trafficSource'
+import { currentTrafficArrival, currentVisit } from './trafficSource'
+import { recordView, viewRecord } from './viewRecorder'
 // Content edits made in the admin panel, loaded before the site renders.
 // Built-in JSON stays the base; rows here add, replace, hide or delete items.
 import { supabase } from '../integrations/supabase/client'
@@ -174,12 +175,11 @@ export const popular = (kind: 'article' | 'episode' | 'social') => remote.popula
 /** Records one page view for "most popular" (fire-and-forget). */
 export function trackView(kind: ViewKind, slug: string) {
   if (typeof window === 'undefined' || !slug) return
-  const automated = isLikelyBot(navigator.userAgent, navigator.webdriver)
   const key = `hv2:${kind}:${slug}`
   const now = Date.now()
   if (!shouldCountView(sessionStorage.getItem(key), now)) return
   sessionStorage.setItem(key, String(now))
-  supabase.from('page_views').insert({ kind, slug, ...pageViewArrival(currentTrafficArrival(), automated) }).then(() => {})
+  recordView(viewRecord(kind, slug, currentTrafficArrival(), currentVisit(), isLikelyBot(navigator.userAgent, navigator.webdriver), navigator.userAgent || ''))
 }
 
 /** Saves a public form entry (Update list, newsletter) for the admin Inbox. */

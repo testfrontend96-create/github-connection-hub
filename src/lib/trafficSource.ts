@@ -34,11 +34,16 @@ export function classifyTrafficArrival(url: string, referrer: string, previousPa
 let currentPath = ''
 let previousBrowserPath = ''
 let arrival: TrafficArrival = { source: 'unknown', referrer: '' }
+let visit = ''
+const newVisit = () => { try { return crypto.randomUUID() } catch { return '' } }
 /** Run before the page's view/time effects; repeated renders retain the arrival. */
 export function beginTrafficArrival(path: string) {
   if (path === currentPath) return
   arrival = classifyTrafficArrival(window.location.href, document.referrer, previousBrowserPath)
   currentPath = path
+  visit = newVisit()
   previousBrowserPath = window.location.pathname
 }
 export const currentTrafficArrival = () => ({ ...arrival })
+/** One id per page arrival, shared by the view and its reading time so the two can be matched. */
+export const currentVisit = () => visit || (visit = newVisit())

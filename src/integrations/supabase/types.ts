@@ -242,7 +242,9 @@ export type Database = {
       page_time: {
         Row: {
           id: number
+          interacted: boolean
           kind: string
+          original_source: string | null
           recorded_at: string
           referrer: string
           seconds: number
@@ -253,7 +255,9 @@ export type Database = {
         ComputedFields: never
         Insert: {
           id?: never
+          interacted?: boolean
           kind: string
+          original_source?: string | null
           recorded_at?: string
           referrer?: string
           seconds: number
@@ -263,7 +267,9 @@ export type Database = {
         }
         Update: {
           id?: never
+          interacted?: boolean
           kind?: string
+          original_source?: string | null
           recorded_at?: string
           referrer?: string
           seconds?: number
@@ -275,29 +281,44 @@ export type Database = {
       }
       page_views: {
         Row: {
+          agent: string | null
+          bot_reason: string | null
           id: number
           kind: string
+          original_source: string | null
           referrer: string
           slug: string
           source: string
           viewed_at: string
+          visit: string | null
+          visitor: string | null
         }
         ComputedFields: never
         Insert: {
+          agent?: string | null
+          bot_reason?: string | null
           id?: number
           kind: string
+          original_source?: string | null
           referrer?: string
           slug: string
           source?: string
           viewed_at?: string
+          visit?: string | null
+          visitor?: string | null
         }
         Update: {
+          agent?: string | null
+          bot_reason?: string | null
           id?: number
           kind?: string
+          original_source?: string | null
           referrer?: string
           slug?: string
           source?: string
           viewed_at?: string
+          visit?: string | null
+          visitor?: string | null
         }
         Relationships: []
       }
@@ -413,6 +434,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      classify_bot_views: { Args: Record<PropertyKey, never>; Returns: number }
+      classify_bot_views_internal: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       decline_admin_request: {
         Args: { target_user: string }
         Returns: undefined
@@ -511,6 +537,19 @@ export type Database = {
           _visit: string
         }
         Returns: undefined
+      }
+      record_page_view: {
+        Args: {
+          _agent: string
+          _kind: string
+          _reason: string
+          _referrer: string
+          _slug: string
+          _source: string
+          _visit: string
+          _visitor: string
+        }
+        Returns: string
       }
       record_social_open: {
         Args: {

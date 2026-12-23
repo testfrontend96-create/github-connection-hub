@@ -202,3 +202,8 @@
 - [ ] Install GTM, Hyros and Yespo: waits on the IDs/snippets asked for in chat.
 - [ ] noindex header on /hub: added by the main site's forwarding, not this project; waits on the main-site owner.
 - [ ] Server-rendered pages for every visitor (TanStack Start upgrade): waits on the owner's go-ahead; bots on the Lovable host already get rendered pages, unverified through the /hub forwarding.
+
+# Bot classification
+- [x] Re-evaluate every saved view: 485 of 773 are Bots, each with a reason and its earlier source; read-only SQL checks pass.
+- [x] Upgrade tracking: server-side check for known crawlers, automation and bursts; views linked to reading time and interaction; settled views re-checked when Analytics opens. Rule tests, live function checks and browser checks pass.
+- [ ] Takes effect for live visitors once the site is published; until then the old recording continues and is still re-checked.

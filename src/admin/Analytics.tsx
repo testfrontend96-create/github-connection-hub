@@ -15,6 +15,8 @@ import { ANALYTICS_PERIODS, analyticsDate, analyticsHour, analyticsPage, analyti
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
 
+let botSweep: Promise<void> | null = null
+
 export function Analytics() {
   const [params, setParams] = useSearchParams()
   const setPage = (key: string, n: number) => setParams(previous => { const next = new URLSearchParams(previous); next.set(key, String(n)); return next }, { replace: true })
@@ -31,7 +33,9 @@ export function Analytics() {
     let live = true
     setError('')
     setData(null)
-    supabase.rpc('hub_analytics_sources', { _days: days, _source: source || null }).then(({ data, error }) => {
+    // Settled views are re-checked for bots once per visit to Analytics, before the figures load.
+    botSweep ||= Promise.resolve(supabase.rpc('classify_bot_views')).then(() => {}, () => {})
+    botSweep.then(() => supabase.rpc('hub_analytics_sources', { _days: days, _source: source || null })).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setError(error?.message || 'Analytics are available to Admins only.')
       else setData(data as unknown as AnalyticsData)
