@@ -7,7 +7,7 @@ export type HubRow = {
 export type HubPage = AnalyticsPage & { title: string; path: string }
 export const hubActivityKey = (row: Pick<HubActivity, 'kind' | 'slug' | 'path'>) => `${row.kind}:${row.slug}${row.kind === 'faq' ? `:${row.path}` : ''}`
 
-/** FAQ views count deliberate expansions; outbound opens remain separate from views. */
+/** FAQ expansions appear in both views and opens; outbound opens remain separate from views. */
 export function combinedHubRows(pages: HubPage[], activity: HubActivity[], catalog: HubRow[], sourceFiltered = false): HubRow[] {
   const rows = new Map(catalog.map(row => [row.key, { ...row }]))
   for (const page of pages.filter(p => analyticsSectionKind(p) === 'hub')) {
@@ -19,7 +19,7 @@ export function combinedHubRows(pages: HubPage[], activity: HubActivity[], catal
     const row = rows.get(key) || { key, title: event.slug, type: event.kind === 'faq' ? 'FAQ' : event.kind === 'instagram' ? 'Instagram post' : 'Social media platform', url: event.path || '/', external: event.kind !== 'faq' }
     rows.set(key, { ...row,
       ...(event.kind === 'faq'
-        ? { views: sourceFiltered ? undefined : event.opens, opens: undefined }
+        ? { views: sourceFiltered ? undefined : event.opens, opens: sourceFiltered ? undefined : event.opens }
         : { opens: sourceFiltered ? undefined : event.opens }),
       last: sourceFiltered ? undefined : event.last_open,
     })

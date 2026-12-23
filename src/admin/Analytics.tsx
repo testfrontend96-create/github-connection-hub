@@ -132,7 +132,7 @@ export function Analytics() {
       </div>}
       <div className="adm-an-block">
         <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
-        {section === 'hub' && <><p className="adm-hint">FAQ views count expansions. Instagram and social platform opens are listed separately from views and page time.</p>{source && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
+        {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{source && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
         <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         <div className="adm-an-scroll">
           <table className="adm-an-table">
