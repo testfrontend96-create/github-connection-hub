@@ -1,3 +1,6 @@
+# Missing FAQ expansions
+- [x] Normalize missing browser automation flags for FAQ/Instagram/social saves; reproduced rejection, verified actual FAQ save and Analytics view, and passed regression tests.
+
 # Combined Hub Analytics
 - [x] Combine Hub page metrics and interactions in one paginated table; desktop/phone and All statistics verified.
 - [x] Track deliberate FAQ expansions across public accordions with Admin-only counts; 12 tests and all three public accordion paths verified.

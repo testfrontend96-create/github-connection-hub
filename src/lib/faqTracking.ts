@@ -18,6 +18,6 @@ export function trackFaqOpen(question: string) {
     const key = 'hub-faq-visit'
     let visit = sessionStorage.getItem(key)
     if (!visit) { visit = crypto.randomUUID(); sessionStorage.setItem(key, visit) }
-    void supabase.rpc('record_faq_open', { _question: question.trim(), _page: page, _visit: visit, _agent: navigator.userAgent, _automated: navigator.webdriver }).then(() => {})
+    void supabase.rpc('record_faq_open', { _question: question.trim(), _page: page, _visit: visit, _agent: navigator.userAgent, _automated: navigator.webdriver === true }).then(() => {})
   } catch { /* Tracking must not prevent opening an answer. */ }
 }

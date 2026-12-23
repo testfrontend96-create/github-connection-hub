@@ -13,5 +13,5 @@ export function trackInstagramOpen(id: string) {
   const key = 'hub-instagram-visit'
   let visit = sessionStorage.getItem(key)
   if (!visit) { visit = crypto.randomUUID(); sessionStorage.setItem(key, visit) }
-  void supabase.rpc('record_instagram_open', { _post_id: id, _visit: visit, _agent: navigator.userAgent, _automated: navigator.webdriver }).then(() => {})
+  void supabase.rpc('record_instagram_open', { _post_id: id, _visit: visit, _agent: navigator.userAgent, _automated: navigator.webdriver === true }).then(() => {})
 }

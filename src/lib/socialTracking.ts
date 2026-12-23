@@ -17,5 +17,5 @@ export function trackSocialOpen(platform: string) {
   const key = 'hub-social-visit'
   let visit = sessionStorage.getItem(key)
   if (!visit) { visit = crypto.randomUUID(); sessionStorage.setItem(key, visit) }
-  void supabase.rpc('record_social_open', { _platform: platform, _visit: visit, _agent: navigator.userAgent, _automated: navigator.webdriver }).then(() => {})
+  void supabase.rpc('record_social_open', { _platform: platform, _visit: visit, _agent: navigator.userAgent, _automated: navigator.webdriver === true }).then(() => {})
 }
