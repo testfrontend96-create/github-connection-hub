@@ -1,3 +1,8 @@
+# Analytics Bot category
+- [x] Rename Unknown (old data) to Unknown without reclassifying unrelated records.
+- [x] Add Bots as a separate source and categorize the confirmed 121-view episode crawl.
+- [x] Verify source filtering, future automated-view categorization and Admin display; 35 tests, five SQL checks and signed-in 1-day Bots/Unknown checks passed.
+
 # Missing FAQ expansions
 - [x] Normalize missing browser automation flags for FAQ/Instagram/social saves; reproduced rejection, verified actual FAQ save and Analytics view, and passed regression tests.
 
