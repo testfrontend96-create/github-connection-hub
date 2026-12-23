@@ -4,6 +4,8 @@
 // inbound blog/podcast/report/how-to reference is attached, exactly as the Python
 // generator did.
 import instagramRaw from '../data/instagram.json'
+import instagramDecember23Tree from '../assets/instagram/DhTiMmMEjKu.webp.asset.json'
+import instagramDecember23Nutmeg from '../assets/instagram/DhTZcn2khfv.webp.asset.json'
 import instagramDecember21 from '../assets/instagram/DhOF6J6CLPh.webp.asset.json'
 import instagramDecember20 from '../assets/instagram/DhLwm7wkpSu.webp.asset.json'
 import instagramDecember18 from '../assets/instagram/DhGY04HkbzM.webp.asset.json'
@@ -208,6 +210,8 @@ rebuildContent()
 
 export const instagram: Any = clone(instagramRaw)
 const instagramArtwork: Record<string, string> = {
+  DhTiMmMEjKu: instagramDecember23Tree.url,
+  DhTZcn2khfv: instagramDecember23Nutmeg.url,
   DhOF6J6CLPh: instagramDecember21.url,
   DhLwm7wkpSu: instagramDecember20.url,
   DhGY04HkbzM: instagramDecember18.url,
@@ -279,4 +283,4 @@ export function feed(): FeedItem[] {
 }
 
 export const instagramTop = (n = 4) =>
-  [...instagram.posts].sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, n)
+  [...instagram.posts].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, n)
