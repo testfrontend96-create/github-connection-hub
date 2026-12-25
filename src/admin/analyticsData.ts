@@ -1,5 +1,15 @@
 /** Shapes the Hub's own visit records for the Admin Analytics page. */
 import type { TrafficSource } from '../lib/trafficSource'
+
+export type AnalyticsSourceFilter = TrafficSource | '' | 'people'
+export const DEFAULT_ANALYTICS_SOURCE: AnalyticsSourceFilter = 'people'
+
+/** The default excludes automation without hiding any human traffic-source category. */
+export function analyticsSourceMatches(source: TrafficSource, filter: AnalyticsSourceFilter): boolean {
+  if (!filter) return true
+  if (filter === 'people') return source !== 'bot'
+  return source === filter
+}
 export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; median_seconds: number | null; total_seconds: number; last_view: string | null }
 export type AnalyticsDay = { day: string; views: number; seconds: number }
 export type AnalyticsHour = { hour: string; views: number; seconds: number }

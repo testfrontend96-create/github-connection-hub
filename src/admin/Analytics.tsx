@@ -5,12 +5,12 @@ import { supabase } from '../integrations/supabase/client'
 import { A, E, EP, H, KIND_LABEL, PR, T, faqs, instagram, social } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
-import { SOURCE_LABEL, TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
+import { SOURCE_LABEL, TRAFFIC_SOURCES } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
-import { ANALYTICS_PERIODS, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -28,7 +28,7 @@ export function Analytics() {
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('')
-  const [source, setSource] = useState<TrafficSource | ''>('')
+  const [source, setSource] = useState<AnalyticsSourceFilter>(DEFAULT_ANALYTICS_SOURCE)
   useEffect(() => {
     let live = true
     setError('')
@@ -57,7 +57,7 @@ export function Analytics() {
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
   const paged = analyticsPage(shown, Number(params.get('analyticsPage') || 1))
-  const referrers = analyticsPage((data?.referrers || []).filter(r => !source || r.source === source), Number(params.get('referrerPage') || 1))
+  const referrers = analyticsPage((data?.referrers || []).filter(r => analyticsSourceMatches(r.source, source)), Number(params.get('referrerPage') || 1))
   const pagination = (result: ReturnType<typeof analyticsPage>, key: string, label: string) => result.total > 0 && <nav className="adm-an-pagination" aria-label={`${label} pagination`}>
     <span>{result.start}–{result.end} of {result.total}</span>
     {result.count > 1 && <><button type="button" className="adm-pill" disabled={result.page === 1} onClick={() => setPage(key, result.page - 1)}>Previous</button><span>Page {result.page} of {result.count}</span><button type="button" className="adm-pill" disabled={result.page === result.count} onClick={() => setPage(key, result.page + 1)}>Next</button></>}
@@ -79,7 +79,8 @@ export function Analytics() {
     ...social.map(platform => ({ key: `social:${socialPlatformId(platform)}`, title: platform.name, type: 'Social media platform', url: platform.url, external: true })),
     ...faqs.map(faq => ({ key: `faq:${faq.q}:/`, title: faq.q, type: 'FAQ', url: '/' })),
   ]
-  const hubRows = combinedHubRows(pages, activity || [], hubCatalog, !!source).filter(row => `${row.title} ${row.type} ${row.url}`.toLowerCase().includes(q.trim().toLowerCase()))
+  const sourceAttributed = source !== '' && source !== 'people'
+  const hubRows = combinedHubRows(pages, activity || [], hubCatalog, sourceAttributed).filter(row => `${row.title} ${row.type} ${row.url}`.toLowerCase().includes(q.trim().toLowerCase()))
   const hubPaged = analyticsPage(hubRows, Number(params.get('analyticsPage') || 1))
   const t = data?.totals
   return <section className="adm-card adm-analytics">
@@ -94,6 +95,7 @@ export function Analytics() {
         <h3>Traffic sources</h3>
         <p className="adm-hint">Source of each page arrival, including navigation from another Hub or main-site page. Direct can include bookmarks, email or apps that do not share a referrer.</p>
         <div className="adm-an-sections adm-an-sources" role="group" aria-label="Traffic source">
+          <button type="button" className={source === 'people' ? 'is-on' : ''} aria-pressed={source === 'people'} onClick={() => { resetPages(); setSource('people') }}><b>All except Bots</b><span>{(data.sources || []).filter(s => s.source !== 'bot').reduce((n, s) => n + s.views, 0)} views</span></button>
           <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => { resetPages(); setSource('') }}><b>All sources</b><span>{(data.sources || []).reduce((n, s) => n + s.views, 0)} views</span></button>
           {TRAFFIC_SOURCES.map((s) => {
             const views = data.sources?.find(r => r.source === s)?.views || 0
@@ -102,7 +104,7 @@ export function Analytics() {
           })}
         </div>
         {!!referrers.total && <details className="adm-an-block"><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details>}
-        {source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
+        {source === 'people' ? <p className="adm-hint">Bots are hidden by default. Showing every other traffic source in the totals, chart and page list.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
       </div>
       <dl className="adm-an-totals">
         <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>
@@ -136,7 +138,7 @@ export function Analytics() {
       </div>}
       <div className="adm-an-block">
         <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
-        {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{source && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
+        {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
         <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         <div className="adm-an-scroll">
           <table className="adm-an-table">

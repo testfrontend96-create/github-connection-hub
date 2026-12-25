@@ -1,3 +1,7 @@
+# Default Analytics bot exclusion
+- [x] Make All except Bots the default traffic-source filter while retaining All sources and Bots for inspection.
+- [x] Verify non-bot totals, source switching, Hub interactions and the signed-in Admin display; 17 tests, 14 SQL checks and five browser checks passed.
+
 # Analytics Bot category
 - [x] Rename Unknown (old data) to Unknown without reclassifying unrelated records.
 - [x] Add Bots as a separate source and categorize the confirmed 121-view episode crawl.

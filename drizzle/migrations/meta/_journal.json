@@ -183,6 +183,13 @@
       "when": 1798047091052,
       "tag": "0025_bot_classification_upgrade",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798234573000,
+      "tag": "0026_analytics_default_exclude_bots",
+      "breakpoints": true
     }
   ]
 }

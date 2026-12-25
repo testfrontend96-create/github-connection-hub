@@ -16,4 +16,4 @@ SELECT
      AND viewed_at >= '2026-12-23 10:30:00+00' AND viewed_at < '2026-12-23 11:34:00+00') AS crawl_removed_from_unknown,
   (SELECT sql LIKE '%public.is_team_admin()%' FROM definition)
     AND NOT has_function_privilege('anon', 'public.hub_analytics_sources(integer,text)', 'EXECUTE') AS remains_admin_only,
-  (SELECT sql LIKE '%fv AS (SELECT * FROM raw_v WHERE _source IS NULL OR source=_source)%' FROM definition) AS existing_source_filter_covers_bots;
+  (SELECT sql LIKE '%fv AS (SELECT * FROM raw_v WHERE _source IS NULL OR source=_source OR (_source=''people'' AND source<>''bot''))%' FROM definition) AS source_filter_covers_bots_and_people;
