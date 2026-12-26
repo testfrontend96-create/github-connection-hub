@@ -1,5 +1,6 @@
 import { canTrack, onConsentChange, readChoice } from './consent'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
+import { reloadAdvertisingPage } from './advertisingReload'
 
 const HYROS_URL = 'https://222443.t.hyros.com/v1/lst/universal-script'
 const HYROS_PRODUCT_HASH = 'f355d93cf174aa8a51eab33ca7e1af24b7db024017876257eeb87801f652b294'
@@ -19,7 +20,7 @@ export function startHyros() {
     if (!inserted || reloading) return
     reloading = true
     // Removing a script element cannot stop its installed listeners or pending work.
-    window.location.reload()
+    reloadAdvertisingPage()
   }
   const load = async () => {
     if (disposed || reloading) return

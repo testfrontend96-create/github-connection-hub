@@ -6,6 +6,7 @@ import { TopNav, Footer } from '../components/chrome'
 import { startGoogleAnalytics } from '../lib/googleAnalytics'
 import { startGoogleTagManager } from '../lib/googleTagManager'
 import { startHyros } from '../lib/hyros'
+import { startYespo } from '../lib/yespo'
 import { checkForNewContent } from '../lib/remote'
 import { applyWaitingContent, useContentVersion } from '../lib/liveContent'
 import { trackPageTime } from '../lib/pageTime'
@@ -38,6 +39,7 @@ function PublicLayout() {
   // content in the background, and the page redraws in place when it arrives.
   useEffect(() => { startGoogleAnalytics(); return startGoogleTagManager() }, [])
   useEffect(() => startHyros(), [])
+  useEffect(() => startYespo(), [])
   const contentVersion = useContentVersion()
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   useEffect(() => {

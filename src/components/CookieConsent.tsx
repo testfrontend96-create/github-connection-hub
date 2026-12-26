@@ -59,7 +59,7 @@ export default function CookieConsent() {
         {settings && <div className="cookie-options">
           <p><strong>Necessary</strong> — always on</p>
           <label><input type="checkbox" checked={analytics && !privacySignal} disabled={privacySignal} onChange={e => setAnalytics(e.target.checked)} /> Analytics, provided by Lovable and Google</label>
-          <label><input type="checkbox" checked={advertising && !privacySignal} disabled={privacySignal} onChange={e => setAdvertising(e.target.checked)} /> Advertising, provided by Hyros</label>
+          <label><input type="checkbox" checked={advertising && !privacySignal} disabled={privacySignal} onChange={e => setAdvertising(e.target.checked)} /> Advertising, provided by Hyros and Yespo</label>
           <p>Turning off advertising after it starts reloads this page to stop tracking.</p>
           {privacySignal && <p>Your browser’s privacy signal applies. Analytics and advertising consent are off.</p>}
         </div>}

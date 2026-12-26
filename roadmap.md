@@ -1,3 +1,9 @@
+# Yespo installation
+- [x] Add the supplied script and initialization behind explicit advertising acceptance.
+- [x] Test initialization, single loading, rejection, shared withdrawal reload, privacy signals and preview exclusion alongside Hyros; 21 tests and US/DE browser scenarios pass, provider requests intercepted.
+- [ ] Update the external privacy policy to name Yespo and its marketing tracking use — waits on the main-site owner.
+- [ ] Publish and confirm receipt in Yespo — waits on publishing and Yespo account access.
+
 # Hyros installation
 - [x] Add the supplied script with explicit advertising acceptance, separate cookie controls and withdrawal handling.
 - [x] Verify script requests, duplicate prevention, preview protection, privacy signals and withdrawal in US/DE browser scenarios; seven Hyros tests and five GTM regression tests pass, provider delivery intercepted.
@@ -219,7 +225,7 @@
 - [x] 301 redirect list for all 181 blog posts saved to Files (hub-blog-301-redirects.csv); every old address checked live. Applying it happens on the main site (WordPress/Cloudflare).
 - [x] Add GTM-NLLPX26L; consent gating and single loading verified.
 - [x] Hyros: supplied script added and permission behavior verified; publishing, external privacy-policy update and provider receipt remain above.
-- [ ] Install Yespo: waits on the owner's snippet.
+- [x] Yespo script and initialization added and permission behavior verified; publishing, external privacy-policy update and provider receipt remain above.
 - [x] noindex header on /hub: no longer sent (checked live Dec 26).
 - [x] Server-rendered pages (TanStack Start upgrade): every page type sends its own title, description, canonical and content in the first response; old /faq, /howto and /problems addresses redirect permanently; verified at the root and under a simulated /hub forwarding.
 - [ ] Publish the upgrade, then check www.biohackers.world/hub pages and files load through the main site's forwarding — waits on the owner publishing.

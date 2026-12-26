@@ -25,6 +25,7 @@ describe('Hyros advertising permission', () => {
     stop?.()
     stop = undefined
     document.getElementById('hub-hyros')?.remove()
+    document.documentElement.removeAttribute('data-advertising-reload')
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
   })
