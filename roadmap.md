@@ -1,3 +1,7 @@
+# Inbox unread tabs
+- [x] Put subscribers first, show per-tab new counts, retain read and unread signups with Read controls.
+- [x] Verify count updates, reading and reversal, failed saves, suggestion completion, and phone layout with signed-in browser fixtures; nine tests pass.
+
 # Newsletter signup locations
 - [x] Capture top, embedded section and bottom form locations and show them in Inbox.
 - [x] Verify successful saves, retry on failure, Preview protection and Inbox display; real saved rows confirmed and test entries removed.

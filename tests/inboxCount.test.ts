@@ -1,5 +1,20 @@
 import { expect, test } from 'bun:test'
-import { pendingCountAfterToggle } from '../src/admin/inboxCount'
+import { DEFAULT_INBOX_KIND, inboxEntryVisible, pendingCountAfterToggle } from '../src/admin/inboxCount'
+
+test('subscribers are the default Inbox tab', () => {
+  expect(DEFAULT_INBOX_KIND).toBe('newsletter')
+})
+
+test('read and unread subscribers appear together by default', () => {
+  expect(inboxEntryVisible('newsletter', true, false)).toBe(true)
+  expect(inboxEntryVisible('newsletter', false, false)).toBe(true)
+})
+
+test('suggestions keep the Show Completed filter', () => {
+  expect(inboxEntryVisible('biohacker', true, false)).toBe(false)
+  expect(inboxEntryVisible('biohacker', true, true)).toBe(true)
+  expect(inboxEntryVisible('biohacker', false, false)).toBe(true)
+})
 
 test('completing a pending submission lowers the Inbox count immediately', () => {
   expect(pendingCountAfterToggle(3, false)).toBe(2)

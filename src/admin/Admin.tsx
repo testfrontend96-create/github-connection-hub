@@ -27,7 +27,7 @@ import { ADMIN_RETURN_KEY, hubPath } from '../lib/hubAddress'
 import { oauthBrokerFor } from '../lib/oauthBroker'
 import { openArticlePreview, prepareArticle } from '../lib/articlePreview'
 import ExampleDialog from './ExampleDialog'
-import { pendingCountAfterToggle } from './inboxCount'
+import { DEFAULT_INBOX_KIND, inboxEntryVisible, pendingCountAfterToggle } from './inboxCount'
 import { adminSortOptions, sortAdminArticles, type ArticleSort } from './articleSort'
 import { contentFilterCounts, DEFAULT_CONTENT_FILTER, matchesContentFilter, type ContentFilter } from './contentFilter'
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
@@ -981,17 +981,37 @@ function HomepageManager() {
 /* ---------------- inbox ---------------- */
 
 function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetStateAction<number>> }) {
-  const [kind, setKind] = useState<'biohacker' | 'newsletter'>('biohacker')
+  const [kind, setKind] = useState<'biohacker' | 'newsletter'>(DEFAULT_INBOX_KIND)
   const [rows, setRows] = useState<any[] | null>(null)
   const [showDone, setShowDone] = useState(false)
+  const [counts, setCounts] = useState<{ newsletter: number | null; biohacker: number | null }>({ newsletter: null, biohacker: null })
+  const [busy, setBusy] = useState<string | null>(null)
+  const [error, setError] = useState('')
   const inboxLoad = useRef(0)
+  const reloadCounts = useCallback(async () => {
+    const kinds = ['newsletter', 'biohacker'] as const
+    const results = await Promise.all(kinds.map(k => supabase.from('submissions').select('id', { count: 'exact', head: true }).eq('kind', k).eq('done', false)))
+    setCounts(previous => ({ newsletter: results[0].error ? previous.newsletter : results[0].count ?? 0, biohacker: results[1].error ? previous.biohacker : results[1].count ?? 0 }))
+  }, [])
   const reload = useCallback(async () => {
     const load = ++inboxLoad.current
-    const { data } = await supabase.from('submissions').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(500)
-    if (load === inboxLoad.current) setRows(data || [])
+    const { data, error } = await supabase.from('submissions').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(500)
+    if (load === inboxLoad.current) { setRows(data || []); if (error) setError('Entries could not be loaded. Please try again.') }
   }, [kind])
+  useEffect(() => { void reloadCounts() }, [reloadCounts])
   useEffect(() => { setRows(null); reload() }, [reload])
-  const shown = (rows || []).filter((r) => showDone || !r.done)
+  const shown = (rows || []).filter((r) => inboxEntryVisible(kind, r.done, showDone))
+  const updatePending = (wasDone: boolean) => {
+    setPendingCount(count => pendingCountAfterToggle(count, wasDone))
+    setCounts(previous => ({ ...previous, [kind]: previous[kind] === null ? null : pendingCountAfterToggle(previous[kind]!, wasDone) }))
+  }
+  const toggleRead = async (r: any) => {
+    setBusy(r.id); setError('')
+    const { error } = await supabase.from('submissions').update({ done: !r.done }).eq('id', r.id)
+    if (error) setError('This entry could not be updated. Please try again.')
+    else { updatePending(r.done); setRows(previous => previous?.map(row => row.id === r.id ? { ...row, done: !r.done } : row) || null) }
+    setBusy(null)
+  }
   const exportCsv = () => {
     const keys = Array.from(new Set((rows || []).flatMap((r) => Object.keys(r.data))))
     const esc = (s: any) => { let v = String(s ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"` }
@@ -1005,16 +1025,17 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
         <button type="button" className="adm-pill" onClick={exportCsv}>{I.download} Export CSV</button>
       </div>
       <div className="adm-toolbar">
-        <div className="adm-seg adm-seg--sm">
-          <button type="button" className={kind === 'biohacker' ? 'is-on' : ''} onClick={() => setKind('biohacker')}>Top Biohackers suggestions</button>
-          <button type="button" className={kind === 'newsletter' ? 'is-on' : ''} onClick={() => setKind('newsletter')}>Newsletter sign-ups</button>
+        <div className="adm-seg adm-seg--sm adm-inbox-tabs" aria-label="Inbox sections">
+          <button type="button" aria-pressed={kind === 'newsletter'} className={kind === 'newsletter' ? 'is-on' : ''} disabled={!!busy} onClick={() => setKind('newsletter')}>Newsletter sign-ups <span className="adm-inbox-count" aria-label={`${counts.newsletter ?? 'Loading'} new items`}>{counts.newsletter ?? '…'}</span></button>
+          <button type="button" aria-pressed={kind === 'biohacker'} className={kind === 'biohacker' ? 'is-on' : ''} disabled={!!busy} onClick={() => setKind('biohacker')}>Top Biohackers suggestions <span className="adm-inbox-count" aria-label={`${counts.biohacker ?? 'Loading'} new items`}>{counts.biohacker ?? '…'}</span></button>
         </div>
-        <label className="adm-check"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show Completed</label>
+        {kind === 'biohacker' && <label className="adm-check"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show Completed</label>}
       </div>
+      {error && <p className="adm-err" role="alert">{error}</p>}
       {!rows ? <p className="adm-hint">Loading…</p> : !shown.length ? <p className="adm-hint">Nothing new here.</p> : (
         <ul className="adm-list">
           {shown.map((r) => (
-            <li key={r.id} className={'adm-row adm-row--top' + (r.done ? ' is-hidden' : '')}>
+            <li key={r.id} className={'adm-row adm-row--top' + (kind === 'newsletter' ? (r.done ? ' adm-inbox-read' : ' adm-inbox-unread') : r.done ? ' is-hidden' : '')}>
               <div className="adm-row-main adm-row-static">
                 {kind === 'biohacker' ? <>
                   <b><span className="adm-tag">{r.data.action}</span> {r.data.firstName} {r.data.lastName}</b>
@@ -1022,14 +1043,15 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
                   <span className="adm-pre">{r.data.description}</span>
                   <span>From {r.data.name} · <a className="adm-link" href={`mailto:${r.data.email}`}>{r.data.email}</a> · {new Date(r.created_at).toLocaleString()}</span>
                 </> : <>
+                  <span className={'adm-tag adm-inbox-status' + (r.done ? ' adm-tag--muted' : '')}>{r.done ? 'Read' : 'Unread'}</span>
                   <b>{[r.data.firstName, r.data.lastName].filter(Boolean).join(' ') || r.data.email}</b>
                   <span>{r.data.email}{r.data.phone ? ` · ${r.data.phone}` : ''} · {r.data.source} · {new Date(r.created_at).toLocaleString()}</span>
                   <span>Signup location: {r.data.formLocation || 'Not recorded'}</span>
                 </>}
               </div>
               <span className="adm-row-tools">
-                <button type="button" className="adm-pill" onClick={async () => { const { error } = await supabase.from('submissions').update({ done: !r.done }).eq('id', r.id); if (!error) setPendingCount((count) => pendingCountAfterToggle(count, r.done)); reload() }}>{r.done ? 'Reopen' : <>{I.check} Complete</>}</button>
-                <button type="button" className="adm-icon-btn adm-danger" aria-label="Delete" data-tip="Delete this entry" onClick={async () => { if (await askDelete(r.name || r.email || 'this entry', 'This inbox entry is deleted right away and cannot be recovered.')) { const { error } = await supabase.from('submissions').delete().eq('id', r.id); if (!error && !r.done) setPendingCount((count) => pendingCountAfterToggle(count, false)); reload() } }}>{I.trash}</button>
+                <button type="button" className="adm-pill" disabled={!!busy} onClick={() => void toggleRead(r)}>{kind === 'newsletter' ? (r.done ? 'Mark unread' : 'Read') : r.done ? 'Reopen' : <>{I.check} Complete</>}</button>
+                <button type="button" className="adm-icon-btn adm-danger" disabled={!!busy} aria-label="Delete" data-tip="Delete this entry" onClick={async () => { if (await askDelete(r.name || r.email || 'this entry', 'This inbox entry is deleted right away and cannot be recovered.')) { setBusy(r.id); setError(''); const { error } = await supabase.from('submissions').delete().eq('id', r.id); if (error) setError('This entry could not be deleted. Please try again.'); else { if (!r.done) updatePending(false); setRows(previous => previous?.filter(row => row.id !== r.id) || null) } setBusy(null) } }}>{I.trash}</button>
               </span>
             </li>
           ))}
