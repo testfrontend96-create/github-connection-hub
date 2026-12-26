@@ -7,6 +7,7 @@ import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL, TRAFFIC_SOURCES } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
+import { TrackingControls } from './TrackingControls'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
@@ -100,6 +101,7 @@ export function Analytics() {
       <div><h2>Analytics</h2></div>
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
     </div>
+    <TrackingControls />
     {error && <p className="adm-err">{error}</p>}
     <details className="adm-an-block">
       <summary>Basic page totals without analytics permission{basic ? ` · ${basic.views.toLocaleString()} views` : ''}</summary>

@@ -1,3 +1,7 @@
+# Tracking script controls
+- [x] Add Admin-only, immediately saved, website-wide switches for Google Analytics, GTM, Hyros and Yespo.
+- [x] Verify independent disabling and consent on public pages, desktop/phone Admin controls, reload persistence and failed saves (intercepted saves); 43 tests pass, Admin-only update policy confirmed and review finding fixed.
+
 # Stricter tracking consent
 - [x] Require explicit permission everywhere for optional tracking and Hub engagement measurements.
 - [x] Store only daily page totals without identifiers before permission, and show them separately in Hub Analytics.

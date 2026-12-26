@@ -432,6 +432,22 @@ export type Database = {
         }
         Relationships: []
       }
+      tracking_scripts: {
+        Row: {
+          enabled: boolean
+          provider: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          provider: string
+        }
+        Update: {
+          enabled?: boolean
+          provider?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
