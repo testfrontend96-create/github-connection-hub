@@ -293,9 +293,26 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => <button key={k} type="button" className={(k === 'entity' ? isInsights : tab === k) ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k === 'entity' ? 'topic' : k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'analytics' && canViewCounts() ? <><TrackingControls /><Analytics /></> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'analytics' && canViewCounts() ? <AnalyticsPanel /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
     </div>
   )
+}
+
+function AnalyticsPanel() {
+  const [params, setParams] = useSearchParams()
+  const selected = params.get('analyticsTab') === 'scripts' ? 'scripts' : 'traffic'
+  return <>
+    <nav className="adm-insights-tabs" aria-label="Analytics sections">
+      {([['traffic', 'Traffic Stats'], ['scripts', 'Tracking Scripts']] as const).map(([key, label]) => <button key={key} type="button" className={selected === key ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={selected === key} onClick={() => setParams(previous => {
+        const next = new URLSearchParams(previous)
+        if (key === 'traffic') next.delete('analyticsTab')
+        else next.set('analyticsTab', key)
+        return next
+      })}>{label}</button>)}
+    </nav>
+    <div hidden={selected !== 'traffic'}><Analytics /></div>
+    <div hidden={selected !== 'scripts'}><TrackingControls /></div>
+  </>
 }
 
 function InstagramPosts() {

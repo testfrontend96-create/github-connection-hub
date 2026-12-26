@@ -97,7 +97,7 @@ export function Analytics() {
   const t = data?.totals
   return <section className="adm-card adm-analytics">
     <div className="adm-card-head">
-      <div><h2>Analytics</h2></div>
+      <div><h2>Traffic Stats</h2></div>
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}
