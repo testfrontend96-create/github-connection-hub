@@ -95,9 +95,8 @@ export function Analytics() {
   const hubRows = combinedHubRows(pages, activity || [], hubCatalog, sourceAttributed).filter(row => `${row.title} ${row.type} ${row.url}`.toLowerCase().includes(q.trim().toLowerCase()))
   const hubPaged = analyticsPage(hubRows, Number(params.get('analyticsPage') || 1))
   const t = data?.totals
-  return <section className="adm-card adm-analytics">
+  return <section className="adm-card adm-analytics" aria-label="Traffic Stats">
     <div className="adm-card-head">
-      <div><h2>Traffic Stats</h2></div>
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}

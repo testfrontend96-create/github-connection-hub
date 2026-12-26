@@ -30,8 +30,8 @@ export function TrackingControls() {
     mutationFn: saveTrackingScript,
     onSuccess: () => queryClient.invalidateQueries({ queryKey }),
   })
-  return <section className="adm-card adm-tracking" aria-labelledby="tracking-scripts-title">
-    <div className="adm-card-head"><div><h2 id="tracking-scripts-title">Tracking Scripts</h2><p>Website-wide controls, saved immediately. Turning a script on still requires the visitor’s permission.</p></div></div>
+  return <section className="adm-card adm-tracking" aria-label="Tracking Scripts">
+    <div className="adm-card-head"><div><p>Website-wide controls, saved immediately. Turning a script on still requires the visitor’s permission.</p></div></div>
     <div className="adm-tracking-list">
       <TrackingOption label="Hub Analytics" description="Hub page totals and consented visit measurements. Always on." checked disabled locked muted />
       <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked muted />
