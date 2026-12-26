@@ -6,10 +6,15 @@ export default function CookieConsent() {
   const [open, setOpen] = useState(false)
   const [settings, setSettings] = useState(false)
   const [analytics, setAnalytics] = useState(false)
+  const [advertising, setAdvertising] = useState(false)
   const dialog = useRef<HTMLDivElement>(null)
   const privacySignal = typeof navigator !== 'undefined' && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
   useEffect(() => {
-    const check = () => { void needsAnswer(['analytics']).then(setOpen) }
+    const check = () => {
+      void needsAnswer(['analytics', 'advertising']).then(required => {
+        setOpen(required || readChoice('advertising') === null)
+      })
+    }
     check()
     return onConsentChange(check)
   }, [])
@@ -28,11 +33,12 @@ export default function CookieConsent() {
     }
   }, [open])
   function choose(granted: boolean) {
-    saveChoices({ analytics: granted ? 'granted' : 'denied' })
+    saveChoices({ analytics: granted ? 'granted' : 'denied', advertising: granted ? 'granted' : 'denied' })
     setOpen(false)
   }
   function showSettings() {
     setAnalytics(readChoice('analytics') === 'granted')
+    setAdvertising(readChoice('advertising') === 'granted')
     setSettings(true)
     setOpen(true)
   }
@@ -48,15 +54,20 @@ export default function CookieConsent() {
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
       }}>
         <h2 id="cookie-title">{settings ? 'Cookie settings' : 'Your privacy choices'}</h2>
-        <p>We count visits without identifying you. If you accept, our site analytics also measure clicks, and we use analytics cookies to measure page visits. This helps us improve the site.</p>
+        <p>We count visits without identifying you. If you accept analytics, our site analytics also measure clicks, and we use analytics cookies to measure page visits. If you accept advertising, we use tracking to connect website activity and submitted contact details with marketing sources. This helps us improve the site and measure our advertising.</p>
         <a href="https://www.biohackers.world/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy (opens in a new tab)</a>
         {settings && <div className="cookie-options">
           <p><strong>Necessary</strong> — always on</p>
           <label><input type="checkbox" checked={analytics && !privacySignal} disabled={privacySignal} onChange={e => setAnalytics(e.target.checked)} /> Analytics, provided by Lovable and Google</label>
-          {privacySignal && <p>Your browser’s privacy signal applies. Analytics consent is off.</p>}
+          <label><input type="checkbox" checked={advertising && !privacySignal} disabled={privacySignal} onChange={e => setAdvertising(e.target.checked)} /> Advertising, provided by Hyros</label>
+          <p>Turning off advertising after it starts reloads this page to stop tracking.</p>
+          {privacySignal && <p>Your browser’s privacy signal applies. Analytics and advertising consent are off.</p>}
         </div>}
         <div className="cookie-actions">
-          {settings ? <button onClick={() => choose(analytics)}>Save choices</button> : <>
+          {settings ? <button onClick={() => {
+            saveChoices({ analytics: analytics ? 'granted' : 'denied', advertising: advertising ? 'granted' : 'denied' })
+            setOpen(false)
+          }}>Save choices</button> : <>
             <button onClick={() => choose(false)}>Reject all</button>
             <button onClick={() => choose(true)}>Accept all</button>
           </>}

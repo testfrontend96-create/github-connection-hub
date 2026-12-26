@@ -5,6 +5,7 @@ import { PlayerProvider } from '../components/Player'
 import { TopNav, Footer } from '../components/chrome'
 import { startGoogleAnalytics } from '../lib/googleAnalytics'
 import { startGoogleTagManager } from '../lib/googleTagManager'
+import { startHyros } from '../lib/hyros'
 import { checkForNewContent } from '../lib/remote'
 import { applyWaitingContent, useContentVersion } from '../lib/liveContent'
 import { trackPageTime } from '../lib/pageTime'
@@ -36,6 +37,7 @@ function PublicLayout() {
   // Pages show what is already loaded at once; each switch also checks for newer
   // content in the background, and the page redraws in place when it arrives.
   useEffect(() => { startGoogleAnalytics(); return startGoogleTagManager() }, [])
+  useEffect(() => startHyros(), [])
   const contentVersion = useContentVersion()
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   useEffect(() => {

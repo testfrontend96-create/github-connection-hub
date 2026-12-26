@@ -1,3 +1,9 @@
+# Hyros installation
+- [x] Add the supplied script with explicit advertising acceptance, separate cookie controls and withdrawal handling.
+- [x] Verify script requests, duplicate prevention, preview protection, privacy signals and withdrawal in US/DE browser scenarios; seven Hyros tests and five GTM regression tests pass, provider delivery intercepted.
+- [ ] Update the external WordPress privacy policy to name Hyros and its advertising attribution use — waits on the main-site owner.
+- [ ] Publish and confirm visitor receipt in Hyros — waits on publishing and Hyros account access.
+
 # Inbox unread tabs
 - [x] Put subscribers first, show per-tab new counts, retain read and unread signups with Read controls.
 - [x] Verify count updates, reading and reversal, failed saves, suggestion completion, and phone layout with signed-in browser fixtures; nine tests pass.
@@ -211,7 +217,9 @@
 # SEO specialist fixes
 - [x] Sitemap and robots.txt Sitemap line list www.biohackers.world/hub addresses; sitemap regenerated (468 pages), tests pass.
 - [x] 301 redirect list for all 181 blog posts saved to Files (hub-blog-301-redirects.csv); every old address checked live. Applying it happens on the main site (WordPress/Cloudflare).
-- [ ] Install GTM, Hyros and Yespo: waits on the IDs/snippets asked for in chat.
+- [x] Add GTM-NLLPX26L; consent gating and single loading verified.
+- [x] Hyros: supplied script added and permission behavior verified; publishing, external privacy-policy update and provider receipt remain above.
+- [ ] Install Yespo: waits on the owner's snippet.
 - [x] noindex header on /hub: no longer sent (checked live Dec 26).
 - [x] Server-rendered pages (TanStack Start upgrade): every page type sends its own title, description, canonical and content in the first response; old /faq, /howto and /problems addresses redirect permanently; verified at the root and under a simulated /hub forwarding.
 - [ ] Publish the upgrade, then check www.biohackers.world/hub pages and files load through the main site's forwarding — waits on the owner publishing.
