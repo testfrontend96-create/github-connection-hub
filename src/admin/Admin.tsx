@@ -301,9 +301,9 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
 function AnalyticsPanel() {
   const [params, setParams] = useSearchParams()
   const selected = params.get('analyticsTab') === 'scripts' ? 'scripts' : 'traffic'
-  return <>
-    <nav className="adm-insights-tabs" aria-label="Analytics sections">
-      {([['traffic', 'Traffic Stats'], ['scripts', 'Tracking Scripts']] as const).map(([key, label]) => <button key={key} type="button" className={selected === key ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={selected === key} onClick={() => setParams(previous => {
+  return <section className="adm-card adm-analytics-panel" aria-label="Analytics">
+    <nav className="adm-seg adm-analytics-tabs" aria-label="Analytics sections">
+      {([['traffic', 'Traffic Stats'], ['scripts', 'Tracking Scripts']] as const).map(([key, label]) => <button key={key} type="button" className={selected === key ? 'is-on' : ''} aria-pressed={selected === key} onClick={() => setParams(previous => {
         const next = new URLSearchParams(previous)
         if (key === 'traffic') next.delete('analyticsTab')
         else next.set('analyticsTab', key)
@@ -312,7 +312,7 @@ function AnalyticsPanel() {
     </nav>
     <div hidden={selected !== 'traffic'}><Analytics /></div>
     <div hidden={selected !== 'scripts'}><TrackingControls /></div>
-  </>
+  </section>
 }
 
 function InstagramPosts() {
