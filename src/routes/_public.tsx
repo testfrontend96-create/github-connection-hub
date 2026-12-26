@@ -4,6 +4,7 @@ import { useLocation, useNavigationType } from '../lib/hubRouter'
 import { PlayerProvider } from '../components/Player'
 import { TopNav, Footer } from '../components/chrome'
 import { startGoogleAnalytics } from '../lib/googleAnalytics'
+import { startGoogleTagManager } from '../lib/googleTagManager'
 import { checkForNewContent } from '../lib/remote'
 import { applyWaitingContent, useContentVersion } from '../lib/liveContent'
 import { trackPageTime } from '../lib/pageTime'
@@ -34,7 +35,7 @@ function PublicLayout() {
   useLayoutEffect(() => { beginTrafficArrival(pathname) }, [pathname])
   // Pages show what is already loaded at once; each switch also checks for newer
   // content in the background, and the page redraws in place when it arrives.
-  useEffect(() => { startGoogleAnalytics() }, [])
+  useEffect(() => { startGoogleAnalytics(); return startGoogleTagManager() }, [])
   const contentVersion = useContentVersion()
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   useEffect(() => {
