@@ -12,6 +12,7 @@ import { applyWaitingContent, useContentVersion } from '../lib/liveContent'
 import { trackPageTime } from '../lib/pageTime'
 import { beginTrafficArrival } from '../lib/trafficSource'
 import { recordPageView, recordRankingView, refreshTopicRanking } from '../lib/topicRanking'
+import { recordBasicPageView } from '../lib/basicPageViews'
 
 export const Route = createFileRoute('/_public')({
   component: PublicLayout,
@@ -37,14 +38,22 @@ function PublicLayout() {
   useLayoutEffect(() => { beginTrafficArrival(pathname) }, [pathname])
   // Pages show what is already loaded at once; each switch also checks for newer
   // content in the background, and the page redraws in place when it arrives.
-  useEffect(() => { startGoogleAnalytics(); return startGoogleTagManager() }, [])
+  useEffect(() => {
+    const stopAnalytics = startGoogleAnalytics()
+    const stopTags = startGoogleTagManager()
+    return () => { stopAnalytics(); stopTags() }
+  }, [])
   useEffect(() => startHyros(), [])
   useEffect(() => startYespo(), [])
   const contentVersion = useContentVersion()
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   useEffect(() => {
     void refreshTopicRanking()
-    if (!new URLSearchParams(search).has('preview')) { void recordRankingView(pathname, key); recordPageView(pathname) }
+    if (!new URLSearchParams(search).has('preview')) {
+      recordBasicPageView(pathname, key)
+      void recordRankingView(pathname, key)
+      recordPageView(pathname)
+    }
   }, [key, pathname, search])
   // One timed visit per page: filter and search changes on the same page keep the same visit.
   const isPreview = new URLSearchParams(search).has('preview')

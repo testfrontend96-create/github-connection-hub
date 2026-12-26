@@ -1,3 +1,4 @@
+import { readChoice } from './consent'
 /** Page-arrival attribution, not visitor identity or first-session attribution. */
 export const TRAFFIC_SOURCES = ['direct', 'search', 'internal', 'social', 'referral', 'campaign', 'unknown', 'bot'] as const
 export type TrafficSource = typeof TRAFFIC_SOURCES[number]
@@ -38,12 +39,15 @@ let visit = ''
 const newVisit = () => { try { return crypto.randomUUID() } catch { return '' } }
 /** Run before the page's view/time effects; repeated renders retain the arrival. */
 export function beginTrafficArrival(path: string) {
+  if (readChoice('analytics') !== 'granted') {
+    currentPath = ''; previousBrowserPath = ''; visit = ''; arrival = { source: 'unknown', referrer: '' }; return
+  }
   if (path === currentPath) return
   arrival = classifyTrafficArrival(window.location.href, document.referrer, previousBrowserPath)
   currentPath = path
   visit = newVisit()
   previousBrowserPath = window.location.pathname
 }
-export const currentTrafficArrival = () => ({ ...arrival })
+export const currentTrafficArrival = () => readChoice('analytics') === 'granted' ? ({ ...arrival }) : ({ source: 'unknown' as const, referrer: '' })
 /** One id per page arrival, shared by the view and its reading time so the two can be matched. */
-export const currentVisit = () => visit || (visit = newVisit())
+export const currentVisit = () => readChoice('analytics') === 'granted' ? visit || (visit = newVisit()) : ''

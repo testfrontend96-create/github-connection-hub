@@ -1,3 +1,4 @@
+import { readChoice } from './consent'
 import { useSyncExternalStore } from 'react'
 import { supabase } from '../integrations/supabase/client'
 import { A, E, H, PR, T, rebuildContent } from './data'
@@ -33,7 +34,7 @@ export function refreshTopicRanking(): Promise<void> {
 }
 
 export async function recordRankingView(path: string, navigationKey: string) {
-  if (lastViewKey === navigationKey || !shouldCountHubView(window.location.hostname, path, navigator.userAgent, navigator.webdriver)) return
+  if (readChoice('analytics') !== 'granted' || lastViewKey === navigationKey || !shouldCountHubView(window.location.hostname, path, navigator.userAgent, navigator.webdriver)) return
   const [, section, slug] = popularityPath(path).split('/')
   const kind = section === 'topics' ? 'topic' : 'article'
   if (!slug || !(kind === 'topic' ? T[slug] : A[slug])) return

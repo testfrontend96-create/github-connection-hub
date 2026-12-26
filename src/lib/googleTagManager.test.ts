@@ -12,14 +12,18 @@ vi.mock('./consent', () => ({
 
 describe('Tag Manager installation', () => {
   let stop: (() => void) | undefined
+  const reload = vi.fn()
   beforeEach(() => {
     consent.allowed = false
-    vi.stubGlobal('location', { hostname: 'www.biohackers.world', search: '' })
+    reload.mockClear()
+    vi.stubGlobal('location', { hostname: 'www.biohackers.world', search: '', reload })
     Object.assign(window, { dataLayer: [['consent', 'default', { analytics_storage: 'denied' }]] })
   })
   afterEach(() => {
     stop?.()
+    stop = undefined
     document.getElementById('hub-gtm')?.remove()
+    document.documentElement.removeAttribute('data-advertising-reload')
     vi.unstubAllGlobals()
   })
   it('waits for analytics permission and installs the requested container exactly once', async () => {
@@ -45,6 +49,16 @@ describe('Tag Manager installation', () => {
     stop = startGoogleTagManager()
     await Promise.resolve()
     expect(document.getElementById('hub-gtm')).toBeNull()
+  })
+  it('stops a loaded container by reloading once when analytics is withdrawn', async () => {
+    consent.allowed = true
+    stop = startGoogleTagManager()
+    await Promise.resolve()
+    expect(document.getElementById('hub-gtm')).not.toBeNull()
+    consent.allowed = false
+    consent.listener?.(); await Promise.resolve()
+    consent.listener?.(); await Promise.resolve()
+    expect(reload).toHaveBeenCalledTimes(1)
   })
   it('excludes editorial previews even on the public host', async () => {
     vi.stubGlobal('location', { hostname: 'www.biohackers.world', search: '?preview=1' })

@@ -1,3 +1,4 @@
+import { readChoice } from './consent'
 // Sends one page view to the server-side bot check, falling back to a direct save if that is unreachable.
 import { supabase } from '../integrations/supabase/client'
 import { pageViewArrival, type TrafficArrival } from './trafficSource'
@@ -15,7 +16,9 @@ export function viewRecord(kind: ViewKind, slug: string, arrival: TrafficArrival
 
 /** Fire-and-forget; counting never interrupts reading. */
 export function recordView(record: ViewRecord) {
+  if (readChoice('analytics') !== 'granted') return
   const direct = () => {
+    if (readChoice('analytics') !== 'granted') return Promise.resolve()
     const { source, referrer } = pageViewArrival({ source: record.source as TrafficArrival['source'], referrer: record.referrer }, record.automated)
     return supabase.from('page_views').insert({ kind: record.kind, slug: record.slug, source, referrer }).then(() => {}, () => {})
   }

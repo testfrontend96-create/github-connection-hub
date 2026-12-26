@@ -1,4 +1,5 @@
 import { canTrack, onConsentChange } from './consent'
+import { reloadAdvertisingPage } from './advertisingReload'
 
 export function googleAnalyticsPublicHost(host: string) {
   return ['www.biohackers.world', 'biohackers.world', 'biohacking-hub.lovable.app'].includes(host.toLowerCase())
@@ -12,11 +13,15 @@ let started = false
 /** Google sends the initial page view and tracks history navigation itself. */
 export function startGoogleAnalytics() {
   const id = import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY']
-  if (!id || !googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview') || started) return
+  if (!id || !googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview') || started) return () => {}
   started = true
   let loaded = false
+  let disposed = false
   const load = async () => {
-    if (loaded || !await canTrack('analytics') || loaded) return
+    const allowed = await canTrack('analytics')
+    if (disposed) return
+    if (!allowed) { if (loaded) reloadAdvertisingPage(); return }
+    if (loaded) return
     loaded = true
     const gtag = (window as unknown as { gtag: (...args: unknown[]) => void }).gtag
     gtag('set', 'developer_id.dZjgwMW', true)
@@ -28,5 +33,6 @@ export function startGoogleAnalytics() {
     document.head.appendChild(script)
   }
   void load()
-  onConsentChange(() => { void load() })
+  const unsubscribe = onConsentChange(() => { void load() })
+  return () => { disposed = true; unsubscribe(); started = false; if (loaded) reloadAdvertisingPage() }
 }

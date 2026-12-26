@@ -101,6 +101,28 @@ export type Database = {
         }
         Relationships: []
       }
+      basic_page_totals: {
+        Row: {
+          day: string
+          kind: string
+          slug: string
+          views: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          kind: string
+          slug: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          kind?: string
+          slug?: string
+          views?: number
+        }
+        Relationships: []
+      }
       content_items: {
         Row: {
           data: NonNullable<Json>
@@ -439,6 +461,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      count_basic_page_view: {
+        Args: { _kind: string; _slug: string }
+        Returns: undefined
+      }
       decline_admin_request: {
         Args: { target_user: string }
         Returns: undefined
@@ -457,6 +483,7 @@ export type Database = {
         Args: { _days?: number; _source?: string }
         Returns: Json
       }
+      hub_basic_analytics: { Args: { _days?: number }; Returns: Json }
       hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
       instagram_open_stats: {
         Args: Record<PropertyKey, never>

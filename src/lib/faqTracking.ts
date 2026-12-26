@@ -1,3 +1,4 @@
+import { readChoice } from './consent'
 import { supabase } from '../integrations/supabase/client'
 import { isLikelyBot } from './viewTarget'
 import { HUB_MOUNTS } from './hubAddress'
@@ -8,6 +9,7 @@ export function canTrackFaqOpen(question: string, page: string, agent: string, a
 
 /** Only deliberate expansions count; an initially open answer is not an interaction. */
 export function trackFaqOpen(question: string) {
+  if (readChoice('analytics') !== 'granted') return
   let page = location.pathname
   const mount = HUB_MOUNTS.find(prefix => page === prefix || page.startsWith(`${prefix}/`))
   if (mount) page = page.slice(mount.length) || '/'

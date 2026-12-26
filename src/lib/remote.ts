@@ -1,3 +1,4 @@
+import { readChoice } from './consent'
 import { isLikelyBot, shouldCountView, type ViewKind } from './viewTarget'
 import { currentTrafficArrival, currentVisit } from './trafficSource'
 import { recordView, viewRecord } from './viewRecorder'
@@ -219,7 +220,7 @@ export const popular = (kind: 'article' | 'episode' | 'social') => remote.popula
 
 /** Records one page view for "most popular" (fire-and-forget). */
 export function trackView(kind: ViewKind, slug: string) {
-  if (typeof window === 'undefined' || !slug) return
+  if (typeof window === 'undefined' || !slug || readChoice('analytics') !== 'granted') return
   const key = `hv2:${kind}:${slug}`
   const now = Date.now()
   if (!shouldCountView(sessionStorage.getItem(key), now)) return

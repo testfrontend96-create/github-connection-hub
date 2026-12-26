@@ -12,7 +12,7 @@ export default function CookieConsent() {
   useEffect(() => {
     const check = () => {
       void needsAnswer(['analytics', 'advertising']).then(required => {
-        setOpen(required || readChoice('advertising') === null)
+        setOpen(required)
       })
     }
     check()
@@ -54,13 +54,13 @@ export default function CookieConsent() {
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
       }}>
         <h2 id="cookie-title">{settings ? 'Cookie settings' : 'Your privacy choices'}</h2>
-        <p>We count visits without identifying you. If you accept analytics, our site analytics also measure clicks, and we use analytics cookies to measure page visits. If you accept advertising, we use tracking to connect website activity and submitted contact details with marketing sources. This helps us improve the site and measure our advertising.</p>
+        <p>We count basic Hub page totals before you choose. Our hosting analytics also records non-identifying visits, timing, performance and errors. If you accept analytics, we measure reading time and actions and use Google Analytics cookies for page visits. If you accept advertising, we connect website activity and submitted contact details with marketing sources. This helps us improve the site and measure our advertising.</p>
         <a href="https://www.biohackers.world/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy (opens in a new tab)</a>
         {settings && <div className="cookie-options">
           <p><strong>Necessary</strong> — always on</p>
           <label><input type="checkbox" checked={analytics && !privacySignal} disabled={privacySignal} onChange={e => setAnalytics(e.target.checked)} /> Analytics, provided by Lovable and Google</label>
           <label><input type="checkbox" checked={advertising && !privacySignal} disabled={privacySignal} onChange={e => setAdvertising(e.target.checked)} /> Advertising, provided by Hyros and Yespo</label>
-          <p>Turning off advertising after it starts reloads this page to stop tracking.</p>
+          <p>Turning off optional tracking after it starts may reload this page to stop it.</p>
           {privacySignal && <p>Your browser’s privacy signal applies. Analytics and advertising consent are off.</p>}
         </div>}
         <div className="cookie-actions">

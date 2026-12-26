@@ -1,5 +1,6 @@
 import { canTrack, onConsentChange } from './consent'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
+import { reloadAdvertisingPage } from './advertisingReload'
 
 export const GTM_CONTAINER_ID = 'GTM-NLLPX26L'
 
@@ -9,8 +10,13 @@ export function startGoogleTagManager() {
       new URLSearchParams(location.search).has('preview')) return () => {}
 
   let disposed = false
+  let inserted = false
   const load = async () => {
-    if (disposed || !await canTrack('analytics') || disposed || document.getElementById('hub-gtm')) return
+    if (disposed) return
+    const allowed = await canTrack('analytics')
+    if (disposed) return
+    if (!allowed) { if (inserted) reloadAdvertisingPage(); return }
+    if (document.getElementById('hub-gtm')) return
     const target = window as unknown as { dataLayer?: unknown[] }
     target.dataLayer ??= []
     target.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
@@ -18,9 +24,10 @@ export function startGoogleTagManager() {
     script.id = 'hub-gtm'
     script.async = true
     script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
+    inserted = true
     document.head.appendChild(script)
   }
   void load()
   const stop = onConsentChange(() => { void load() })
-  return () => { disposed = true; stop() }
+  return () => { disposed = true; stop(); if (inserted) reloadAdvertisingPage() }
 }

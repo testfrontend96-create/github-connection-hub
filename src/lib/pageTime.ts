@@ -1,3 +1,4 @@
+import { readChoice, onConsentChange } from './consent'
 // Records how long real visitors actively spend on each public page.
 import { A, E, EP, H, PR, T } from './data'
 import { createActiveTimer } from './activeTime'
@@ -13,6 +14,7 @@ export const EARLY_REPORT_MS = 3000
 
 /** keepalive lets the last report finish while the page is closing; the shared client cannot do that. */
 function send(row: { visit: string; kind: string; slug: string; seconds: number; interacted: boolean } & TrafficArrival) {
+  if (readChoice('analytics') !== 'granted') return
   fetch(ENDPOINT, {
     method: 'POST', keepalive: true, body: JSON.stringify(row),
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
@@ -20,7 +22,7 @@ function send(row: { visit: string; kind: string; slug: string; seconds: number;
 }
 
 /** Starts timing one page visit; the returned function ends it. Time in a background tab is not counted. */
-export function trackPageTime(path: string): () => void {
+function startPageTime(path: string): () => void {
   const none = () => {}
   if (typeof window === 'undefined' || !crypto?.randomUUID || isLikelyBot(navigator.userAgent, navigator.webdriver)) return none
   const target = timeTarget(popularityPath(path))
@@ -54,4 +56,16 @@ export function trackPageTime(path: string): () => void {
     window.removeEventListener('pagehide', flush)
     flush()
   }
+}
+
+/** Start only from acceptance; stop immediately on withdrawal, without replaying earlier time. */
+export function trackPageTime(path: string): () => void {
+  let end: (() => void) | undefined
+  const check = () => {
+    if (readChoice('analytics') === 'granted') end ??= startPageTime(path)
+    else { end?.(); end = undefined }
+  }
+  check()
+  const unsubscribe = onConsentChange(check)
+  return () => { unsubscribe(); end?.() }
 }

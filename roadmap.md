@@ -1,3 +1,9 @@
+# Stricter tracking consent
+- [x] Require explicit permission everywhere for optional tracking and Hub engagement measurements.
+- [x] Store only daily page totals without identifiers before permission, and show them separately in Hub Analytics.
+- [x] Verify unanswered, rejected, accepted and withdrawn choices: 35 tests, US/DE browser checks, signed-in Admin display and real anonymous counter access checks passed; synthetic count removed.
+- [x] Keep Lovable’s separate visitor analytics enabled, as the owner chose.
+
 # Yespo installation
 - [x] Add the supplied script and initialization behind explicit advertising acceptance.
 - [x] Test initialization, single loading, rejection, shared withdrawal reload, privacy signals and preview exclusion alongside Hyros; 21 tests and US/DE browser scenarios pass, provider requests intercepted.

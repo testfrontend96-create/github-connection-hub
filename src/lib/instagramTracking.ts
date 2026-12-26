@@ -1,3 +1,4 @@
+import { readChoice } from './consent'
 import { supabase } from '../integrations/supabase/client'
 import { isLikelyBot } from './viewTarget'
 
@@ -7,6 +8,7 @@ export function canTrackInstagramOpen(id: string, agent: string, automated: bool
 
 /** Counts Hub outbound openings, not Instagram platform views. */
 export function trackInstagramOpen(id: string) {
+  if (readChoice('analytics') !== 'granted') return
   let preview = new URLSearchParams(location.search).has('preview')
   try { preview ||= window.parent !== window && /\/admin\/?$/.test(window.parent.location.pathname) } catch { /* Cross-origin parents are not Admin previews. */ }
   if (!canTrackInstagramOpen(id, navigator.userAgent, navigator.webdriver, preview)) return
