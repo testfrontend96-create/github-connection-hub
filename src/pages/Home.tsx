@@ -1,5 +1,5 @@
-import { useLayoutEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { Link, useNavigate } from '@/lib/hubRouter'
 import { MobileSearchButton, MoreLink, SearchField } from '../components/controls'
 import { HubSearch } from '../components/HubSearch'
 import { HubSectionNav, useHueTracking } from '../components/chrome'
@@ -13,6 +13,8 @@ import { IconArrow } from '../components/icons'
 import { homeFeature, popular, siteSetting } from '../lib/remote'
 import { resolveHero, resolveSocialHero, startHereValue, heroLayoutValue } from '../lib/homeSelection'
 import { selectHomePeople } from '../lib/homePeople'
+import { getRouteApi } from '@tanstack/react-router'
+import { seededRandom, useHydrated } from '../lib/hydration'
 import { HOME_TOPIC_SECTIONS, selectTopicStories } from '../lib/homeTopicStories'
 import blogTilePhoto from '../assets/home/blog-tile.png.asset.json'
 import podcastTilePhoto from '../assets/home/podcast-tile.png.asset.json'
@@ -63,6 +65,8 @@ function Tile({ item, cls }: { item: any; cls: string }) {
     </Link>
   )
 }
+
+const rootRoute = getRouteApi('__root__')
 
 export default function Home() {
   useTopicRankingVersion()
@@ -133,7 +137,11 @@ export default function Home() {
     )
   })
 
+  const hydrated = useHydrated()
+  const { seed } = rootRoute.useLoaderData()
   const [frontPeople] = useState(() => {
+    // A full page load: the picks come from the request's seed so the server copy and the browser agree.
+    if (!hydrated) return selectHomePeople(hackers, seededRandom(seed), [])
     let previous: string[] = []
     try {
       const saved: unknown = JSON.parse(sessionStorage.getItem('hub:home-people') || '[]')
@@ -143,6 +151,11 @@ export default function Home() {
     try { sessionStorage.setItem('hub:home-people', JSON.stringify(selected.map(person => person.slug))) } catch { /* Storage is optional. */ }
     return selected
   })
+
+  // Remembered so the next visit to the homepage in this tab shows other people.
+  useEffect(() => {
+    try { sessionStorage.setItem('hub:home-people', JSON.stringify(frontPeople.map(person => person.slug))) } catch { /* Storage is optional. */ }
+  }, [frontPeople])
 
   return (
     <div className="home">

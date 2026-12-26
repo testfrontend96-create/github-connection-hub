@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { Mention, ArticleCard, EpisodeCard, EntityCard } from '../components/ui'
 import { reports, howtos, entities, articles, episodes, pretty, clip, KIND_LABEL } from '../lib/data'

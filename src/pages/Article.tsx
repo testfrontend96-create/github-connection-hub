@@ -1,6 +1,6 @@
 import { useHueTracking } from '../components/chrome'
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from '@/lib/hubRouter'
 import { PageHead } from '../components/chrome'
 import { Mention, ArticleCard } from '../components/ui'
 import { SocLogo } from '../components/social'
@@ -250,12 +250,15 @@ function related(a: any) {
 }
 
 import ExampleHighlight from '../components/ExampleHighlight'
+import { useHydrated } from '../lib/hydration'
 
 export default function Article() {
   const { slug } = useParams()
   const [search] = useSearchParams()
   const previewId = search.get('preview')
-  const preview = previewId && slug ? readArticlePreview(sessionStorage, previewId, slug) : null
+  // The preview is saved in this browser tab only, so it is read once the page has taken over from the server copy.
+  const hydrated = useHydrated()
+  const preview = hydrated && previewId && slug ? readArticlePreview(sessionStorage, previewId, slug) : null
   const topRef = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const top = topRef.current

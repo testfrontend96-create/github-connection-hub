@@ -1,7 +1,7 @@
 // Top navigation, page-head hero and footer — ported from build.py's header()/
 // footer() plus the nav-scroll and cursor-lit-grid behaviour from hub.js.
 import { useEffect, useRef, useState, ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from '@/lib/hubRouter'
 import { PRODUCT_NAV, SUB_CHANNELS, BRAND_URL, ACADEMY_URL, TICKETS_URL, topics } from '../lib/data'
 import { TnArrow, IconClose, IconSearch } from './icons'
 import { recordTrail } from './ui'

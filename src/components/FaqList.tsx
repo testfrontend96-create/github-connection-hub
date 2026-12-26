@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '@/lib/hubRouter'
 import { Mention } from './ui'
 import { IconArrow } from './icons'
 import { E, A } from '../lib/data'

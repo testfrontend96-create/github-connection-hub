@@ -1,5 +1,5 @@
 import { ButtonHTMLAttributes, ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '@/lib/hubRouter'
 import { IconClose, IconSearch } from './icons'
 
 export function Button(props: ButtonHTMLAttributes<HTMLButtonElement>) {

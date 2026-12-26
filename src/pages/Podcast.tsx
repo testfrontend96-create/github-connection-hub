@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { EpisodeCard } from '../components/ui'
 import { Button, MobileSearchButton, SearchField } from '../components/controls'

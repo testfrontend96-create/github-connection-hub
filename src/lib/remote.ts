@@ -163,6 +163,51 @@ export async function loadRemote(): Promise<void> {
   }
 }
 
+// ---- Server-drawn pages ---------------------------------------------------
+// The server loads the same content the browser used to fetch before drawing,
+// so a page arrives complete. The browser then starts from that exact copy.
+
+/** How long one server instance reuses a full load before asking again. */
+const SERVER_CACHE_MS = 60 * 1000
+let serverCache: { at: number; loaded: Loaded; complete: boolean } | null = null
+
+export type HubContent = Loaded
+
+/** The content a server render reads: a recent full load, or the built-in content when the services are unreachable. */
+export async function loadServerContent(now = Date.now()): Promise<Loaded> {
+  // A partial load is retried soon rather than kept for the full period.
+  if (serverCache && now - serverCache.at < (serverCache.complete ? SERVER_CACHE_MS : 5000)) return serverCache.loaded
+  try {
+    const { loaded, complete } = await fetchRemote(serverCache?.loaded ?? null, FIRST_VISIT_WAIT_MS)
+    serverCache = { at: Date.now(), loaded, complete }
+    return loaded
+  } catch {
+    return serverCache?.loaded ?? { ...EMPTY, links: {} }
+  }
+}
+
+/** What the pages are currently drawn from (the built-in content before any load). */
+export const currentContent = (): Loaded => rendered ?? { ...EMPTY, links: {} }
+
+/** Makes the pages read `loaded`. True when it replaced what they were reading, so lists need rebuilding. */
+export function adoptContent(loaded: Loaded): boolean {
+  if (rendered === loaded) return false
+  render(loaded)
+  return true
+}
+
+let liveStarted = false
+/** Browser only, once: keeps the open page fresh after it has taken over the server-drawn copy. */
+export function startLiveContent() {
+  if (liveStarted || typeof document === 'undefined') return
+  liveStarted = true
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
+  })
+  // The server copy can be up to a minute old and lacks the browser's own Apple lookup.
+  void refreshInBackground()
+}
+
 /** Forgets the saved copy, so the next load or page switch fetches everything fresh (after publishing edits). */
 export const forgetSavedContent = () => { clearSnapshot(); lastCheck = 0 }
 

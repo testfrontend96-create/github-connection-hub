@@ -2,7 +2,7 @@
 // Sales (Invited Only) admin: Google sign-in, company-domain admins, email overrides.
 import { useCallback, useRef, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from '@/lib/hubRouter'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../integrations/supabase/client'
 import { lovable } from '../integrations/lovable/index'

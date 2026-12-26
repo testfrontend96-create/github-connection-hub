@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { PersonPhoto, Mention, OpenBiohackerCard } from '../components/ui'
 import { IconArrow } from '../components/icons'

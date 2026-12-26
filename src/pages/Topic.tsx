@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link } from '@/lib/hubRouter'
 import { Tag, EntityCard, ArticleCard, EpisodeCard } from '../components/ui'
 import { PageHead } from '../components/chrome'
 import { IconArrow } from '../components/icons'

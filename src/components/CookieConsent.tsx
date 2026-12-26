@@ -7,7 +7,7 @@ export default function CookieConsent() {
   const [settings, setSettings] = useState(false)
   const [analytics, setAnalytics] = useState(false)
   const dialog = useRef<HTMLDivElement>(null)
-  const privacySignal = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+  const privacySignal = typeof navigator !== 'undefined' && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
   useEffect(() => {
     const check = () => { void needsAnswer(['analytics']).then(setOpen) }
     check()

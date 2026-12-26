@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '@/lib/hubRouter'
 import { PageHead } from '../components/chrome'
 
 export default function NotFound() {

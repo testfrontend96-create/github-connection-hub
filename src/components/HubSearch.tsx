@@ -1,7 +1,7 @@
 // Full-screen Hub search: one query, filtered by area (and Knowledge Base type), grouped live results.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from '@/lib/hubRouter'
 import { articles, episodes, hackers, entities, howtos, clip, KIND_LABEL } from '../lib/data'
 import { guideUrl } from '../lib/browsing'
 import { searchRoute } from '../lib/searchRoute'

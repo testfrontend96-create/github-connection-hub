@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigationType, useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { ArticleCard, AuthorHover } from '../components/ui'
 import { articles, PILLARS, T, clip, pretty } from '../lib/data'
@@ -9,13 +9,16 @@ import { readBlogVisit, saveBlogVisit } from '../lib/blogVisit'
 import { changeBlogQuery, changeBlogTopic } from '../lib/blogFilters'
 import { Img } from '../components/Img'
 import { useTopicRankingVersion } from '../lib/topicRanking'
+import { useHydrated } from '../lib/hydration'
 
 export default function Blog() {
   useTopicRankingVersion()
   const [params] = useSearchParams()
   const { key } = useLocation()
   const navigationType = useNavigationType()
-  const [saved] = useState(() => navigationType === 'POP' ? readBlogVisit(sessionStorage, key) : undefined)
+  // A full page load starts from the server copy; its saved visit is applied right after (see the effect below).
+  const hydrated = useHydrated()
+  const [saved, setSaved] = useState(() => hydrated && navigationType === 'POP' ? readBlogVisit(sessionStorage, key) : undefined)
   const [query, setQuery] = useState(saved?.query ?? params.get('q') ?? '')
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const topicParam = params.get('topic')
@@ -30,6 +33,17 @@ export default function Blog() {
   const applyFilters = (next: { query: string; topic: string }) => { setQuery(next.query); setTopic(next.topic); setShown(BLOG_INITIAL_ARTICLE_COUNT) }
   const changeQuery = (value: string) => applyFilters(changeBlogQuery({ query, topic }, value))
   const changeTopic = (value: string) => applyFilters(changeBlogTopic(value))
+  useEffect(() => {
+    if (saved || navigationType !== 'POP') return
+    const visit = readBlogVisit(sessionStorage, key)
+    if (!visit) return
+    setSaved(visit)
+    setQuery(visit.query)
+    setTopic(validTopic(visit.topic))
+    setShown(visit.shown)
+    // Only on arrival: later filter changes belong to the visitor.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   useLayoutEffect(() => {
     if (!saved) return
     window.scrollTo({ top: saved.scrollY, behavior: 'instant' })

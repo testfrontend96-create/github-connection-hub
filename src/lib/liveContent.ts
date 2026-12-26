@@ -30,4 +30,4 @@ export const applyWaitingContent = () => { if (waiting && !busy()) apply() }
 
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
 /** Changes each time new content has been merged; key page content on it. */
-export const useContentVersion = () => useSyncExternalStore(subscribe, () => version)
+export const useContentVersion = () => useSyncExternalStore(subscribe, () => version, () => 0)

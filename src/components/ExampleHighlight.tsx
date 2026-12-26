@@ -1,3 +1,4 @@
+import { useHydrated } from '../lib/hydration'
 import { useEffect, useState } from 'react'
 
 // Admin "see an example" overlay: draws red frames over the parts of a real article that a form section controls.
@@ -74,4 +75,10 @@ export default function ExampleHighlight({ example }: { example: string | null }
       <span style={{ position: 'absolute', top: -13, left: 12, background: '#E5484D', color: '#fff', font: '600 12px/1 system-ui, sans-serif', padding: '6px 10px', borderRadius: 999, whiteSpace: 'nowrap' }}>{b.label}</span>
     </div>
   ))}</>
+}
+
+/** The `?example=` value of the open page; null on the server and until the browser has taken over. */
+export function useExampleParam(): string | null {
+  const hydrated = useHydrated()
+  return hydrated ? new URLSearchParams(window.location.search).get('example') : null
 }

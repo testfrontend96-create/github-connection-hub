@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from '@/lib/hubRouter'
 import { SITE_NAME, absoluteUrl, pageSeo, robotsFor, type PageSeo } from '../lib/seo'
 
 function setMeta(attr: 'name' | 'property', key: string, content?: string) {

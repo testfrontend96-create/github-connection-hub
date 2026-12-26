@@ -1,6 +1,6 @@
 // Admin-only overview of the Hub's own visit records: views and time spent per page.
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from '@/lib/hubRouter'
 import { supabase } from '../integrations/supabase/client'
 import { A, E, EP, H, KIND_LABEL, PR, T, faqs, instagram, social } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'

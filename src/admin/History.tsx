@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from '@/lib/hubRouter'
 import { supabase } from '../integrations/supabase/client'
 import { useDrafts } from './Drafts'
 import { AdminSearch } from './AdminSearch'

@@ -10,7 +10,7 @@ let pending: Promise<void> | null = null
 let lastViewKey = ''
 const listeners = new Set<() => void>()
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
-export const useTopicRankingVersion = () => useSyncExternalStore(subscribe, () => version)
+export const useTopicRankingVersion = () => useSyncExternalStore(subscribe, () => version, () => 0)
 
 /** Only aggregate page totals travel to the browser; no visitor records. */
 async function loadTopicRanking() {

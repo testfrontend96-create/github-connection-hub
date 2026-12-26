@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react'
 import { trackView } from '../lib/remote'
 import podLogoB from '../assets/biohack-your-world-logo-black.png.asset.json'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from '@/lib/hubRouter'
 import { PageHead } from '../components/chrome'
 import { Mention } from '../components/ui'
 import { PlayButton } from '../components/Player'
@@ -10,7 +10,7 @@ import { episodeLabel, listenLinks } from '../lib/browsing'
 import { parseEpisodeDescription } from '../lib/episodeDescription'
 import { platformLinksVersion, subscribePlatformLinks } from '../lib/platformCatalog'
 import NotFound from './NotFound'
-import ExampleHighlight from '../components/ExampleHighlight'
+import ExampleHighlight, { useExampleParam } from '../components/ExampleHighlight'
 import appleLogo from '../assets/platforms/apple_podcasts_logo.svg.asset.json'
 import spotifyLogo from '../assets/platforms/spotify_logo.svg.asset.json'
 import { Img } from '../components/Img'
@@ -22,8 +22,9 @@ const PLATFORM_LOGO: Record<string, string> = { 'Apple Podcasts': appleLogo.url,
 
 export default function Episode() {
   const { slug } = useParams()
+  const exampleParam = useExampleParam()
   // Redraw the Listen on links when a background refresh confirms an exact video.
-  useSyncExternalStore(subscribePlatformLinks, platformLinksVersion)
+  useSyncExternalStore(subscribePlatformLinks, platformLinksVersion, platformLinksVersion)
   const p = slug ? EP[slug] : undefined
   const colRef = useRef<HTMLDivElement>(null)
   const listenRef = useRef<HTMLDivElement>(null)
@@ -87,7 +88,7 @@ export default function Episode() {
           </div></aside>
         </div>
       </div></section>
-      <ExampleHighlight example={new URLSearchParams(window.location.search).get('example')} />
+      <ExampleHighlight example={exampleParam} />
     </>
   )
 }

@@ -1,12 +1,12 @@
 import { Fragment } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link } from '@/lib/hubRouter'
 import { PageHead } from '../components/chrome'
 import { Tag, ArticleCard, EpisodeCard } from '../components/ui'
 import { E, T, PR, BRAND_URL, ACADEMY_URL, pretty } from '../lib/data'
 import NotFound from './NotFound'
 import { Block, numberBlocks } from './Article'
 import { entryBlocks } from '../lib/entryBody'
-import ExampleHighlight from '../components/ExampleHighlight'
+import ExampleHighlight, { useExampleParam } from '../components/ExampleHighlight'
 import { Img } from '../components/Img'
 
 const PICS = import.meta.glob('../assets/knowledge/webp/*.asset.json', { eager: true, import: 'default' }) as Record<string, { url: string }>
@@ -14,6 +14,7 @@ const pic = (slug: string) => PICS[`../assets/knowledge/webp/${slug}.asset.json`
 
 export default function Entity() {
   const { slug } = useParams()
+  const exampleParam = useExampleParam()
   const e = slug ? E[slug] : undefined
   if (!e) return <NotFound />
   const tl = (e.topics || []).filter((t: string) => t in T)
@@ -89,7 +90,7 @@ export default function Entity() {
           <a className="next-card" href={ACADEMY_URL}><span className="k">Academy</span><h4>Learn it properly</h4><p>Structured courses that take {e.name} and the rest of {topicName.toLowerCase()} from reference material to practice.</p></a>
         </div>
       </div></section>
-      <ExampleHighlight example={new URLSearchParams(window.location.search).get('example')} />
+      <ExampleHighlight example={exampleParam} />
     </>
   )
 }

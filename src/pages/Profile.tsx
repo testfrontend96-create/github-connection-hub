@@ -1,16 +1,17 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link } from '@/lib/hubRouter'
 import { PersonPhoto, Mention } from '../components/ui'
 import { PageHead } from '../components/chrome'
 import { IconLink } from '../components/icons'
 import { SOCIAL_ORDER, SocialIcon, socialLabel } from '../components/social'
 import { H, E, T, hackers, firstName, personSortKey, clip, TICKETS_URL } from '../lib/data'
 import NotFound from './NotFound'
-import ExampleHighlight from '../components/ExampleHighlight'
+import ExampleHighlight, { useExampleParam } from '../components/ExampleHighlight'
 
 const EVENT_LABEL: Record<string, string> = { 'miami-2027': 'Speaker at Miami 2027' }
 
 export default function Profile() {
   const { slug } = useParams()
+  const exampleParam = useExampleParam()
   const b = slug ? H[slug] : undefined
   if (!b) return <NotFound />
   const miami = (b.events || []).includes('miami-2027')
@@ -112,7 +113,7 @@ export default function Profile() {
           </div>
         </aside>
       </div></section>
-      <ExampleHighlight example={new URLSearchParams(window.location.search).get('example')} />
+      <ExampleHighlight example={exampleParam} />
     </>
   )
 }

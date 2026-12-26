@@ -5,7 +5,8 @@ import { knowledgePicture } from './KnowledgePicture'
 // Shared presentational primitives, ported from build.py render helpers so the
 // existing hub.css classes style them unchanged.
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from '@/lib/hubRouter'
+import { useHydrated } from '../lib/hydration'
 import { Any, E, T, A, EP, KIND_LABEL, clip, pretty } from '../lib/data'
 import { IconArrow } from './icons'
 import AUTHORS from '../data/article-authors.json'
@@ -169,12 +170,14 @@ export function recordTrail(path: string) {
 
 export function Crumbs({ items }: { items: [string, string | null][] }) {
   const { pathname } = useLocation()
+  // The server draws the page's own hierarchy; the visitor's trail replaces it once the browser has taken over.
+  const hydrated = useHydrated()
   const current = items[items.length - 1]
-  const labels = readJSON<Record<string, string>>(LABEL_KEY, {})
-  if (typeof sessionStorage !== 'undefined' && current && labels[pathname] !== current[0]) {
+  const labels = hydrated ? readJSON<Record<string, string>>(LABEL_KEY, {}) : {}
+  if (hydrated && current && labels[pathname] !== current[0]) {
     labels[pathname] = current[0]; sessionStorage.setItem(LABEL_KEY, JSON.stringify(labels))
   }
-  const trail = readJSON<string[]>(TRAIL_KEY, [])
+  const trail = hydrated ? readJSON<string[]>(TRAIL_KEY, []) : []
   const idx = trail.indexOf(pathname)
   const prior = (idx >= 0 ? trail.slice(0, idx) : trail).filter(p => p !== '/' && (labels[p] || DIR_LABELS[p]))
   const full: [string, string | null][] = prior.length
