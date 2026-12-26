@@ -1026,8 +1026,8 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
       </div>
       <div className="adm-toolbar">
         <div className="adm-seg adm-seg--sm adm-inbox-tabs" aria-label="Inbox sections">
-          <button type="button" aria-pressed={kind === 'newsletter'} className={kind === 'newsletter' ? 'is-on' : ''} disabled={!!busy} onClick={() => setKind('newsletter')}>Newsletter sign-ups <span className="adm-inbox-count" aria-label={`${counts.newsletter ?? 'Loading'} new items`}>{counts.newsletter ?? '…'}</span></button>
-          <button type="button" aria-pressed={kind === 'biohacker'} className={kind === 'biohacker' ? 'is-on' : ''} disabled={!!busy} onClick={() => setKind('biohacker')}>Top Biohackers suggestions <span className="adm-inbox-count" aria-label={`${counts.biohacker ?? 'Loading'} new items`}>{counts.biohacker ?? '…'}</span></button>
+          <button type="button" aria-pressed={kind === 'newsletter'} className={kind === 'newsletter' ? 'is-on' : ''} disabled={!!busy} onClick={() => setKind('newsletter')}>Subscribers <span className="adm-inbox-count" aria-label={`${counts.newsletter ?? 'Loading'} new items`}>{counts.newsletter ?? '…'}</span></button>
+          <button type="button" aria-pressed={kind === 'biohacker'} className={kind === 'biohacker' ? 'is-on' : ''} disabled={!!busy} onClick={() => setKind('biohacker')}>Biohackers <span className="adm-inbox-count" aria-label={`${counts.biohacker ?? 'Loading'} new items`}>{counts.biohacker ?? '…'}</span></button>
         </div>
         {kind === 'biohacker' && <label className="adm-check"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} /> Show Completed</label>}
       </div>
