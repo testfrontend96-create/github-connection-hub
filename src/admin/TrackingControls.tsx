@@ -7,11 +7,12 @@ type TrackingOptionProps = {
   checked: boolean
   disabled: boolean
   locked?: boolean
+  muted?: boolean
   onChange?: (enabled: boolean) => void
 }
 
-function TrackingOption({ label, description, checked, disabled, locked = false, onChange }: TrackingOptionProps) {
-  return <div className={`adm-tracking-option${checked ? '' : ' is-off'}`}>
+function TrackingOption({ label, description, checked, disabled, locked = false, muted = false, onChange }: TrackingOptionProps) {
+  return <div className={`adm-tracking-option${checked ? '' : ' is-off'}${muted ? ' is-muted' : ''}`}>
     <label className={`adm-switch adm-tracking-switch${locked ? ' adm-tracking-switch--locked' : ''}`}>
       <input type="checkbox" role="switch" aria-label={label} checked={checked} disabled={disabled} onChange={event => onChange?.(event.target.checked)} />
       <span aria-hidden="true" />
@@ -32,7 +33,7 @@ export function TrackingControls() {
   return <section className="adm-card adm-tracking" aria-labelledby="tracking-scripts-title">
     <div className="adm-card-head"><div><h2 id="tracking-scripts-title">Tracking Scripts</h2><p>Website-wide controls, saved immediately. Turning a script on still requires the visitor’s permission.</p></div></div>
     <div className="adm-tracking-list">
-      <TrackingOption label="Hub Analytics" description="Hub page totals and consented visit measurements. Always on." checked disabled locked />
+      <TrackingOption label="Hub Analytics" description="Hub page totals and consented visit measurements. Always on." checked disabled locked muted />
       <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked />
       {settings.data && TRACKING_SCRIPTS.map(([provider, label, description]) => {
         const row = settings.data.find(item => item.provider === provider)
