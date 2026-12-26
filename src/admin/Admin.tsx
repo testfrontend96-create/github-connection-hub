@@ -20,6 +20,7 @@ import { DraftProvider, useDrafts } from './Drafts'
 import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { Analytics } from './Analytics'
+import { TrackingControls } from './TrackingControls'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, heroLayoutValue, type HeroLayout, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
 import { setAdminRole, adminRole, canManageTeam, canViewCounts, type AdminRole } from './role'
@@ -292,7 +293,7 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
       <nav className="adm-tabs" aria-label="Sections">
         {TABS.map(([k, l]) => <button key={k} type="button" className={(k === 'entity' ? isInsights : tab === k) ? 'adm-pill is-on' : 'adm-pill'} onClick={() => setTab(k === 'entity' ? 'topic' : k)}>{l}</button>)}
       </nav>
-      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'analytics' && canViewCounts() ? <Analytics /> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
+      {tab === 'home' ? <HomepageManager /> : tab === 'history' ? <History /> : tab === 'analytics' && canViewCounts() ? <><TrackingControls /><Analytics /></> : tab === 'inbox' ? <Inbox setPendingCount={setInbox} /> : tab === 'admins' && canManageTeam() ? <AdminsManager email={u.email || ''} /> : def ? <ContentManager key={def.kind} def={def} insightsTabs={isInsights ? <nav className="adm-insights-tabs" aria-label="Insights sections">{KB_TABS.map(([kind, label]) => <button key={kind} type="button" className={tab === kind ? 'adm-pill is-on' : 'adm-pill'} aria-pressed={tab === kind} onClick={() => setTab(kind)}>{label}</button>)}</nav> : undefined} /> : null}
     </div>
   )
 }

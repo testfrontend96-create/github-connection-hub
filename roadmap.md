@@ -1,3 +1,7 @@
+# Tracking Scripts panel
+- [x] Move installed-script controls into a separate Tracking Scripts section above Analytics; add always-on Hub Analytics and project-level Lovable Analytics rows.
+- [x] Verify row layout, off-state naming, independent installed-script saves and signed-in Admin desktop/phone display; 18 tests pass, with live saves simulated.
+
 # Tracking script controls
 - [x] Add Admin-only, immediately saved, website-wide switches for Google Analytics, GTM, Hyros and Yespo.
 - [x] Verify independent disabling and consent on public pages, desktop/phone Admin controls, reload persistence and failed saves (intercepted saves); 43 tests pass, Admin-only update policy confirmed and review finding fixed.
