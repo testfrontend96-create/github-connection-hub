@@ -107,8 +107,8 @@
 
 /* cards & lists */
 .adm-card{border:1px solid var(--a-line);background:rgba(16,18,32,.025);border-radius:22px;padding:12px 24px 24px;margin-bottom:18px}
-.adm-analytics-tabs{margin-bottom:20px;max-width:100%;height:auto;min-height:38px}
-.adm-analytics-tabs button{white-space:nowrap}
+.adm-analytics-tabs{margin-bottom:24px;max-width:100%;height:auto;min-height:56px;padding:5px;gap:4px}
+.adm-analytics-tabs button{white-space:nowrap;height:auto;min-height:44px;padding:10px clamp(10px,2vw,22px);font-size:16px;font-weight:600;line-height:1.4;justify-content:center}
 .adm-analytics-panel>div>.adm-card{border:0;background:none;border-radius:0;padding:0;margin-bottom:0}
 .adm-content-embedded{margin-top:24px;padding-top:20px;border-top:1px solid var(--a-line)}
 .adm-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
