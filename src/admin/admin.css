@@ -205,12 +205,11 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm-tracking-switch input{left:0;top:50%;transform:translateY(-50%);width:38px;height:22px;margin:0;z-index:1;cursor:pointer}
 .adm-tracking-switch>span{flex-shrink:0;pointer-events:none}
 .adm-tracking-switch>strong{font-weight:500;color:var(--a-text);transition:color .2s}
-.adm-tracking-option.is-off .adm-tracking-switch>strong{color:var(--a-faint)}
 .adm-tracking-option.is-muted .adm-tracking-switch>strong{color:var(--a-faint)}
 .adm-tracking-option.is-muted .adm-tracking-switch input:checked+span{background:rgba(16,18,32,.22)}
 .adm-tracking-switch input:focus-visible+span{outline:2px solid var(--a-accent);outline-offset:3px}
 .adm-tracking-switch:has(input:disabled){cursor:default}
-.adm-tracking-switch:not(.adm-tracking-switch--locked):has(input:disabled){opacity:.6;cursor:wait}
+.adm-tracking-switch:not(.adm-tracking-switch--locked):has(input:disabled)>span{opacity:.6}
 .adm-tracking-note{margin-top:16px}
 
 .adm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}

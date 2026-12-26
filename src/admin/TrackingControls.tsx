@@ -34,7 +34,7 @@ export function TrackingControls() {
     <div className="adm-card-head"><div><h2 id="tracking-scripts-title">Tracking Scripts</h2><p>Website-wide controls, saved immediately. Turning a script on still requires the visitor’s permission.</p></div></div>
     <div className="adm-tracking-list">
       <TrackingOption label="Hub Analytics" description="Hub page totals and consented visit measurements. Always on." checked disabled locked muted />
-      <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked />
+      <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked muted />
       {settings.data && TRACKING_SCRIPTS.map(([provider, label, description]) => {
         const row = settings.data.find(item => item.provider === provider)
         return <TrackingOption key={provider} label={label} description={description} checked={row?.enabled ?? false} disabled={!row || save.isPending || settings.isFetching} onChange={enabled => save.mutate({ provider, enabled })} />
