@@ -17,7 +17,20 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    ...(basepath ? { basepath } : {}),
+    // Not the `basepath` option: the framework replaces that with its build-time value.
+    ...(basepath ? {
+      rewrite: {
+        input: ({ url }: { url: URL }) => {
+          if (url.pathname === basepath) url.pathname = "/";
+          else if (url.pathname.startsWith(`${basepath}/`)) url.pathname = url.pathname.slice(basepath.length);
+          return url;
+        },
+        output: ({ url }: { url: URL }) => {
+          url.pathname = `${basepath}${url.pathname}`;
+          return url;
+        },
+      },
+    } : {}),
     // The Hub restores positions itself: every page opens at the top and Blog returns to the saved visit.
     scrollRestoration: false,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.

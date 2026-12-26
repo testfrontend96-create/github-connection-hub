@@ -1,13 +1,15 @@
 # URL handling
 - Article previews use tab-only session storage and the public Article renderer; shared preparation defaults keep Preview and Apply edits identical without publishing or indexing drafts.
-- Keep mount detection and native URL prefixing in `hubAddress.ts` (`HUB_PATH` canonical, `HUB_MOUNTS` every served prefix, also read by the pre-JS base script in `vite.config.ts`); router Links retain unprefixed destinations so both root-hosted previews and proxied subpaths work without double prefixes.
-- Build with relative asset URLs and set the document base before resources load; deep links must load bundles from the mount root, never the current page directory.
+- Keep mount detection and native URL prefixing in `hubAddress.ts` (`HUB_PATH` canonical, `HUB_MOUNTS` every served prefix); router Links retain unprefixed destinations so both root-hosted previews and proxied subpaths work without double prefixes.
+- The server never trusts the path for the mount: `server.ts` strips any leading mount, serves files asked for under it, sets the per-request mount (`setServerMount`, by host via `MOUNTED_HOSTS`) and re-mounts redirects, because the main site's forwarding removes `/hub` before the request arrives.
+- The server router runs at the root and `hubRouter`'s `Link` adds the mount to server-written hrefs; the browser router uses a `rewrite` pair (the framework overwrites `basepath` with its build-time value).
+- Built file addresses follow the mount at run time: `transformAssets` in `server.ts` for server-written tags and `window.__hubAsset` (`renderBuiltUrl` in `vite.config.ts`, defined first in the page head) for page code, so one build serves previews and `/hub`.
 
 # Episode artwork
 - Render episode covers through the shared static Img component without animation preloads or hover swaps, so artwork stays still and retains image optimization.
 
 # Search and sharing head data
-- Resolve every public page's title, description, canonical address, share image and structured data in `seo.ts` from the visited path, applied once by `components/Seo.tsx`; filtered or search views canonicalise to their directory, so pages never set head tags themselves (article previews excepted).
+- Resolve every public page's title, description, canonical address, share image and structured data in `seo.ts` from the visited path, written into the server response by each route's `head` through `seoHead.ts` (`pageHead`); filtered or search views canonicalise to their directory, so pages never set head tags themselves (article previews excepted).
 - Keep the public origin for canonical links in `SITE_ORIGIN` and add the `HUB_PATH` prefix only in `absoluteUrl`; the sitemap (`sitemapUrl`) and the robots.txt Sitemap line use the same canonical `absoluteUrl` addresses, since search engines ignore entries on another host; regenerate `public/sitemap.xml` with `bun scripts/generate-sitemap.ts` so it lists live content, with dates only from each item's own record.
 - Gate all search listing on `SEARCH_LISTING_OPEN` (`robotsFor`); it is open, so `public/sitemap.xml` ships and robots.txt names it. Closing it again also needs the static robots tag back in `index.html`, so nothing is indexed under a temporary address.
 
@@ -16,3 +18,8 @@
 
 # Admin sign-in
 - Decide the OAuth broker in `oauthBroker.ts`: a top-level Hub under a mount starts OAuth on the Lovable host's absolute broker, everything else keeps the generated `lovable.auth` wrapper; the proxy routes only the mount, so the relative broker 404s there.
+
+# Server-drawn pages
+- Pages are drawn on the server first (TanStack Start): one file per address under `src/routes/`, public pages inside the `_public` layout, Admin browser-only (`ssr: false`); import routing helpers from `hubRouter.tsx`, not the router packages, so links, history keys and query updates keep the Hub's behaviour.
+- Nothing that runs while a page is drawn may read `window`, `document`, storage or random values; use `useHydrated()` or an effect, and the root loader's seed for random picks, so the server and the browser draw the same page.
+- The server loads merged content once per instance for a short period (`loadServerContent`) and the root loader hands that exact copy to the browser; unknown detail slugs throw `notFound()` in the route loader so missing pages answer 404, and retired addresses redirect permanently in `beforeLoad`.

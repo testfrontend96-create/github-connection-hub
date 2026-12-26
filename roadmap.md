@@ -162,7 +162,7 @@
 - [x] Give every public page its own title, description, canonical address, share picture and structured data; add robots.txt and a 384-page sitemap; verified on 16 page types.
 - [x] Hold every page out of search engines (noindex on all pages, no sitemap) until the hub address is live.
 - [x] Hub is live at https://www.biohackers.world/hub: search listing opened, robots tag removed, sitemap regenerated and named in robots.txt.
-- [ ] Proxy still sends `X-Robots-Tag: noindex, nofollow` on Hub pages — waits on whoever runs the www.biohackers.world proxy to remove it.
+- [x] The `X-Robots-Tag: noindex, nofollow` header is gone from live Hub pages (checked Dec 26).
 - [ ] Add `Sitemap: https://www.biohackers.world/hub/sitemap.xml` to the main site's robots.txt and submit it in Google Search Console — waits on the main-site owner.
 
 # Retire Blog categories
@@ -212,8 +212,10 @@
 - [x] Sitemap and robots.txt Sitemap line list www.biohackers.world/hub addresses; sitemap regenerated (468 pages), tests pass.
 - [x] 301 redirect list for all 181 blog posts saved to Files (hub-blog-301-redirects.csv); every old address checked live. Applying it happens on the main site (WordPress/Cloudflare).
 - [ ] Install GTM, Hyros and Yespo: waits on the IDs/snippets asked for in chat.
-- [ ] noindex header on /hub: added by the main site's forwarding, not this project; waits on the main-site owner.
-- [ ] Server-rendered pages for every visitor (TanStack Start upgrade): waits on the owner's go-ahead; bots on the Lovable host already get rendered pages, unverified through the /hub forwarding.
+- [x] noindex header on /hub: no longer sent (checked live Dec 26).
+- [x] Server-rendered pages (TanStack Start upgrade): every page type sends its own title, description, canonical and content in the first response; old /faq, /howto and /problems addresses redirect permanently; verified at the root and under a simulated /hub forwarding.
+- [ ] Publish the upgrade, then check www.biohackers.world/hub pages and files load through the main site's forwarding — waits on the owner publishing.
+- [ ] Optional: move podcast-feed, platform-links and suggest-mentions into the app (record-view stays) — waits on the owner asking.
 
 # Bot classification
 - [x] Re-evaluate every saved view: 485 of 773 are Bots, each with a reason and its earlier source; read-only SQL checks pass.

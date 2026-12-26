@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { HUB_MOUNTS, HUB_PATH, LEGACY_HUB_PATH, hubBase, hubPath } from '../src/lib/hubAddress'
+import { HUB_MOUNTS, HUB_PATH, LEGACY_HUB_PATH, hubBase, hubPath, mountForHost, setServerMount } from '../src/lib/hubAddress'
 
 describe('Hub public address', () => {
   it('mounts the Hub at the canonical /hub address, with or without a trailing slash', () => {
@@ -83,5 +83,26 @@ describe('Hub public address', () => {
     // Standalone host and draft previews keep returning to their own root.
     expect('https://biohacking-hub.lovable.app' + hubPath('/', '/admin')).toBe('https://biohacking-hub.lovable.app/')
     expect(hubPath('/admin', '/')).toBe('/admin')
+  })
+})
+
+describe('Server-drawn pages', () => {
+  it('writes /hub addresses on the public hosts and root addresses on previews', () => {
+    expect(mountForHost('www.biohackers.world')).toBe('/hub')
+    expect(mountForHost('biohackers.world')).toBe('/hub')
+    expect(mountForHost('biohacking-hub.lovable.app')).toBe('/hub')
+    expect(mountForHost('localhost:8080')).toBe('')
+    expect(mountForHost('id-preview--1ecdcb91-c98a-46a8-8879-290f40a70b24.lovable.app')).toBe('')
+  })
+
+  it('prefixes links once with the mount of the page being drawn', () => {
+    setServerMount('/hub')
+    try {
+      expect(hubBase()).toBe('/hub')
+      expect(hubPath('/podcast')).toBe('/hub/podcast')
+      expect(hubPath('/hub/podcast')).toBe('/hub/podcast')
+      expect(hubPath('https://www.biohackers.world/events')).toBe('https://www.biohackers.world/events')
+    } finally { setServerMount('') }
+    expect(hubPath('/podcast')).toBe('/podcast')
   })
 })

@@ -1,0 +1,6 @@
+{"functions": [
+  {"name": "platform-links", "classification": "internal-only", "signal": "called from src/lib/remote.ts (browser and server render); public cached GET response; not translated in this migration", "outcome": "left"},
+  {"name": "podcast-feed", "classification": "internal-only", "signal": "called from src/lib/remote.ts (browser and server render); public cached GET response; not translated in this migration", "outcome": "left"},
+  {"name": "record-view", "classification": "custom response", "signal": "raw keepalive POST from src/lib/viewRecorder.ts returning 204/4xx; bot rules read the visitor address from the Supabase relay header sb-forwarded-for, which the app host behind the /hub forwarding does not receive", "outcome": "left"},
+  {"name": "suggest-mentions", "classification": "internal-only", "signal": "called from src/admin/MentionAssist.tsx with the editor's session; not translated in this migration", "outcome": "left"}
+]}

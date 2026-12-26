@@ -135,6 +135,7 @@ describe('search listing', () => {
     const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8')
     expect(robots).toContain('Sitemap: https://www.biohackers.world/hub/sitemap.xml')
     expect(robots).toContain('Disallow: /admin')
-    expect(readFileSync(new URL('../index.html', import.meta.url), 'utf8')).not.toMatch(/name="robots"/)
+    // The shared page shell carries no blanket robots tag; only pages kept out of search set one.
+    expect(readFileSync(new URL('../src/routes/__root.tsx', import.meta.url), 'utf8')).not.toMatch(/name: 'robots'/)
   })
 })
