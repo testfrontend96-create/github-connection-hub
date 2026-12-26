@@ -2,7 +2,7 @@ import { analyticsSectionKind, type AnalyticsPage, type HubActivity } from './an
 
 export type HubRow = {
   key: string; title: string; type: string; url: string; external?: boolean;
-  views?: number; opens?: number; median_seconds?: number; total_seconds?: number; last?: string;
+  views?: number | undefined; opens?: number | undefined; median_seconds?: number | null | undefined; total_seconds?: number | undefined; last?: string | null | undefined;
 }
 export type HubPage = AnalyticsPage & { title: string; path: string }
 export const hubActivityKey = (row: Pick<HubActivity, 'kind' | 'slug' | 'path'>) => `${row.kind}:${row.slug}${row.kind === 'faq' ? `:${row.path}` : ''}`

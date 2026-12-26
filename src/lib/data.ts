@@ -58,7 +58,7 @@ const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 // Admin edits (Lovable Cloud) merged over the built-in JSON.
 const live = (kind: Kind): Any[] => mergeRows(KINDS[kind].base(), upgradeRows(kind, remoteRows(kind)), KINDS[kind].key, false, defaultContentVisibility(kind)).map(strip)
-const byDateDesc = (a: Any, b: Any) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)
+const byDateDesc = (a: Any, b: Any) => (a['date'] < b['date'] ? 1 : a['date'] > b['date'] ? -1 : 0)
 
 // Every list and lookup below keeps its identity for the life of the page and is
 // refilled in place by rebuildContent(), so newly published content reaches the
@@ -88,23 +88,23 @@ const refill = (target: Record<string, Any>, items: Record<string, Any>) => { fo
 
 /** Builds every list from the built-in content plus the live content loaded so far. */
 export function rebuildContent() {
-  fill(topics, live('topic').filter((t: Any) => !RETIRED.has(t.slug)))
+  fill(topics, live('topic').filter((t: Any) => !RETIRED.has(t['slug'])))
   fill(entities, live('entity'))
   // An entry added in Admin without a "Last updated" date takes the day it was saved, so date lines never break.
   {
-    const saved = new Map(remoteRows('entity').map((r: Any) => [r.slug, String(r.updated_at || '').slice(0, 10)]))
-    for (const e of entities) if (!e.updated) e.updated = saved.get(e.slug) || ''
+    const saved = new Map(remoteRows('entity').map((r: Any) => [r['slug'], String(r['updated_at'] || '').slice(0, 10)]))
+    for (const e of entities) if (!e['updated']) e['updated'] = saved.get(e['slug']) || ''
   }
   fill(articles, live('article').sort(byDateDesc))
   fill(topics, rankTopics(topics as (Any & { slug: string })[], articles as (Any & { slug: string })[]))
   fill(episodes, live('episode').sort(byDateDesc))
   // Every card needs artwork: fall back to the first body image, then a shared placeholder.
-  for (const a of articles) if (!a.image) a.image = (a.detail?.blocks || []).find((b: Any) => b?.t === 'img' && b.src)?.src || articlePlaceholder
-  for (const p of episodes) if (!p.image) p.image = episodePlaceholder
+  for (const a of articles) if (!a['image']) a['image'] = (a['detail']?.blocks || []).find((b: Any) => b?.['t'] === 'img' && b['src'])?.src || articlePlaceholder
+  for (const p of episodes) if (!p['image']) p['image'] = episodePlaceholder
   fill(problems, sortSocialPlatforms(live('problem'), remoteRows('problem')))
   fill(reports, live('report').sort(byDateDesc))
   fill(howtos, live('howto'))
-  for (const list of [articles, episodes, reports, howtos]) for (const x of list) x.title = sentenceCase(x.title || '')
+  for (const list of [articles, episodes, reports, howtos]) for (const x of list) x['title'] = sentenceCase(x['title'] || '')
   fill(faqs, live('faq'))
   fill(social, sortSocialPlatforms(live('social'), remoteRows('social')))
   fill(events, live('event'))
@@ -112,88 +112,88 @@ export function rebuildContent() {
   fill(hackers, live('biohacker'))
   {
     for (const b of hackers) {
-      b.title ??= b.known ?? ''
-      b.known ??= b.title
-      b.bio ??= []
-      b.summary ??= b.known
-      b.social ??= {}
-      b.speaker ??= false
-      b.organizations ??= []
-      b.events ??= []
-      b.focus ??= []
-      b.topics ??= []
-      b.highlights ??= []
+      b['title'] ??= b['known'] ?? ''
+      b['known'] ??= b['title']
+      b['bio'] ??= []
+      b['summary'] ??= b['known']
+      b['social'] ??= {}
+      b['speaker'] ??= false
+      b['organizations'] ??= []
+      b['events'] ??= []
+      b['focus'] ??= []
+      b['topics'] ??= []
+      b['highlights'] ??= []
     }
-    const sortKey = (b: Any) => (b.name || '').toLowerCase().replace(/^(dr|prof)\.?\s+/, '')
+    const sortKey = (b: Any) => (b['name'] || '').toLowerCase().replace(/^(dr|prof)\.?\s+/, '')
     hackers.sort((a, b) => sortKey(a).localeCompare(sortKey(b)))
   }
 
   // strip retired topics from every record's tags
   for (const rec of [...entities, ...articles, ...episodes, ...problems, ...reports, ...howtos, ...hackers])
-    if (rec.topics) rec.topics = rec.topics.filter((t: string) => !RETIRED.has(t))
+    if (rec['topics']) rec['topics'] = rec['topics'].filter((t: string) => !RETIRED.has(t))
 
   // ---- lookup maps ----------------------------------------------------------
-  refill(E, Object.fromEntries(entities.map((e) => [e.slug, e])))
-  refill(T, Object.fromEntries(topics.map((t) => [t.slug, t])))
-  refill(A, Object.fromEntries(articles.map((a) => [a.slug, a])))
-  refill(EP, Object.fromEntries(episodes.map((p) => [p.slug, p])))
-  refill(PR, Object.fromEntries(problems.map((p) => [p.slug, p])))
-  refill(H, Object.fromEntries(hackers.map((b) => [b.slug, b])))
+  refill(E, Object.fromEntries(entities.map((e) => [e['slug'], e])))
+  refill(T, Object.fromEntries(topics.map((t) => [t['slug'], t])))
+  refill(A, Object.fromEntries(articles.map((a) => [a['slug'], a])))
+  refill(EP, Object.fromEntries(episodes.map((p) => [p['slug'], p])))
+  refill(PR, Object.fromEntries(problems.map((p) => [p['slug'], p])))
+  refill(H, Object.fromEntries(hackers.map((b) => [b['slug'], b])))
 
   // ---- relationship resolution (mirrors build.py) ---------------------------
   for (const e of entities) {
-    e.related ??= []
-    e.measuredBy ??= []
-    e._related = new Set<string>(e.related.filter((s: string) => s in E))
-    e._measuredBy = new Set<string>(e.measuredBy.filter((s: string) => s in E))
-    e._measures = new Set<string>()
-    e._articles = []
-    e._episodes = []
-    e._reports = []
-    e._howtos = []
-    e._problems = []
+    e['related'] ??= []
+    e['measuredBy'] ??= []
+    e['_related'] = new Set<string>(e['related'].filter((s: string) => s in E))
+    e['_measuredBy'] = new Set<string>(e['measuredBy'].filter((s: string) => s in E))
+    e['_measures'] = new Set<string>()
+    e['_articles'] = []
+    e['_episodes'] = []
+    e['_reports'] = []
+    e['_howtos'] = []
+    e['_problems'] = []
   }
   for (const e of entities) {
-    for (const s of Array.from(e._related)) E[s as string]._related.add(e.slug)
-    for (const s of Array.from(e._measuredBy)) E[s as string]._measures.add(e.slug)
+    for (const s of Array.from(e['_related'])) E[s as string]?.['_related'].add(e['slug'])
+    for (const s of Array.from(e['_measuredBy'])) E[s as string]?.['_measures'].add(e['slug'])
   }
   for (const a of articles) {
-    a.entities = (a.entities || []).filter((s: string) => s in E)
-    for (const s of a.entities) E[s]._articles.push(a.slug)
+    a['entities'] = (a['entities'] || []).filter((s: string) => s in E)
+    for (const s of a['entities']) E[s]?.['_articles'].push(a['slug'])
   }
   for (const p of episodes) {
-    p.entities = (p.entities || []).filter((s: string) => s in E)
-    for (const s of p.entities) E[s]._episodes.push(p.slug)
+    p['entities'] = (p['entities'] || []).filter((s: string) => s in E)
+    for (const s of p['entities']) E[s]?.['_episodes'].push(p['slug'])
   }
   for (const r of reports) {
-    r.entities = (r.entities || []).filter((x: string) => x in E)
-    for (const x of r.entities) E[x]._reports.push(r.slug)
+    r['entities'] = (r['entities'] || []).filter((x: string) => x in E)
+    for (const x of r['entities']) E[x]?.['_reports'].push(r['slug'])
   }
   for (const h of howtos) {
-    h.entities = (h.entities || []).filter((x: string) => x in E)
-    for (const x of h.entities) E[x]._howtos.push(h.slug)
+    h['entities'] = (h['entities'] || []).filter((x: string) => x in E)
+    for (const x of h['entities']) E[x]?.['_howtos'].push(h['slug'])
   }
   for (const t of topics) {
-    t._entities = entities.filter((e) => (e.topics || []).includes(t.slug) || (t.beginnerPath || []).includes(e.slug)).map((e) => e.slug)
-    t._articles = articles.filter((a) => (a.topics || []).includes(t.slug)).map((a) => a.slug)
-    t._episodes = episodes.filter((p) => (p.topics || []).includes(t.slug)).map((p) => p.slug)
-    t._count = t._entities.length + t._articles.length + t._episodes.length
-    t._problems = []
+    t['_entities'] = entities.filter((e) => (e['topics'] || []).includes(t['slug']) || (t['beginnerPath'] || []).includes(e['slug'])).map((e) => e['slug'])
+    t['_articles'] = articles.filter((a) => (a['topics'] || []).includes(t['slug'])).map((a) => a['slug'])
+    t['_episodes'] = episodes.filter((p) => (p['topics'] || []).includes(t['slug'])).map((p) => p['slug'])
+    t['_count'] = t['_entities'].length + t['_articles'].length + t['_episodes'].length
+    t['_problems'] = []
   }
   for (const pr of problems) {
-    pr._all = []
+    pr['_all'] = []
     for (const key of ['measure', 'protocols', 'molecules', 'concepts']) {
       pr[key] = (pr[key] || []).filter((s: string) => s in E)
       for (const s of pr[key]) {
-        if (!pr._all.includes(s)) pr._all.push(s)
-        if (!E[s]._problems.includes(pr.slug)) E[s]._problems.push(pr.slug)
+        if (!pr['_all'].includes(s)) pr['_all'].push(s)
+        if (!E[s]?.['_problems'].includes(pr['slug'])) E[s]?.['_problems'].push(pr['slug'])
       }
     }
-    pr.topics = (pr.topics || []).filter((s: string) => s in T)
-    for (const s of pr.topics) T[s]._problems.push(pr.slug)
-    const pt = new Set(pr.topics)
-    pr._articles = articles.filter((a) => (a.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((a) => a.slug)
-    pr._episodes = episodes.filter((p) => (p.topics || []).some((x: string) => pt.has(x))).slice(0, 3).map((p) => p.slug)
+    pr['topics'] = (pr['topics'] || []).filter((s: string) => s in T)
+    for (const s of pr['topics']) T[s]?.['_problems'].push(pr['slug'])
+    const pt = new Set(pr['topics'])
+    pr['_articles'] = articles.filter((a) => (a['topics'] || []).some((x: string) => pt.has(x))).slice(0, 3).map((a) => a['slug'])
+    pr['_episodes'] = episodes.filter((p) => (p['topics'] || []).some((x: string) => pt.has(x))).slice(0, 3).map((p) => p['slug'])
   }
   const pillarSlugs = [
     'longevity', 'sleep', 'nutrition', 'performance', 'recovery', 'tracking',
@@ -202,7 +202,7 @@ export function rebuildContent() {
     'aesthetics', 'supplements', 'fasting',
     'inflammation', 'nootropics',
   ] as string[]
-  fill(PILLARS, topics.filter(t => pillarSlugs.includes(t.slug)).map(t => [t.slug, t.name] as [string, string]))
+  fill(PILLARS, topics.filter(t => pillarSlugs.includes(t['slug'])).map(t => [t['slug'], t['name']] as [string, string]))
   fill(FRONT_PILLARS, PILLARS.filter(([s]) => s !== 'metabolic-health'))
   fill(SUB_TOPICS, FRONT_PILLARS.map(([s, l]) => [`/topics/${s}`, l] as [string, string]))
 }
@@ -233,7 +233,7 @@ const instagramArtwork: Record<string, string> = {
   DflFz4MjWeH: instagramNovember10.url,
   DfihBiqDfu5: instagramNovember9.url,
 }
-for (const post of instagram.posts) {
+for (const post of instagram['posts']) {
   post.image = instagramArtwork[post.image] || '/' + post.image
   if (post.second_image === 'peptides-slide-two') post.second_image = instagramPeptidesSlideTwo.url
 }
@@ -257,12 +257,12 @@ export const clip = (s: string, n: number) => {
 }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 export const pretty = (iso?: string | null) => {
-  const [y, m, d] = String(iso || '').slice(0, 10).split('-')
+  const [y, m = '', d = ''] = String(iso || '').slice(0, 10).split('-')
   if (!y || !MONTHS[+m - 1] || !+d) return ''
   return `${MONTHS[+m - 1]} ${+d}, ${y}`
 }
 export const firstName = (name: string) => name.replace(/^(Dr|Prof)\.?\s+/, '').split(' ')[0]
-export const personSortKey = (b: Any) => (b.name || '').toLowerCase().replace(/^(dr|prof)\.?\s+/, '')
+export const personSortKey = (b: Any) => (b['name'] || '').toLowerCase().replace(/^(dr|prof)\.?\s+/, '')
 
 // unified feed item (newest first), as build.py's feed()
 export type FeedItem = Any
@@ -273,14 +273,14 @@ export function episodeKick(p: { season?: number | string; number?: number | str
 }
 export function feed(): FeedItem[] {
   const items: FeedItem[] = []
-  for (const a of articles) items.push({ k: 'article', kick: '', t: a.title, d: a.excerpt, u: `/articles/${a.slug}`, date: a.date, topics: a.topics, meta: `${a.readTime} min read`, mark: a.title.slice(0, 2), img: a.image || '' })
-  for (const p of episodes) items.push({ k: 'episode', kick: episodeKick(p), season: p.season, number: p.number, t: p.title, d: p.description, u: `/podcast/${p.slug}`, date: p.date, topics: p.topics, meta: `${p.guest} · ${p.duration}`, guest: p.guest, duration: p.duration, mark: 'EP', img: p.image || '', audio: p.audio || '', listen: p.listenUrl || '' })
-  for (const r of reports) items.push({ k: 'report', kick: r.kind, t: r.title, d: r.excerpt, u: `/reports#${r.slug}`, date: r.date, topics: r.topics || [], meta: 'Report', mark: r.stats?.[0]?.v || 'Report' })
-  for (const h of howtos) items.push({ k: 'howto', kick: 'How-to', t: h.title, d: h.excerpt, u: guideUrl(h.slug), slug: h.slug, image: h.image, entities: h.entities, date: h.date, topics: h.topics, meta: `${h.steps} steps · ${h.time}`, mark: String(h.steps) })
-  for (const e of entities) items.push({ k: 'entity', kick: KIND_LABEL[e.type], t: e.name, d: e.summary, u: `/knowledge/${e.slug}`, slug: e.slug, image: e.image, entities: e.entities, date: e.updated, topics: e.topics, mark: e.name.slice(0, 2) })
-  items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+  for (const a of articles) items.push({ k: 'article', kick: '', t: a['title'], d: a['excerpt'], u: `/articles/${a['slug']}`, date: a['date'], topics: a['topics'], meta: `${a['readTime']} min read`, mark: a['title'].slice(0, 2), img: a['image'] || '' })
+  for (const p of episodes) items.push({ k: 'episode', kick: episodeKick(p), season: p['season'], number: p['number'], t: p['title'], d: p['description'], u: `/podcast/${p['slug']}`, date: p['date'], topics: p['topics'], meta: `${p['guest']} · ${p['duration']}`, guest: p['guest'], duration: p['duration'], mark: 'EP', img: p['image'] || '', audio: p['audio'] || '', listen: p['listenUrl'] || '' })
+  for (const r of reports) items.push({ k: 'report', kick: r['kind'], t: r['title'], d: r['excerpt'], u: `/reports#${r['slug']}`, date: r['date'], topics: r['topics'] || [], meta: 'Report', mark: r['stats']?.[0]?.v || 'Report' })
+  for (const h of howtos) items.push({ k: 'howto', kick: 'How-to', t: h['title'], d: h['excerpt'], u: guideUrl(h['slug']), slug: h['slug'], image: h['image'], entities: h['entities'], date: h['date'], topics: h['topics'], meta: `${h['steps']} steps · ${h['time']}`, mark: String(h['steps']) })
+  for (const e of entities) items.push({ k: 'entity', kick: KIND_LABEL[e['type']], t: e['name'], d: e['summary'], u: `/knowledge/${e['slug']}`, slug: e['slug'], image: e['image'], entities: e['entities'], date: e['updated'], topics: e['topics'], mark: e['name'].slice(0, 2) })
+  items.sort((a, b) => (a['date'] < b['date'] ? 1 : a['date'] > b['date'] ? -1 : 0))
   return items
 }
 
 export const instagramTop = (n = 4) =>
-  [...instagram.posts].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, n)
+  [...instagram['posts']].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, n)

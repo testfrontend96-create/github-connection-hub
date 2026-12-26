@@ -4,11 +4,11 @@ import { SITE_NAME, absoluteUrl, pageSeo, robotsFor, type PageSeo } from '../lib
 
 function setMeta(attr: 'name' | 'property', key: string, content?: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
-  if (!content) { if (tag?.dataset.seo) tag.remove(); return }
+  if (!content) { if (tag?.dataset['seo']) tag.remove(); return }
   if (!tag) {
     tag = document.createElement('meta')
     tag.setAttribute(attr, key)
-    tag.dataset.seo = '1'
+    tag.dataset['seo'] = '1'
     document.head.appendChild(tag)
   }
   if (tag.content !== content) tag.content = content

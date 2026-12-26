@@ -18,14 +18,14 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
         <section className="section"><div className="wrap">
           {!reports.length && <p>No reports are publicly available yet.</p>}
           {reports.map((r) => (
-            <article key={r.slug} id={r.slug} className="story--row" style={{ padding: '28px 0', borderTop: '1px solid var(--line)' }}>
-              <span className="kick" data-k="report">{r.kind}</span>
-              <h2 style={{ fontSize: '1.5rem', letterSpacing: '-.03em', margin: '8px 0 10px', color: 'var(--ink)' }}>{r.title}</h2>
-              <p style={{ color: '#3A3A42', maxWidth: '70ch' }}>{r.excerpt}</p>
+            <article key={r['slug']} id={r['slug']} className="story--row" style={{ padding: '28px 0', borderTop: '1px solid var(--line)' }}>
+              <span className="kick" data-k="report">{r['kind']}</span>
+              <h2 style={{ fontSize: '1.5rem', letterSpacing: '-.03em', margin: '8px 0 10px', color: 'var(--ink)' }}>{r['title']}</h2>
+              <p style={{ color: '#3A3A42', maxWidth: '70ch' }}>{r['excerpt']}</p>
               <div className="stats stats--3" style={{ margin: '18px 0', maxWidth: 640 }}>
-                {(r.stats || []).map((s: any, i: number) => <div key={i} className="stat"><b>{s.v}</b><span>{s.l}</span></div>)}
+                {(r['stats'] || []).map((s: any, i: number) => <div key={i} className="stat"><b>{s.v}</b><span>{s.l}</span></div>)}
               </div>
-              <div className="mentions">{r.entities.map((s: string) => <Mention key={s} slug={s} />)}</div>
+              <div className="mentions">{r['entities'].map((s: string) => <Mention key={s} slug={s} />)}</div>
             </article>
           ))}
         </div></section>
@@ -55,10 +55,10 @@ export default function Simple({ which }: { which: 'reports' | 'about' | 'search
   const typeHit = TYPE_WORDS[needle]
   const has = (...parts: any[]) => parts.flat().filter(Boolean).join(' ').toLowerCase().includes(needle)
   const hits = needle.length < 2 ? [] : [
-    ...entities.filter((e) => typeHit ? (typeHit === '*' || e.type === typeHit) : has(e.name, e.aka, e.type, e.summary, e.keyFacts?.map?.((f: any) => typeof f === 'string' ? f : JSON.stringify(f)))).map((e) => ({ t: e.name, d: clip(e.summary, 120), u: `/knowledge/${e.slug}`, kind: e.type })),
-    ...howtos.filter(h => typeHit ? false : has(h.title, h.excerpt)).map(h => ({ t: h.title, d: clip(h.excerpt, 120), u: guideUrl(h.slug), kind: 'howto' })),
-    ...articles.filter((a) => !typeHit && has(a.title, a.excerpt)).map((a) => ({ t: a.title, d: clip(a.excerpt, 120), u: `/articles/${a.slug}`, kind: 'article' })),
-    ...episodes.filter((p) => !typeHit && has(p.title, p.guest)).map((p) => ({ t: p.title, d: clip(p.description, 120), u: `/podcast/${p.slug}`, kind: 'episode' })),
+    ...entities.filter((e) => typeHit ? (typeHit === '*' || e['type'] === typeHit) : has(e['name'], e['aka'], e['type'], e['summary'], e['keyFacts']?.map?.((f: any) => typeof f === 'string' ? f : JSON.stringify(f)))).map((e) => ({ t: e['name'], d: clip(e['summary'], 120), u: `/knowledge/${e['slug']}`, kind: e['type'] })),
+    ...howtos.filter(h => typeHit ? false : has(h['title'], h['excerpt'])).map(h => ({ t: h['title'], d: clip(h['excerpt'], 120), u: guideUrl(h['slug']), kind: 'howto' })),
+    ...articles.filter((a) => !typeHit && has(a['title'], a['excerpt'])).map((a) => ({ t: a['title'], d: clip(a['excerpt'], 120), u: `/articles/${a['slug']}`, kind: 'article' })),
+    ...episodes.filter((p) => !typeHit && has(p['title'], p['guest'])).map((p) => ({ t: p['title'], d: clip(p['description'], 120), u: `/podcast/${p['slug']}`, kind: 'episode' })),
   ].slice(0, 60)
   return (
     <>

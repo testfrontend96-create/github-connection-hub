@@ -3,8 +3,8 @@ import { supabase } from '../integrations/supabase/client'
 import { pageViewArrival, type TrafficArrival } from './trafficSource'
 import type { ViewKind } from './viewTarget'
 
-const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/record-view`
-const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const ENDPOINT = `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/record-view`
+const KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']
 
 export type ViewRecord = { kind: ViewKind; slug: string; source: string; referrer: string; visit: string | null; automated: boolean; agent: string }
 
@@ -22,5 +22,5 @@ export function recordView(record: ViewRecord) {
   fetch(ENDPOINT, {
     method: 'POST', keepalive: true, body: JSON.stringify(record),
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
-  }).then(response => { if (!response.ok) return direct() }, direct).catch(() => {})
+  }).then(response => (response.ok ? undefined : direct()), direct).catch(() => {})
 }

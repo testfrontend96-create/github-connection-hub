@@ -3,7 +3,7 @@
 // be swapped in place: the visitor's next link loads the new version in full.
 import { hubPath } from './hubAddress'
 
-const fileName = (src: string) => src.split(/[?#]/, 1)[0].split('/').pop() || ''
+const fileName = (src: string) => src.split(/[?#]/, 1)[0]?.split('/').pop() || ''
 
 /** File names of the module scripts a page document starts. */
 export function moduleScripts(html: string): string[] {

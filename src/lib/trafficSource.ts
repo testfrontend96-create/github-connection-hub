@@ -17,7 +17,7 @@ const sameSite = (a: string, b: string) => a === b || ([a, b].every(h => h === '
 export function classifyTrafficArrival(url: string, referrer: string, previousPath = ''): TrafficArrival {
   try {
     const current = new URL(url)
-    if (previousPath) return { source: 'internal', referrer: previousPath.split(/[?#]/)[0].slice(0, 500) }
+    if (previousPath) return { source: 'internal', referrer: (previousPath.split(/[?#]/)[0] ?? '').slice(0, 500) }
     if (current.searchParams.has('utm_source') || current.searchParams.has('utm_medium')) {
       const medium = current.searchParams.get('utm_medium') || ''
       const source = current.searchParams.get('utm_source') || ''

@@ -29,12 +29,12 @@ export function parseEpisodeDescription(description: string): EpisodeDescription
     const match = line.match(bullet)
     if (match) {
       flushParagraph()
-      const type = /^\d/.test(match[1]) ? 'ordered-list' : 'unordered-list'
+      const type = /^\d/.test(match[1] ?? '') ? 'ordered-list' : 'unordered-list'
       if (!list || list.type !== type) {
         flushList()
         list = { type, items: [] }
       }
-      list.items.push(match[2].trim())
+      list.items.push((match[2] ?? '').trim())
       continue
     }
 

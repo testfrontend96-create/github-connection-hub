@@ -53,7 +53,7 @@ const isRecord = (value: unknown): value is Record<string, any> => typeof value 
 const text = (node: any): string => typeof node?.simpleText === 'string' ? node.simpleText
   : typeof node?.content === 'string' ? node.content : (node?.runs || []).map((run: any) => run.text || '').join('')
 
-export function parseYouTubePage(data: unknown): { videos: YouTubeVideo[]; continuation?: string } {
+export function parseYouTubePage(data: unknown): { videos: YouTubeVideo[]; continuation?: string | undefined } {
   const videos: YouTubeVideo[] = []
   let continuation: string | undefined
   const pending: unknown[] = [data]
@@ -61,16 +61,16 @@ export function parseYouTubePage(data: unknown): { videos: YouTubeVideo[]; conti
     const node = pending.pop()
     if (Array.isArray(node)) { pending.push(...node); continue }
     if (!isRecord(node)) continue
-    const video = node.videoRenderer || node.gridVideoRenderer || node.playlistVideoRenderer
+    const video = node['videoRenderer'] || node['gridVideoRenderer'] || node['playlistVideoRenderer']
     if (video?.videoId) {
       const parts = text(video.lengthText).split(':').map(Number)
       videos.push({ id: video.videoId, title: text(video.title), duration: parts.reduce((seconds, part) => seconds * 60 + part, 0) })
     }
-    const lockup = node.lockupViewModel
+    const lockup = node['lockupViewModel']
     if (lockup?.contentId && /^[\w-]{11}$/.test(lockup.contentId)) {
       videos.push({ id: lockup.contentId, title: text(lockup.metadata?.lockupMetadataViewModel?.title) })
     }
-    const token = node.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token
+    const token = node['continuationItemRenderer']?.continuationEndpoint?.continuationCommand?.token
     if (typeof token === 'string') continuation = token
     pending.push(...Object.values(node))
   }

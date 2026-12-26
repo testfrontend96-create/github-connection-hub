@@ -24,11 +24,11 @@ export default function Blog() {
   const topicParam = params.get('topic')
   const validTopic = (value?: string | null) => value && T[value] ? value : 'all'
   const [topic, setTopic] = useState(validTopic(saved?.topic ?? topicParam))
-  const sorted = useMemo(() => [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)), [])
+  const sorted = useMemo(() => [...articles].sort((a, b) => (a['date'] < b['date'] ? 1 : -1)), [])
   // Show every Hub topic, including new topics awaiting their first article.
   const topicChips = PILLARS
   const searching = !!query.trim()
-  const hits = filterArticles(sorted, query, searching ? 'all' : topic).filter(a => !query.trim() || a.title.toLowerCase().includes(query.trim().toLowerCase()))
+  const hits = filterArticles(sorted, query, searching ? 'all' : topic).filter(a => !query.trim() || a['title'].toLowerCase().includes(query.trim().toLowerCase()))
   const [shown, setShown] = useState(saved?.shown ?? BLOG_INITIAL_ARTICLE_COUNT)
   const applyFilters = (next: { query: string; topic: string }) => { setQuery(next.query); setTopic(next.topic); setShown(BLOG_INITIAL_ARTICLE_COUNT) }
   const changeQuery = (value: string) => applyFilters(changeBlogQuery({ query, topic }, value))
@@ -80,13 +80,13 @@ export default function Blog() {
           </div>
         </div>
         <div className="grid g3">
-          {lead && <Link className="card card--lead card--author" to={`/articles/${lead.slug}`}>
-            {lead.image && <span className="card-thumb" data-k="article"><Img src={lead.image} alt="" loading="lazy" /><AuthorHover slug={lead.slug} /><span className="tag tag--article card-tag--overlay">{articleTopic(lead, T)}</span></span>}
+          {lead && <Link className="card card--lead card--author" to={`/articles/${lead['slug']}`}>
+            {lead['image'] && <span className="card-thumb" data-k="article"><Img src={lead['image']} alt="" loading="lazy" /><AuthorHover slug={lead['slug']} /><span className="tag tag--article card-tag--overlay">{articleTopic(lead, T)}</span></span>}
             <span className="tag tag--article card-tag--inline">{articleTopic(lead, T)}</span>
-            <h3>{lead.title}</h3><p>{clip(lead.excerpt, 150)}</p>
-            <div className="card-meta"><span>{pretty(lead.date)}</span><span>{lead.readTime} min read</span></div>
+            <h3>{lead['title']}</h3><p>{clip(lead['excerpt'], 150)}</p>
+            <div className="card-meta"><span>{pretty(lead['date'])}</span><span>{lead['readTime']} min read</span></div>
           </Link>}
-          {rest.map((a) => <ArticleCard key={a.slug} slug={a.slug} author />)}
+          {rest.map((a) => <ArticleCard key={a['slug']} slug={a['slug']} author />)}
         </div>
         {hits.length > shown && <div className="blog-more"><Button className="btn-dark" onClick={() => setShown(moreBlogArticles)}>Load more</Button></div>}
         {hits.length === 0 && <div className="content-empty"><p>No articles match your search and topic.</p><Button className="chip" onClick={() => { changeQuery(''); changeTopic('all') }}>Clear filters</Button></div>}

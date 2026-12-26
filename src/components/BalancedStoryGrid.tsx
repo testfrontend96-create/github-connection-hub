@@ -26,7 +26,7 @@ export function BalancedStoryGrid({ children }: { children: ReactNode }) {
       for (const row of rows.values()) {
         if (row.length < 2) continue
         const heights = row.map(item => item.height).sort((a, b) => a - b)
-        const target = Math.max(heights[Math.floor((heights.length - 1) / 2)], ...row.map(item => item.fixed))
+        const target = Math.max(heights[Math.floor((heights.length - 1) / 2)] ?? 0, ...row.map(item => item.fixed))
         for (const { story, fixed, line } of row) {
           story.style.setProperty('--story-copy-height', `${target}px`)
           story.style.setProperty('--story-description-lines', String(Math.max(0, Math.floor((target - fixed + 0.5) / line))))

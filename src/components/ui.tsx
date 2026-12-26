@@ -11,9 +11,9 @@ import { Any, E, T, A, EP, KIND_LABEL, clip, pretty } from '../lib/data'
 import { IconArrow } from './icons'
 import AUTHORS from '../data/article-authors.json'
 
-const AU = AUTHORS as Record<string, { name?: string; image?: string }>
+const AU: Record<string, { name?: string; image?: string | null; role?: string }> = AUTHORS
 export const AuthorHover = ({ slug }: { slug: string }) => {
-  const au = A[slug]?.detail?.author?.name ? A[slug].detail.author : AU[slug]
+  const au = A[slug]?.['detail']?.author?.name ? A[slug]['detail'].author : AU[slug]
   if (!au?.name) return null
   return <span className="card-author"><span className="card-author-who">{au.image && <Img src={au.image} alt="" loading="lazy" />}<span><small>Written by</small><b>{au.name}</b></span></span><span className="pcard-cta">View full article<IconArrow /></span></span>
 }
@@ -24,7 +24,7 @@ export const initials = (name: string) =>
   name.replace(/,/g, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('')
 
 export const Tag = ({ kind }: { kind: string }) => (
-  <span className={`tag tag--${kind}`}>{KIND_LABEL[kind] || kind[0].toUpperCase() + kind.slice(1)}</span>
+  <span className={`tag tag--${kind}`}>{KIND_LABEL[kind] || kind[0]?.toUpperCase() + kind.slice(1)}</span>
 )
 
 export const EvMeter = ({ level }: { level: string }) => (
@@ -34,7 +34,7 @@ export const EvMeter = ({ level }: { level: string }) => (
 export const Mention = ({ slug }: { slug: string }) => {
   const e = E[slug]
   if (!e) return null
-  return <Link className="mention" data-t={e.type} to={`/knowledge/${slug}`}><i />{e.name}</Link>
+  return <Link className="mention" data-t={e['type']} to={`/knowledge/${slug}`}><i />{e['name']}</Link>
 }
 
 export const CardThumb = ({ img, k = 'entity', track, children, priority = false }: { img?: string; k?: string; track?: any; children?: any; priority?: boolean }) =>
@@ -52,19 +52,19 @@ const MOTIF: Record<string, number[]> = {
   steps: [14, 28, 42, 56, 70, 84, 98],
 }
 export const Motif = ({ kind }: { kind: string }) => {
-  if (kind === 'episode') return <div className="motif wave">{MOTIF.wave.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
-  if (kind === 'report') return <div className="motif bars">{MOTIF.report.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
-  if (kind === 'howto') return <div className="motif steps">{MOTIF.steps.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
+  if (kind === 'episode') return <div className="motif wave">{MOTIF['wave']?.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
+  if (kind === 'report') return <div className="motif bars">{MOTIF['report']?.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
+  if (kind === 'howto') return <div className="motif steps">{MOTIF['steps']?.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
   return <div className="motif dots">{Array.from({ length: 32 }).map((_, i) => <i key={i} />)}</div>
 }
 
 export const Art = ({ item, extra = '', duration, children }: { item: Any; extra?: string; duration?: string; children?: any }) => {
-  const tc = item.topics?.[0] && T[item.topics[0]] ? T[item.topics[0]].color : '#21C781'
-  const image = item.img || (item.k === 'entity' || item.k === 'howto' ? knowledgePicture({ ...item, slug: item.slug || item.u?.split('/').pop() }) : undefined)
+  const tc = item['topics']?.[0] && T[item['topics'][0]] ? T[item['topics'][0]]?.['color'] : '#21C781'
+  const image = item['img'] || (item['k'] === 'entity' || item['k'] === 'howto' ? knowledgePicture({ ...item, slug: item['slug'] || item['u']?.split('/').pop() }) : undefined)
   return (
-    <div className={`art ${extra}${image ? ' art--photo' : ''}`} data-k={item.k} data-mark={item.mark} style={{ ['--art-a' as any]: tc }}>
+    <div className={`art ${extra}${image ? ' art--photo' : ''}`} data-k={item['k']} data-mark={item['mark']} style={{ ['--art-a' as any]: tc }}>
       {image && <Img src={image} maxW={1000} alt="" loading="lazy" decoding="async" />}
-      {item.audio && <PlayButton track={{ src: item.audio, title: item.t, img: item.img, url: item.listen }} />}
+      {item['audio'] && <PlayButton track={{ src: item['audio'], title: item['t'], img: item['img'], url: item['listen'] }} />}
       {duration && <span className="story-episode-duration">{duration}</span>}
       {children}
     </div>
@@ -73,54 +73,56 @@ export const Art = ({ item, extra = '', duration, children }: { item: Any; extra
 
 export function Story({ item, size = 'sm', withArt = true, dek = true, showDates = true, showReadTime = true }: { item: Any; size?: string; withArt?: boolean; dek?: boolean; showDates?: boolean; showReadTime?: boolean }) {
   const H = size === 'lead' ? 'h2' : 'h3'
-  const isEpisode = item.k === 'episode'
-  const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} duration={isEpisode ? item.duration : undefined}>
-    {!isEpisode && item.kick && <span className="kick story-tag--overlay" data-k={item.k}>{item.kick}</span>}
+  const isEpisode = item['k'] === 'episode'
+  const art = withArt ? <Art item={item} extra={size === 'lead' ? 'art--wide' : ''} duration={isEpisode ? item['duration'] : undefined}>
+    {!isEpisode && item['kick'] && <span className="kick story-tag--overlay" data-k={item['k']}>{item['kick']}</span>}
   </Art> : null
   const body = (
     <>
-      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span>{showDates && <span className="story-episode-date">{pretty(item.date)}</span>}</div> : item.kick && <span className="kick story-tag--inline" data-k={item.k}>{item.kick}</span>}
-      <H>{item.t}</H>
-      {dek && <p className={item.k === 'article' ? 'line-clamp-2' : isEpisode ? 'episode-preview' : undefined}>{clip(item.d, size === 'lead' ? 200 : 110)}</p>}
-      {isEpisode ? <div className="meta story-episode-meta"><b>{item.guest}</b>{!withArt && <span>{item.duration}</span>}</div> : (showReadTime || item.k !== 'article' || showDates) && <div className="meta">{(showReadTime || item.k !== 'article') && <b>{item.meta}</b>}{showDates && <span>{pretty(item.date)}</span>}</div>}
+      {isEpisode ? <div className="story-episode-heading"><span className="kick" data-k="episode">Podcast</span>{showDates && <span className="story-episode-date">{pretty(item['date'])}</span>}</div> : item['kick'] && <span className="kick story-tag--inline" data-k={item['k']}>{item['kick']}</span>}
+      <H>{item['t']}</H>
+      {dek && <p className={item['k'] === 'article' ? 'line-clamp-2' : isEpisode ? 'episode-preview' : undefined}>{clip(item['d'], size === 'lead' ? 200 : 110)}</p>}
+      {isEpisode ? <div className="meta story-episode-meta"><b>{item['guest']}</b>{!withArt && <span>{item['duration']}</span>}</div> : (showReadTime || item['k'] !== 'article' || showDates) && <div className="meta">{(showReadTime || item['k'] !== 'article') && <b>{item['meta']}</b>}{showDates && <span>{pretty(item['date'])}</span>}</div>}
     </>
   )
   if (size === 'sm' && withArt)
-    return <Link className="story story--sm" to={item.u}><div className="story-copy">{body}</div>{art}</Link>
-  return <Link className={`story story--${size}`} to={item.u}>{art}{body}</Link>
+    return <Link className="story story--sm" to={item['u']}><div className="story-copy">{body}</div>{art}</Link>
+  return <Link className={`story story--${size}`} to={item['u']}>{art}{body}</Link>
 }
 
 export function ArticleCard({ slug, dark = false, author = false, showDates = true, showReadTime = true }: { slug: string; dark?: boolean; author?: boolean; showDates?: boolean; showReadTime?: boolean }) {
   const a = A[slug]
+  if (!a) return null
   const topic = articleTopic(a, T)
   return (
     <Link className={`${dark ? 'card card--dark' : 'card'}${author ? ' card--author' : ''}`} to={`/articles/${slug}`}>
-      <CardThumb img={a.image} k="article">
+      <CardThumb img={a['image']} k="article">
         {author && <AuthorHover slug={slug} />}
         <span className="tag tag--article card-tag--overlay">{topic}</span>
       </CardThumb>
       <span className="tag tag--article card-tag--inline">{topic}</span>
-      <h3>{a.title}</h3><p className="line-clamp-2">{clip(a.excerpt, 118)}</p>
-      {(showDates || showReadTime) && <div className="card-meta">{showDates && <span>{pretty(a.date)}</span>}{showReadTime && <span>{a.readTime} min read</span>}</div>}
+      <h3>{a['title']}</h3><p className="line-clamp-2">{clip(a['excerpt'], 118)}</p>
+      {(showDates || showReadTime) && <div className="card-meta">{showDates && <span>{pretty(a['date'])}</span>}{showReadTime && <span>{a['readTime']} min read</span>}</div>}
     </Link>
   )
 }
 
 export function EpisodeCard({ slug, dark = false, priority = false, directory = false }: { slug: string; dark?: boolean; priority?: boolean; directory?: boolean }) {
   const p = EP[slug]
-  const track = p.audio ? { src: p.audio, title: p.title, img: p.image, url: p.listenUrl } : undefined
+  if (!p) return null
+  const track = p['audio'] ? { src: p['audio'], title: p['title'], img: p['image'], url: p['listenUrl'] } : undefined
   return (
     <div className="card-wrap">
       <Link className={dark ? 'card card--dark' : 'card'} to={`/podcast/${slug}`}>
-        <CardThumb img={p.image} k="episode" track={track} priority={priority}>
-          <span className={`story-episode-duration${directory ? '' : ' episode-card-mobile-detail'}`}>{p.duration}</span>
+        <CardThumb img={p['image']} k="episode" track={track} priority={priority}>
+          <span className={`story-episode-duration${directory ? '' : ' episode-card-mobile-detail'}`}>{p['duration']}</span>
         </CardThumb>
         {!directory && <div className="episode-card-heading">
-          <span className="tag tag--episode">{p.number ? (p.season ? `Season ${Number(p.season)} • Episode ${Number(p.number)}` : `Episode ${Number(p.number)}`) : 'Podcast'}</span>
-          <span className="episode-card-date">{pretty(p.date)}</span>
+          <span className="tag tag--episode">{p['number'] ? (p['season'] ? `Season ${Number(p['season'])} • Episode ${Number(p['number'])}` : `Episode ${Number(p['number'])}`) : 'Podcast'}</span>
+          <span className="episode-card-date">{pretty(p['date'])}</span>
         </div>}
-        <h3>{p.title}</h3><p className="episode-preview">{clip(p.description, 110)}</p>
-        <div className="card-meta"><span className="font-bold">{p.guest}</span>{!directory && <span className="episode-card-duration">{p.duration}</span>}<span className={`episode-card-date${directory ? '' : ' episode-card-mobile-detail'}`}>{pretty(p.date)}</span></div>
+        <h3>{p['title']}</h3><p className="episode-preview">{clip(p['description'], 110)}</p>
+        <div className="card-meta"><span className="font-bold">{p['guest']}</span>{!directory && <span className="episode-card-duration">{p['duration']}</span>}<span className={`episode-card-date${directory ? '' : ' episode-card-mobile-detail'}`}>{pretty(p['date'])}</span></div>
       </Link>
     </div>
   )
@@ -128,17 +130,18 @@ export function EpisodeCard({ slug, dark = false, priority = false, directory = 
 
 export function EntityCard({ slug, dark = false }: { slug: string; dark?: boolean }) {
   const e = E[slug]
+  if (!e) return null
   return (
     <Link className={dark ? 'card card--dark' : 'card'} to={`/knowledge/${slug}`}>
-      <Tag kind={e.type} /><h3>{e.name}</h3><p>{clip(e.summary, 120)}</p>
+      <Tag kind={e['type']} /><h3>{e['name']}</h3><p>{clip(e['summary'], 120)}</p>
     </Link>
   )
 }
 
 export function PersonPhoto({ b, cls, eager = false }: { b: Any; cls: string; eager?: boolean }) {
   const [broken, setBroken] = useState(false)
-  if (b.image && !broken) return <span className={cls}><Img src={b.image} alt="" {...(eager ? {} : { loading: 'lazy' as const })} decoding="async" onError={() => setBroken(true)} /></span>
-  return <span className={`${cls} ${cls}--none`} aria-hidden="true"><b>{initials(b.name)}</b></span>
+  if (b['image'] && !broken) return <span className={cls}><Img src={b['image']} alt="" {...(eager ? {} : { loading: 'lazy' as const })} decoding="async" onError={() => setBroken(true)} /></span>
+  return <span className={`${cls} ${cls}--none`} aria-hidden="true"><b>{initials(b['name'])}</b></span>
 }
 
 export function OpenBiohackerCard({ onSubmitProfile }: { onSubmitProfile?: () => void }) {
@@ -181,10 +184,10 @@ export function Crumbs({ items }: { items: [string, string | null][] }) {
   const idx = trail.indexOf(pathname)
   const prior = (idx >= 0 ? trail.slice(0, idx) : trail).filter(p => p !== '/' && (labels[p] || DIR_LABELS[p]))
   const full: [string, string | null][] = prior.length
-    ? [['Hub', '/'], ...prior.map(p => [labels[p] || DIR_LABELS[p], p] as [string, string]), [current[0], null]]
+    ? [['Hub', '/'], ...prior.map(p => [labels[p] || DIR_LABELS[p], p] as [string, string]), [current?.[0] ?? '', null]]
     : items
   // Hub always shows, plus at most the last three steps (current page included).
-  const list = full.length > 4 ? [full[0], ...full.slice(-3)] : full
+  const list = (full.length > 4 ? [full[0], ...full.slice(-3)] : full).filter((x): x is [string, string | null] => !!x)
   const back = list[list.length - 2]
   return (<>
     {back?.[1] && <nav className="crumbs crumbs--back" aria-label="Back"><Link to={back[1]}>‹ {back[0]}</Link></nav>}

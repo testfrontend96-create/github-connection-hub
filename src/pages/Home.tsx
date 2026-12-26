@@ -29,6 +29,7 @@ import {
   feed, problems, PILLARS, T, E, articles, howtos, faqs, social,
   hackers, instagram, instagramTop, clip,
 } from '../lib/data'
+import type { Any } from '../lib/data'
 
 
 
@@ -97,42 +98,44 @@ export default function Home() {
   const take = (pred: (i: any) => boolean, n: number) => {
     const out: any[] = []
     for (const it of items) {
-      if (used.has(it.u) || !pred(it)) continue
-      out.push(it); used.add(it.u)
+      if (used.has(it['u']) || !pred(it)) continue
+      out.push(it); used.add(it['u'])
       if (out.length === n) break
     }
     return out
   }
   const hero = resolveHero(['lead', 'blog', 'podcast'].map(homeFeature).filter(Boolean), {
-    article: items.filter(i => i.k === 'article').map(i => ({ ...i, slug: i.u.split('/').pop() })),
-    episode: items.filter(i => i.k === 'episode').map(i => ({ ...i, slug: i.u.split('/').pop() })),
+    article: items.filter(i => i['k'] === 'article').map(i => ({ ...i, slug: i['u'].split('/').pop() })),
+    episode: items.filter(i => i['k'] === 'episode').map(i => ({ ...i, slug: i['u'].split('/').pop() })),
   }, { article: popular('article'), episode: popular('episode') })
-  const lead = hero.lead, tileA = hero.blog, tileB = hero.podcast
+  const lead = hero['lead'], tileA = hero['blog'], tileB = hero['podcast']
   for (const item of [lead, tileA, tileB]) if (item) used.add(item.u)
-  const startHere = startHereValue(siteSetting('start_here'), problems.map(p => p.slug))
+  const startHere = startHereValue(siteSetting('start_here'), problems.map(p => p['slug']))
   const brief = take((i) => i.k !== 'entity', 5)
-  const latest = [...articles].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((a) => !used.has(`/articles/${a.slug}`)).slice(0, 2)
-  const instagramPost = resolveSocialHero(instagram.posts, siteSetting('social_hero'), popular('social'))
+  const latest = [...articles].sort((a, b) => (a['date'] < b['date'] ? 1 : -1)).filter((a) => !used.has(`/articles/${a['slug']}`)).slice(0, 2)
+  const instagramPost = resolveSocialHero(instagram['posts'], siteSetting('social_hero'), popular('social'))
 
   // explainers: Term of the month (peptides) + three
   const feat = E['peptides']
-  const moreTerms = ['fasting-insulin', 'autophagy', 'vo2-max'].map((s) => E[s]).filter(Boolean)
+  const moreTerms = ['fasting-insulin', 'autophagy', 'vo2-max'].map((s) => E[s]).filter((e): e is Any => !!e)
 
   // pillar sections
   const pillarUsed = new Set<string>()
   const pillarSections = HOME_TOPIC_SECTIONS.map(([slug, label], n) => {
     const t = T[slug]
-    const pool = items.filter((i) => (i.topics || []).includes(slug))
+    if (!t) return null
+    const pool = items.filter((i) => (i['topics'] || []).includes(slug))
     if (pool.length < 2) return null
-    pool.sort((a, b) => (a.k === 'entity' ? 1 : 0) - (b.k === 'entity' ? 1 : 0))
-    const fresh = selectTopicStories(pool.filter((i) => !pillarUsed.has(i.u)).length ? pool.filter((i) => !pillarUsed.has(i.u)) : pool, slug)
-    const leadI = fresh[0], rest = fresh.slice(1, 4);
-    [leadI, ...rest].forEach((i) => pillarUsed.add(i.u))
+    pool.sort((a, b) => (a['k'] === 'entity' ? 1 : 0) - (b['k'] === 'entity' ? 1 : 0))
+    const fresh = selectTopicStories(pool.filter((i) => !pillarUsed.has(i['u'])).length ? pool.filter((i) => !pillarUsed.has(i['u'])) : pool, slug)
+    const leadI = fresh[0], rest = fresh.slice(1, 4)
+    if (!leadI) return null;
+    [leadI, ...rest].forEach((i) => pillarUsed.add(i['u']))
     return (
-      <section key={slug} className={'pillar' + (n % 2 ? ' pillar--flip' : '')} style={{ ['--sc' as any]: t.color }}>
-        <div className="sec-head"><h3>{HOME_TOPIC_QUESTIONS[slug] || t.question}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
+      <section key={slug} className={'pillar' + (n % 2 ? ' pillar--flip' : '')} style={{ ['--sc' as any]: t['color'] }}>
+        <div className="sec-head"><h3>{HOME_TOPIC_QUESTIONS[slug] || t['question']}</h3><Link className="topic-cta" to={`/topics/${slug}`}>{label}<IconArrow /></Link></div>
         <div className="spine"><span>{label}</span></div>
-        <BalancedStoryGrid><Story item={leadI} size="md" showDates={false} showReadTime={false} />{rest.map((i) => <Story key={i.u} item={i} size="sm" showDates={false} showReadTime={false} />)}</BalancedStoryGrid>
+        <BalancedStoryGrid><Story item={leadI} size="md" showDates={false} showReadTime={false} />{rest.map((i) => <Story key={i['u']} item={i} size="sm" showDates={false} showReadTime={false} />)}</BalancedStoryGrid>
       </section>
     )
   })
@@ -148,13 +151,13 @@ export default function Home() {
       if (Array.isArray(saved)) previous = saved.filter((value): value is string => typeof value === 'string')
     } catch { /* Selection still works when browser storage is unavailable. */ }
     const selected = selectHomePeople(hackers, Math.random, previous)
-    try { sessionStorage.setItem('hub:home-people', JSON.stringify(selected.map(person => person.slug))) } catch { /* Storage is optional. */ }
+    try { sessionStorage.setItem('hub:home-people', JSON.stringify(selected.map(person => person['slug']))) } catch { /* Storage is optional. */ }
     return selected
   })
 
   // Remembered so the next visit to the homepage in this tab shows other people.
   useEffect(() => {
-    try { sessionStorage.setItem('hub:home-people', JSON.stringify(frontPeople.map(person => person.slug))) } catch { /* Storage is optional. */ }
+    try { sessionStorage.setItem('hub:home-people', JSON.stringify(frontPeople.map(person => person['slug']))) } catch { /* Storage is optional. */ }
   }, [frontPeople])
 
   return (
@@ -181,7 +184,7 @@ export default function Home() {
           <div className="tile tile--problems" id="interests">
             <h3 style={{ fontSize: '1.1rem' }}>{startHere.title}</h3>
             {startHere.body?.trim() && <p>{startHere.body}</p>}
-            <div className="prob-chips">{startHere.chips.map(slug => problems.find(p => p.slug === slug)).filter(Boolean).map((p) => <Link key={p.slug} to={`/interests/${p.slug}`}>{p.name}</Link>)}</div>
+            <div className="prob-chips">{startHere.chips.map(slug => problems.find(p => p['slug'] === slug)).filter((p): p is Any => !!p).map((p) => <Link key={p['slug']} to={`/interests/${p['slug']}`}>{p['name']}</Link>)}</div>
           </div>
           <div className="tile tile--brief">
             <h3 style={{ fontSize: '1.1rem' }}>Five things to know</h3>
@@ -192,11 +195,11 @@ export default function Home() {
           {instagramPost && (
             <a className="tile tile--instagram" href={instagramPost.permalink} onClick={() => trackInstagramOpen(instagramPost.id)} target="_blank" rel="noopener noreferrer" aria-label="View this post on Instagram">
               <span className="instagram-photo">
-                <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram.account.handle}`} decoding="async" width={1638} height={2047} />
+                <Img src={instagramPost.image} alt={instagramPost.alt || `Post from @${instagram['account'].handle}`} decoding="async" width={1638} height={2047} />
                 <span className="instagram-name" aria-hidden="true"><SocLogo name="Instagram" /></span>
               </span>
               <div className="instagram-copy">
-                <h3>{instagramPost.alt || `Post from @${instagram.account.handle}`}</h3>
+                <h3>{instagramPost.alt || `Post from @${instagram['account'].handle}`}</h3>
               </div>
             </a>
           )}
@@ -205,26 +208,26 @@ export default function Home() {
 
       <div className="wrap">
         <div className="rail-head" style={{ marginTop: 44 }}>Latest articles <MoreLink to="/blog">All articles</MoreLink></div>
-        <div className="grid g2" style={{ marginTop: 4 }}>{latest.map((a) => <ArticleCard key={a.slug} slug={a.slug} showDates={false} showReadTime={false} />)}</div>
+        <div className="grid g2" style={{ marginTop: 4 }}>{latest.map((a) => <ArticleCard key={a['slug']} slug={a['slug']} showDates={false} showReadTime={false} />)}</div>
       </div>
 
       <div className="wrap">
         <div className="rail-head rail-head--terms" style={{ marginTop: 30 }}>Top terms <MoreLink to="/knowledge-base">Insights</MoreLink></div>
         <div className="explainers">
           {feat && (
-            <Link className="explainer explainer--feature" to={`/knowledge/${feat.slug}`}>
-              <KnowledgePicture entry={feat} className="home-entry-picture"><span className="home-entry-tag--overlay"><Tag kind={feat.type} /></span></KnowledgePicture>
+            <Link className="explainer explainer--feature" to={`/knowledge/${feat['slug']}`}>
+              <KnowledgePicture entry={feat} className="home-entry-picture"><span className="home-entry-tag--overlay"><Tag kind={feat['type']} /></span></KnowledgePicture>
               <div className="home-entry-copy">
               <span className="kick" data-k="entity">Term of the month</span>
-              <span className="term"><span className="term-name">{feat.name}</span><span className="home-entry-tag--inline"><Tag kind={feat.type} /></span></span><p>{feat.summary}</p>
+              <span className="term"><span className="term-name">{feat['name']}</span><span className="home-entry-tag--inline"><Tag kind={feat['type']} /></span></span><p>{feat['summary']}</p>
               </div>
             </Link>
           )}
           {moreTerms.map((e) => (
-            <Link key={e.slug} className="explainer" to={`/knowledge/${e.slug}`}>
-              <KnowledgePicture entry={e} className="home-entry-picture"><span className="home-entry-tag--overlay"><Tag kind={e.type} /></span></KnowledgePicture>
+            <Link key={e['slug']} className="explainer" to={`/knowledge/${e['slug']}`}>
+              <KnowledgePicture entry={e} className="home-entry-picture"><span className="home-entry-tag--overlay"><Tag kind={e['type']} /></span></KnowledgePicture>
               <div className="home-entry-copy">
-              <span className="term"><span className="term-name">{e.name}</span><span className="home-entry-tag--inline"><Tag kind={e.type} /></span></span><p>{clip(e.summary, 105)}</p>
+              <span className="term"><span className="term-name">{e['name']}</span><span className="home-entry-tag--inline"><Tag kind={e['type']} /></span></span><p>{clip(e['summary'], 105)}</p>
               </div>
             </Link>
           ))}
@@ -241,8 +244,8 @@ export default function Home() {
       <section className="igband on-dark"><div className="wrap">
         <div className="sec-head" style={{ marginBottom: 24 }}>
           <h2 style={{ color: '#fff' }}>From Instagram</h2>
-          <p className="q" style={{ color: 'rgba(255,255,255,.5)' }}>Posts from @{instagram.account.handle}{instagram.account.followers ? ` · ${instagram.account.followers} followers` : ''}</p>
-          <MoreLink href={instagram.account.url}>Follow on Instagram</MoreLink>
+          <p className="q" style={{ color: 'rgba(255,255,255,.5)' }}>Posts from @{instagram['account'].handle}{instagram['account'].followers ? ` · ${instagram['account'].followers} followers` : ''}</p>
+          <MoreLink href={instagram['account'].url}>Follow on Instagram</MoreLink>
         </div>
         <div className="igrid">
           {instagramTop(4).map((p, i) => (
@@ -261,20 +264,20 @@ export default function Home() {
           <div className="sec-head"><h2>Top biohackers</h2><p className="q">The people shaping the field</p><MoreLink to="/biohackers">All profiles</MoreLink></div>
           <div className="pgrid" style={{ paddingBottom: 30 }}>
             {frontPeople.map((b) => {
-              if (isOpenBiohacker(b)) return <OpenBiohackerCard key={b.slug} />
-              const focus = (b.focus || []).filter((x: string) => x in E)
+              if (isOpenBiohacker(b)) return <OpenBiohackerCard key={b['slug']} />
+              const focus = (b['focus'] || []).filter((x: string) => x in E)
               return (
-                <article key={b.slug} className="pcard">
-                  <Link className="pcard-link" to={`/biohackers/${b.slug}`}>
+                <article key={b['slug']} className="pcard">
+                  <Link className="pcard-link" to={`/biohackers/${b['slug']}`}>
                     <span className="pcard-media">
                       <PersonPhoto b={b} cls="pcard-photo" />
                       <span className="pcard-more">
-                        <span className="pcard-summary">{clip(b.known || b.summary, 190)}</span>
-                        {focus.length > 0 && <span className="pcard-focus">{focus.map((x: string) => <span key={x}>{E[x].name}</span>)}</span>}
+                        <span className="pcard-summary">{clip(b['known'] || b['summary'], 190)}</span>
+                        {focus.length > 0 && <span className="pcard-focus">{focus.map((x: string) => <span key={x}>{E[x]?.['name']}</span>)}</span>}
                         <span className="pcard-cta">View full profile<IconArrow /></span>
                       </span>
                     </span>
-                    <span className="pcard-body"><h3 className="pcard-name">{b.name}</h3><span className="pcard-title">{b.title}</span></span>
+                    <span className="pcard-body"><h3 className="pcard-name">{b['name']}</h3><span className="pcard-title">{b['title']}</span></span>
                   </Link>
                 </article>
               )
@@ -286,10 +289,10 @@ export default function Home() {
           <div className="sec-head"><h2>How-to</h2><p className="q">Step-by-step guides you can run this week</p><MoreLink to="/knowledge-base?type=howto">All guides</MoreLink></div>
           <div className="howtos" style={{ paddingBottom: 30 }}>
             {howtos.slice(0, 4).map((h) => (
-              <Link key={h.slug} className="howto" to={guideUrl(h.slug)}>
+              <Link key={h['slug']} className="howto" to={guideUrl(h['slug'])}>
                 <KnowledgePicture entry={h} className="home-entry-picture" />
                 <div className="home-entry-copy">
-                <span className="n">{h.steps}<small>{h.steps === 1 ? 'step' : 'steps'}</small></span><h3>{h.title}</h3><p>{clip(h.excerpt, 90)}</p><div className="meta">{h.time}</div>
+                <span className="n">{h['steps']}<small>{h['steps'] === 1 ? 'step' : 'steps'}</small></span><h3>{h['title']}</h3><p>{clip(h['excerpt'], 90)}</p><div className="meta">{h['time']}</div>
                 </div>
               </Link>
             ))}
@@ -299,7 +302,7 @@ export default function Home() {
         <section className="sec">
           <div className="sec-head"><h2>Common questions</h2><p className="q">Straight answers to what people ask most</p><MoreLink to="/faq">All FAQ</MoreLink></div>
           <div className="faqs" style={{ paddingBottom: 30 }}>
-            <FaqList items={faqs.slice(0, 6).map(f => ({ q: f.q, a: f.a, topic: 'Getting started', entities: f.entities || [] }))} />
+            <FaqList items={faqs.slice(0, 6).map(f => ({ q: f['q'], a: f['a'], topic: 'Getting started', entities: f['entities'] || [] }))} />
           </div>
         </section>
 
@@ -307,7 +310,7 @@ export default function Home() {
           <div className="sec-head"><h2>Social</h2><p className="q">Connect with the community wherever you already are</p><MoreLink to="/social">All platforms</MoreLink></div>
           <div className="social" style={{ paddingBottom: 30 }}>
             {social.map((s) => (
-              <a key={s.name} className="soc" href={s.url} onClick={() => trackSocialOpen(socialPlatformId(s))}><span className="soc-head"><SocLogo name={s.name} /><b>{s.name}</b></span><i>{s.handle}</i><span>{s.blurb}</span></a>
+              <a key={s['name']} className="soc" href={s['url']} onClick={() => trackSocialOpen(socialPlatformId(s))}><span className="soc-head"><SocLogo name={s['name']} /><b>{s['name']}</b></span><i>{s['handle']}</i><span>{s['blurb']}</span></a>
             ))}
           </div>
         </section>

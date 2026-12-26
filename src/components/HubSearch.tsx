@@ -14,14 +14,14 @@ type Hit = { area: Exclude<Area, 'all'>; kind: string; title: string; text: stri
 const AREAS: [Area, string][] = [['all', 'Everything'], ['blog', 'Blog posts'], ['podcast', 'Podcast'], ['biohackers', 'Top Biohackers'], ['knowledge', 'Insights']]
 const KB_TYPES: [string, string][] = [['all', 'All types'], ['molecule', 'Supplements'], ['compound', 'Compounds'], ['biomarker', 'Biomarkers'], ['protocol', 'Protocols'], ['concept', 'Concepts'], ['device', 'Devices'], ['diagnostic', 'Diagnostics'], ['environmental', 'Environmental'], ['howto', 'How To']]
 const SUGGEST = ['HRV', 'Magnesium', 'Sleep', 'Fasting', 'Longevity', 'Red light']
-const label = (k: string) => KIND_LABEL[k] || k[0].toUpperCase() + k.slice(1)
+const label = (k: string) => KIND_LABEL[k] || k[0]?.toUpperCase() + k.slice(1)
 
 const buildIndex = (): Hit[] => [
-  ...articles.map(a => ({ area: 'blog' as const, kind: 'Article', title: a.title, text: a.excerpt || '', to: `/articles/${a.slug}`, img: a.image, meta: a.date })),
-  ...episodes.map(p => ({ area: 'podcast' as const, kind: 'Episode', title: p.title, text: [p.guest, p.description].filter(Boolean).join(' — '), to: `/podcast/${p.slug}`, img: p.image, meta: p.guest })),
-  ...hackers.map(h => ({ area: 'biohackers' as const, kind: 'Biohacker', title: h.name, text: [h.title, h.known, h.summary].filter(Boolean).join(' — '), to: `/biohackers/${h.slug}`, img: h.image, meta: h.title })),
-  ...entities.map(e => ({ area: 'knowledge' as const, kind: e.type, title: e.name, text: [e.aka?.join?.(', '), e.summary].filter(Boolean).join(' — '), to: `/knowledge/${e.slug}` })),
-  ...howtos.map(h => ({ area: 'knowledge' as const, kind: 'howto', title: h.title, text: h.excerpt || '', to: guideUrl(h.slug) })),
+  ...articles.map(a => ({ area: 'blog' as const, kind: 'Article', title: a['title'], text: a['excerpt'] || '', to: `/articles/${a['slug']}`, img: a['image'], meta: a['date'] })),
+  ...episodes.map(p => ({ area: 'podcast' as const, kind: 'Episode', title: p['title'], text: [p['guest'], p['description']].filter(Boolean).join(' — '), to: `/podcast/${p['slug']}`, img: p['image'], meta: p['guest'] })),
+  ...hackers.map(h => ({ area: 'biohackers' as const, kind: 'Biohacker', title: h['name'], text: [h['title'], h['known'], h['summary']].filter(Boolean).join(' — '), to: `/biohackers/${h['slug']}`, img: h['image'], meta: h['title'] })),
+  ...entities.map(e => ({ area: 'knowledge' as const, kind: e['type'], title: e['name'], text: [e['aka']?.join?.(', '), e['summary']].filter(Boolean).join(' — '), to: `/knowledge/${e['slug']}` })),
+  ...howtos.map(h => ({ area: 'knowledge' as const, kind: 'howto', title: h['title'], text: h['excerpt'] || '', to: guideUrl(h['slug']) })),
 ]
 
 function score(h: Hit, n: string) {

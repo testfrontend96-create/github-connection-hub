@@ -26,17 +26,18 @@ const DETAIL: Record<string, ViewKind> = { knowledge: 'entity', biohackers: 'bio
 
 /** Article and episode pages record their own views, so they return null here. */
 export function viewTarget(path: string): ViewTarget | null {
-  const clean = path.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/'
+  const clean = path.split(/[?#]/, 1)[0]?.replace(/\/+$/, '') || '/'
   if (PAGES[clean]) return { kind: 'page', slug: PAGES[clean] }
   const m = /^\/([a-z-]+)\/([a-z0-9-]{1,200})$/.exec(clean)
-  return m && DETAIL[m[1]] ? { kind: DETAIL[m[1]], slug: m[2] } : null
+  const kind = m ? DETAIL[m[1] ?? ''] : undefined
+  return m && kind && m[2] ? { kind, slug: m[2] } : null
 }
 
 /** Every public page whose reading time is measured: the counted pages plus articles and episodes. */
 export function timeTarget(path: string): ViewTarget | null {
   const own = viewTarget(path)
   if (own) return own
-  const clean = path.split(/[?#]/, 1)[0].replace(/\/+$/, '')
+  const clean = path.split(/[?#]/, 1)[0]?.replace(/\/+$/, '') ?? ''
   const m = /^\/(articles|podcast)\/([a-z0-9-]{1,200})$/.exec(clean)
-  return m ? { kind: m[1] === 'articles' ? 'article' : 'episode', slug: m[2] } : null
+  return m && m[2] ? { kind: m[1] === 'articles' ? 'article' : 'episode', slug: m[2] } : null
 }

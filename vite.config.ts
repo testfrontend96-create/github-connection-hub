@@ -15,4 +15,15 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    experimental: {
+      // The same build runs at the root (preview) and under the main site's /hub mount,
+      // so page code asks for its files relative to wherever the Hub is mounted.
+      renderBuiltUrl(filename, { hostType, ssr }) {
+        if (ssr) return undefined;
+        if (hostType === "js") return { runtime: `window.__hubAsset(${JSON.stringify(filename)})` };
+        return { relative: true };
+      },
+    },
+  },
 });

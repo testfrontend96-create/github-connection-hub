@@ -1,13 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Navigate, useLocation } from '../../lib/hubRouter'
-import { pageHead } from '../../lib/seoHead'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// How To guides live in the Knowledge Base; the old address moves there permanently.
 export const Route = createFileRoute('/_public/howto')({
-  head: ({ match }) => pageHead(match),
-  component: LegacyHowTo,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      to: '/knowledge-base', search: { type: 'howto' } as never, statusCode: 301, replace: true,
+      ...(location.hash ? { hash: location.hash } : {}),
+    })
+  },
 })
-
-function LegacyHowTo() {
-  const { hash } = useLocation()
-  return <Navigate replace to={`/knowledge-base?type=howto${hash ? `#${hash.replace(/^#/, '')}` : ''}`} />
-}

@@ -21,7 +21,7 @@ export function startHereValue(value: Partial<StartHere> | undefined, problemSlu
 export function resolveHero(features: any[], lists: Record<string, any[]>, popularity: Record<string, string[]>) {
   const used = new Set<string>()
   const result: Record<string, any> = {}
-  for (const [slot, fallback] of [['lead', 'article'], ['blog', 'article'], ['podcast', 'episode']]) {
+  for (const [slot, fallback] of [['lead', 'article'], ['blog', 'article'], ['podcast', 'episode']] as [string, string][]) {
     const f = features.find(x => x.slot === slot)
     const kind = f?.mode === 'pinned' && ['article', 'episode'].includes(f.item_kind) ? f.item_kind : fallback
     const list = lists[kind] || []

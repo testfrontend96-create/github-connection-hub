@@ -11,7 +11,7 @@ export function googleAnalyticsConfig() {
 let started = false
 /** Google sends the initial page view and tracks history navigation itself. */
 export function startGoogleAnalytics() {
-  const id = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY
+  const id = import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY']
   if (!id || !googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview') || started) return
   started = true
   let loaded = false

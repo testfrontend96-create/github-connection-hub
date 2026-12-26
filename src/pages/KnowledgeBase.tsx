@@ -18,8 +18,8 @@ const FILTER_LABEL: Record<string, string> = {
 }
 function faqEntries(): any[] {
   const out: any[] = faqs.map((f: any, i: number) => ({ slug: `faq-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: f.topics || [], entities: f.entities || [] }))
-  for (const e of entities) (e.faq || []).forEach((f: any, i: number) =>
-    out.push({ slug: `faq-${e.slug}-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: e.topics || [], entities: [e.slug] }))
+  for (const e of entities) (e['faq'] || []).forEach((f: any, i: number) =>
+    out.push({ slug: `faq-${e['slug']}-${i + 1}`, name: f.q, summary: f.a, type: 'faq', topics: e['topics'] || [], entities: [e['slug']] }))
   return out
 }
 
@@ -36,10 +36,10 @@ export default function KnowledgeBase() {
   const [openSlug, setOpenSlug] = useState<string | null>(null)
   const statsLayout = 'rail'
 
-  const sorted = useMemo(() => [...entities, ...howtos.map(h => ({ ...h, name: h.title, summary: h.excerpt, type: 'howto' })), ...faqEntries(), ...topics.map(t => ({ ...t, summary: t.summary || t.tagline || '', type: 'topic', topics: [t.slug], entities: [] }))].sort((a, b) => a.name.localeCompare(b.name)), [])
+  const sorted = useMemo(() => [...entities, ...howtos.map(h => ({ ...h, name: h['title'], summary: h['excerpt'], type: 'howto' })), ...faqEntries(), ...topics.map(t => ({ ...t, summary: t['summary'] || t['tagline'] || '', type: 'topic', topics: [t['slug']], entities: [] }))].sort((a, b) => a.name.localeCompare(b.name)), [])
   // On "All", items stack by type in the same order the count list on the right shows them.
   const ordered = useMemo(() => STAT_ORDER.flatMap((k) => k === 'topic'
-    ? topics.map(t => sorted.find(e => e.type === 'topic' && e.slug === t.slug)).filter(Boolean)
+    ? topics.map(t => sorted.find(e => e.type === 'topic' && e.slug === t['slug'])).filter(Boolean)
     : sorted.filter((e) => e.type === k)), [sorted, rankingVersion])
   const counts = Object.fromEntries(KINDS.map(k => [k, sorted.filter(e => e.type === k).length]))
   const hits = filterKnowledge(ordered, q, kind, 'all')
@@ -85,29 +85,29 @@ export default function KnowledgeBase() {
           </div>
         </div>
         <div className="kb-results">
-          {hits.map((e) => e.type === 'howto' || e.type === 'faq' ? (
-            <article key={knowledgeEntryKey(e)} id={e.slug} className={'erow erow--expand' + (openSlug === e.slug ? ' is-open' : '')}>
-              <button type="button" className="erow-toggle" aria-expanded={openSlug === e.slug} aria-controls={`${e.slug}-more`}
-                onClick={() => { if (e.type === 'faq' && openSlug !== e.slug) trackFaqOpen(e.name); setOpenSlug(openSlug === e.slug ? null : e.slug) }}>
-                {e.type !== 'faq' && <EntryPicture entry={e} />}
-                <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div><div className="erow-side">
-                  <Tag kind={e.type} />
+          {hits.map((e) => e['type'] === 'howto' || e['type'] === 'faq' ? (
+            <article key={knowledgeEntryKey(e)} id={e['slug']} className={'erow erow--expand' + (openSlug === e['slug'] ? ' is-open' : '')}>
+              <button type="button" className="erow-toggle" aria-expanded={openSlug === e['slug']} aria-controls={`${e['slug']}-more`}
+                onClick={() => { if (e['type'] === 'faq' && openSlug !== e['slug']) trackFaqOpen(e['name']); setOpenSlug(openSlug === e['slug'] ? null : e['slug']) }}>
+                {e['type'] !== 'faq' && <EntryPicture entry={e} />}
+                <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e['name']}</div><div className="erow-side">
+                  <Tag kind={e['type']} />
                   <svg className="erow-caret" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-                </div></div>{e.type !== 'faq' && <div className="erow-sum">{e.summary}</div>}</div>
+                </div></div>{e['type'] !== 'faq' && <div className="erow-sum">{e['summary']}</div>}</div>
               </button>
-              {openSlug === e.slug && <div className="erow-more" id={`${e.slug}-more`}>
-                {e.type === 'faq' ? <p className="erow-answer">{e.summary}</p> : <div className="knowledge-guide-meta"><span>{e.steps} steps · {e.time}</span><span>{pretty(e.date)}</span></div>}
-                {e.type === 'howto' && e.instructions?.length > 0 && <ol className="knowledge-guide-steps">{e.instructions.map((step: string, i: number) => <li key={i}>{step}</li>)}</ol>}
-                {e.type === 'howto' && e.caution && <p className="knowledge-guide-caution"><strong>Safety note: </strong>{e.caution}</p>}
-                {e.type === 'howto' && e.sources?.length > 0 && <><p className="erow-more-label">Sources</p><ul className="knowledge-guide-sources">{e.sources.map((source: { label: string; url: string }, i: number) => <li key={i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></>}
-                {e.entities.length > 0 && <p className="erow-more-label">Related entries</p>}
-                {e.entities.length > 0 && <div className="mentions">{e.entities.map((slug: string) => <Mention key={slug} slug={slug} />)}</div>}
+              {openSlug === e['slug'] && <div className="erow-more" id={`${e['slug']}-more`}>
+                {e['type'] === 'faq' ? <p className="erow-answer">{e['summary']}</p> : <div className="knowledge-guide-meta"><span>{e['steps']} steps · {e['time']}</span><span>{pretty(e['date'])}</span></div>}
+                {e['type'] === 'howto' && e['instructions']?.length > 0 && <ol className="knowledge-guide-steps">{e['instructions'].map((step: string, i: number) => <li key={i}>{step}</li>)}</ol>}
+                {e['type'] === 'howto' && e['caution'] && <p className="knowledge-guide-caution"><strong>Safety note: </strong>{e['caution']}</p>}
+                {e['type'] === 'howto' && e['sources']?.length > 0 && <><p className="erow-more-label">Sources</p><ul className="knowledge-guide-sources">{e['sources'].map((source: { label: string; url: string }, i: number) => <li key={i}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></>}
+                {e['entities'].length > 0 && <p className="erow-more-label">Related entries</p>}
+                {e['entities'].length > 0 && <div className="mentions">{e['entities'].map((slug: string) => <Mention key={slug} slug={slug} />)}</div>}
               </div>}
             </article>
           ) : (
-            <Link key={knowledgeEntryKey(e)} className="erow" to={e.type === 'topic' ? `/topics/${e.slug}` : `/knowledge/${e.slug}`}>
+            <Link key={knowledgeEntryKey(e)} className="erow" to={e['type'] === 'topic' ? `/topics/${e['slug']}` : `/knowledge/${e['slug']}`}>
               <EntryPicture entry={e} />
-              <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e.name}</div><Tag kind={e.type} /></div><div className="erow-sum">{e.summary}</div></div>
+              <div className="erow-main"><div className="erow-title-row"><div className="erow-name">{e['name']}</div><Tag kind={e['type']} /></div><div className="erow-sum">{e['summary']}</div></div>
             </Link>
           ))}
         </div>

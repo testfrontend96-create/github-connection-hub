@@ -1,9 +1,9 @@
 import { findYouTubeEpisode, youtubeTitleKey } from '../../supabase/functions/_shared/youtube'
 // Exact episode links discovered from the public platform catalogs.
 export type PlatformLinkSet = {
-  youtubeUrl?: string
-  appleUrl?: string
-  spotifyUrl?: string
+  youtubeUrl?: string | undefined
+  appleUrl?: string | undefined
+  spotifyUrl?: string | undefined
 }
 
 export type PlatformCatalog = Record<string, PlatformLinkSet>

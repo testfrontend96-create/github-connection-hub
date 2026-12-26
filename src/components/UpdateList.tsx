@@ -35,7 +35,7 @@ export function UpdateList({ open: controlledOpen, onOpen }: { open?: boolean; o
     const r = schema.safeParse({ ...f, link: websiteUrl(f.link) })
     if (!r.success) {
       const m: any = {}
-      r.error.issues.forEach((i) => { m[i.path[0]] ??= i.message })
+      r.error.issues.forEach((i) => { m[String(i.path[0])] ??= i.message })
       return setErr(m)
     }
     setErr({})

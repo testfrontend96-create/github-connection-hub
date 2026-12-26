@@ -84,9 +84,9 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number): Promis
     features: (feats?.data as HomeFeature[]) ?? previous?.features ?? [],
     settings: sets?.data ? Object.fromEntries((sets.data as any[]).map((s) => [s.key, s.value])) : previous?.settings ?? {},
     popular: {
-      article: popA?.data ? (popA.data as any[]).map((r) => r.slug) : previous?.popular.article ?? [],
-      episode: popE?.data ? (popE.data as any[]).map((r) => r.slug) : previous?.popular.episode ?? [],
-      social: popSocial?.data ? popSocial.data.map(r => r.post_id) : previous?.popular.social ?? [],
+      article: popA?.data ? (popA.data as any[]).map((r) => r.slug) : previous?.popular['article'] ?? [],
+      episode: popE?.data ? (popE.data as any[]).map((r) => r.slug) : previous?.popular['episode'] ?? [],
+      social: popSocial?.data ? popSocial.data.map(r => r.post_id) : previous?.popular['social'] ?? [],
     },
     feedEpisodes: Array.isArray(episodes) && episodes.length ? episodes : previous?.feedEpisodes ?? [],
     links: serverLinks ? withBrowserAppleLinks(serverLinks, apple ?? {}) : withBrowserAppleLinks(previous?.links ?? {}, apple ?? {}),

@@ -8,12 +8,12 @@ type Preview = { slug: string; article: Record<string, any>; createdAt: number }
 
 /** Use the same defaults for Apply edits and Preview, without publishing either. */
 export function prepareArticle(data: Record<string, any>, slug: string) {
-  const text = [data.detail?.intro || '', ...(data.detail?.blocks || []).map((b: any) => [b.text, ...(b.items || [])].filter(Boolean).join(' '))].join(' ')
+  const text = [data['detail']?.intro || '', ...(data['detail']?.blocks || []).map((b: any) => [b.text, ...(b.items || [])].filter(Boolean).join(' '))].join(' ')
   return {
     ...data, slug,
-    sourceUrl: data.sources?.[0] || undefined,
-    readTime: data.readTime || Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220)),
-    excerpt: data.excerpt || data.detail?.intro?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 200),
+    sourceUrl: data['sources']?.[0] || undefined,
+    readTime: data['readTime'] || Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220)),
+    excerpt: data['excerpt'] || data['detail']?.intro?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 200),
   }
 }
 
@@ -35,8 +35,8 @@ export function openArticlePreview(data: Record<string, any>, slug: string): str
   try {
     const id = crypto.randomUUID()
     const article = {
-      ...data, slug, title: sentenceCase(data.title || ''),
-      image: data.image || data.detail?.blocks?.find((b: any) => b.t === 'img' && b.src)?.src || articlePlaceholder,
+      ...data, slug, title: sentenceCase(data['title'] || ''),
+      image: data['image'] || data['detail']?.blocks?.find((b: any) => b.t === 'img' && b.src)?.src || articlePlaceholder,
     }
     tab.sessionStorage.removeItem('hub-admin-return')
     tab.sessionStorage.setItem(PREFIX + id, JSON.stringify({ slug, article, createdAt: Date.now() }))

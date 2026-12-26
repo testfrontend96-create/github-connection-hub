@@ -10,31 +10,31 @@ export const normalizeSearch = (value: string) => value.toLowerCase().normalize(
 export const matchesSearch = (values: string[], query: string) => normalizeSearch(values.join(' ')).includes(normalizeSearch(query.trim()))
 export const guideUrl = (slug: string) => `/knowledge-base?type=howto#${slug}`
 // Topics and knowledge entries can share a slug but are distinct results.
-export const knowledgeEntryKey = (item: Content) => `${item.type}:${item.slug}`
+export const knowledgeEntryKey = (item: Content) => `${item['type']}:${item['slug']}`
 
 /** Blog articles are filtered by Hub topic; there is no separate Blog category list. */
 export function filterArticles(items: Content[], query: string, topic: string) {
-  return items.filter(item => (topic === 'all' || (item.topics || []).includes(topic)) &&
-    matchesSearch([item.title, item.excerpt, ...(item.topics || [])], query))
+  return items.filter(item => (topic === 'all' || (item['topics'] || []).includes(topic)) &&
+    matchesSearch([item['title'], item['excerpt'], ...(item['topics'] || [])], query))
 }
 
 export function filterKnowledge(items: Content[], query: string, type: string, topic: string) {
-  return items.filter(item => (type === 'all' || item.type === type) &&
-    (topic === 'all' || (item.topics || []).includes(topic)) &&
-    matchesSearch([item.name, item.summary, ...(item.aka || [])], query))
+  return items.filter(item => (type === 'all' || item['type'] === type) &&
+    (topic === 'all' || (item['topics'] || []).includes(topic)) &&
+    matchesSearch([item['name'], item['summary'], ...(item['aka'] || [])], query))
 }
 
 export function articleTopic(item: Content, topics: Record<string, Content>) {
-  const topic = (item.topics || []).find((slug: string) => topics[slug])
-  return topic ? topics[topic].name : 'Biohacking'
+  const topic = (item['topics'] || []).find((slug: string) => topics[slug])
+  return topic ? topics[topic]?.['name'] : 'Biohacking'
 }
 export function filterEpisodes(items: Content[], query: string, topic: string) {
-  return items.filter(item => (topic === 'all' || (item.topics || []).includes(topic)) &&
-    matchesSearch([item.title, item.description, item.guest, ...(item.topics || [])], query))
+  return items.filter(item => (topic === 'all' || (item['topics'] || []).includes(topic)) &&
+    matchesSearch([item['title'], item['description'], item['guest'], ...(item['topics'] || [])], query))
 }
 
 export const episodeLabel = (item: Content) =>
-  item.season ? `Season ${item.season} · Episode ${item.number}` : `Episode ${item.number}`
+  item['season'] ? `Season ${item['season']} · Episode ${item['number']}` : `Episode ${item['number']}`
 
 // A saved Apple link wins only when it points at an episode; a saved show page
 // must not hide the exact episode found in Apple's catalog.
@@ -51,17 +51,17 @@ const VERIFIED_YOUTUBE_LINKS: Record<string, string> = {
 }
 
 /** The episode's own video, only when it is confirmed; never a channel or playlist. */
-function exactYouTubeUrl(item: Content, found = platformLinksFor(item.title)): string | undefined {
-  return VERIFIED_YOUTUBE_LINKS[item.slug] || found.youtubeUrl || savedYouTubeEpisode(item.title, item.youtubeUrl)
+function exactYouTubeUrl(item: Content, found = platformLinksFor(item['title'])): string | undefined {
+  return VERIFIED_YOUTUBE_LINKS[item['slug']] || found.youtubeUrl || savedYouTubeEpisode(item['title'], item['youtubeUrl'])
 }
 
 export function listenLinks(item: Content): [string, string][] {
-  const found = platformLinksFor(item.title)
-  const spotifyUrl = findSpotifyEpisode(item.title, found.spotifyUrl, item.spotifyUrl)
+  const found = platformLinksFor(item['title'])
+  const spotifyUrl = findSpotifyEpisode(item['title'], found.spotifyUrl, item['spotifyUrl'])
   return [
     // The YouTube button always shows: the channel stands in until the exact video is confirmed.
     ['YouTube', exactYouTubeUrl(item, found) || YOUTUBE_CHANNEL_URL],
-    ['Apple Podcasts', appleEpisodeLink(item.appleUrl, found.appleUrl)],
+    ['Apple Podcasts', appleEpisodeLink(item['appleUrl'], found.appleUrl)],
     ...(spotifyUrl ? [['Spotify', spotifyUrl] as [string, string]] : []),
   ]
 }

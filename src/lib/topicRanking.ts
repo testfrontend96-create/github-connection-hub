@@ -19,7 +19,7 @@ async function loadTopicRanking() {
     if (error || !Array.isArray(data)) return
     const pages = data.filter((p): p is { path: string; views: number } =>
       !!p && typeof p === 'object' && 'path' in p && 'views' in p
-      && typeof p.path === 'string' && typeof p.views === 'number' && p.views >= 0)
+      && typeof p['path'] === 'string' && typeof p['views'] === 'number' && p['views'] >= 0)
     setTopicPageViews(pages)
     rebuildContent()
     version += 1
@@ -36,7 +36,7 @@ export async function recordRankingView(path: string, navigationKey: string) {
   if (lastViewKey === navigationKey || !shouldCountHubView(window.location.hostname, path, navigator.userAgent, navigator.webdriver)) return
   const [, section, slug] = popularityPath(path).split('/')
   const kind = section === 'topics' ? 'topic' : 'article'
-  if (!(kind === 'topic' ? T[slug] : A[slug])) return
+  if (!slug || !(kind === 'topic' ? T[slug] : A[slug])) return
   lastViewKey = navigationKey
   try {
     const { error } = await supabase.rpc('record_hub_view', { _kind: kind, _slug: slug })

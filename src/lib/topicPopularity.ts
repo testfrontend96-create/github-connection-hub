@@ -16,7 +16,7 @@ export function shouldCountHubView(host: string, path: string, userAgent: string
 
 /** Root-hosted and proxied addresses refer to the same Hub page. */
 export function popularityPath(path: string): string {
-  const clean = path.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/'
+  const clean = path.split(/[?#]/, 1)[0]?.replace(/\/+$/, '') || '/'
   const mount = HUB_MOUNTS.find(m => clean === m || clean.startsWith(`${m}/`))
   return mount ? clean.slice(mount.length) || '/' : clean
 }
@@ -37,5 +37,5 @@ export function topicViewTotals(topics: Topic[], articles: Article[], pages: Pag
 /** Keep the input order for equal totals, including topics with no views yet. */
 export function rankTopics<T extends Topic>(topics: T[], articles: Article[], pages: PageViews[] = currentPages): T[] {
   const totals = topicViewTotals(topics, articles, pages)
-  return [...topics].sort((a, b) => totals[b.slug] - totals[a.slug])
+  return [...topics].sort((a, b) => (totals[b.slug] ?? 0) - (totals[a.slug] ?? 0))
 }

@@ -5,8 +5,8 @@ import { popularityPath } from './topicPopularity'
 import { isLikelyBot, timeTarget } from './viewTarget'
 import { currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
 
-const ENDPOINT = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/page_time`
-const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const ENDPOINT = `${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/page_time`
+const KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']
 
 const INPUT_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'scroll', 'touchstart'] as const
 export const EARLY_REPORT_MS = 3000

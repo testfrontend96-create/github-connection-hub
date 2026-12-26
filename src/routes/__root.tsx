@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
-import { HeadContent, Outlet, Scripts, createRootRouteWithContext, useRouter } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRouteWithContext, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
 import hubCss from '../hub.css?url'
 import overridesCss from '../overrides.css?url'
 import adminCss from '../admin/admin.css?url'
@@ -11,7 +11,7 @@ import { newSiteVersionReady } from '../lib/siteVersion'
 import { supabase } from '../integrations/supabase/client'
 import { reportLovableError } from '../lib/lovable-error-reporting'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '../lib/seo'
-import { CONSENT_DEFAULTS_SCRIPT, LEGACY_HOST_REDIRECT_SCRIPT, SITE_JSON_LD } from '../lib/headScripts'
+import { CONSENT_DEFAULTS_SCRIPT, HUB_ASSET_SCRIPT, LEGACY_HOST_REDIRECT_SCRIPT, SITE_JSON_LD } from '../lib/headScripts'
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Admin edits and the live podcast feed are in place before any page checks or draws its content.
@@ -58,6 +58,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Relative addresses resolve from the mount, as they did before pages were server-drawn. */}
+        <script dangerouslySetInnerHTML={{ __html: HUB_ASSET_SCRIPT }} />
         <base href={`${hubBase()}/`} />
         <HeadContent />
       </head>
@@ -154,7 +155,7 @@ function RootNotFound() {
   )
 }
 
-function RootError({ error, reset }: { error: Error; reset: () => void }) {
+function RootError({ error, reset }: ErrorComponentProps) {
   const router = useRouter()
   useEffect(() => {
     console.error(error)

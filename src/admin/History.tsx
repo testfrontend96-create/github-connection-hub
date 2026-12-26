@@ -23,7 +23,7 @@ export function changeTypes(h: any): string[] {
   const out = new Set<string>()
   const flat = (r: any) => ({ ...(r.data || {}), ...(r.value && typeof r.value === 'object' ? r.value : {}), ...Object.fromEntries(Object.entries(r).filter(([k]) => !['data', 'value', 'updated_at', 'updated_by', 'kind', 'slug', 'key', 'slot'].includes(k))) })
   const a = flat(h.before), b = flat(h.after)
-  if (h.kind === 'home' && h.slug === 'start_here') { LABELS.title = 'Heading'; }
+  if (h.kind === 'home' && h.slug === 'start_here') { LABELS['title'] = 'Heading'; }
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
     if (same(a[k], b[k])) continue
     if (k === 'deleted') { out.add(b[k] ? 'Removed' : 'Restored'); continue }
@@ -36,7 +36,7 @@ export function changeTypes(h: any): string[] {
     }
     out.add(label(k))
   }
-  LABELS.title = 'Title'
+  LABELS['title'] = 'Title'
   return [...out]
 }
 

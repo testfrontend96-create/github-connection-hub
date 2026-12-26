@@ -30,13 +30,13 @@ export default function Episode() {
   const listenRef = useRef<HTMLDivElement>(null)
   useEffect(() => { if (slug && EP[slug]) trackView('episode', slug) }, [slug])
   if (!p) return <NotFound />
-  const ents = (p.entities || []).filter((s: string) => s in E)
-  const tops = (p.topics || []).filter((s: string) => T[s])
+  const ents = (p['entities'] || []).filter((s: string) => s in E)
+  const tops = (p['topics'] || []).filter((s: string) => T[s])
   const platforms = listenLinks(p)
   const youtubeUrl = platforms.find(([label]) => label === 'YouTube')?.[1]
-  const track = p.audio ? { src: p.audio, title: p.title, img: p.image, url: p.listenUrl } : undefined
+  const track = p['audio'] ? { src: p['audio'], title: p['title'], img: p['image'], url: p['listenUrl'] } : undefined
   // Episode credits list the guest first and the host second.
-  const [guest, host] = String(p.guest || '').split(/,\s*/)
+  const [guest, host] = String(p['guest'] || '').split(/,\s*/)
   const crumbs: [string, string | null][] = [['Hub', '/'], ['Podcast', '/podcast']]
   crumbs.push(['Episode', null])
   return (
@@ -48,27 +48,27 @@ export default function Episode() {
           <div className="ep-col" ref={colRef}>
             <div className="ep-head-id">
               <span className="tag tag--episode">{episodeLabel(p)}</span>
-              <h1 className="display">{p.title}</h1>
+              <h1 className="display">{p['title']}</h1>
               <div className="ep-facts">
                 {guest && <div><b>{guest}</b><span>Guest</span></div>}
                 {host && <div><b>{host}</b><span>Host</span></div>}
-                <div className="ep-fact--meta"><b>{pretty(p.date)}</b></div>
+                <div className="ep-fact--meta"><b>{pretty(p['date'])}</b></div>
               </div>
             </div>
             <div className="ep-about">
-              <div className="ep-date-mobile">{pretty(p.date)}</div>
+              <div className="ep-date-mobile">{pretty(p['date'])}</div>
               <h2 className="prof-h">About this episode</h2>
-              <div className="prose">{parseEpisodeDescription(p.description).map((block, i) => {
+              <div className="prose">{parseEpisodeDescription(p['description']).map((block, i) => {
                 if (block.type === 'paragraph') return <p key={i}>{block.lines.map((line, j) => <Fragment key={j}>{j > 0 && <br />}{line}</Fragment>)}</p>
                 const items = block.items.map((item, j) => <li key={j}>{item}</li>)
                 return block.type === 'ordered-list' ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>
               })}</div>
-              {p.takeaways?.length > 0 && (<div className="answer-box art-highlights"><p className="eyebrow">Key takeaways</p><ul>{p.takeaways.map((t: string, i: number) => <li key={i}>{t}</li>)}</ul></div>)}
+              {p['takeaways']?.length > 0 && (<div className="answer-box art-highlights"><p className="eyebrow">Key takeaways</p><ul>{p['takeaways'].map((t: string, i: number) => <li key={i}>{t}</li>)}</ul></div>)}
             </div>
           </div>
           <aside className="ep-rail"><div className="ep-rail-inner">
-            {p.image && <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${p.title} on YouTube (opens in a new tab)`}><Img className="ep-hero-cover" src={p.image} maxW={1400} alt={p.title} /></a>}
-            {track && <div className="ep-side-block ep-listen-play"><span className="ep-detail-play"><PlayButton track={track} className="play-btn" /></span><span><b>Play episode</b><i>{p.duration}</i></span><Link to="/podcast" className="ep-play-logo" aria-label="Biohack Your World podcast"><Img src={podLogoB.url} alt="" /></Link></div>}
+            {p['image'] && <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${p['title']} on YouTube (opens in a new tab)`}><Img className="ep-hero-cover" src={p['image']} maxW={1400} alt={p['title']} /></a>}
+            {track && <div className="ep-side-block ep-listen-play"><span className="ep-detail-play"><PlayButton track={track} className="play-btn" /></span><span><b>Play episode</b><i>{p['duration']}</i></span><Link to="/podcast" className="ep-play-logo" aria-label="Biohack Your World podcast"><Img src={podLogoB.url} alt="" /></Link></div>}
             <div className="ep-side-block" ref={listenRef}>
               <span className="art-share-label">Listen on</span>
               <div className="ep-listen-links">
@@ -79,7 +79,7 @@ export default function Episode() {
             {(tops.length > 0 || ents.length > 0) && <div className="ep-side-block ep-in">
               <span className="art-share-label">In this episode</span>
               {tops.length > 0 && <div className="prof-box ep-chip-box"><h3>Topics</h3><div className="mentions">
-                {tops.map((s: string) => <Link key={s} className="mention mention--topic" to={`/topics/${s}`}>{T[s].name}</Link>)}
+                {tops.map((s: string) => <Link key={s} className="mention mention--topic" to={`/topics/${s}`}>{T[s]?.['name']}</Link>)}
               </div></div>}
               {ents.length > 0 && <div className="prof-box ep-chip-box"><h3>Insights</h3><div className="mentions">
                 {ents.map((s: string) => <Mention key={s} slug={s} />)}

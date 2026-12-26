@@ -163,8 +163,8 @@ type Tab = AdminTab
 function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }: { view: View; setView: (v: View) => void; swapped: boolean; setSwapped: (v: boolean) => void; tab: Tab; setTab: (t: Tab) => void; user: Session['user'] }) {
   const items: [View, string, React.ReactNode][] = [['panel', 'Admin panel', I.panel], ['split', 'Split view', I.split], ['live', 'Live site', I.monitor]]
   const [requests] = useCount('admin_requests')
-  const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email || '') as string
-  const avatar = (user.user_metadata?.avatar_url || user.user_metadata?.picture) as string | undefined
+  const name = (user.user_metadata?.['full_name'] || user.user_metadata?.['name'] || user.email || '') as string
+  const avatar = (user.user_metadata?.['avatar_url'] || user.user_metadata?.['picture']) as string | undefined
   const [accountOpen, setAccountOpen] = useState(false)
   const accountRef = useRef<HTMLDivElement>(null)
   const accountButtonRef = useRef<HTMLButtonElement>(null)
@@ -309,9 +309,9 @@ function InstagramPosts() {
       if (!error) setCounts(Object.fromEntries((data || []).map(r => [r.post_id, Number(r.opens)])))
     })
   }, [showStats])
-  const posts = instagramTop(instagram.posts.length)
+  const posts = instagramTop(instagram['posts'].length)
   return <section className="adm-card adm-instagram-card">
-    <div className="adm-card-head"><div><h2>Instagram posts</h2><p>{posts.length} saved posts from @{instagram.account.handle}. This list is a saved snapshot, not a live Instagram feed.</p>{showStats && <p>Openings from the Hub in the last 30 days, counted once per post per browser tab session. These are not Instagram views or unique people.</p>}</div></div>
+    <div className="adm-card-head"><div><h2>Instagram posts</h2><p>{posts.length} saved posts from @{instagram['account'].handle}. This list is a saved snapshot, not a live Instagram feed.</p>{showStats && <p>Openings from the Hub in the last 30 days, counted once per post per browser tab session. These are not Instagram views or unique people.</p>}</div></div>
     {error && <p className="adm-err">Opening counts could not load. Reopen this section to try again.</p>}
     <ul className="adm-list adm-instagram-list">{posts.slice(0, limit).map(post => <li className="adm-row" key={post.id}>
       {showStats && <span className="adm-instagram-count" data-tip="Post openings from the Hub, last 30 days" aria-label={counts ? `${counts[post.id] || 0} Hub openings` : 'Loading opening count'}>{I.eye}{counts ? (counts[post.id] || 0).toLocaleString('en-US') : '—'}</span>}
@@ -381,7 +381,7 @@ function lastUpdated(v?: string) {
   const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   return `${day}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
 }
-function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updated?: string; views?: number; time?: number }) {
+function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updated?: string | undefined; views?: number | undefined; time?: number | undefined }) {
   const pub = shortDate(def.date?.(x))
   const upd = def.kind !== 'social' && x._origin !== 'built-in' ? shortDate(updated) : ''
   const a = def.author?.(x)
@@ -494,7 +494,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const items = useMemo(() => {
     if (!rows) return []
     const all = mergeRows(KINDS[def.kind].base(), upgradeRows(def.kind, rows), KINDS[def.kind].key, true, defaultContentVisibility(def.kind)).map(x =>
-      def.kind === 'article' ? { ...x, detail: mergeArticleDetail(builtInDetail(x._slug), x.detail) } : x)
+      def.kind === 'article' ? { ...x, detail: mergeArticleDetail(builtInDetail(x._slug), x['detail']) } : x)
     const sorted = def.date ? [...all].sort((a, b) => ((def.date?.(a) || '') < (def.date?.(b) || '') ? 1 : -1)) : all
     return reorderable ? sortSocialPlatforms(sorted, rows) : sorted
   }, [rows, def])
@@ -521,8 +521,8 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const topicNames = new Map(KINDS.topic.base().map((t: any) => [t.slug, t.name]))
   const shown = def.kind === 'social' || articleSort === 'displayOrder' ? filtered : sortAdminArticles(filtered, articleSort, x => ({
     slug: x._slug, title: def.title(x), author: def.author?.(x)?.name,
-    topic: (x.topics || []).map((t: string) => topicNames.get(t) || t).join(', '), publishDate: def.date?.(x),
-    guest: x.guest, category: def.sub(x),
+    topic: (x['topics'] || []).map((t: string) => topicNames.get(t) || t).join(', '), publishDate: def.date?.(x),
+    guest: x['guest'], category: def.sub(x),
     views: views?.[x._slug] || 0,
     updatedDate: rowOf(x._slug)?.updated_at || (def.kind === 'entity' ? def.date?.(x) : ''),
   }))
@@ -614,7 +614,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
             const img = def.image?.(x)
             return (
               <li key={x._slug} data-platform-slug={reorderable ? x._slug : undefined} className={'adm-row' + (platformDrag?.slug === x._slug ? ' is-dragging' : '') + (platformDrag?.target === x._slug && platformDrag.slug !== x._slug ? ' is-drag-target' : '') + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
-                {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug].toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
+                {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug]?.toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <div className="adm-row-main adm-row-main--expand">
                   <button type="button" className="adm-row-expand" onClick={() => setExpanded(expanded === x._slug ? null : x._slug)} aria-expanded={expanded === x._slug} aria-label={`Show more details for ${def.title(x) || 'Untitled'}`} />
@@ -678,7 +678,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
                   {def.star && (
                     <span className="adm-star-wrap">
                       <button type="button" className={'adm-icon-btn adm-star' + (stars.length ? ' is-on' : '')} data-tip={stars.length ? 'Featured on the Hub. Click to change' : 'Feature on the Hub'}
-                        aria-label="Feature on the Hub" onClick={() => def.star?.length === 1 ? star(x._slug, def.star[0]) : setStarMenu(starMenu === x._slug ? null : x._slug)}>
+                        aria-label="Feature on the Hub" onClick={() => def.star?.length === 1 ? star(x._slug, def.star[0]!) : setStarMenu(starMenu === x._slug ? null : x._slug)}>
                         {stars.length ? I.starFill : I.star}
                       </button>
                       {starMenu === x._slug && (
@@ -713,7 +713,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   )
 }
 
-function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: { def: KindDef; item: any; existing: Set<string>; updatedAt?: string; onClose: () => void; onSave: (slug: string, data: any) => Promise<void>; onRestore?: () => void }) {
+function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: { def: KindDef; item: any; existing: Set<string>; updatedAt?: string | undefined; onClose: () => void; onSave: (slug: string, data: any) => Promise<void>; onRestore?: (() => void) | undefined }) {
   const { _slug, _origin, _visible, _deleted, _new, ...initial } = item
   const [v, setV] = useState<any>(() => def.kind === 'article' && !initial.sources && initial.sourceUrl ? { ...initial, sources: [initial.sourceUrl] } : initial)
   const [slug, setSlug] = useState<string>(_slug || '')
@@ -722,8 +722,8 @@ function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: 
   const closeExample = useCallback(() => setExample(null), [])
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const titleKey = (def.fields.find((f) => f.required && f.type === 'text') ?? def.fields.find((f) => f.type === 'text') ?? def.fields[0]).k
-  const autoSlug = _new && !slugTouched ? keyOf(getPath(v, titleKey) || '') : slug
+  const titleKey = (def.fields.find((f) => f.required && f.type === 'text') ?? def.fields.find((f) => f.type === 'text') ?? def.fields[0])?.k
+  const autoSlug = _new && !slugTouched ? keyOf((titleKey ? getPath(v, titleKey) : '') || '') : slug
 
   const save = async () => {
     const missing = def.fields.filter((f) => f.required && !getPath(v, f.k))
@@ -773,14 +773,14 @@ function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: 
             </div>
           )
           const groups: { g?: { title: string; sub: string; ex?: string }; fs: any[] }[] = []
-          def.fields.forEach((f: any) => { if (f.group || !groups.length) groups.push({ g: f.group, fs: [] }); groups[groups.length - 1].fs.push(f) })
+          def.fields.forEach((f: any) => { if (f.group || !groups.length) groups.push({ g: f.group, fs: [] }); groups[groups.length - 1]?.fs.push(f) })
           return groups.map((gr, i) => gr.g ? (
             <section key={i} className="adm-sec adm-wide" data-section={gr.fs[0]?.k}>
               <div className="adm-sec-head"><div>
                 <h3 className="adm-sec-title">{gr.g.title}</h3>
                 <p className="adm-sec-sub">{richBody && gr.fs.some((f) => f.type === 'blocks') ? `Write and format the whole ${def.singular} on one page — headings, lists, links, images and more.` : gr.g.sub}</p>
               </div>{EX_PAGE[def.kind] && (gr.g.ex || (def.kind === 'article' && EX_KEY[gr.g.title])) && (
-                <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g?.ex || EX_KEY[gr.g?.title || ''])}>{I.expand}</button>
+                <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g?.ex || EX_KEY[gr.g?.title || ''] || null)}>{I.expand}</button>
               )}</div>
               <div className="adm-form">{gr.fs.map(cell)}</div>
             </section>
@@ -792,8 +792,8 @@ function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: 
   )
 }
 
-const profileExample = H['kris-gethin'] || Object.values(H).find((profile) => profile.speaker && profile.image && profile.bio?.length && profile.highlights?.length && (profile.topics?.length || profile.focus?.length) && (profile.website || profile.organizations?.length)) || Object.values(H).find((profile) => profile.image && profile.bio?.length && profile.highlights?.length) || Object.values(H)[0]
-const EX_PAGE: Record<string, string> = { article: '/articles/15-longevity-biomarkers-everyone-should-track', episode: '/podcast/why-normal-tests-don-t-mean-you-re-healthy', entity: '/knowledge/hrv', biohacker: profileExample ? `/biohackers/${profileExample.slug}` : '' }
+const profileExample = H['kris-gethin'] || Object.values(H).find((profile) => profile['speaker'] && profile['image'] && profile['bio']?.length && profile['highlights']?.length && (profile['topics']?.length || profile['focus']?.length) && (profile['website'] || profile['organizations']?.length)) || Object.values(H).find((profile) => profile['image'] && profile['bio']?.length && profile['highlights']?.length) || Object.values(H)[0]
+const EX_PAGE: Record<string, string> = { article: '/articles/15-longevity-biomarkers-everyone-should-track', episode: '/podcast/why-normal-tests-don-t-mean-you-re-healthy', entity: '/knowledge/hrv', biohacker: profileExample ? `/biohackers/${profileExample['slug']}` : '' }
 const EX_KEY: Record<string, string> = { 'Basics': 'basics', 'Cover and summary': 'cover', 'Article body': 'body', 'Tags': 'tags', 'Author': 'writer', 'Highlights': 'highlights', 'Sources': 'writer', 'FAQ': 'highlights' }
 
 /* ---------------- homepage ---------------- */
@@ -806,10 +806,10 @@ function HomepageManager() {
   const navigate = useNavigate()
   const chooser = featureChooserFromParams(searchParams)
   const setChooser = (value: string | null) => {
-    if (!value && location.state?.admFeatureChooser) navigate(-1)
+    if (!value && (location.state as { admFeatureChooser?: boolean } | null)?.admFeatureChooser) navigate(-1)
     else setSearchParams(featureChooserParams(searchParams, value), {
       replace: !value,
-      state: { ...location.state, admFeatureChooser: !!value },
+      state: { ...(location.state as object | null), admFeatureChooser: !!value },
     })
   }
   const [chooseKind, setChooseKind] = useState<'article' | 'episode'>('article')
@@ -837,8 +837,8 @@ function HomepageManager() {
   const socialSelection: SocialHeroSelection = (socialRow ? socialRow.operation === 'delete' ? undefined : socialRow.value : socialBase) || { mode: 'latest' }
   const socialActive = socialSelection.mode === 'popular'
   const popularSelected = activePopularity.article || activePopularity.episode || socialActive
-  const socialPost = resolveSocialHero(instagram.posts, socialSelection, socialPopularity)
-  const popularPosts = socialPopularity.map(id => instagram.posts.find(post => post.id === id)).filter(Boolean)
+  const socialPost = resolveSocialHero(instagram['posts'], socialSelection, socialPopularity)
+  const popularPosts = socialPopularity.map(id => instagram['posts'].find((post: any) => post.id === id)).filter(Boolean)
   const setSocial = (value: SocialHeroSelection) => stage({ table: 'site_settings', key: 'social_hero', operation: 'upsert', value },
     { table: 'site_settings', key: 'social_hero', operation: 'upsert', value: socialBase || { mode: 'latest' } })
   const startRow = changes.find(c => c.table === 'site_settings' && c.key === 'start_here')
@@ -872,8 +872,8 @@ function HomepageManager() {
   if (chooser === 'social') return <section className="adm-card">
     <div className="adm-card-head"><div><h2>Choose content · Social media card</h2></div><button type="button" className="adm-pill" onClick={() => setChooser(null)}>Back to Hub</button></div>
     <div className="adm-toolbar"><AdminSearch value={chooseQuery} onChange={setChooseQuery} /></div>
-    <ul className="adm-list">{instagramTop(instagram.posts.length).filter(post => [post.alt, post.timestamp].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(post => <li className="adm-row" key={post.id}>
-      <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span><div className="adm-row-main adm-row-static"><b>{post.alt || `Post from @${instagram.account.handle}`}</b><span>Instagram · {post.timestamp.slice(0, 10)}</span></div>
+    <ul className="adm-list">{instagramTop(instagram['posts'].length).filter(post => [post.alt, post.timestamp].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(post => <li className="adm-row" key={post.id}>
+      <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span><div className="adm-row-main adm-row-static"><b>{post.alt || `Post from @${instagram['account'].handle}`}</b><span>Instagram · {post.timestamp.slice(0, 10)}</span></div>
       <button type="button" className="adm-pill" onClick={() => { setSocial({ mode: 'pinned', postId: post.id }); setChooser(null) }}>Select</button>
     </li>)}</ul>
   </section>
@@ -884,8 +884,8 @@ function HomepageManager() {
       {([['article', 'Blog article'], ['episode', 'Podcast episode']] as const).map(([kk, ll]) => <button key={kk} type="button" className={chooseKind === kk ? 'is-on' : ''} onClick={() => setChooseKind(kk)}>{ll}</button>)}
     </div>
     <AdminSearch value={chooseQuery} onChange={setChooseQuery} /></div>
-    <ul className="adm-list">{lists[chooseKind].filter(x => [x.title, x.guest, x.date].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(x => <li className="adm-row" key={x._slug}>
-      <span className="adm-thumb">{x.image ? <Img src={x.image} maxW={240} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x.title}</b><span>{x.date}{x.guest ? ` · ${x.guest}` : ''}</span></div>
+    <ul className="adm-list">{lists[chooseKind].filter(x => [x['title'], x['guest'], x['date']].join(' ').toLowerCase().includes(chooseQuery.toLowerCase())).map(x => <li className="adm-row" key={x._slug}>
+      <span className="adm-thumb">{x['image'] ? <Img src={x['image']} maxW={240} alt="" loading="lazy" /> : I.image}</span><div className="adm-row-main adm-row-static"><b>{x['title']}</b><span>{x['date']}{x['guest'] ? ` · ${x['guest']}` : ''}</span></div>
       <button type="button" className="adm-pill" onClick={() => { set(chooser, { mode: 'pinned', item_kind: chooseKind, item_slug: x._slug }); setChooser(null) }}>Select</button>
     </li>)}</ul>
   </section>
@@ -918,7 +918,7 @@ function HomepageManager() {
                     </button>
                   ))}
                 </div>
-                <small className="adm-help adm-slot-help">{mode === 'popular' ? (showViews ? ((pop[k] || []).length ? `Most viewed in the last 30 days (${pop[k][0].views} views for the top one).` : 'No views counted yet — showing the latest until visitors start reading.') : 'Automatically selected by popularity.') : mode === 'latest' ? `Newest ${k === 'article' ? 'blog post' : 'episode'} not already shown.` : ''}</small>
+                <small className="adm-help adm-slot-help">{mode === 'popular' ? (showViews ? ((pop[k] || []).length ? `Most viewed in the last 30 days (${pop[k]?.[0]?.views} views for the top one).` : 'No views counted yet — showing the latest until visitors start reading.') : 'Automatically selected by popularity.') : mode === 'latest' ? `Newest ${k === 'article' ? 'blog post' : 'episode'} not already shown.` : ''}</small>
               </div>
             )
           })}
@@ -941,7 +941,7 @@ function HomepageManager() {
           {(['article', 'episode'] as const).filter(k => activePopularity[k]).map((k) => (
             <fieldset className="adm-pop-section" key={k} aria-label={k === 'article' ? 'Blog posts' : 'Podcast episodes'}>
               <span className="adm-kicker">{k === 'article' ? 'Blog posts' : 'Podcast episodes'}</span>
-              {(pop[k] || []).length ? <ol className="adm-pop-list">{pop[k].slice(0, popAll ? 10 : 5).map((p, i) => {
+              {(pop[k] || []).length ? <ol className="adm-pop-list">{pop[k]?.slice(0, popAll ? 10 : 5).map((p, i) => {
                 const x: any = lists[k].find((y: any) => y._slug === p.slug)
                 return <li key={p.slug}><span className="adm-pop-n">{i + 1}</span><span className="adm-thumb">{x?.image ? <Img src={x.image} maxW={240} alt="" loading="lazy" /> : I.image}</span>
                   <span className="adm-pop-title" data-tip={x?.title || p.slug}>{x?.title || p.slug}</span>
@@ -955,8 +955,8 @@ function HomepageManager() {
             {popularPosts.length ? <ol className="adm-pop-list">{popularPosts.slice(0, popAll ? 10 : 5).map((post, i) => <li key={post.id}>
               <span className="adm-pop-n">{i + 1}</span>
               <span className="adm-thumb"><Img src={post.image} maxW={240} alt="" loading="lazy" /></span>
-              <span className="adm-pop-title" data-tip={post.alt}>{post.alt || `Post from @${instagram.account.handle}`}</span>
-              <span className="adm-mpill" data-tip="Post openings from the Hub, last 30 days">{I.eye}{socialCounts?.[post.id] == null ? '—' : socialCounts[post.id].toLocaleString('en-US')}</span>
+              <span className="adm-pop-title" data-tip={post.alt}>{post.alt || `Post from @${instagram['account'].handle}`}</span>
+              <span className="adm-mpill" data-tip="Post openings from the Hub, last 30 days">{I.eye}{socialCounts?.[post.id] == null ? '—' : socialCounts[post.id]?.toLocaleString('en-US')}</span>
             </li>)}</ol> : <p className="adm-hint">{socialPopularityError ? 'Could not load popular posts. Try reopening Hub.' : 'No Hub openings yet.'}</p>}
             {popularPosts.length > 5 && <button type="button" className="adm-pill adm-more" onClick={() => setPopAll(!popAll)}>{popAll ? 'Show top 5' : 'Show top 10'}</button>}
           </fieldset>}
@@ -991,7 +991,7 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
   const reloadCounts = useCallback(async () => {
     const kinds = ['newsletter', 'biohacker'] as const
     const results = await Promise.all(kinds.map(k => supabase.from('submissions').select('id', { count: 'exact', head: true }).eq('kind', k).eq('done', false)))
-    setCounts(previous => ({ newsletter: results[0].error ? previous.newsletter : results[0].count ?? 0, biohacker: results[1].error ? previous.biohacker : results[1].count ?? 0 }))
+    setCounts(previous => ({ newsletter: results[0]?.error ? previous.newsletter : results[0]?.count ?? 0, biohacker: results[1]?.error ? previous.biohacker : results[1]?.count ?? 0 }))
   }, [])
   const reload = useCallback(async () => {
     const load = ++inboxLoad.current
@@ -1092,7 +1092,7 @@ function AdminsManager({ email }: { email: string }) {
   }
   const me = email.toLowerCase()
   const sure = (a: any, what: string) => a.email !== me || confirm(`This changes your own access: ${what}. Continue?`)
-  const counts = (team || []).reduce((m: Record<string, number>, t) => ({ ...m, [t.role]: (m[t.role] || 0) + 1 }), {})
+  const counts = (team || []).reduce<Record<string, number>>((m, t) => ({ ...m, [t.role]: (m[t.role] || 0) + 1 }), {})
   return (
     <>
       {requests.length > 0 && (
@@ -1116,7 +1116,7 @@ function AdminsManager({ email }: { email: string }) {
       <section className="adm-card">
         <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Only the people listed here can open this page; invite someone by email and pick their level. Admins edit, publish and manage the team, editors edit and publish, viewers are read-only. Anyone else who signs in can only send an access request. To bring a removed person back, invite them by email again.</p></div></div>
         <div className="adm-role-legend">
-          {(['admin', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k][0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k][1]}</p></div>)}
+          {(['admin', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k]?.[0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k]?.[1]}</p></div>)}
         </div>
         <form className="adm-toolbar" onSubmit={(e) => { e.preventDefault(); if (add.trim()) { setRole(add.trim(), addRole); setAdd('') } }}>
           <input className="adm-field adm-search" type="email" placeholder="Invite by email: name@example.com" value={add} onChange={(e) => setAdd(e.target.value)} maxLength={255} />
@@ -1143,8 +1143,8 @@ function AdminsManager({ email }: { email: string }) {
                       <>
                         <div className="adm-seg adm-seg--sm" role="group" aria-label={`Role for ${a.email}`}>
                           {(['viewer', 'editor', 'admin'] as const).map((k) => (
-                            <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k][1]}
-                              onClick={() => a.role !== k && (k === 'admin' || sure(a, k === 'editor' ? 'you will no longer be able to manage the team' : 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k][0]}</button>
+                            <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k]?.[1]}
+                              onClick={() => a.role !== k && (k === 'admin' || sure(a, k === 'editor' ? 'you will no longer be able to manage the team' : 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k]?.[0]}</button>
                           ))}
                         </div>
                         <button type="button" className="adm-pill adm-danger adm-remove" aria-label={`Remove ${a.email}`}

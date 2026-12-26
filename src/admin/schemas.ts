@@ -232,6 +232,7 @@ export const setPath = (o: any, path: string, v: any) => {
   const out = { ...o }
   let cur: any = out
   keys.slice(0, -1).forEach((k) => { cur[k] = { ...(cur[k] || {}) }; cur = cur[k] })
-  cur[keys[keys.length - 1]] = v
+  const last = keys[keys.length - 1]
+  if (last !== undefined) cur[last] = v
   return out
 }

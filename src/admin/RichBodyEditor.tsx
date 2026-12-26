@@ -27,7 +27,7 @@ const TOOL_ICONS: Record<string, ReactNode> = {
 const EMBED_LABEL: Record<string, string> = { events: 'Upcoming events promo appears here', academy: 'Longevity Science Academy promo appears here', newsletter: 'Subscribe box appears here (instead of under the opening paragraph)' }
 const embedLabel = (kind: string, data: string) => {
   if (kind === 'video') { try { return `YouTube video · ${JSON.parse(data).id || 'no link yet'}` } catch { return 'YouTube video' } }
-  if (kind === 'article') { try { const slug = JSON.parse(data).slug; return `Article card · ${A[slug]?.title || slug}` } catch { return 'Article card' } }
+  if (kind === 'article') { try { const slug = JSON.parse(data).slug; return `Article card · ${A[slug]?.['title'] || slug}` } catch { return 'Article card' } }
   return EMBED_LABEL[kind] || 'Special section (kept as it is)'
 }
 
@@ -36,12 +36,12 @@ const Embed = Node.create({
   name: 'embed', group: 'block', atom: true, selectable: true, draggable: true,
   addAttributes() {
     return {
-      kind: { default: 'events', parseHTML: (el) => el.getAttribute('data-embed'), renderHTML: (a) => ({ 'data-embed': a.kind }) },
-      data: { default: '{}', parseHTML: (el) => el.getAttribute('data-json'), renderHTML: (a) => ({ 'data-json': a.data }) },
+      kind: { default: 'events', parseHTML: (el) => el.getAttribute('data-embed'), renderHTML: (a) => ({ 'data-embed': a['kind'] }) },
+      data: { default: '{}', parseHTML: (el) => el.getAttribute('data-json'), renderHTML: (a) => ({ 'data-json': a['data'] }) },
     }
   },
   parseHTML() { return [{ tag: 'div[data-embed]' }] },
-  renderHTML({ HTMLAttributes, node }) { return ['div', mergeAttributes(HTMLAttributes, { class: 'adm-rich-embed', 'data-label': embedLabel(node.attrs.kind, node.attrs.data) })] },
+  renderHTML({ HTMLAttributes, node }) { return ['div', mergeAttributes(HTMLAttributes, { class: 'adm-rich-embed', 'data-label': embedLabel(node.attrs['kind'], node.attrs['data']) })] },
 })
 
 /** The small label line at the top of a quote box ("How to start", or anything typed). */
@@ -67,9 +67,9 @@ const QuoteLabel = Node.create({
 /** Pictures carry an optional caption shown beneath them. */
 const Picture = Image.extend({
   addAttributes() {
-    return { ...this.parent?.(), src: { default: null, parseHTML: editorPictureSaved, renderHTML: (a) => editorPictureAttrs(a.src) }, caption: { default: '', parseHTML: (el) => el.getAttribute('data-caption') || '', renderHTML: (a) => (a.caption ? { 'data-caption': a.caption } : {}) } }
+    return { ...this.parent?.(), src: { default: null, parseHTML: editorPictureSaved, renderHTML: (a) => editorPictureAttrs(a['src']) }, caption: { default: '', parseHTML: (el) => el.getAttribute('data-caption') || '', renderHTML: (a) => (a['caption'] ? { 'data-caption': a['caption'] } : {}) } }
   },
-  renderHTML({ HTMLAttributes, node }) { return ['figure', { class: 'adm-rich-fig' }, ['img', mergeAttributes(HTMLAttributes)], ['figcaption', {}, node.attrs.caption || '']] },
+  renderHTML({ HTMLAttributes, node }) { return ['figure', { class: 'adm-rich-fig' }, ['img', mergeAttributes(HTMLAttributes)], ['figcaption', {}, node.attrs['caption'] || '']] },
 })
 
 /** Section headings remember their saved anchor so links to them keep working. */
@@ -88,9 +88,9 @@ const ListNumbers = Extension.create({
         let n = 0
         let tr: typeof state.tr | null = null
         state.doc.forEach((node, pos) => {
-          if (node.type.name === 'heading' && node.attrs.level === 2) n = 0
+          if (node.type.name === 'heading' && node.attrs['level'] === 2) n = 0
           if (node.type.name !== 'orderedList') return
-          if (node.attrs.start !== n + 1) tr = (tr || state.tr).setNodeMarkup(pos, undefined, { ...node.attrs, start: n + 1 })
+          if (node.attrs['start'] !== n + 1) tr = (tr || state.tr).setNodeMarkup(pos, undefined, { ...node.attrs, start: n + 1 })
           n += listSize(node.toJSON())
         })
         return tr
@@ -156,7 +156,7 @@ export function RichBody({ value, onChange, entry }: { value: any[]; onChange: (
       const q = text.toLowerCase()
       const hit = articles.find((a: any) => a.title.toLowerCase() === q || a.slug === q) || (q && articles.find((a: any) => a.title.toLowerCase().includes(q)))
       if (!hit) return setErr('Pick an article from the list.')
-      place({ t: 'article', slug: hit.slug })
+      place({ t: 'article', slug: hit['slug'] })
     }
     else { const id = videoId(text); if (!id) return setErr('Paste a YouTube link.'); place({ t: 'video', id }) }
     setErr(''); setAsk(null)
@@ -171,7 +171,8 @@ export function RichBody({ value, onChange, entry }: { value: any[]; onChange: (
         const $f = tr.selection.$from
         let k = $f.depth
         while (k > 0 && $f.node(k).type.name !== 'blockquote') k--
-        if (k && $f.node(k).firstChild?.type.name !== 'quoteLabel') tr.insert($f.before(k) + 1, state.schema.nodes.quoteLabel.create())
+        const label = state.schema.nodes['quoteLabel']
+        if (k && label && $f.node(k).firstChild?.type.name !== 'quoteLabel') tr.insert($f.before(k) + 1, label.create())
         return true
       }).run()
       return
@@ -191,7 +192,7 @@ export function RichBody({ value, onChange, entry }: { value: any[]; onChange: (
         <Btn label="Sub-heading" tip="Smaller heading inside a section" active={on('heading', { level: 3 })} run={() => c().toggleHeading({ level: 3 }).run()} />
         <i />
         <Btn label="Bold" tip="Bold" active={on('bold')} run={() => c().toggleBold().run()}><span className="sr-only">Bold</span></Btn>
-        <Btn label="Link" tip="Add or change a link" active={on('link')} run={() => setAsk({ kind: 'link', text: editor.getAttributes('link').href || '' })} />
+        <Btn label="Link" tip="Add or change a link" active={on('link')} run={() => setAsk({ kind: 'link', text: editor.getAttributes('link')['href'] || '' })} />
         <i />
         <Btn label="Bullets" tip="Bullet list" active={on('bulletList')} run={() => c().toggleBulletList().run()} />
         <Btn label="Numbers" tip="Numbered list" active={on('orderedList')} run={() => c().toggleOrderedList().run()} />
@@ -222,8 +223,8 @@ export function RichBody({ value, onChange, entry }: { value: any[]; onChange: (
       {image && (
         <div className="adm-rich-bar adm-rich-bar--sub">
           <span className="adm-hint">Image</span>
-          <input className="adm-field adm-field--sm" aria-label="Image description" placeholder="Image description (alt text)" value={editor.getAttributes('image').alt || ''} onChange={(e) => editor.commands.updateAttributes('image', { alt: e.target.value })} />
-          <input className="adm-field adm-field--sm" aria-label="Image caption" placeholder="Caption shown under the picture (optional)" value={editor.getAttributes('image').caption || ''} onChange={(e) => editor.commands.updateAttributes('image', { caption: e.target.value })} />
+          <input className="adm-field adm-field--sm" aria-label="Image description" placeholder="Image description (alt text)" value={editor.getAttributes('image')['alt'] || ''} onChange={(e) => editor.commands.updateAttributes('image', { alt: e.target.value })} />
+          <input className="adm-field adm-field--sm" aria-label="Image caption" placeholder="Caption shown under the picture (optional)" value={editor.getAttributes('image')['caption'] || ''} onChange={(e) => editor.commands.updateAttributes('image', { caption: e.target.value })} />
           <Btn label="Remove image" tip="Remove this picture" run={() => c().deleteSelection().run()} />
         </div>
       )}

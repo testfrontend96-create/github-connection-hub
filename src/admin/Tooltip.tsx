@@ -5,14 +5,14 @@ import { Img } from '../components/Img'
 const SEL = '.adm [data-who-name], .adm [data-tip], .adm .adm-icon-btn[aria-label], .adm .adm-block-plus[aria-label]'
 
 export function Tooltips() {
-  const [tip, setTip] = useState<{ text: string; who?: { name: string; img: string; mail: string }; x: number; y: number; below: boolean } | null>(null)
+  const [tip, setTip] = useState<{ text: string; who?: { name: string; img: string; mail: string } | undefined; x: number; y: number; below: boolean } | null>(null)
   useEffect(() => {
     let timer: number | undefined
     const show = (e: Event) => {
       const el = (e.target as Element)?.closest?.(SEL) as HTMLElement | null
       if (!el) return
-      const who = el.dataset.whoName ? { name: el.dataset.whoName, img: el.dataset.whoImg || '', mail: el.dataset.whoMail || '' } : undefined
-      const text = who ? who.name : el.dataset.tip || el.getAttribute('aria-label') || ''
+      const who = el.dataset['whoName'] ? { name: el.dataset['whoName'], img: el.dataset['whoImg'] || '', mail: el.dataset['whoMail'] || '' } : undefined
+      const text = who ? who.name : el.dataset['tip'] || el.getAttribute('aria-label') || ''
       if (!text) return
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {

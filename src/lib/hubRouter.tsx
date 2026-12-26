@@ -2,12 +2,12 @@
 // except the pieces the Hub needs to behave as before: links that carry the
 // /hub mount in server-drawn pages, a location key per history entry, and the
 // kind of navigation (new link or Back/Forward).
-import { forwardRef, type ComponentProps, type ReactNode } from 'react'
-import { useLinkProps, useLocation as useRouterLocation, type AnyRouter } from '@tanstack/react-router'
+import { forwardRef, useCallback, useMemo, type ComponentProps, type ReactNode } from 'react'
+import { useLinkProps, useLocation as useRouterLocation, useNavigate as useRouterNavigate, useRouter, type AnyRouter } from '@tanstack/react-router'
 import { useLocation as useCompatLocation, type LinkProps } from './router-compat'
 import { hubBase } from './hubAddress'
 
-export { Navigate, Outlet, NavLink, useNavigate, useParams, useSearchParams } from './router-compat'
+export { Navigate, Outlet, NavLink, useNavigate, useParams } from './router-compat'
 export type { LinkProps, NavLinkProps, NavigateOptions, NavigateFunction } from './router-compat'
 
 function parseTo(to: string): { pathname: string; search?: Record<string, string>; hash?: string } {
@@ -73,7 +73,7 @@ let lastNavigation: NavigationType = 'POP'
 
 /** Records how each page switch happened; call once when the browser's router is created. */
 export function trackNavigationType(router: AnyRouter) {
-  router.history.subscribe(({ action }) => {
+  router.history.subscribe(({ action }: { action: { type: string } }) => {
     lastNavigation = action.type === 'PUSH' ? 'PUSH' : action.type === 'REPLACE' ? 'REPLACE' : 'POP'
   })
 }
@@ -81,4 +81,32 @@ export function trackNavigationType(router: AnyRouter) {
 export function useNavigationType(): NavigationType {
   useRouterLocation({ select: (l) => l.href })
   return lastNavigation
+}
+
+
+type ParamsInit = URLSearchParams | Record<string, string> | ((prev: URLSearchParams) => URLSearchParams)
+type ParamsOptions = { replace?: boolean | undefined; state?: unknown; preventScrollReset?: boolean | undefined }
+
+/** Query parameters as before the upgrade, including history state and "stay where you are" updates. */
+export function useSearchParams(): [URLSearchParams, (init: ParamsInit, opts?: ParamsOptions) => void] {
+  const searchStr = useRouterLocation({ select: (l) => l.searchStr })
+  const nav = useRouterNavigate()
+  const router = useRouter()
+  const params = useMemo(() => new URLSearchParams(searchStr ?? ''), [searchStr])
+  const setParams = useCallback((init: ParamsInit, opts?: ParamsOptions) => {
+    // Updater functions read the live address, so updates in the same tick see each other.
+    const live = router.state.location
+    const current = new URLSearchParams(live.searchStr ?? '')
+    const next = typeof init === 'function' ? init(current) : init instanceof URLSearchParams ? init : new URLSearchParams(init)
+    const search: Record<string, string> = {}
+    next.forEach((v, k) => { search[k] = v })
+    nav({
+      to: live.pathname,
+      search: search as never,
+      ...(opts?.replace !== undefined ? { replace: opts.replace } : {}),
+      ...(opts?.state !== undefined ? { state: opts.state as never } : {}),
+      ...(opts?.preventScrollReset ? { resetScroll: false } : {}),
+    })
+  }, [nav, router])
+  return [params, setParams]
 }

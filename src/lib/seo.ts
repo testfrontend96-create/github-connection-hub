@@ -24,9 +24,9 @@ export type PageSeo = {
   /** Canonical path on the Hub, without filters or tracking parameters. */
   path: string
   type: 'website' | 'article' | 'profile'
-  image?: string
-  imageAlt?: string
-  noindex?: boolean
+  image?: string | undefined
+  imageAlt?: string | undefined
+  noindex?: boolean | undefined
   jsonLd: Record<string, any>[]
 }
 
@@ -93,7 +93,7 @@ const ENTITY_TYPE: Record<string, string> = { molecule: 'Supplement', compound: 
 
 // A published edit's writer wins over the built-in writer list, as on the article page.
 const articleAuthor = (slug: string): string | undefined =>
-  A[slug]?.detail?.author?.name || (articleAuthors as Record<string, { name?: string }>)[slug]?.name
+  A[slug]?.['detail']?.author?.name || (articleAuthors as Record<string, { name?: string }>)[slug]?.name
 
 const page = (p: Partial<PageSeo> & { title: string; path: string }): PageSeo => ({
   description: DEFAULT_DESCRIPTION, type: 'website', jsonLd: [], ...p,
@@ -104,78 +104,78 @@ const missing = (path: string): PageSeo =>
   page({ title: seoTitle('Page not found'), path, description: "That page isn't in the Biohacking Hub.", noindex: true })
 
 function articleSeo(a: Any): PageSeo {
-  const path = `/articles/${a.slug}`
-  const description = seoDescription(a.excerpt || a.detail?.intro || a.title)
-  const image = shareImage(a.image)
-  const author = articleAuthor(a.slug)
+  const path = `/articles/${a['slug']}`
+  const description = seoDescription(a['excerpt'] || a['detail']?.intro || a['title'])
+  const image = shareImage(a['image'])
+  const author = articleAuthor(a['slug'])
   return page({
-    title: seoTitle(a.title), description, path, type: 'article', image, imageAlt: a.title,
+    title: seoTitle(a['title']), description, path, type: 'article', image, imageAlt: a['title'],
     jsonLd: [{
       '@context': 'https://schema.org', '@type': 'BlogPosting',
-      headline: clean(a.title).slice(0, 110), description,
+      headline: clean(a['title']).slice(0, 110), description,
       ...(image ? { image: [image] } : {}),
-      ...(a.date ? { datePublished: a.date } : {}),
+      ...(a['date'] ? { datePublished: a['date'] } : {}),
       author: author ? { '@type': 'Person', name: author } : publisher,
       publisher,
       mainEntityOfPage: absoluteUrl(path),
-      ...(a.topics?.some((t: string) => T[t]) ? { articleSection: a.topics.filter((t: string) => T[t]).map((t: string) => T[t].name) } : {}),
-    }, crumbs(['Blog', '/blog'], [clean(a.title), path])],
+      ...(a['topics']?.some((t: string) => T[t]) ? { articleSection: a['topics'].filter((t: string) => T[t]).map((t: string) => T[t]?.['name']) } : {}),
+    }, crumbs(['Blog', '/blog'], [clean(a['title']), path])],
   })
 }
 
 function episodeSeo(p: Any): PageSeo {
-  const path = `/podcast/${p.slug}`
-  const guests = clean(p.guest)
-  const description = seoDescription(p.description || `${PODCAST_NAME} podcast episode${guests ? ` with ${guests}` : ''}.`)
-  const image = shareImage(p.image)
-  const duration = isoDuration(p.duration)
+  const path = `/podcast/${p['slug']}`
+  const guests = clean(p['guest'])
+  const description = seoDescription(p['description'] || `${PODCAST_NAME} podcast episode${guests ? ` with ${guests}` : ''}.`)
+  const image = shareImage(p['image'])
+  const duration = isoDuration(p['duration'])
   return page({
-    title: seoTitle(p.title), description, path, type: 'article', image, imageAlt: p.title,
+    title: seoTitle(p['title']), description, path, type: 'article', image, imageAlt: p['title'],
     jsonLd: [{
       '@context': 'https://schema.org', '@type': 'PodcastEpisode',
-      name: clean(p.title), description, url: absoluteUrl(path),
+      name: clean(p['title']), description, url: absoluteUrl(path),
       ...(image ? { image } : {}),
-      ...(p.date ? { datePublished: p.date } : {}),
+      ...(p['date'] ? { datePublished: p['date'] } : {}),
       ...(duration ? { timeRequired: duration } : {}),
-      ...(p.number ? { episodeNumber: Number(p.number) || p.number } : {}),
-      ...(p.audio ? { associatedMedia: { '@type': 'MediaObject', contentUrl: p.audio } } : {}),
+      ...(p['number'] ? { episodeNumber: Number(p['number']) || p['number'] } : {}),
+      ...(p['audio'] ? { associatedMedia: { '@type': 'MediaObject', contentUrl: p['audio'] } } : {}),
       partOfSeries: { '@type': 'PodcastSeries', name: PODCAST_NAME, url: absoluteUrl('/podcast') },
-    }, crumbs(['Podcast', '/podcast'], [clean(p.title), path])],
+    }, crumbs(['Podcast', '/podcast'], [clean(p['title']), path])],
   })
 }
 
 function profileSeo(b: Any): PageSeo {
-  const path = `/biohackers/${b.slug}`
-  const description = seoDescription(b.summary || b.known || b.title || `${b.name} on the Biohacking Hub.`)
-  const image = shareImage(b.image)
-  const sameAs = [...Object.values(b.social || {}), b.website].filter((u): u is string => typeof u === 'string' && /^https?:/.test(u))
+  const path = `/biohackers/${b['slug']}`
+  const description = seoDescription(b['summary'] || b['known'] || b['title'] || `${b['name']} on the Biohacking Hub.`)
+  const image = shareImage(b['image'])
+  const sameAs = [...Object.values(b['social'] || {}), b['website']].filter((u): u is string => typeof u === 'string' && /^https?:/.test(u))
   return page({
-    title: seoTitle(`${b.name} — Biohacker Profile`), description, path, type: 'profile', image, imageAlt: b.name,
+    title: seoTitle(`${b['name']} — Biohacker Profile`), description, path, type: 'profile', image, imageAlt: b['name'],
     jsonLd: [{
       '@context': 'https://schema.org', '@type': 'ProfilePage', url: absoluteUrl(path),
       mainEntity: {
-        '@type': 'Person', name: clean(b.name), description,
-        ...(b.title ? { jobTitle: seoDescription(b.title, 120) } : {}),
+        '@type': 'Person', name: clean(b['name']), description,
+        ...(b['title'] ? { jobTitle: seoDescription(b['title'], 120) } : {}),
         ...(image ? { image } : {}),
         ...(sameAs.length ? { sameAs } : {}),
       },
-    }, crumbs(['Top Biohackers', '/biohackers'], [clean(b.name), path])],
+    }, crumbs(['Top Biohackers', '/biohackers'], [clean(b['name']), path])],
   })
 }
 
 function entitySeo(e: Any): PageSeo {
-  const path = `/knowledge/${e.slug}`
-  const kind = ENTITY_TYPE[e.type] || 'Guide'
-  const description = seoDescription(e.summary || `${e.name}: what it is and how it works.`)
+  const path = `/knowledge/${e['slug']}`
+  const kind = ENTITY_TYPE[e['type']] || 'Guide'
+  const description = seoDescription(e['summary'] || `${e['name']}: what it is and how it works.`)
   return page({
-    title: seoTitle(`${e.name}: ${kind} Guide`), description, path, type: 'article',
+    title: seoTitle(`${e['name']}: ${kind} Guide`), description, path, type: 'article',
     jsonLd: [{
       '@context': 'https://schema.org', '@type': 'Article',
-      headline: clean(e.name), description, publisher, author: publisher,
+      headline: clean(e['name']), description, publisher, author: publisher,
       mainEntityOfPage: absoluteUrl(path),
-      ...(e.updated ? { dateModified: e.updated } : {}),
-      about: { '@type': 'DefinedTerm', name: clean(e.name), ...(e.aka?.length ? { alternateName: e.aka } : {}) },
-    }, crumbs(['Insights', '/knowledge-base'], [clean(e.name), path])],
+      ...(e['updated'] ? { dateModified: e['updated'] } : {}),
+      about: { '@type': 'DefinedTerm', name: clean(e['name']), ...(e['aka']?.length ? { alternateName: e['aka'] } : {}) },
+    }, crumbs(['Insights', '/knowledge-base'], [clean(e['name']), path])],
   })
 }
 
@@ -220,16 +220,16 @@ export function pageSeo(pathname: string, search = ''): PageSeo {
   if (section === 'topics') {
     const t = T[slug]
     if (!t) return missing(path)
-    const title = `${t.name} Biohacking: Guides, Research & Podcasts`
-    const description = seoDescription(t.summary || t.tagline)
-    return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs(['Insights', '/knowledge-base'], [clean(t.name), path])] })
+    const title = `${t['name']} Biohacking: Guides, Research & Podcasts`
+    const description = seoDescription(t['summary'] || t['tagline'])
+    return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs(['Insights', '/knowledge-base'], [clean(t['name']), path])] })
   }
   if (section === 'interests') {
     const pr = PR[slug]
     if (!pr) return missing(path)
-    const title = `${pr.name}: Causes, Signs & What Helps`
-    const description = seoDescription(pr.summary || pr.tagline)
-    return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs([clean(pr.name), path])] })
+    const title = `${pr['name']}: Causes, Signs & What Helps`
+    const description = seoDescription(pr['summary'] || pr['tagline'])
+    return page({ title: seoTitle(title), description, path, jsonLd: [collection(title, description, path), crumbs([clean(pr['name']), path])] })
   }
   return missing(path)
 }
@@ -241,12 +241,12 @@ const day = (s?: string) => (/^\d{4}-\d{2}-\d{2}/.test(String(s || '')) ? String
 export function sitemapEntries(): SitemapEntry[] {
   return [
     ...['/', '/blog', '/podcast', '/knowledge-base', '/biohackers', '/social', '/reports', '/about'].map((path) => ({ path })),
-    ...topics.map((t) => ({ path: `/topics/${t.slug}` })),
-    ...problems.map((p) => ({ path: `/interests/${p.slug}` })),
-    ...articles.map((a) => ({ path: `/articles/${a.slug}`, lastmod: day(a.date) })),
-    ...episodes.map((p) => ({ path: `/podcast/${p.slug}`, lastmod: day(p.date) })),
-    ...entities.map((e) => ({ path: `/knowledge/${e.slug}`, lastmod: day(e.updated) })),
-    ...hackers.map((b) => ({ path: `/biohackers/${b.slug}` })),
+    ...topics.map((t) => ({ path: `/topics/${t['slug']}` })),
+    ...problems.map((p) => ({ path: `/interests/${p['slug']}` })),
+    ...articles.map((a) => ({ path: `/articles/${a['slug']}`, lastmod: day(a['date']) })),
+    ...episodes.map((p) => ({ path: `/podcast/${p['slug']}`, lastmod: day(p['date']) })),
+    ...entities.map((e) => ({ path: `/knowledge/${e['slug']}`, lastmod: day(e['updated']) })),
+    ...hackers.map((b) => ({ path: `/biohackers/${b['slug']}` })),
   ]
 }
 

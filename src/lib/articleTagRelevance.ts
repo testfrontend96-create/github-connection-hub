@@ -16,7 +16,7 @@ export function rankArticleTags(article: Article, detail: Detail | undefined, en
   const headings = blocks.filter(block => /^h[234]$/.test(block.t || '')).map(block => block.text || '').join(' ')
   const body = blocks.filter(block => !/^h[234]$/.test(block.t || '')).flatMap(block => [block.text || '', ...(block.items || []), ...(block.rows || []).flat()]).join(' ') || (article.body || []).join(' ')
   return [...new Set(article.entities || [])].filter(slug => entries[slug]).map((slug, index) => {
-    const terms = [...new Set([entries[slug].name || slug, slug.replace(/-/g, ' '), ...(aliases[slug] || [])].map(normalize))]
+    const terms = [...new Set([entries[slug]?.name || slug, slug.replace(/-/g, ' '), ...(aliases[slug] || [])].map(normalize))]
     const matches = (text: string) => Math.max(...terms.map(term => count(text, term)))
     const score = matches(article.title || '') * 100 + matches(headings) * 25 + matches([article.excerpt, detail?.intro, ...(detail?.highlights || [])].join(' ')) * 10 + matches(body)
     return { slug, score, index }

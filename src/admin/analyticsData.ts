@@ -119,8 +119,8 @@ export function analyticsSectionLabel(page: Pick<AnalyticsPage, 'kind' | 'slug'>
 /** Views and time per section, in navigation order rather than by popularity. */
 export function analyticsSections(pages: AnalyticsPage[]): { kind: string; label: string; views: number; pages: number; seconds: number }[] {
   const out = new Map<string, { kind: string; label: string; views: number; pages: number; seconds: number }>()
-  out.set('hub', { kind: 'hub', label: SECTION_LABEL.hub, views: 0, pages: 0, seconds: 0 })
-  out.set('biohacker', { kind: 'biohacker', label: SECTION_LABEL.biohacker, views: 0, pages: 0, seconds: 0 })
+  out.set('hub', { kind: 'hub', label: SECTION_LABEL['hub'] ?? 'Hub', views: 0, pages: 0, seconds: 0 })
+  out.set('biohacker', { kind: 'biohacker', label: SECTION_LABEL['biohacker'] ?? 'Biohackers', views: 0, pages: 0, seconds: 0 })
   for (const p of pages) {
     const kind = analyticsSectionKind(p)
     const s = out.get(kind) || { kind, label: SECTION_LABEL[kind] || kind, views: 0, pages: 0, seconds: 0 }

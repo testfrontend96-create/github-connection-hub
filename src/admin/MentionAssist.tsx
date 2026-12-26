@@ -23,7 +23,7 @@ export function MentionAssist({ f, article, value, onChange }: { f: Field; artic
   // Articles that already carry mentions count as scanned at their current length.
   const scannedAt = useRef<number | null>(value.length ? words : null)
   const dismissed = useRef<string[]>([])
-  const timer = useRef<number>()
+  const timer = useRef<number | undefined>(undefined)
   const busy = status?.kind === 'busy'
 
   const list = (slugs: string[]) => slugs.map(slug => names.get(slug) || slug).join(', ')
@@ -70,7 +70,7 @@ export function MentionAssist({ f, article, value, onChange }: { f: Field; artic
   useEffect(() => {
     const node = box.current
     if (!node || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.2 })
+    const observer = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting), { threshold: 0.2 })
     observer.observe(node)
     return () => observer.disconnect()
   }, [])

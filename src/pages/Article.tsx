@@ -25,7 +25,7 @@ import { embeddedNewsletterLocation, newsletterEntry } from '../lib/newsletterLo
 // a `detail` object on the article that overrides the built-in body.
 const detailFor = (slug: string) => {
   const base = builtInDetail(slug)
-  const edit = A[slug]?.detail
+  const edit = A[slug]?.['detail']
   return edit ? { ...(base || {}), ...edit } : base
 }
 
@@ -189,18 +189,18 @@ function ArticleEmbed({ slug }: { slug: string }) {
   if (!a) return null
   return (
     <Link className="art-card" to={`/articles/${slug}`}>
-      {a.image && <Img className="art-card-img" src={a.image} alt="" loading="lazy" />}
+      {a['image'] && <Img className="art-card-img" src={a['image']} alt="" loading="lazy" />}
       <span className="art-card-copy">
-        <span className="art-card-kicker">{articleTopic(a, T)} · {a.readTime} min read</span>
-        <b className="art-card-title">{a.title}</b>
-        {a.excerpt && <span className="art-card-text">{a.excerpt}</span>}
+        <span className="art-card-kicker">{articleTopic(a, T)} · {a['readTime']} min read</span>
+        <b className="art-card-title">{a['title']}</b>
+        {a['excerpt'] && <span className="art-card-text">{a['excerpt']}</span>}
         <span className="art-card-cta">Read the full article <span aria-hidden="true">→</span></span>
       </span>
     </Link>
   )
 }
 
-export function Block({ b, start, newsletterLocation = 'In page content' }: { b: any; start?: number; newsletterLocation?: string }) {
+export function Block({ b, start, newsletterLocation = 'In page content' }: { b: any; start?: number | undefined; newsletterLocation?: string | undefined }) {
   if (typeof b.text === 'string' && /^\s*how to start\s*:/i.test(b.text)) {
     return <div className="answer-box art-highlights art-howto"><p className="eyebrow">How to start</p><p><Inline text={b.text.replace(/^\s*how to start\s*:\s*/i, '').replace(/^./, (c: string) => c.toUpperCase())} /></p></div>
   }
@@ -245,11 +245,11 @@ function Faq({ items }: { items: { q: string; a: string }[] }) {
 // Related = most shared topics/entities, newest first.
 function related(a: any) {
   const score = (b: any) => (b.topics || []).filter((t: string) => (a.topics || []).includes(t)).length * 2 + (b.entities || []).filter((t: string) => (a.entities || []).includes(t)).length
-  return articles.filter((b) => b.slug !== a.slug).map((b) => [score(b), b] as const)
-    .sort((x, y) => y[0] - x[0] || (x[1].date < y[1].date ? 1 : -1)).slice(0, 3).map(([, b]) => b)
+  return articles.filter((b) => b['slug'] !== a.slug).map((b) => [score(b), b] as const)
+    .sort((x, y) => y[0] - x[0] || (x[1]['date'] < y[1]['date'] ? 1 : -1)).slice(0, 3).map(([, b]) => b)
 }
 
-import ExampleHighlight from '../components/ExampleHighlight'
+import ExampleHighlight, { useExampleParam } from '../components/ExampleHighlight'
 import { useHydrated } from '../lib/hydration'
 
 export default function Article() {
@@ -259,6 +259,7 @@ export default function Article() {
   // The preview is saved in this browser tab only, so it is read once the page has taken over from the server copy.
   const hydrated = useHydrated()
   const preview = hydrated && previewId && slug ? readArticlePreview(sessionStorage, previewId, slug) : null
+  const exampleParam = useExampleParam()
   const topRef = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const top = topRef.current
@@ -284,25 +285,25 @@ export default function Article() {
   useEffect(() => {
     if (!previewId) return
     const previousTitle = document.title
-    document.title = `Preview — ${preview?.article.title || 'Article'}`
+    document.title = `Preview — ${preview?.article['title'] || 'Article'}`
     const meta = document.createElement('meta')
     meta.name = 'robots'; meta.content = 'noindex, nofollow, noarchive'
     document.head.appendChild(meta)
     return () => { meta.remove(); document.title = previousTitle }
-  }, [previewId, preview?.article.title])
+  }, [previewId, preview?.article['title']])
   const a = previewId ? preview?.article : slug ? A[slug] : undefined
   if (!a) return <NotFound />
-  const d = previewId ? { ...(builtInDetail(a.slug) || {}), ...(a.detail || {}) } : detailFor(a.slug)
+  const d = previewId ? { ...(builtInDetail(a['slug']) || {}), ...(a['detail'] || {}) } : detailFor(a['slug'])
   const ents = rankArticleTags(a, d, E)
   const toc = d ? (d.blocks || []).filter((b: any) => b.t === 'h2') : []
   const author = d?.author || { name: 'Biohackers World', role: 'Editorial team' }
-  const url = a.sourceUrl || `https://www.biohackers.world/hub/articles/${a.slug}`
-  const paras: string[] = d ? [] : (a.body || [a.excerpt || ''])
+  const url = a['sourceUrl'] || `https://www.biohackers.world/hub/articles/${a['slug']}`
+  const paras: string[] = d ? [] : (a['body'] || [a['excerpt'] || ''])
   const intro = d ? d.intro : paras[0]
   const rest = d ? null : paras.slice(1)
   // Article's own question headings; topped up with general Hub questions.
   const own = d?.faq || []
-  const faqItems = [...own, ...faqs.filter((f) => !own.some((o: any) => o.q === f.q))].slice(0, Math.max(own.length, 4)).slice(0, 6)
+  const faqItems = [...own, ...faqs.filter((f) => !own.some((o: any) => o.q === f['q']))].slice(0, Math.max(own.length, 4)).slice(0, 6)
 
   return (
     <>
@@ -311,12 +312,12 @@ export default function Article() {
         <div className="art-hero">
           <div className="art-hero-title">
             <div>
-              <h1 className="display">{a.title}</h1>
+              <h1 className="display">{a['title']}</h1>
               {ents.length > 0 && <ArticleTags slugs={ents} />}
             </div>
-            <Share title={a.title} url={url} />
+            <Share title={a['title']} url={url} />
           </div>
-          {a.image && <Img className="art-hero-img" src={a.image} alt="" />}
+          {a['image'] && <Img className="art-hero-img" src={a['image']} alt="" />}
         </div>
         <div className="art-meta">
           <div className="art-meta-author">
@@ -324,8 +325,8 @@ export default function Article() {
             <div><b>{author.name}</b><span>{author.role}</span></div>
           </div>
           <div><b>{articleTopic(a, T)}</b><span>Topic</span></div>
-          <div><b>{a.date ? pretty(a.date) : '—'}</b><span>Published</span></div>
-          <div><b>{a.readTime} min read</b><span>{toc.length ? `${toc.length} sections` : 'Reading time'}</span></div>
+          <div><b>{a['date'] ? pretty(a['date']) : '—'}</b><span>Published</span></div>
+          <div><b>{a['readTime']} min read</b><span>{toc.length ? `${toc.length} sections` : 'Reading time'}</span></div>
         </div>
       </div></section>
 
@@ -360,9 +361,9 @@ export default function Article() {
       <section className="section art-bottom" onSubmitCapture={previewId ? e => { e.preventDefault(); e.stopPropagation() } : undefined}><div className="wrap">
         <Newsletter />
         <div className="rail-head art-related-head">Related articles</div>
-        <div className="grid g3 art-related">{related(a).map((b) => <ArticleCard key={b.slug} slug={b.slug} />)}</div>
+        <div className="grid g3 art-related">{related(a).map((b) => <ArticleCard key={b['slug']} slug={b['slug']} />)}</div>
       </div></section>
-      <ExampleHighlight example={new URLSearchParams(location.search).get('example')} />
+      <ExampleHighlight example={exampleParam} />
     </>
   )
 }

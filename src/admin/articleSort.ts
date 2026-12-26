@@ -1,7 +1,7 @@
 import { hasUsageStats } from './usageStats'
 
 export type ArticleSort = 'author' | 'publishDate' | 'title' | 'topic' | 'updatedDate' | 'views' | 'guest' | 'category'
-export type ArticleSortValues = { author?: string; publishDate?: string; title?: string; topic?: string; updatedDate?: string; views?: number; guest?: string; category?: string; slug: string }
+export type ArticleSortValues = { author?: string | undefined; publishDate?: string | undefined; title?: string | undefined; topic?: string | undefined; updatedDate?: string | undefined; views?: number | undefined; guest?: string | undefined; category?: string | undefined; slug: string }
 
 export function adminSortOptions(kind: string, showViews: boolean): [ArticleSort, string][] {
   const options: [ArticleSort, string][] = []

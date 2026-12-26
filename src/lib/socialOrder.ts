@@ -19,7 +19,8 @@ export function moveSocialPlatform<T extends Platform>(items: T[], slug: string,
   const to = from + direction
   if (from < 0 || to < 0 || to >= items.length) return items
   const next = [...items]
-  ;[next[from], next[to]] = [next[to], next[from]]
+  const a = next[from], b = next[to]
+  if (a !== undefined && b !== undefined) { next[from] = b; next[to] = a }
   return next
 }
 /** Pull a platform to another platform's position in the full list. */
@@ -30,6 +31,6 @@ export function dragSocialPlatform<T extends Platform>(items: T[], slug: string,
   if (from < 0 || to < 0 || from === to) return items
   const next = [...items]
   const [item] = next.splice(from, 1)
-  next.splice(to, 0, item)
+  if (item !== undefined) next.splice(to, 0, item)
   return next
 }

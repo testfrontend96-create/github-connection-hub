@@ -32,7 +32,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [rate, setRate] = useState(1)
   const [open, setOpen] = useState(false)
   const resumeAt = useRef(0)
-  const openT = useRef<number>()
+  const openT = useRef<number | undefined>(undefined)
 
   // restore the previous session's track (paused) without autoplay
   useEffect(() => {
@@ -105,7 +105,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   }
   const close = () => { audio.pause(); setCurrent(null); try { sessionStorage.removeItem(KEY) } catch {} }
   const seek = (v: number) => { resumeAt.current = 0; if (audio.duration) audio.currentTime = (v / 1000) * audio.duration }
-  const cycleRate = () => { const n = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length]; audio.playbackRate = n; setRate(n); save() }
+  const cycleRate = () => { const n = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length] ?? 1; audio.playbackRate = n; setRate(n); save() }
 
   const pct = dur ? (time / dur) * 100 : 0
   const currentUrl = current ? episodePlaybackUrl(current.title, current.url) : undefined

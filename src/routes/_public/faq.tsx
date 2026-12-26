@@ -1,9 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Navigate } from '../../lib/hubRouter'
-import { pageHead } from '../../lib/seoHead'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-// FAQ lives in the Knowledge Base; the old address moves there in the browser.
+// FAQ lives in the Knowledge Base; the old address moves there permanently.
 export const Route = createFileRoute('/_public/faq')({
-  head: ({ match }) => pageHead(match),
-  component: () => <Navigate replace to="/knowledge-base?type=faq" />,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      to: '/knowledge-base', search: { type: 'faq' } as never, statusCode: 301, replace: true,
+      ...(location.hash ? { hash: location.hash } : {}),
+    })
+  },
 })

@@ -19,7 +19,7 @@ const NavLink = ({ href, label, active }: { href: string; label: string; active?
     : <a href={href}>{label}</a>
 
 // Shared chapter links in the homepage masthead and the subpage header.
-export function HubSectionNav({ activeHref }: { activeHref?: string }) {
+export function HubSectionNav({ activeHref }: { activeHref?: string | undefined }) {
   return (
     <nav className="hub-section-nav" aria-label="Biohacking Hub sections">
       {SUB_CHANNELS.map(([href, label]) => <Link key={href} to={href} aria-current={activeHref === href ? 'page' : undefined}>
@@ -202,7 +202,7 @@ export function Footer() {
             <Link to="/podcast">Podcast</Link>
             <Link to="/about">How the Hub works</Link>
           </div>
-          <div><h5>Topics</h5><div className="foot-topics">{[topics.slice(0, Math.ceil(topics.length / 2)), topics.slice(Math.ceil(topics.length / 2))].map((column, index) => <div key={index}>{column.map((t) => <Link key={t.slug} to={`/topics/${t.slug}`}>{t.name}</Link>)}</div>)}</div></div>
+          <div><h5>Topics</h5><div className="foot-topics">{[topics.slice(0, Math.ceil(topics.length / 2)), topics.slice(Math.ceil(topics.length / 2))].map((column, index) => <div key={index}>{column.map((t) => <Link key={t['slug']} to={`/topics/${t['slug']}`}>{t['name']}</Link>)}</div>)}</div></div>
           <div><h5>Biohackers World</h5>
             <a href={`${BRAND_URL}/events`}>Conferences</a>
             <a href={ACADEMY_URL}>Academy</a>

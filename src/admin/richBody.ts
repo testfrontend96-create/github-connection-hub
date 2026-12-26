@@ -20,7 +20,7 @@ export function inlineToNodes(text: string, marks: J[] = []): J[] {
   while ((m = re.exec(text || ''))) {
     push(text.slice(last, m.index), marks)
     if (m[1]) out.push(...inlineToNodes(m[1], [...marks, { type: 'link', attrs: { href: m[2] } }]))
-    else push(m[3], [...marks, { type: 'bold' }])
+    else push(m[3] ?? '', [...marks, { type: 'bold' }])
     last = m.index + m[0].length
   }
   push((text || '').slice(last), marks)

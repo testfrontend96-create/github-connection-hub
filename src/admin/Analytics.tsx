@@ -35,7 +35,7 @@ export function Analytics() {
     setData(null)
     // Settled views are re-checked for bots once per visit to Analytics, before the figures load.
     botSweep ||= Promise.resolve(supabase.rpc('classify_bot_views')).then(() => {}, () => {})
-    botSweep.then(() => supabase.rpc('hub_analytics_sources', { _days: days, _source: source || null })).then(({ data, error }) => {
+    botSweep.then(() => supabase.rpc('hub_analytics_sources', { _days: days, ...(source ? { _source: source } : {}) })).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setError(error?.message || 'Analytics are available to Admins only.')
       else setData(data as unknown as AnalyticsData)
@@ -67,7 +67,7 @@ export function Analytics() {
     ? (data.hourly || []).map(d => ({ key: d.hour, label: analyticsHour(d.hour), date: analyticsDate(d.hour), views: d.views }))
     : (data?.daily || []).map(d => ({ key: d.day, label: d.day, date: '', views: d.views }))
   const viewScale = analyticsViewScale(chartRows)
-  const peak = viewScale[viewScale.length - 1]
+  const peak = viewScale[viewScale.length - 1] ?? 1
   const chartTicks = [...new Set(hourly
     ? [0, 6, 12, 18, chartRows.length - 1]
     : [0, Math.floor((chartRows.length - 1) / 2), chartRows.length - 1])].filter(i => i >= 0 && i < chartRows.length)
@@ -75,9 +75,9 @@ export function Analytics() {
     { key: 'page:home', title: 'Hub', type: 'Hub page', url: '/' },
     { key: 'page:search', title: 'Search', type: 'Search', url: '/search' },
     ...Object.values(PR).map((interest: any) => ({ key: `problem:${interest.slug}`, title: interest.title || interest.name || interest.slug, type: 'Interest', url: `/interests/${interest.slug}` })),
-    ...instagram.posts.map(post => ({ key: `instagram:${post.id}`, title: post.alt || `Post from @${instagram.account.handle}`, type: 'Instagram post', url: post.permalink, external: true })),
-    ...social.map(platform => ({ key: `social:${socialPlatformId(platform)}`, title: platform.name, type: 'Social media platform', url: platform.url, external: true })),
-    ...faqs.map(faq => ({ key: `faq:${faq.q}:/`, title: faq.q, type: 'FAQ', url: '/' })),
+    ...instagram['posts'].map((post: any) => ({ key: `instagram:${post.id}`, title: post.alt || `Post from @${instagram['account'].handle}`, type: 'Instagram post', url: post.permalink, external: true })),
+    ...social.map(platform => ({ key: `social:${socialPlatformId(platform)}`, title: platform['name'], type: 'Social media platform', url: platform['url'], external: true })),
+    ...faqs.map(faq => ({ key: `faq:${faq['q']}:/`, title: faq['q'], type: 'FAQ', url: '/' })),
   ]
   const sourceAttributed = source !== '' && source !== 'people'
   const hubRows = combinedHubRows(pages, activity || [], hubCatalog, sourceAttributed).filter(row => `${row.title} ${row.type} ${row.url}`.toLowerCase().includes(q.trim().toLowerCase()))
@@ -123,7 +123,7 @@ export function Analytics() {
             <div className="adm-an-grid" aria-hidden="true">{viewScale.map(n => <span key={n} />)}</div>
             {chartRows.map((d) => <span key={d.key} data-tip={`${[d.date, d.label].filter(Boolean).join(' · ')} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
           </div>
-          <div className="adm-an-axis">{chartTicks.map(i => <span key={i} style={{ left: `${((i + .5) / chartRows.length) * 100}%` }}>{chartRows[i].label}</span>)}</div>
+          <div className="adm-an-axis">{chartTicks.map(i => <span key={i} style={{ left: `${((i + .5) / chartRows.length) * 100}%` }}>{chartRows[i]?.label}</span>)}</div>
           <span className="adm-an-x-label">{hourly ? 'Hour' : 'Date'} (Pacific Time)</span>
         </div>
       </div>
@@ -149,8 +149,8 @@ export function Analytics() {
                 <td>{row.type}</td>
                 <td className="num">{formatViewStatistic(row.views)}</td>
                 <td className="num">{formatViewStatistic(row.opens)}</td>
-                <td className="num">{formatTimeStatistic(row.median_seconds)}</td>
-                <td className="num">{row.total_seconds > 0 ? longTime(row.total_seconds) : '—'}</td>
+                <td className="num">{formatTimeStatistic(row.median_seconds ?? undefined)}</td>
+                <td className="num">{(row.total_seconds ?? 0) > 0 ? longTime(row.total_seconds ?? 0) : '—'}</td>
                 <td className="num">{row.last ? analyticsDate(row.last) : '—'}</td>
               </tr>)}</tbody>
             </> : <><thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>

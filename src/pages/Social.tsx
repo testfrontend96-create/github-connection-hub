@@ -36,10 +36,10 @@ export default function Social() {
       <section className="section"><div className="wrap">
         <div className="netgrid">
           {social.map((x) => (
-            <a key={x.name} className="net" href={x.url} onClick={() => trackSocialOpen(socialPlatformId(x))} target="_blank" rel="noopener" style={{ ['--sc' as any]: NET_COLOR[x.name] || '#6B6CFF' }}>
-              <span className="net-head"><span className="net-glyph" aria-hidden="true"><NetIcon name={x.name} /></span><b>{x.name}</b></span>
-              <NetArt name={x.name} />
-              <span className="net-body"><i>{x.handle}</i><span className="net-blurb">{x.blurb}</span></span>
+            <a key={x['name']} className="net" href={x['url']} onClick={() => trackSocialOpen(socialPlatformId(x))} target="_blank" rel="noopener" style={{ ['--sc' as any]: NET_COLOR[x['name']] || '#6B6CFF' }}>
+              <span className="net-head"><span className="net-glyph" aria-hidden="true"><NetIcon name={x['name']} /></span><b>{x['name']}</b></span>
+              <NetArt name={x['name']} />
+              <span className="net-body"><i>{x['handle']}</i><span className="net-blurb">{x['blurb']}</span></span>
             </a>
           ))}
         </div>

@@ -32,14 +32,14 @@ export function parseSpotifyLinkCatalog(html: string): Record<string, { spotifyU
   if (!match?.[1]) return catalog
   const bytes = Uint8Array.from(atob(match[1].trim()), char => char.charCodeAt(0))
   const data: unknown = JSON.parse(new TextDecoder().decode(bytes))
-  if (!isRecord(data) || !isRecord(data.entities) || !isRecord(data.entities.items)) return catalog
-  const show = data.entities.items[`spotify:show:${snapshot.showId}`]
-  if (!isRecord(show) || !isRecord(show.pages) || !Array.isArray(show.pages.items)) return catalog
-  for (const item of show.pages.items) {
-    if (!isRecord(item) || !isRecord(item.entity) || !isRecord(item.entity.data)) continue
-    const episode = item.entity.data
-    const key = typeof episode.name === 'string' ? spotifyTitleKey(episode.name) : ''
-    const id = typeof episode.uri === 'string' ? episode.uri.match(/^spotify:episode:([A-Za-z0-9]{22})$/)?.[1] : undefined
+  if (!isRecord(data) || !isRecord(data['entities']) || !isRecord(data['entities']['items'])) return catalog
+  const show = data['entities']['items'][`spotify:show:${snapshot.showId}`]
+  if (!isRecord(show) || !isRecord(show['pages']) || !Array.isArray(show['pages']['items'])) return catalog
+  for (const item of show['pages']['items']) {
+    if (!isRecord(item) || !isRecord(item['entity']) || !isRecord(item['entity']['data'])) continue
+    const episode = item['entity']['data']
+    const key = typeof episode['name'] === 'string' ? spotifyTitleKey(episode['name']) : ''
+    const id = typeof episode['uri'] === 'string' ? episode['uri'].match(/^spotify:episode:([A-Za-z0-9]{22})$/)?.[1] : undefined
     const url = id ? spotifyEpisodeUrl(`https://open.spotify.com/episode/${id}`) : undefined
     if (key && url) catalog[key] = { spotifyUrl: url }
   }

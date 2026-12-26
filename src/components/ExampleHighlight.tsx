@@ -58,7 +58,7 @@ export default function ExampleHighlight({ example }: { example: string | null }
       }
       setBoxes(out)
       setMeasured(true)
-      if (first && out.length) { first = false; scrollTo({ top: Math.max(0, out[0].top - 140) }) }
+      if (first && out.length) { first = false; scrollTo({ top: Math.max(0, (out[0]?.top ?? 0) - 140) }) }
     }
     const t = setTimeout(measure, 300)
     const ro = new ResizeObserver(measure); ro.observe(document.body)

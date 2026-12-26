@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Modal } from './fields'
 
-type Req = { name: string; note?: string; resolve: (ok: boolean) => void }
+type Req = { name: string; note?: string | undefined; resolve: (ok: boolean) => void }
 let push: ((r: Req) => void) | null = null
 
 export function askDelete(name: string, note?: string): Promise<boolean> {

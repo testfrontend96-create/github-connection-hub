@@ -14,16 +14,16 @@ export default function Profile() {
   const exampleParam = useExampleParam()
   const b = slug ? H[slug] : undefined
   if (!b) return <NotFound />
-  const miami = (b.events || []).includes('miami-2027')
-  const focus = (b.focus || []).filter((x: string) => x in E)
-  const topicLinks = (b.topics || []).filter((t: string) => t in T)
-  const site = b.website ? b.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : ''
-  const socials = SOCIAL_ORDER.filter((k) => b.social?.[k])
-  const hasPro = b.website || b.organizations?.length || socials.length
+  const miami = (b['events'] || []).includes('miami-2027')
+  const focus = (b['focus'] || []).filter((x: string) => x in E)
+  const topicLinks = (b['topics'] || []).filter((t: string) => t in T)
+  const site = b['website'] ? b['website'].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : ''
+  const socials = SOCIAL_ORDER.filter((k) => b['social']?.[k])
+  const hasPro = b['website'] || b['organizations']?.length || socials.length
 
-  const peers = hackers.filter((x) => x.slug !== b.slug).sort((x, y) => {
-    const ov = (z: any) => (z.topics || []).filter((t: string) => (b.topics || []).includes(t)).length
-    return ov(y) - ov(x) || (y.image ? 1 : 0) - (x.image ? 1 : 0) || personSortKey(x).localeCompare(personSortKey(y))
+  const peers = hackers.filter((x) => x['slug'] !== b['slug']).sort((x, y) => {
+    const ov = (z: any) => (z.topics || []).filter((t: string) => (b['topics'] || []).includes(t)).length
+    return ov(y) - ov(x) || (y['image'] ? 1 : 0) - (x['image'] ? 1 : 0) || personSortKey(x).localeCompare(personSortKey(y))
   }).slice(0, 3)
 
   return (
@@ -32,29 +32,29 @@ export default function Profile() {
       <section className="section art-top prof-top prof-body"><div className="wrap prof-grid">
         <div className="prof-main">
           <div className="prof-id">
-            <h1 className="display">{b.name}</h1>
-            {(miami || (b.speaker && !miami)) && (
+            <h1 className="display">{b['name']}</h1>
+            {(miami || (b['speaker'] && !miami)) && (
               <div className="prof-chips">
-                {(b.events || []).filter((e: string) => EVENT_LABEL[e]).map((e: string) => <span key={e} className="p-chip"><i />{EVENT_LABEL[e]}</span>)}
-                {b.speaker && !miami && <span className="p-chip p-chip--quiet"><i />Biohackers World speaker</span>}
+                {(b['events'] || []).filter((e: string) => EVENT_LABEL[e]).map((e: string) => <span key={e} className="p-chip"><i />{EVENT_LABEL[e]}</span>)}
+                {b['speaker'] && !miami && <span className="p-chip p-chip--quiet"><i />Biohackers World speaker</span>}
               </div>
             )}
-            {!b.speaker && <p className="lede">{clip(b.known, 240)}</p>}
+            {!b['speaker'] && <p className="lede">{clip(b['known'], 240)}</p>}
           </div>
           <div className="prof-main-rest">
           {(focus.length > 0 || topicLinks.length > 0) && (
             <div className="prof-box prof-box--focus prof-box--combined"><h3>Topics and focus</h3>
               <div className="mentions">
-                {topicLinks.map((t: string) => <Link key={t} className="mention mention--topic" to={`/topics/${t}`}>{T[t].name}</Link>)}
+                {topicLinks.map((t: string) => <Link key={t} className="mention mention--topic" to={`/topics/${t}`}>{T[t]?.['name']}</Link>)}
                 {focus.map((x: string) => <Mention key={x} slug={x} />)}
               </div>
             </div>
           )}
-          <h2 className="prof-h">About {firstName(b.name)}</h2>
-          <div className="prose prof-bio">{(b.bio?.length ? b.bio : [b.known]).map((p: string, i: number) => <p key={i}>{p}</p>)}</div>
-          {b.highlights?.length > 0 && (<>
+          <h2 className="prof-h">About {firstName(b['name'])}</h2>
+          <div className="prose prof-bio">{(b['bio']?.length ? b['bio'] : [b['known']]).map((p: string, i: number) => <p key={i}>{p}</p>)}</div>
+          {b['highlights']?.length > 0 && (<>
             <div className="answer-box art-highlights"><p className="eyebrow">Highlights</p>
-              <ul>{b.highlights.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul>
+              <ul>{b['highlights'].map((x: string, i: number) => <li key={i}>{x}</li>)}</ul>
             </div>
           </>)}
           </div>
@@ -62,7 +62,7 @@ export default function Profile() {
             <h2 className="prof-h">More biohackers</h2>
             <div className="peers peers--cards">
               {peers.map((x) => (
-                <article key={x.slug} className="pcard pcard--peer"><Link className="pcard-link" to={`/biohackers/${x.slug}`}><span className="pcard-media"><PersonPhoto b={x} cls="pcard-photo" /></span><span className="pcard-body"><h3 className="pcard-name">{x.name}</h3><span className="pcard-title">{x.title}</span></span></Link></article>
+                <article key={x['slug']} className="pcard pcard--peer"><Link className="pcard-link" to={`/biohackers/${x['slug']}`}><span className="pcard-media"><PersonPhoto b={x} cls="pcard-photo" /></span><span className="pcard-body"><h3 className="pcard-name">{x['name']}</h3><span className="pcard-title">{x['title']}</span></span></Link></article>
               ))}
             </div>
             <div className="ul-wrap"><Link className="ul-open prof-all-profiles" to="/biohackers">All profiles</Link></div>
@@ -71,11 +71,11 @@ export default function Profile() {
 
         <aside className="prof-aside">
           <PersonPhoto b={b} cls="prof-photo prof-hero-photo prof-aside-photo" eager />
-          {b.imageCredit && <p className="prof-src">Photo: {b.imageCredit}, via Wikimedia Commons.</p>}
+          {b['imageCredit'] && <p className="prof-src">Photo: {b['imageCredit']}, via Wikimedia Commons.</p>}
           <div className="prof-aside-rest">
           {miami && (
             <div className="prof-event">
-              <p className="prof-event-h">Hear {firstName(b.name)} live at Biohackers World Miami</p>
+              <p className="prof-event-h">Hear {firstName(b['name'])} live at Biohackers World Miami</p>
               <p className="prof-event-when">January 16–17, 2027 · InterContinental Miami</p>
               <p>Two days of keynotes, expo and experiences at 100 Chopin Plaza.</p>
               <a className="btn btn--green" href={TICKETS_URL}>Get tickets</a>
@@ -84,24 +84,24 @@ export default function Profile() {
           {hasPro && (
             <div className="prof-box prof-pro">
               <h3>Professional</h3>
-              <p className="pro-role">{b.title}</p>
+              <p className="pro-role">{b['title']}</p>
               <dl className="pro-dl">
-                {b.website && (
+                {b['website'] && (
                   <div className="pro-row"><dt>Website</dt><dd>
-                    <a className="pro-site" href={b.website} target="_blank" rel="noopener"><IconLink />{site}</a>
+                    <a className="pro-site" href={b['website']} target="_blank" rel="noopener"><IconLink />{site}</a>
                   </dd></div>
                 )}
                 {socials.length > 0 && (
                   <div className="pro-row"><dt>Follow</dt><dd><div className="pro-social">
                     {socials.map((k) => (
-                      <a key={k} className="pro-soc" href={b.social[k]} target="_blank" rel="noopener me" aria-label={`${b.name} on ${socialLabel(k)}`}><SocialIcon k={k} /></a>
+                      <a key={k} className="pro-soc" href={b['social'][k]} target="_blank" rel="noopener me" aria-label={`${b['name']} on ${socialLabel(k)}`}><SocialIcon k={k} /></a>
                     ))}
                   </div></dd></div>
                 )}
-                {b.organizations?.length > 0 && (
-                  <div className="pro-row"><dt>{b.organizations.length === 1 ? 'Organisation' : 'Organisations'}</dt><dd>
+                {b['organizations']?.length > 0 && (
+                  <div className="pro-row"><dt>{b['organizations'].length === 1 ? 'Organisation' : 'Organisations'}</dt><dd>
                     <ul className="pro-orgs">
-                      {b.organizations.map((o: any, i: number) => (
+                      {b['organizations'].map((o: any, i: number) => (
                         <li key={i}>{o.url ? <a href={o.url} target="_blank" rel="noopener">{o.name}</a> : <span>{o.name}</span>}{o.role && <i>{o.role}</i>}</li>
                       ))}
                     </ul>

@@ -25,23 +25,23 @@ const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 const hackerBase = (() => {
   const list: Any[] = clone(biohackersRaw as Any[])
-  const have = new Set(list.map((b) => b.slug))
-  for (const b of clone(famousRaw as Any[])) if (!have.has(b.slug)) list.push(b)
+  const have = new Set(list.map((b) => b['slug']))
+  for (const b of clone(famousRaw as Any[])) if (!have.has(b['slug'])) list.push(b)
   return list
 })()
 
 export const KINDS = {
-  report: { base: () => clone(reportsRaw as Any[]), key: (x: Any) => x.slug },
-  article: { base: () => clone(articlesRaw as Any[]), key: (x: Any) => x.slug },
-  episode: { base: () => mergeEpisodeFeed(clone(episodesRaw as Any[]), feedEpisodes()), key: (x: Any) => x.slug },
-  entity: { base: () => [...clone(molecules as Any[]), ...clone(biomarkers as Any[]), ...clone(protocols as Any[])], key: (x: Any) => x.slug },
-  howto: { base: () => clone(howtosRaw as Any[]), key: (x: Any) => x.slug },
-  biohacker: { base: () => clone(hackerBase), key: (x: Any) => x.slug },
-  topic: { base: () => clone(topicsRaw).map(withTopicArtwork), key: (x: Any) => x.slug },
-  problem: { base: () => clone(problemsRaw as Any[]), key: (x: Any) => x.slug },
-  faq: { base: () => clone(faqRaw as Any[]), key: (x: Any) => x.slug || keyOf(x.q) },
-  event: { base: () => clone(eventsRaw as Any[]), key: (x: Any) => x.slug || keyOf(x.city) },
-  social: { base: () => clone(socialRaw as Any[]), key: (x: Any) => x.slug || keyOf(x.name) },
+  report: { base: () => clone(reportsRaw as Any[]), key: (x: Any) => x['slug'] },
+  article: { base: () => clone(articlesRaw as Any[]), key: (x: Any) => x['slug'] },
+  episode: { base: () => mergeEpisodeFeed(clone(episodesRaw as Any[]), feedEpisodes()), key: (x: Any) => x['slug'] },
+  entity: { base: () => [...clone(molecules as Any[]), ...clone(biomarkers as Any[]), ...clone(protocols as Any[])], key: (x: Any) => x['slug'] },
+  howto: { base: () => clone(howtosRaw as Any[]), key: (x: Any) => x['slug'] },
+  biohacker: { base: () => clone(hackerBase), key: (x: Any) => x['slug'] },
+  topic: { base: () => clone(topicsRaw).map(withTopicArtwork), key: (x: Any) => x['slug'] },
+  problem: { base: () => clone(problemsRaw as Any[]), key: (x: Any) => x['slug'] },
+  faq: { base: () => clone(faqRaw as Any[]), key: (x: Any) => x['slug'] || keyOf(x['q']) },
+  event: { base: () => clone(eventsRaw as Any[]), key: (x: Any) => x['slug'] || keyOf(x['city']) },
+  social: { base: () => clone(socialRaw as Any[]), key: (x: Any) => x['slug'] || keyOf(x['name']) },
 } as const
 
 export type Kind = keyof typeof KINDS

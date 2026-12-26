@@ -61,7 +61,7 @@ function ImageField({ value, onChange, folder }: { value: string; onChange: (v: 
   )
 }
 
-function Chips({ options, value, onChange, custom, single }: { options: Opt[]; value: string[]; onChange: (v: string[]) => void; custom?: boolean; single?: boolean }) {
+function Chips({ options, value, onChange, custom, single }: { options: Opt[]; value: string[]; onChange: (v: string[]) => void; custom?: boolean | undefined; single?: boolean | undefined }) {
   const [q, setQ] = useState('')
   const known = new Set(options.map(([v]) => v))
   const extra = value.filter((v) => !known.has(v)).map((v) => [v, v] as Opt)
@@ -215,7 +215,7 @@ export function FieldInput({ f, value, onChange, folder, rich }: { f: Field; val
     case 'dict': return (
       <div className="adm-dict">
         {f.keys.map((k) => (
-          <label key={k}><span className="adm-label">{k === 'x' ? 'X' : k[0].toUpperCase() + k.slice(1)}</span>
+          <label key={k}><span className="adm-label">{k === 'x' ? 'X' : k[0]?.toUpperCase() + k.slice(1)}</span>
             <input className="adm-field" type="url" value={value?.[k] || ''} onChange={(e) => { const n = { ...(value || {}), [k]: e.target.value }; if (!e.target.value) delete n[k]; onChange(n) }} placeholder="https://…" /></label>
         ))}
       </div>
