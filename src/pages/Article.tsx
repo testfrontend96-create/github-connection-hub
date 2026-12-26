@@ -18,6 +18,7 @@ import { readArticlePreview } from '../lib/articlePreview'
 import { rankArticleTags } from '../lib/articleTagRelevance'
 import { ArticleTags } from '../components/ArticleTags'
 import { trackFaqOpen } from '../lib/faqTracking'
+import { embeddedNewsletterLocation, newsletterEntry } from '../lib/newsletterLocation'
 
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
@@ -64,37 +65,58 @@ function Share({ title, url }: { title: string; url: string }) {
   )
 }
 
-function NewsletterTeaser() {
+function useNewsletterSignup(formLocation: string) {
   const [done, setDone] = useState(false)
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+  const submit = async (fields: Record<string, string>) => {
+    if (pending) return
+    setPending(true)
+    setError('')
+    try {
+      await submitEntry('newsletter', newsletterEntry(fields, location.pathname, formLocation))
+      setDone(true)
+    } catch {
+      setError('Your sign-up could not be saved. Please try again.')
+    } finally {
+      setPending(false)
+    }
+  }
+  return { done, pending, error, submit }
+}
+
+function NewsletterTeaser({ formLocation = 'Top of article' }: { formLocation?: string }) {
+  const { done, pending, error, submit } = useNewsletterSignup(formLocation)
   return (
     <div className="art-news art-news--quick" ref={useHueTracking() as any}>
       <div>
         <p>Latest articles and research to your inbox</p>
       </div>
       {done ? <p className="art-news-done" role="status">You've successfully subscribed!</p> :
-      <form className="art-news-quick" onSubmit={e => { e.preventDefault(); const email = (new FormData(e.currentTarget).get('email') as string || '').trim().slice(0, 255); submitEntry('newsletter', { email, source: location.pathname }).catch(() => {}); setDone(true) }}>
+      <form className="art-news-quick" onSubmit={e => { e.preventDefault(); const email = (new FormData(e.currentTarget).get('email') as string || '').trim().slice(0, 255); void submit({ email }) }}>
         <input type="email" name="email" required maxLength={255} aria-label="Email" placeholder="Your email" />
-        <button type="submit" className="art-news-jump">Subscribe</button>
+        <button type="submit" className="art-news-jump" disabled={pending}>{pending ? 'Subscribing…' : 'Subscribe'}</button>
+        {error && <p role="alert">{error}</p>}
       </form>}
     </div>
   )
 }
 
 function Newsletter() {
-  const [done, setDone] = useState(false)
+  const { done, pending, error, submit: save } = useNewsletterSignup('Bottom of article')
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const v = (k: string) => String(f.get(k) || '').trim().slice(0, 255)
-    submitEntry('newsletter', { firstName: v('firstname'), lastName: v('lastname'), email: v('user_email'), phone: v('phone'), source: location.pathname }).catch(() => {})
-    setDone(true)
+    void save({ firstName: v('firstname'), lastName: v('lastname'), email: v('user_email'), phone: v('phone') })
   }
   return (
     <div className="art-news art-news--full" id="subscribe" ref={useHueTracking() as any}>
       <div className="art-news-intro">
         <h3>Subscribe to our blog!</h3>
         <p>Get the latest articles, research, and biohacking updates right to your inbox.</p>
-        {!done && <button type="submit" form="art-subscribe-form">Subscribe</button>}
+        {!done && <button type="submit" form="art-subscribe-form" disabled={pending}>{pending ? 'Subscribing…' : 'Subscribe'}</button>}
+        {error && <p role="alert">{error}</p>}
       </div>
       {done ? <p className="art-news-done">You've successfully subscribed!</p> : (
         <form id="art-subscribe-form" onSubmit={submit}>
@@ -178,7 +200,7 @@ function ArticleEmbed({ slug }: { slug: string }) {
   )
 }
 
-export function Block({ b, start }: { b: any; start?: number }) {
+export function Block({ b, start, newsletterLocation = 'In page content' }: { b: any; start?: number; newsletterLocation?: string }) {
   if (typeof b.text === 'string' && /^\s*how to start\s*:/i.test(b.text)) {
     return <div className="answer-box art-highlights art-howto"><p className="eyebrow">How to start</p><p><Inline text={b.text.replace(/^\s*how to start\s*:\s*/i, '').replace(/^./, (c: string) => c.toUpperCase())} /></p></div>
   }
@@ -194,7 +216,7 @@ export function Block({ b, start }: { b: any; start?: number }) {
       const img = <Img className="art-img" src={b.src} alt={b.alt || ''} loading="lazy" />
       return b.caption ? <figure className="art-figure">{img}<figcaption>{b.caption}</figcaption></figure> : img
     }
-    case 'newsletter': return <NewsletterTeaser />
+    case 'newsletter': return <NewsletterTeaser formLocation={newsletterLocation} />
     case 'article': return <ArticleEmbed slug={b.slug} />
     case 'h4': return <h3>{b.text}</h3>
     case 'table': return <div className="art-table"><table><tbody>{b.rows.map((r: string[], i: number) => <tr key={i}>{r.map((c, j) => i === 0 ? <th key={j}>{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>
@@ -314,7 +336,7 @@ export default function Article() {
                 <ul>{d.highlights.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>
               </div>
             )}
-            {d ? numberBlocks(d.blocks || []).map(([b, start]: [any, number | undefined], i: number) => <Fragment key={i}><Block b={b} start={start} /></Fragment>) : (<>
+            {d ? numberBlocks(d.blocks || []).map(([b, start]: [any, number | undefined], i: number) => <Fragment key={i}><Block b={b} start={start} newsletterLocation={embeddedNewsletterLocation(d.blocks || [], i)} /></Fragment>) : (<>
               {rest?.map((p, i) => <Block key={i} b={{ t: 'p', text: p }} />)}
               <Events />
               <Academy />

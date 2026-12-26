@@ -984,9 +984,11 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
   const [kind, setKind] = useState<'biohacker' | 'newsletter'>('biohacker')
   const [rows, setRows] = useState<any[] | null>(null)
   const [showDone, setShowDone] = useState(false)
+  const inboxLoad = useRef(0)
   const reload = useCallback(async () => {
+    const load = ++inboxLoad.current
     const { data } = await supabase.from('submissions').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(500)
-    setRows(data || [])
+    if (load === inboxLoad.current) setRows(data || [])
   }, [kind])
   useEffect(() => { setRows(null); reload() }, [reload])
   const shown = (rows || []).filter((r) => showDone || !r.done)
@@ -1022,6 +1024,7 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
                 </> : <>
                   <b>{[r.data.firstName, r.data.lastName].filter(Boolean).join(' ') || r.data.email}</b>
                   <span>{r.data.email}{r.data.phone ? ` · ${r.data.phone}` : ''} · {r.data.source} · {new Date(r.created_at).toLocaleString()}</span>
+                  <span>Signup location: {r.data.formLocation || 'Not recorded'}</span>
                 </>}
               </div>
               <span className="adm-row-tools">

@@ -1,3 +1,7 @@
+# Newsletter signup locations
+- [x] Capture top, embedded section and bottom form locations and show them in Inbox.
+- [x] Verify successful saves, retry on failure, Preview protection and Inbox display; real saved rows confirmed and test entries removed.
+
 # Default Analytics bot exclusion
 - [x] Make All except Bots the default traffic-source filter while retaining All sources and Bots for inspection.
 - [x] Verify non-bot totals, source switching, Hub interactions and the signed-in Admin display; 17 tests, 14 SQL checks and five browser checks passed.
