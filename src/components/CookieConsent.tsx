@@ -1,0 +1,68 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { needsAnswer, onConsentChange, readChoice, saveChoices } from '../lib/consent'
+
+export default function CookieConsent() {
+  const [open, setOpen] = useState(false)
+  const [settings, setSettings] = useState(false)
+  const [analytics, setAnalytics] = useState(false)
+  const dialog = useRef<HTMLDivElement>(null)
+  const privacySignal = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+  useEffect(() => {
+    const check = () => { void needsAnswer(['analytics']).then(setOpen) }
+    check()
+    return onConsentChange(check)
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    const root = document.getElementById('root')
+    const focus = document.activeElement as HTMLElement | null
+    const overflow = document.body.style.overflow
+    root?.setAttribute('inert', '')
+    document.body.style.overflow = 'hidden'
+    dialog.current?.querySelector<HTMLButtonElement>('button')?.focus()
+    return () => {
+      root?.removeAttribute('inert')
+      document.body.style.overflow = overflow
+      focus?.focus()
+    }
+  }, [open])
+  function choose(granted: boolean) {
+    saveChoices({ analytics: granted ? 'granted' : 'denied' })
+    setOpen(false)
+  }
+  function showSettings() {
+    setAnalytics(readChoice('analytics') === 'granted')
+    setSettings(true)
+    setOpen(true)
+  }
+  return <>
+    <button className="cookie-settings-link" onClick={showSettings}>Cookie settings</button>
+    {open && createPortal(<div className="cookie-backdrop">
+      <div ref={dialog} className="cookie-dialog" role="dialog" aria-modal="true" aria-labelledby="cookie-title" onKeyDown={e => {
+        if (e.key === 'Escape') e.preventDefault()
+        if (e.key !== 'Tab') return
+        const controls = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a,input:not(:disabled)') ?? [])
+        const first = controls[0], last = controls[controls.length - 1]
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
+      }}>
+        <h2 id="cookie-title">{settings ? 'Cookie settings' : 'Your privacy choices'}</h2>
+        <p>We count visits without identifying you. If you accept, our site analytics also measure clicks, and we use analytics cookies to measure page visits. This helps us improve the site.</p>
+        <a href="https://www.biohackers.world/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy (opens in a new tab)</a>
+        {settings && <div className="cookie-options">
+          <p><strong>Necessary</strong> — always on</p>
+          <label><input type="checkbox" checked={analytics && !privacySignal} disabled={privacySignal} onChange={e => setAnalytics(e.target.checked)} /> Analytics, provided by Lovable and Google</label>
+          {privacySignal && <p>Your browser’s privacy signal applies. Analytics consent is off.</p>}
+        </div>}
+        <div className="cookie-actions">
+          {settings ? <button onClick={() => choose(analytics)}>Save choices</button> : <>
+            <button onClick={() => choose(false)}>Reject all</button>
+            <button onClick={() => choose(true)}>Accept all</button>
+          </>}
+        </div>
+        {!settings && <button className="cookie-settings-link" onClick={showSettings}>Cookie settings</button>}
+      </div>
+    </div>, document.body)}
+  </>
+}

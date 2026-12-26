@@ -219,3 +219,8 @@
 - [x] Re-evaluate every saved view: 485 of 773 are Bots, each with a reason and its earlier source; read-only SQL checks pass.
 - [x] Upgrade tracking: server-side check for known crawlers, automation and bursts; views linked to reading time and interaction; settled views re-checked when Analytics opens. Rule tests, live function checks and browser checks pass.
 - [ ] Takes effect for live visitors once the site is published; until then the old recording continues and is still re-checked.
+
+# Google Analytics page views
+- [x] Link Oleg’s connection and add consent-aware page-view tracking without custom events.
+- [x] Verify consent controls, real Google page-view requests (delivery intercepted), and preview exclusion; two tests and phone checks pass.
+- [ ] Google stream settings: owner must keep Page views and browser-history tracking on and turn off other Enhanced measurement options; this measurement-ID connection cannot change Google settings.

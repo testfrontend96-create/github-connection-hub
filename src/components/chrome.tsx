@@ -10,6 +10,7 @@ import { HubSearch } from './HubSearch'
 import navLogo from '../assets/sales-nav-logo.png.asset.json'
 import { Img } from './Img'
 import { Button } from './controls'
+import CookieConsent from './CookieConsent'
 
 const isInternal = (href: string) => href.startsWith('/')
 const NavLink = ({ href, label, active }: { href: string; label: string; active?: boolean }) =>
@@ -213,6 +214,7 @@ export function Footer() {
         </div>
         <div className="foot-bottom">
           <span>© 2026 Biohackers World. All rights reserved.</span>
+          <CookieConsent />
           <span>Biohacking Hub content is for educational purposes only and is not a substitute for professional medical advice, diagnosis or treatment. Always consult a qualified healthcare professional before making changes to your health routine.</span>
         </div>
       </div>
