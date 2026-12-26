@@ -710,4 +710,8 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-an-table td a{font-weight:600;color:var(--a-text);text-decoration:none}
 .adm-an-table td a:hover{text-decoration:underline}
 .adm-an-table td small{display:block;color:var(--a-faint);font-size:12px;margin-top:1px}
+@media (max-width:640px){
+  .adm-analytics .adm-card-head>.adm-seg{height:auto;min-height:50px;max-width:100%}
+  .adm-analytics .adm-card-head>.adm-seg button{height:auto;min-height:40px;padding:8px 10px;line-height:1.5;white-space:nowrap;justify-content:center}
+}
 @media (max-width:760px){.adm-an-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-an-totals dd{font-size:22px}}
