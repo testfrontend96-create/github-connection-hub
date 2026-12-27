@@ -101,9 +101,35 @@ export type Database = {
         }
         Relationships: []
       }
+      basic_page_durations: {
+        Row: {
+          day: string
+          kind: string
+          samples: number
+          seconds: number
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          kind: string
+          samples?: number
+          seconds: number
+          slug: string
+        }
+        Update: {
+          day?: string
+          kind?: string
+          samples?: number
+          seconds?: number
+          slug?: string
+        }
+        Relationships: []
+      }
       basic_page_totals: {
         Row: {
           day: string
+          hourly: NonNullable<Json>
           kind: string
           slug: string
           views: number
@@ -111,12 +137,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           day: string
+          hourly?: NonNullable<Json>
           kind: string
           slug: string
           views?: number
         }
         Update: {
           day?: string
+          hourly?: NonNullable<Json>
           kind?: string
           slug?: string
           views?: number
@@ -477,6 +505,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      count_basic_page_time: {
+        Args: { _kind: string; _seconds: number; _slug: string }
+        Returns: undefined
+      }
       count_basic_page_view: {
         Args: { _kind: string; _slug: string }
         Returns: undefined
@@ -500,7 +532,19 @@ export type Database = {
         Returns: Json
       }
       hub_basic_analytics: { Args: { _days?: number }; Returns: Json }
+      hub_content_usage: {
+        Args: { _kind: string }
+        Returns: {
+          avg_seconds: number
+          slug: string
+          views: number
+        }[]
+      }
       hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
+      hub_traffic_stats: {
+        Args: { _days?: number; _source?: string }
+        Returns: Json
+      }
       instagram_open_stats: {
         Args: Record<PropertyKey, never>
         Returns: {

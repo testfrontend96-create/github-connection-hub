@@ -33,7 +33,7 @@ export function TrackingControls() {
   return <section className="adm-card adm-tracking" aria-label="Tracking Scripts">
     <div className="adm-card-head"><div><p>Website-wide controls, saved immediately. Turning a script on still requires the visitor’s permission.</p></div></div>
     <div className="adm-tracking-list">
-      <TrackingOption label="Hub Analytics" description="Hub page totals and consented visit measurements. Always on." checked disabled locked muted />
+      <TrackingOption label="Hub Analytics" description="Anonymous page views and time on page. Additional visit details require permission. Always on." checked disabled locked muted />
       <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked muted />
       {settings.data && TRACKING_SCRIPTS.map(([provider, label, description]) => {
         const row = settings.data.find(item => item.provider === provider)

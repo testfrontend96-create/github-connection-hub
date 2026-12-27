@@ -62,7 +62,7 @@ export default function CookieConsent() {
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
       }}>
         <h2 id="cookie-title">{settings ? 'Cookie settings' : 'Your privacy choices'}</h2>
-        <p>We count basic Hub page totals before you choose. Our hosting analytics also records non-identifying visits, timing, performance and errors. If you accept analytics, we measure reading time and actions and use Google Analytics cookies for page visits. If you accept advertising, we connect website activity and submitted contact details with marketing sources. This helps us improve the site and measure our advertising.</p>
+        <p>We count Hub page views and time on page anonymously before you choose, without visitor identifiers or browsing histories. Our hosting analytics also records non-identifying visits, timing, performance and errors. If you accept analytics, we measure traffic sources and actions and use Google Analytics cookies for page visits. If you accept advertising, we connect website activity and submitted contact details with marketing sources. This helps us improve the site and measure our advertising.</p>
         <a href="https://www.biohackers.world/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy (opens in a new tab)</a>
         {settings && <div className="cookie-options">
           <p><strong>Necessary</strong> — always on</p>

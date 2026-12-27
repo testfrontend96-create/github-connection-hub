@@ -505,8 +505,10 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const showViews = canViewCounts()
   useEffect(() => {
     if (!showViews || !hasUsageStats(def.kind)) return
-    supabase.rpc('page_time_stats', { _kind: def.kind }).then(({ data }) => setTimes(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.avg_seconds) || 0]))))
-    supabase.rpc('popular_items', { _kind: def.kind, _limit: 5000 }).then(({ data }) => setViews(Object.fromEntries((data || []).map((r: any) => [r.slug, Number(r.views) || 0]))))
+    supabase.rpc('hub_content_usage', { _kind: def.kind }).then(({ data }) => {
+      setTimes(Object.fromEntries((data || []).map(r => [r.slug, Number(r.avg_seconds) || 0])))
+      setViews(Object.fromEntries((data || []).map(r => [r.slug, Number(r.views) || 0])))
+    })
   }, [def.kind, showViews])
 
   const items = useMemo(() => {

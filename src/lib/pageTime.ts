@@ -5,6 +5,7 @@ import { createActiveTimer } from './activeTime'
 import { popularityPath } from './topicPopularity'
 import { isLikelyBot, timeTarget } from './viewTarget'
 import { currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
+import { googleAnalyticsPublicHost } from './googleAnalytics'
 
 const ENDPOINT = `${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/page_time`
 const KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']
@@ -24,11 +25,38 @@ function send(row: { visit: string; kind: string; slug: string; seconds: number;
 /** Starts timing one page visit; the returned function ends it. Time in a background tab is not counted. */
 function startPageTime(path: string): () => void {
   const none = () => {}
-  if (typeof window === 'undefined' || !crypto?.randomUUID || isLikelyBot(navigator.userAgent, navigator.webdriver)) return none
+  if (typeof window === 'undefined' || isLikelyBot(navigator.userAgent, navigator.webdriver)) return none
   const target = timeTarget(popularityPath(path))
   if (!target) return none
   const known = ({ article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR } as Record<string, Record<string, unknown>>)[target.kind]
   if (known && !known[target.slug]) return none
+  if (readChoice('analytics') !== 'granted') {
+    if (!googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview')) return none
+    const timer = createActiveTimer(performance.now(), document.visibilityState === 'visible')
+    let finished = false
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') timer.show(performance.now())
+      else timer.hide(performance.now())
+    }
+    const finish = () => {
+      if (finished) return
+      finished = true
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', finish)
+      const seconds = timer.take(performance.now())
+      if (seconds < 5) return
+      // One aggregate sample per page, with no ID, referral, agent, cookies or browsing history.
+      void fetch(`${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/rpc/count_basic_page_time`, {
+        method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _kind: target.kind, _slug: target.slug, _seconds: seconds }),
+      }).catch(() => {})
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', finish)
+    return finish
+  }
+  if (!crypto?.randomUUID) return none
   const visit = currentVisit() || crypto.randomUUID()
   const arrival = currentTrafficArrival()
   const timer = createActiveTimer(performance.now(), document.visibilityState === 'visible')
@@ -58,12 +86,16 @@ function startPageTime(path: string): () => void {
   }
 }
 
-/** Start only from acceptance; stop immediately on withdrawal, without replaying earlier time. */
+/** Anonymous page duration is always available; attributed timing requires acceptance. */
 export function trackPageTime(path: string): () => void {
   let end: (() => void) | undefined
+  let detailed: boolean | undefined
   const check = () => {
-    if (readChoice('analytics') === 'granted') end ??= startPageTime(path)
-    else { end?.(); end = undefined }
+    const next = readChoice('analytics') === 'granted'
+    if (next === detailed) return
+    end?.()
+    detailed = next
+    end = startPageTime(path)
   }
   check()
   const unsubscribe = onConsentChange(check)

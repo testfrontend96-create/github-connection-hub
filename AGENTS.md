@@ -47,3 +47,5 @@
 - Register Reports in the shared content-kind and Admin schema layers, using hidden-by-default merge and creation values, so explicit saved visibility governs every public consumer without a separate publishing path.
 - Record Hub page views through the `record-view` function (rules in its `rules.ts`, saved by the service-only `record_page_view`), with the browser's direct insert only as the outage fallback; reclassification always keeps `original_source`, and settled views are re-checked by `classify_bot_views` when Admin opens Analytics, so bot rules live on the server and stay reversible.
 - The platform relay strips `User-Agent` from function requests and puts the visitor's address in `sb-forwarded-for`; send the agent in the request body and read that header, never the first `x-forwarded-for` entry.
+
+- Keep unconsented Hub views in `basic_page_totals` and durations in aggregate `basic_page_durations`; merge through Admin-only `hub_traffic_stats` and `hub_content_usage`, not individual visit records, so counts and time never require visitor identity.

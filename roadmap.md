@@ -1,3 +1,7 @@
+# Anonymous Hub Traffic Stats
+- [x] Restore anonymous page views and reading time in the main totals, charts and page list while keeping optional scripts consent-controlled.
+- [x] Verify anonymous payloads, period/source filtering, Admin access and desktop/phone browser display; 41 tests passed and private read grants verified. Public timing submissions were intercepted to avoid altering real counts.
+
 # Tracking Scripts panel
 - [x] Move installed-script controls into a separate Tracking Scripts section above Analytics; add always-on Hub Analytics and project-level Lovable Analytics rows.
 - [x] Verify row layout, off-state naming, independent installed-script saves and signed-in Admin desktop/phone display; 18 tests pass, with live saves simulated.

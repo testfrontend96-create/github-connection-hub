@@ -26,28 +26,16 @@ export function Analytics() {
   const [activity, setActivity] = useState<HubActivity[] | null>(null)
   const [activityError, setActivityError] = useState('')
   const [error, setError] = useState('')
-  const [basic, setBasic] = useState<{ views: number; pages: { kind: string; slug: string; views: number }[] } | null>(null)
-  const [basicError, setBasicError] = useState('')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('')
   const [source, setSource] = useState<AnalyticsSourceFilter>(DEFAULT_ANALYTICS_SOURCE)
-  useEffect(() => {
-    let live = true
-    setBasic(null); setBasicError('')
-    supabase.rpc('hub_basic_analytics', { _days: days }).then(({ data, error }) => {
-      if (!live) return
-      if (error || !data) setBasicError('Basic page totals could not be loaded.')
-      else setBasic(data as unknown as NonNullable<typeof basic>)
-    })
-    return () => { live = false }
-  }, [days])
   useEffect(() => {
     let live = true
     setError('')
     setData(null)
     // Settled views are re-checked for bots once per visit to Analytics, before the figures load.
     botSweep ||= Promise.resolve(supabase.rpc('classify_bot_views')).then(() => {}, () => {})
-    botSweep.then(() => supabase.rpc('hub_analytics_sources', { _days: days, ...(source ? { _source: source } : {}) })).then(({ data, error }) => {
+    botSweep.then(() => supabase.rpc('hub_traffic_stats', { _days: days, ...(source ? { _source: source } : {}) })).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setError(error?.message || 'Analytics are available to Admins only.')
       else setData(data as unknown as AnalyticsData)
@@ -100,20 +88,6 @@ export function Analytics() {
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}
-    <details className="adm-an-block">
-      <summary>Basic page totals without analytics permission{basic ? ` · ${basic.views.toLocaleString()} views` : ''}</summary>
-      <p className="adm-hint">Daily page counts only. No visitor identifiers, traffic sources, reading time or actions. These counts are separate from the detailed totals below and are not affected by their source filters. Repeat visits and bots may be included.</p>
-      {basicError && <p className="adm-err">{basicError}</p>}
-      {!basic && !basicError && <p className="adm-hint">Loading basic totals…</p>}
-      {basic && <div className="adm-an-scroll"><table className="adm-an-table">
-        <thead><tr><th>Page</th><th className="num">Basic views</th></tr></thead>
-        <tbody>{analyticsPage(basic.pages, Number(params.get('basicPage') || 1)).items.map(p => <tr key={`${p.kind}:${p.slug}`}>
-          <td><a href={hubPath(analyticsPath(p.kind, p.slug))} target="_blank" rel="noreferrer">{analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug])}</a></td>
-          <td className="num">{p.views.toLocaleString()}</td>
-        </tr>)}</tbody>
-      </table>{pagination(analyticsPage(basic.pages, Number(params.get('basicPage') || 1)), 'basicPage', 'Basic totals')}
-      {!basic.pages.length && <p className="adm-hint">No basic page totals recorded in this period yet.</p>}</div>}
-    </details>
     {!data && !error && <p className="adm-hint">Loading…</p>}
     {data && t && <>
       <div className="adm-an-block">
@@ -129,7 +103,8 @@ export function Analytics() {
           })}
         </div>
         {!!referrers.total && <details className="adm-an-block"><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details>}
-        {source === 'people' ? <p className="adm-hint">Bots are hidden by default. Showing every other traffic source in the totals, chart and page list.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
+        {source === 'people' ? <p className="adm-hint">Known bots are hidden by default.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
+        {!!data.anonymous_views && <p className="adm-hint">{data.anonymous_views.toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>}
       </div>
       <dl className="adm-an-totals">
         <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>

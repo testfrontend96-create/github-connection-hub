@@ -25,7 +25,7 @@ describe('Hub tracking permission', () => {
     sessionStorage.clear(); vi.useFakeTimers()
   })
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); sessionStorage.clear() })
-  it.each([null, 'denied'])('does not send actions, attribution, identifiers or time when choice is %s', choice => {
+  it.each([null, 'denied'])('sends only anonymous time, not actions, attribution or identifiers when choice is %s', choice => {
     state.choice = choice
     beginTrafficArrival('/podcast')
     expect(currentVisit()).toBe('')
@@ -33,7 +33,11 @@ describe('Hub tracking permission', () => {
     trackFaqOpen('What is biohacking?'); trackSocialOpen('instagram'); trackInstagramOpen('DhEJD5rE2aE')
     recordView({ kind: 'page', slug: 'podcast', source: 'direct', referrer: '', visit: 'test', automated: false, agent: 'Chrome' })
     const stop = trackPageTime('/podcast'); vi.advanceTimersByTime(10000); stop()
-    expect(state.rpc).not.toHaveBeenCalled(); expect(fetch).not.toHaveBeenCalled(); expect(sessionStorage.length).toBe(0)
+    expect(state.rpc).not.toHaveBeenCalled(); expect(fetch).toHaveBeenCalledTimes(1); expect(sessionStorage.length).toBe(0)
+    const options = fetch.mock.calls[0]?.[1]
+    expect(options).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' })
+    expect(JSON.parse(String(options?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10 })
+    expect(state.insert).not.toHaveBeenCalled()
   })
   it('counts only the page and kind without cookies, referrer or visitor identifiers', () => {
     recordBasicPageView('/podcast', 'basic-one'); recordBasicPageView('/podcast', 'basic-one')
@@ -56,13 +60,42 @@ describe('Hub tracking permission', () => {
     expect(state.rpc).toHaveBeenCalledTimes(3)
     expect(state.rpc.mock.calls[0]?.[1]).toMatchObject({ _question: 'New question' })
   })
-  it('stops time reports immediately when analytics is withdrawn', () => {
+  it('stops attributed reports on withdrawal and switches to anonymous time', () => {
     state.choice = 'granted'
     const stop = trackPageTime('/podcast')
     vi.advanceTimersByTime(4000)
     expect(fetch).toHaveBeenCalled()
     fetch.mockClear(); state.choice = 'denied'; state.listeners.forEach(listener => listener())
     vi.advanceTimersByTime(10000); stop()
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10 })
+  })
+  it('reports one anonymous duration even when pagehide and cleanup both happen', () => {
+    const stop = trackPageTime('/podcast')
+    vi.advanceTimersByTime(8000)
+    window.dispatchEvent(new Event('pagehide')); stop()
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 8 })
+  })
+  it('caps anonymous time at 30 minutes without creating a visitor ID', () => {
+    const uuid = vi.fn(() => 'should-not-be-used')
+    vi.stubGlobal('crypto', { randomUUID: uuid })
+    const stop = trackPageTime('/podcast')
+    vi.advanceTimersByTime(2000000); stop()
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 1800 })
+    expect(uuid).not.toHaveBeenCalled()
+  })
+  it('does not report background-tab time', () => {
+    const hidden = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    const stop = trackPageTime('/podcast')
+    vi.advanceTimersByTime(10000); stop()
+    expect(fetch).not.toHaveBeenCalled()
+    hidden.mockRestore()
+  })
+  it('never sends anonymous time from private pages or editor previews', () => {
+    const stop = trackPageTime('/admin'); vi.advanceTimersByTime(10000); stop()
+    vi.stubGlobal('location', { hostname: 'www.biohackers.world', search: '?preview=abc' })
+    const preview = trackPageTime('/podcast'); vi.advanceTimersByTime(10000); preview()
     expect(fetch).not.toHaveBeenCalled()
   })
   it('does not use the detailed-save fallback after withdrawal', async () => {

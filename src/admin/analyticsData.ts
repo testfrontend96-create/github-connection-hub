@@ -18,6 +18,7 @@ export type HubActivityData = { days: number; activity: HubActivity[] }
 
 export type AnalyticsData = {
   days: number
+  anonymous_views?: number
   totals: { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }
   pages: AnalyticsPage[]
   daily: AnalyticsDay[]
