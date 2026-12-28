@@ -16,10 +16,13 @@ export type AnalyticsHour = { hour: string; views: number; seconds: number }
 export type HubActivity = { kind: 'instagram' | 'social' | 'faq'; slug: string; path?: string; opens: number; last_open: string | null }
 export type HubActivityData = { days: number; activity: HubActivity[] }
 
+export type AnalyticsTotals = { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }
+
 export type AnalyticsData = {
   days: number
   anonymous_views?: number
-  totals: { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }
+  totals: AnalyticsTotals
+  section_totals?: Record<string, AnalyticsTotals>
   pages: AnalyticsPage[]
   daily: AnalyticsDay[]
   hourly: AnalyticsHour[]
@@ -28,6 +31,13 @@ export type AnalyticsData = {
 }
 
 export const ANALYTICS_PERIODS: [number, string][] = [[1, '1 day'], [3, '3 days'], [7, '7 days'], [30, '30 days'], [90, '90 days']]
+
+const EMPTY_ANALYTICS_TOTALS: AnalyticsTotals = { views: 0, pages: 0, visits: 0, total_seconds: 0, median_seconds: null }
+
+/** Use the overall totals for All, or the exact totals for the selected By section filter. */
+export function analyticsTotalsForSection(data: AnalyticsData, section: string): AnalyticsTotals {
+  return section ? data.section_totals?.[section] ?? EMPTY_ANALYTICS_TOTALS : data.totals
+}
 
 /** Keep the overview filters first, then rank regular sources by views, with Unknown and Bots last. */
 export function sortAnalyticsSources(sources: AnalyticsData['sources']): TrafficSource[] {

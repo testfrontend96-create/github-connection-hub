@@ -232,6 +232,13 @@
       "when": 1798439853985,
       "tag": "0032_anonymous_traffic_sources",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798486492666,
+      "tag": "0033_analytics_section_totals",
+      "breakpoints": true
     }
   ]
 }

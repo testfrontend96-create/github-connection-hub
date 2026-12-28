@@ -10,7 +10,7 @@ import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
-import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -83,13 +83,14 @@ export function Analytics() {
   const hubRows = combinedHubRows(pages, activity || [], hubCatalog, sourceAttributed).filter(row => `${row.title} ${row.type} ${row.url}`.toLowerCase().includes(q.trim().toLowerCase()))
   const hubPaged = analyticsPage(hubRows, Number(params.get('analyticsPage') || 1))
   const t = data?.totals
+  const stats = data && t ? analyticsTotalsForSection(data, section) : null
   return <section className="adm-card adm-analytics" aria-label="Traffic Stats">
     <div className="adm-card-head">
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
     </div>
     {error && <p className="adm-err">{error}</p>}
     {!data && !error && <p className="adm-hint">Loading…</p>}
-    {data && t && <>
+    {data && t && stats && <>
       <div className="adm-an-block">
         <h3>Traffic sources</h3>
         <p className="adm-hint">Source of each page arrival, including navigation from another Hub or main-site page. Direct can include bookmarks, email or apps that do not share a referrer.</p>
@@ -106,12 +107,6 @@ export function Analytics() {
         {source === 'people' ? <p className="adm-hint">Known bots are hidden by default.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
         {!!data.anonymous_views && <p className="adm-hint">{data.anonymous_views.toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>}
       </div>
-      <dl className="adm-an-totals">
-        <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>
-        <div><dt>Pages visited</dt><dd>{formatViewStatistic(t.pages)}</dd></div>
-        <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(t.median_seconds ?? undefined)}</dd></div>
-        <div><dt>Total time spent</dt><dd>{t.total_seconds > 0 ? longTime(t.total_seconds) : '—'}</dd></div>
-      </dl>
       <div className="adm-an-block">
         <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>
         <div className="adm-an-chart-frame" role="img" aria-label={hourly
@@ -136,6 +131,12 @@ export function Analytics() {
           </button>)}
         </div>
       </div>}
+      <dl className="adm-an-totals">
+        <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
+        <div><dt>Pages visited</dt><dd>{formatViewStatistic(stats.pages)}</dd></div>
+        <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
+        <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
+      </dl>
       <div className="adm-an-block">
         <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
         {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
