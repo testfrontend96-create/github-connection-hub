@@ -10,7 +10,7 @@ import { trackFaqOpen } from './faqTracking'
 import { trackSocialOpen } from './socialTracking'
 import { trackInstagramOpen } from './instagramTracking'
 import { trackPageTime } from './pageTime'
-import { beginTrafficArrival, currentTrafficArrival, currentVisit } from './trafficSource'
+import { anonymousTrafficSource, beginTrafficArrival, currentTrafficArrival, currentVisit, resetTrafficArrival } from './trafficSource'
 import { recordView } from './viewRecorder'
 import { recordBasicPageView } from './basicPageViews'
 
@@ -22,6 +22,7 @@ describe('Hub tracking permission', () => {
     vi.stubGlobal('location', { hostname: 'www.biohackers.world', pathname: '/podcast', search: '', href: 'https://www.biohackers.world/podcast' })
     vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 Chrome/131.0', webdriver: false })
     vi.stubGlobal('crypto', { randomUUID: () => 'test-visit' })
+    resetTrafficArrival()
     sessionStorage.clear(); vi.useFakeTimers()
   })
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); sessionStorage.clear() })
@@ -36,15 +37,16 @@ describe('Hub tracking permission', () => {
     expect(state.rpc).not.toHaveBeenCalled(); expect(fetch).toHaveBeenCalledTimes(1); expect(sessionStorage.length).toBe(0)
     const options = fetch.mock.calls[0]?.[1]
     expect(options).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' })
-    expect(JSON.parse(String(options?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10 })
+    expect(JSON.parse(String(options?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10, _source: 'direct' })
     expect(state.insert).not.toHaveBeenCalled()
   })
   it('counts only the page and kind without cookies, referrer or visitor identifiers', () => {
+    beginTrafficArrival('/podcast')
     recordBasicPageView('/podcast', 'basic-one'); recordBasicPageView('/podcast', 'basic-one')
     expect(fetch).toHaveBeenCalledTimes(1)
     const options = fetch.mock.calls[0]?.[1] as RequestInit | undefined
     expect(options).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' })
-    expect(JSON.parse(String(options?.body))).toEqual({ _kind: 'page', _slug: 'podcast' })
+    expect(JSON.parse(String(options?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _source: 'direct' })
     expect(sessionStorage.length).toBe(0)
   })
   it('does not mix basic totals with accepted visits or count private pages', () => {
@@ -68,22 +70,52 @@ describe('Hub tracking permission', () => {
     fetch.mockClear(); state.choice = 'denied'; state.listeners.forEach(listener => listener())
     vi.advanceTimersByTime(10000); stop()
     expect(fetch).toHaveBeenCalledTimes(1)
-    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10 })
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10, _source: 'unknown' })
   })
   it('reports one anonymous duration even when pagehide and cleanup both happen', () => {
     const stop = trackPageTime('/podcast')
     vi.advanceTimersByTime(8000)
     window.dispatchEvent(new Event('pagehide')); stop()
     expect(fetch).toHaveBeenCalledTimes(1)
-    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 8 })
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 8, _source: 'unknown' })
   })
   it('caps anonymous time at 30 minutes without creating a visitor ID', () => {
     const uuid = vi.fn(() => 'should-not-be-used')
     vi.stubGlobal('crypto', { randomUUID: uuid })
     const stop = trackPageTime('/podcast')
     vi.advanceTimersByTime(2000000); stop()
-    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 1800 })
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 1800, _source: 'unknown' })
     expect(uuid).not.toHaveBeenCalled()
+  })
+  it.each([
+    ['https://www.google.com/search?q=health', '', 'search'],
+    ['https://www.instagram.com/', '', 'social'],
+    ['https://example.org/story', '', 'referral'],
+    ['', '?utm_source=newsletter', 'campaign'],
+    ['', '', 'direct'],
+  ])('records source from %s without sending the referring address or an ID', (referrer, search, source) => {
+    const from = vi.spyOn(document, 'referrer', 'get').mockReturnValue(referrer)
+    vi.stubGlobal('location', { hostname: 'www.biohackers.world', pathname: '/podcast', search, href: `https://www.biohackers.world/podcast${search}` })
+    const uuid = vi.fn()
+    vi.stubGlobal('crypto', { randomUUID: uuid })
+    beginTrafficArrival('/podcast')
+    recordBasicPageView('/podcast', `source-${source}`)
+    const stop = trackPageTime('/podcast'); vi.advanceTimersByTime(10000); stop()
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _source: source })
+    expect(JSON.parse(String(fetch.mock.calls[1]?.[1]?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _seconds: 10, _source: source })
+    expect(currentVisit()).toBe(''); expect(uuid).not.toHaveBeenCalled()
+    from.mockRestore()
+  })
+  it('keeps reading time with its arrival source after navigation', () => {
+    const from = vi.spyOn(document, 'referrer', 'get').mockReturnValue('https://www.google.com/')
+    beginTrafficArrival('/podcast')
+    const stop = trackPageTime('/podcast'); vi.advanceTimersByTime(10000)
+    vi.stubGlobal('location', { pathname: '/blog', href: 'https://www.biohackers.world/blog' })
+    beginTrafficArrival('/blog')
+    expect(anonymousTrafficSource()).toBe('internal')
+    stop()
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toMatchObject({ _source: 'search' })
+    from.mockRestore()
   })
   it('does not report background-tab time', () => {
     const hidden = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')

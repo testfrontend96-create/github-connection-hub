@@ -39,14 +39,18 @@ let visit = ''
 const newVisit = () => { try { return crypto.randomUUID() } catch { return '' } }
 /** Run before the page's view/time effects; repeated renders retain the arrival. */
 export function beginTrafficArrival(path: string) {
-  if (readChoice('analytics') !== 'granted') {
-    currentPath = ''; previousBrowserPath = ''; visit = ''; arrival = { source: 'unknown', referrer: '' }; return
-  }
+  if (typeof window === 'undefined') return
+  if (readChoice('analytics') !== 'granted') visit = ''
   if (path === currentPath) return
-  arrival = classifyTrafficArrival(window.location.href, document.referrer, previousBrowserPath)
+  arrival = classifyTrafficArrival(location.href, document.referrer, previousBrowserPath)
   currentPath = path
-  visit = newVisit()
-  previousBrowserPath = window.location.pathname
+  visit = readChoice('analytics') === 'granted' ? newVisit() : ''
+  previousBrowserPath = location.pathname
+}
+/** Only the category leaves the browser for anonymous aggregate counters. */
+export const anonymousTrafficSource = (): TrafficSource => arrival.source
+export function resetTrafficArrival() {
+  currentPath = ''; previousBrowserPath = ''; visit = ''; arrival = { source: 'unknown', referrer: '' }
 }
 export const currentTrafficArrival = () => readChoice('analytics') === 'granted' ? ({ ...arrival }) : ({ source: 'unknown' as const, referrer: '' })
 /** One id per page arrival, shared by the view and its reading time so the two can be matched. */

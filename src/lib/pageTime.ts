@@ -4,7 +4,7 @@ import { A, E, EP, H, PR, T } from './data'
 import { createActiveTimer } from './activeTime'
 import { popularityPath } from './topicPopularity'
 import { isLikelyBot, timeTarget } from './viewTarget'
-import { currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
+import { anonymousTrafficSource, currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
 
 const ENDPOINT = `${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/page_time`
@@ -32,6 +32,7 @@ function startPageTime(path: string): () => void {
   if (known && !known[target.slug]) return none
   if (readChoice('analytics') !== 'granted') {
     if (!googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview')) return none
+    const source = anonymousTrafficSource()
     const timer = createActiveTimer(performance.now(), document.visibilityState === 'visible')
     let finished = false
     const onVisibility = () => {
@@ -49,7 +50,7 @@ function startPageTime(path: string): () => void {
       void fetch(`${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/rpc/count_basic_page_time`, {
         method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
         headers: { apikey: KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ _kind: target.kind, _slug: target.slug, _seconds: seconds }),
+        body: JSON.stringify({ _kind: target.kind, _slug: target.slug, _seconds: seconds, _source: source }),
       }).catch(() => {})
     }
     document.addEventListener('visibilitychange', onVisibility)
