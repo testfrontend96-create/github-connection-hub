@@ -4,7 +4,7 @@ import { A, E, EP, H, PR, T } from './data'
 import { createActiveTimer } from './activeTime'
 import { popularityPath } from './topicPopularity'
 import { isLikelyBot, timeTarget } from './viewTarget'
-import { anonymousArrival, currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
+import { currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
 
 const ENDPOINT = `${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/page_time`
@@ -33,8 +33,6 @@ function startPageTime(path: string): () => void {
   if (readChoice('analytics') !== 'granted') {
     if (!googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview')) return none
     const timer = createActiveTimer(performance.now(), document.visibilityState === 'visible')
-    // Read now: by the time this visit ends, the next page's arrival has replaced it.
-    const source = anonymousArrival().source
     let finished = false
     const onVisibility = () => {
       if (document.visibilityState === 'visible') timer.show(performance.now())
@@ -47,11 +45,11 @@ function startPageTime(path: string): () => void {
       window.removeEventListener('pagehide', finish)
       const seconds = timer.take(performance.now())
       if (seconds < 5) return
-      // One aggregate sample per page and source category, with no ID, agent, cookies or browsing history.
+      // One aggregate sample per page, with no ID, referral, agent, cookies or browsing history.
       void fetch(`${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/rpc/count_basic_page_time`, {
         method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
         headers: { apikey: KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ _kind: target.kind, _slug: target.slug, _seconds: seconds, _source: source }),
+        body: JSON.stringify({ _kind: target.kind, _slug: target.slug, _seconds: seconds }),
       }).catch(() => {})
     }
     document.addEventListener('visibilitychange', onVisibility)

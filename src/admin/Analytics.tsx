@@ -104,7 +104,7 @@ export function Analytics() {
         </div>
         {!!referrers.total && <details className="adm-an-block"><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details>}
         {source === 'people' ? <p className="adm-hint">Known bots are hidden by default.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
-        {!!data.anonymous_views && <p className="adm-hint">{data.anonymous_views.toLocaleString()} page views were counted before sources were recorded for visits without a privacy answer, so they stay under Unknown. Newer visits show their source without any visitor identity; only automation that identifies itself can be marked as Bots for them.</p>}
+        {!!data.anonymous_views && <p className="adm-hint">{data.anonymous_views.toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>}
       </div>
       <dl className="adm-an-totals">
         <div><dt>Views</dt><dd>{formatViewStatistic(t.views)}</dd></div>
