@@ -23,6 +23,7 @@ export type AnalyticsData = {
   anonymous_views?: number
   totals: AnalyticsTotals
   section_totals?: Record<string, AnalyticsTotals>
+  section_charts?: Record<string, { daily: AnalyticsDay[]; hourly: AnalyticsHour[] }>
   pages: AnalyticsPage[]
   daily: AnalyticsDay[]
   hourly: AnalyticsHour[]
@@ -37,6 +38,18 @@ const EMPTY_ANALYTICS_TOTALS: AnalyticsTotals = { views: 0, pages: 0, visits: 0,
 /** Use the overall totals for All, or the exact totals for the selected By section filter. */
 export function analyticsTotalsForSection(data: AnalyticsData, section: string): AnalyticsTotals {
   return section ? data.section_totals?.[section] ?? EMPTY_ANALYTICS_TOTALS : data.totals
+}
+
+/** Keep the full period axis while using only views from the selected section. */
+export function analyticsChartForSection(data: AnalyticsData, section: string) {
+  if (!section) return { daily: data.daily, hourly: data.hourly }
+  const selected = data.section_charts?.[section]
+  const daily = new Map((selected?.daily ?? []).map(row => [row.day, row.views]))
+  const hourly = new Map((selected?.hourly ?? []).map(row => [new Date(row.hour).getTime(), row.views]))
+  return {
+    daily: data.daily.map(row => ({ ...row, views: daily.get(row.day) ?? 0, seconds: 0 })),
+    hourly: (data.hourly ?? []).map(row => ({ ...row, views: hourly.get(new Date(row.hour).getTime()) ?? 0, seconds: 0 })),
+  }
 }
 
 /** Keep the overview filters first, then rank regular sources by views, with Unknown and Bots last. */

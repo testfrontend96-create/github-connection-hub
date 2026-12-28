@@ -10,7 +10,7 @@ import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
-import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -63,9 +63,10 @@ export function Analytics() {
     {result.count > 1 && <><button type="button" className="adm-pill" disabled={result.page === 1} onClick={() => setPage(key, result.page - 1)}>Previous</button><span>Page {result.page} of {result.count}</span><button type="button" className="adm-pill" disabled={result.page === result.count} onClick={() => setPage(key, result.page + 1)}>Next</button></>}
   </nav>
   const hourly = data?.days === 1
+  const series = data ? analyticsChartForSection(data, section) : null
   const chartRows = hourly
-    ? (data.hourly || []).map(d => ({ key: d.hour, label: analyticsHour(d.hour), date: analyticsDate(d.hour), views: d.views }))
-    : (data?.daily || []).map(d => ({ key: d.day, label: d.day, date: '', views: d.views }))
+    ? (series?.hourly || []).map(d => ({ key: d.hour, label: analyticsHour(d.hour), date: analyticsDate(d.hour), views: d.views }))
+    : (series?.daily || []).map(d => ({ key: d.day, label: d.day, date: '', views: d.views }))
   const viewScale = analyticsViewScale(chartRows)
   const peak = viewScale[viewScale.length - 1] ?? 1
   const chartTicks = [...new Set(hourly
@@ -107,21 +108,6 @@ export function Analytics() {
         {source === 'people' ? <p className="adm-hint">Known bots are hidden by default.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
         {!!data.anonymous_views && <p className="adm-hint">{data.anonymous_views.toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>}
       </div>
-      <div className="adm-an-block">
-        <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>
-        <div className="adm-an-chart-frame" role="img" aria-label={hourly
-          ? `Views per hour for 1 day in Pacific Time. Hour on the x axis; Views on the y axis, from 0 to ${peak}.`
-          : `Views per day for the last ${data.days} days in Pacific Time. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
-          <span className="adm-an-y-label">Views</span>
-          <div className="adm-an-y-scale">{[...viewScale].reverse().map(n => <span key={n}>{n.toLocaleString()}</span>)}</div>
-          <div className="adm-an-chart">
-            <div className="adm-an-grid" aria-hidden="true">{viewScale.map(n => <span key={n} />)}</div>
-            {chartRows.map((d) => <span key={d.key} data-tip={`${[d.date, d.label].filter(Boolean).join(' · ')} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
-          </div>
-          <div className="adm-an-axis">{chartTicks.map(i => <span key={i} style={{ left: `${((i + .5) / chartRows.length) * 100}%` }}>{chartRows[i]?.label}</span>)}</div>
-          <span className="adm-an-x-label">{hourly ? 'Hour' : 'Date'} (Pacific Time)</span>
-        </div>
-      </div>
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>
         <div className="adm-an-sections">
@@ -139,6 +125,21 @@ export function Analytics() {
           <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
           <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
         </dl>
+      </div>
+      <div className="adm-an-block">
+        <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>
+        <div className="adm-an-chart-frame" role="img" aria-label={hourly
+          ? `Views per hour for 1 day in Pacific Time. Hour on the x axis; Views on the y axis, from 0 to ${peak}.`
+          : `Views per day for the last ${data.days} days in Pacific Time. Date on the x axis; Views on the y axis, from 0 to ${peak}.`}>
+          <span className="adm-an-y-label">Views</span>
+          <div className="adm-an-y-scale">{[...viewScale].reverse().map(n => <span key={n}>{n.toLocaleString()}</span>)}</div>
+          <div className="adm-an-chart">
+            <div className="adm-an-grid" aria-hidden="true">{viewScale.map(n => <span key={n} />)}</div>
+            {chartRows.map((d) => <span key={d.key} data-tip={`${[d.date, d.label].filter(Boolean).join(' · ')} · ${d.views} ${d.views === 1 ? 'view' : 'views'}`}><i style={{ height: `${(d.views / peak) * 100}%` }} /></span>)}
+          </div>
+          <div className="adm-an-axis">{chartTicks.map(i => <span key={i} style={{ left: `${((i + .5) / chartRows.length) * 100}%` }}>{chartRows[i]?.label}</span>)}</div>
+          <span className="adm-an-x-label">{hourly ? 'Hour' : 'Date'} (Pacific Time)</span>
+        </div>
       </div>
       <div className="adm-an-block">
         <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>

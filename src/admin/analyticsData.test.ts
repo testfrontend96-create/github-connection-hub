@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyticsTotalsForSection, sortAnalyticsSources, type AnalyticsData } from './analyticsData'
+import { analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsSources, type AnalyticsData } from './analyticsData'
 
 describe('sortAnalyticsSources', () => {
   it('ranks regular sources by views and keeps Unknown and Bots last', () => {
@@ -43,5 +43,38 @@ describe('analyticsTotalsForSection', () => {
 
   it('shows zeroed totals for a section with no recorded visits', () => {
     expect(analyticsTotalsForSection(data, 'biohacker')).toEqual({ views: 0, pages: 0, visits: 0, total_seconds: 0, median_seconds: null })
+  })
+})
+
+describe('analyticsChartForSection', () => {
+  const data: AnalyticsData = {
+    days: 3,
+    totals: { views: 30, pages: 2, visits: 0, total_seconds: 0, median_seconds: null },
+    pages: [], sources: [], referrers: [],
+    daily: [{ day: '2026-12-27', views: 20, seconds: 0 }, { day: '2026-12-28', views: 10, seconds: 0 }],
+    hourly: [{ hour: '2026-12-28T08:00:00+00:00', views: 10, seconds: 0 }, { hour: '2026-12-28T09:00:00+00:00', views: 5, seconds: 0 }],
+    section_charts: { article: {
+      daily: [{ day: '2026-12-28', views: 4, seconds: 0 }],
+      hourly: [{ hour: '2026-12-28T08:00:00Z', views: 4, seconds: 0 }],
+    } },
+  }
+
+  it('keeps the source-filtered overall series for All sections', () => {
+    expect(analyticsChartForSection(data, '').daily).toBe(data.daily)
+    expect(analyticsChartForSection(data, '').hourly).toBe(data.hourly)
+  })
+
+  it('filters daily views by section while keeping zero-view dates', () => {
+    expect(analyticsChartForSection(data, 'article').daily.map(row => row.views)).toEqual([0, 4])
+  })
+
+  it('filters hourly views by section and matches equivalent timestamp formats', () => {
+    expect(analyticsChartForSection({ ...data, days: 1 }, 'article').hourly.map(row => row.views)).toEqual([4, 0])
+  })
+
+  it('shows zero views rather than all traffic for an empty section', () => {
+    const chart = analyticsChartForSection(data, 'biohacker')
+    expect(chart.daily.map(row => row.views)).toEqual([0, 0])
+    expect(chart.hourly.map(row => row.views)).toEqual([0, 0])
   })
 })

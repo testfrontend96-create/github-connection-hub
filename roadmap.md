@@ -1,3 +1,7 @@
+# Analytics filtered chart
+- [x] Move the Views chart directly below Stats and apply period, source and By section filters.
+- [x] Verify hourly and daily chart totals, empty sections and signed-in desktop/phone layout; 73 tests passed and independent review found no issues.
+
 # Analytics filtered totals
 - [x] Move Views, Pages visited, Median time on a page and Total time spent above Pages.
 - [x] Make those boxes use the selected period, traffic source and By section totals; five focused tests and signed-in browser checks passed for All, Blog, and Blog plus Search engines.
