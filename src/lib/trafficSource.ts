@@ -4,7 +4,7 @@ export const TRAFFIC_SOURCES = ['direct', 'search', 'internal', 'social', 'refer
 export type TrafficSource = typeof TRAFFIC_SOURCES[number]
 export type TrafficArrival = { source: TrafficSource; referrer: string }
 export const SOURCE_LABEL: Record<TrafficSource, string> = {
-  direct: 'Direct', search: 'Search engines', internal: 'On-site navigation', social: 'Social media', referral: 'External referrals', campaign: 'Campaign links', unknown: 'Unknown', bot: 'Bots',
+  direct: 'Direct', search: 'Search engines', internal: 'On-site Nav', social: 'Social media', referral: 'External referrals', campaign: 'Campaign links', unknown: 'Unknown', bot: 'Bots',
 }
 
 /** Keep recognizable automated visits out of the human traffic-source categories. */
