@@ -2444,13 +2444,24 @@ body:has(#main .art-top) .hub-nav-sub .hub-section-nav { border-bottom: 0; }
 
 /* Page-view analytics consent, separate from editorial surfaces. */
 .cookie-settings-link { display:block; margin:12px auto; background:none; border:0; color:inherit; text-decoration:underline; cursor:pointer; font:inherit; font-size:14px; }
-.cookie-backdrop { position:fixed; inset:0; z-index:10000; background:#0d0d0fb3; display:flex; align-items:center; justify-content:center; padding:20px; }
-.cookie-dialog { width:100%; max-width:520px; max-height:calc(100dvh - 40px); overflow:auto; background:#fff; color:#0d0d0f; border-radius:20px; padding:28px; box-shadow:0 20px 80px #0005; }
-.cookie-dialog h2 { font-size:28px; line-height:1.2; margin:0 0 16px; }
-.cookie-dialog p { font-size:16px; line-height:1.5; margin:12px 0; }
+.cookie-dock { position:fixed; left:0; right:0; bottom:0; z-index:10000; display:flex; justify-content:center; padding:16px; pointer-events:none; }
+.cookie-dialog { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,360px); gap:16px 28px; align-items:start; width:100%; max-width:1100px; max-height:calc(100dvh - 32px); overflow:auto; background:#fff; color:#0d0d0f; border:1px solid #deddea; border-radius:18px; padding:20px 22px; box-shadow:0 12px 40px #0d0d0f26; pointer-events:auto; }
+.cookie-copy { grid-column:1; grid-row:1; min-width:0; }
+.cookie-dialog h2 { font-size:20px; line-height:1.25; margin:0 0 8px; }
+.cookie-dialog p { font-size:14px; line-height:1.45; margin:0 0 8px; }
 .cookie-dialog a { color:#4c43ab; text-decoration:underline; }
-.cookie-actions { display:flex; gap:12px; margin-top:24px; }
-.cookie-actions button { flex:1; border:1px solid #4c43ab; background:#4c43ab; color:#fff; border-radius:12px; padding:12px 16px; font:inherit; cursor:pointer; }
-.cookie-options { margin-top:20px; }
-.cookie-options label { display:flex; gap:10px; align-items:center; }
+.cookie-controls { grid-column:2; grid-row:1; align-self:center; display:flex; flex-direction:column; gap:8px; }
+.cookie-actions { display:flex; gap:10px; margin:0; }
+.cookie-actions button { flex:1; border:1px solid #4c43ab; background:#4c43ab; color:#fff; border-radius:10px; padding:10px 14px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.cookie-controls .cookie-settings-link { margin:0 auto; font-size:13px; }
+.cookie-options { grid-column:1 / -1; grid-row:2; margin:0; }
+.cookie-options label { display:flex; gap:10px; align-items:center; margin:10px 0; }
 .cookie-dialog :focus-visible { outline:3px solid #8279e5; outline-offset:3px; }
+@media (max-width:700px) {
+  .cookie-dock { padding:10px; }
+  .cookie-dialog { grid-template-columns:minmax(0,1fr); gap:12px; max-height:calc(100dvh - 20px); border-radius:16px; padding:16px; }
+  .cookie-copy, .cookie-controls, .cookie-options { grid-column:1; grid-row:auto; }
+  .cookie-dialog h2 { font-size:18px; }
+  .cookie-actions { gap:8px; }
+  .cookie-actions button { padding:10px 12px; }
+}

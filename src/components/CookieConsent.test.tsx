@@ -57,4 +57,13 @@ describe('privacy popup follows installed tracker switches', () => {
     await waitFor(() => expect(client.getQueryState(['tracking-scripts'])?.status).toBe('error'))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+  it('opens as a non-blocking bottom panel', async () => {
+    state.rows = state.rows.map(row => ({ ...row, enabled: true }))
+    mount()
+    const dialog = await screen.findByRole('dialog')
+    expect(dialog).not.toHaveAttribute('aria-modal')
+    expect(document.body.style.overflow).not.toBe('hidden')
+    expect(document.querySelector('.cookie-dock')).not.toBeNull()
+    expect(document.querySelector('.cookie-backdrop')).toBeNull()
+  })
 })
