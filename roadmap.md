@@ -1,6 +1,7 @@
 # Analytics filtered totals
 - [x] Move Views, Pages visited, Median time on a page and Total time spent above Pages.
 - [x] Make those boxes use the selected period, traffic source and By section totals; five focused tests and signed-in browser checks passed for All, Blog, and Blog plus Search engines.
+- [x] Give the boxes their own "Stats" title with vertical spacing above, below and between rows; signed-in desktop and phone checks passed.
 
 # Latest Instagram refresh
 - [x] Import the two missing posts from @biohackers.world.media: December 26 cranberries and December 25 Santa, with original uncropped pictures and exact links.

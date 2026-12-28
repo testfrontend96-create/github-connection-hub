@@ -131,12 +131,15 @@ export function Analytics() {
           </button>)}
         </div>
       </div>}
-      <dl className="adm-an-totals">
-        <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
-        <div><dt>Pages visited</dt><dd>{formatViewStatistic(stats.pages)}</dd></div>
-        <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
-        <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
-      </dl>
+      <div className="adm-an-block">
+        <h3>Stats</h3>
+        <dl className="adm-an-totals">
+          <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
+          <div><dt>Pages visited</dt><dd>{formatViewStatistic(stats.pages)}</dd></div>
+          <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
+          <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
+        </dl>
+      </div>
       <div className="adm-an-block">
         <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
         {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
