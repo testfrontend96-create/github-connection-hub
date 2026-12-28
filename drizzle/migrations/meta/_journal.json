@@ -225,6 +225,13 @@
       "when": 1798360776831,
       "tag": "0031_restrict_anonymous_stats_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1798439853985,
+      "tag": "0032_anonymous_traffic_sources",
+      "breakpoints": true
     }
   ]
 }

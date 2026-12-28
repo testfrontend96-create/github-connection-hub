@@ -108,6 +108,7 @@ export type Database = {
           samples: number
           seconds: number
           slug: string
+          source: string
         }
         ComputedFields: never
         Insert: {
@@ -116,6 +117,7 @@ export type Database = {
           samples?: number
           seconds: number
           slug: string
+          source?: string
         }
         Update: {
           day?: string
@@ -123,6 +125,29 @@ export type Database = {
           samples?: number
           seconds?: number
           slug?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      basic_page_referrers: {
+        Row: {
+          day: string
+          referrer: string
+          source: string
+          views: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          referrer: string
+          source: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          referrer?: string
+          source?: string
+          views?: number
         }
         Relationships: []
       }
@@ -132,6 +157,7 @@ export type Database = {
           hourly: NonNullable<Json>
           kind: string
           slug: string
+          source: string
           views: number
         }
         ComputedFields: never
@@ -140,6 +166,7 @@ export type Database = {
           hourly?: NonNullable<Json>
           kind: string
           slug: string
+          source?: string
           views?: number
         }
         Update: {
@@ -147,6 +174,7 @@ export type Database = {
           hourly?: NonNullable<Json>
           kind?: string
           slug?: string
+          source?: string
           views?: number
         }
         Relationships: []
@@ -506,11 +534,21 @@ export type Database = {
         Returns: number
       }
       count_basic_page_time: {
-        Args: { _kind: string; _seconds: number; _slug: string }
+        Args: {
+          _kind: string
+          _seconds: number
+          _slug: string
+          _source?: string
+        }
         Returns: undefined
       }
       count_basic_page_view: {
-        Args: { _kind: string; _slug: string }
+        Args: {
+          _kind: string
+          _referrer?: string
+          _slug: string
+          _source?: string
+        }
         Returns: undefined
       }
       decline_admin_request: {

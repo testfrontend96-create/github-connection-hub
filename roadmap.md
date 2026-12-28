@@ -1,3 +1,7 @@
+# Anonymous traffic sources
+- [x] Record the source category and referring site with anonymous Hub views and reading time, and show them in Traffic Stats source filters and lists.
+- [x] Verify counters, Admin-only reads and tests: 49 tests pass; public counters accept only validated values, public reads return nothing, and the source-filtered figures were checked against test counts that were then removed. The signed-in Analytics screen was not opened in a browser.
+
 # Latest Instagram refresh
 - [x] Import the two missing posts from @biohackers.world.media: December 26 cranberries and December 25 Santa, with original uncropped pictures and exact links.
 - [x] Verify pictures and exact post links on the homepage and pictures on Social at desktop and phone widths; browser checks passed.
