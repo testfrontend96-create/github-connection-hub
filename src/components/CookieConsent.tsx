@@ -38,30 +38,18 @@ export default function CookieConsent() {
   return <>
     <button className="cookie-settings-link" onClick={showSettings}>Cookie settings</button>
     {open && createPortal(<div className="cookie-dock">
-      <div className={`cookie-dialog${settings ? ' is-settings' : ''}`} role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-description">
+      <div className={`cookie-dialog${settings ? ' is-settings' : ''}`} role="dialog" aria-labelledby="cookie-title">
         <div className="cookie-copy">
           <h2 id="cookie-title">{settings ? 'Cookie settings' : 'Your privacy choices'}</h2>
-          <p id="cookie-description">Some cookies are needed to make the site work — checkout and keeping it secure — and those always run. Everything else is your choice. Analytics say which pages people actually find useful, and advertising cookies measure whether ads led to a purchase. We don't sell your personal data, and you can change your mind at any time.</p>
+          <p>Some cookies are needed to make the site work — checkout and keeping it secure — and those always run. Everything else is your choice. Analytics say which pages people actually find useful, and advertising cookies measure whether ads led to a purchase. We don't sell your personal data, and you can change your mind at any time.</p>
           <a href="https://www.biohackers.world/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy (opens in a new tab)</a>
         </div>
         {settings && <div className="cookie-options">
-          <p className="cookie-necessary"><strong>Necessary</strong> — always on</p>
-          <div className="cookie-purpose">
-            <label><input type="checkbox" aria-describedby="analytics-details" checked={analytics && !privacySignal} disabled={privacySignal} onChange={e => setAnalytics(e.target.checked)} /> Analytics, provided by Lovable and Google</label>
-            <dl className="cookie-provider-list" id="analytics-details">
-              <div><dt>Google Tag Manager</dt><dd>Analytics and conversion tracking across multiple platforms, remarketing and ad pixel management, event tracking</dd></div>
-              <div><dt>Google Analytics</dt><dd>Traffic sources and campaign performance, content and engagement analysis, funnel and conversion analysis, and audience segmentation</dd></div>
-            </dl>
-          </div>
-          <div className="cookie-purpose">
-            <label><input type="checkbox" aria-describedby="advertising-details" checked={advertising && !privacySignal} disabled={privacySignal} onChange={e => setAdvertising(e.target.checked)} /> Advertising, provided by Hyros and Yespo</label>
-            <dl className="cookie-provider-list" id="advertising-details">
-              <div><dt>Hyros</dt><dd>Server-side, first-party ad attribution platform that links clicks to sales across long, multi-step funnels and sends that revenue picture back to Meta and Google so their algorithms optimize on real conversions. More accurate credit for paid spend where standard browser pixels lose the user.</dd></div>
-              <div><dt>Yespo</dt><dd>Customer Data Platform (CDP) to unify first-party customer data into 360° profiles and use it to automate personalized journeys across email, SMS, push, and messaging channels. Turns behavioral data into triggered, personalized campaigns.</dd></div>
-            </dl>
-          </div>
-          <p className="cookie-note">Turning off optional tracking after it starts may reload this page to stop it.</p>
-          {privacySignal && <p className="cookie-note">Your browser’s privacy signal applies. Analytics and advertising consent are off.</p>}
+          <p><strong>Necessary</strong> — always on</p>
+          <label><input type="checkbox" checked={analytics && !privacySignal} disabled={privacySignal} onChange={e => setAnalytics(e.target.checked)} /> Analytics, provided by Lovable and Google</label>
+          <label><input type="checkbox" checked={advertising && !privacySignal} disabled={privacySignal} onChange={e => setAdvertising(e.target.checked)} /> Advertising, provided by Hyros and Yespo</label>
+          <p>Turning off optional tracking after it starts may reload this page to stop it.</p>
+          {privacySignal && <p>Your browser’s privacy signal applies. Analytics and advertising consent are off.</p>}
         </div>}
         <div className="cookie-controls">
           <div className="cookie-actions">

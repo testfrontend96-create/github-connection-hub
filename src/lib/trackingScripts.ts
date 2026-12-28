@@ -5,10 +5,10 @@ import { startHyros } from './hyros'
 import { startYespo } from './yespo'
 
 export const TRACKING_SCRIPTS = [
-  ['google_analytics', 'Google Analytics', 'Page-view reports'],
-  ['gtm', 'Google Tag Manager (GTM)', 'Marketing tag container'],
-  ['hyros', 'Hyros', 'Advertising attribution'],
-  ['yespo', 'Yespo', 'Marketing web tracking'],
+  ['google_analytics', 'Google Analytics', 'Traffic sources and campaign performance, content and engagement analysis, funnel and conversion analysis, and audience segmentation'],
+  ['gtm', 'Google Tag Manager (GTM)', 'Analytics and conversion tracking across multiple platforms, remarketing and ad pixel management, event tracking'],
+  ['hyros', 'Hyros', 'Server-side, first-party ad attribution platform that links clicks to sales across long, multi-step funnels and sends that revenue picture back to Meta and Google so their algorithms optimize on real conversions. More accurate credit for paid spend where standard browser pixels lose the user.'],
+  ['yespo', 'Yespo', 'Customer Data Platform (CDP) to unify first-party customer data into 360° profiles and use it to automate personalized journeys across email, SMS, push, and messaging channels. Turns behavioral data into triggered, personalized campaigns.'],
 ] as const
 export type TrackingProvider = typeof TRACKING_SCRIPTS[number][0]
 export type TrackingScript = { provider: TrackingProvider; enabled: boolean }

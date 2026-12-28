@@ -1,3 +1,7 @@
+# Tracking Scripts descriptions
+- [x] Show the owner-supplied Google Tag Manager, Google Analytics, Hyros and Yespo descriptions in the Analytics Tracking Scripts tab.
+- [x] Verify the four descriptions render in the signed-in Admin panel on desktop and phone, and that the visitor privacy panel no longer shows them; 74 tests pass and the build is clean.
+
 # Analytics filtered chart
 - [x] Move the Views chart directly below Stats and apply period, source and By section filters.
 - [x] Verify hourly and daily chart totals, empty sections and signed-in desktop/phone layout; 73 tests passed and independent review found no issues.
