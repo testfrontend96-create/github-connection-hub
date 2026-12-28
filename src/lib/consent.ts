@@ -81,15 +81,16 @@ function storedChoice(purpose: Purpose): Choice | null {
   return answer && !(answer.stale && answer.choice === "granted") ? answer.choice : null;
 }
 
-function globalPrivacyControl(): boolean {
-  return (
-    typeof navigator !== "undefined" &&
-    (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true
-  );
+export function browserOptOut(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const browser = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
+  return browser.globalPrivacyControl === true || browser.doNotTrack === "1" ||
+    browser.doNotTrack === "yes" || browser.msDoNotTrack === "1" ||
+    (typeof window !== "undefined" && (window as Window & { doNotTrack?: string }).doNotTrack === "1");
 }
 
 export function readChoice(purpose: Purpose): Choice | null {
-  return globalPrivacyControl() ? "denied" : storedChoice(purpose);
+  return browserOptOut() ? "denied" : storedChoice(purpose);
 }
 
 export async function canTrack(purpose: Purpose): Promise<boolean> {
@@ -97,12 +98,14 @@ export async function canTrack(purpose: Purpose): Promise<boolean> {
   if (choice !== null) return choice === "granted";
   const required = await isConsentRequiredRegion();
   const latest = readChoice(purpose);
-  return latest !== null ? latest === "granted" : !required;
+  const allowed = latest !== null ? latest === "granted" : !required;
+  applySignals(purpose, allowed ? "granted" : "denied");
+  return allowed;
 }
 
 export function applySignals(purpose: Purpose, choice: Choice) {
   if (!isPurpose(purpose)) return;
-  if (globalPrivacyControl()) choice = "denied";
+  if (browserOptOut()) choice = "denied";
   if (purpose === "advertising" && choice === "denied") gtag("set", "user_data", null);
   gtag("consent", "update", Object.fromEntries(PURPOSES[purpose].map((signal) => [signal, choice])));
 }
@@ -123,8 +126,9 @@ function restoreChoices(purposes: Purpose[]) {
 
 /** Persists only the purposes passed, so one answer never stands in for another. */
 export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
-  for (const [purpose, choice] of Object.entries(choices) as [Purpose, Choice][]) {
+  for (const [purpose, requestedChoice] of Object.entries(choices) as [Purpose, Choice][]) {
     if (!isPurpose(purpose)) continue;
+    const choice = browserOptOut() ? "denied" : requestedChoice;
     try {
       localStorage.setItem(keyOf(purpose), JSON.stringify({ choice, at: Date.now() }));
       // Code from before the per-purpose answers still reads the legacy key, so a refusal reaches it too.
@@ -138,9 +142,9 @@ export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-export async function needsAnswer(purposes: Purpose[]): Promise<boolean> {
-  const required = await isConsentRequiredRegion();
-  return required && !globalPrivacyControl() && purposes.some((purpose) => storedAnswer(purpose)?.stale ?? true);
+export async function needsAnswer(_purposes: Purpose[]): Promise<boolean> {
+  // The owner chose no automatic prompts anywhere; manual settings remain available.
+  return false;
 }
 
 /** Fires on changes from this tab and from other tabs. */

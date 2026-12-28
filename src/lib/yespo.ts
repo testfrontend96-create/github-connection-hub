@@ -34,9 +34,10 @@ export function startYespo() {
   }
   const load = async () => {
     if (disposed || reloading) return
-    if (readChoice('advertising') !== 'granted') { reset(); return }
-    if (!await canTrack('advertising') || disposed || reloading) return
-    if (readChoice('advertising') !== 'granted') { reset(); return }
+    if (readChoice('advertising') === 'denied') { reset(); return }
+    const allowed = await canTrack('advertising')
+    if (disposed || reloading) return
+    if (!allowed || readChoice('advertising') === 'denied') { reset(); return }
     if (document.querySelector(`script[src="${YESPO_SCRIPT_URL}"]`)) return
     initializeYespo()
     const script = document.createElement('script')

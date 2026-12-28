@@ -31,12 +31,12 @@ describe('Yespo marketing tracking', () => {
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
   })
-  it('keeps the script and initialization off without explicit advertising acceptance', async () => {
+  it('loads and initializes with regional advertising permission when no opt-out applies', async () => {
     consent.allowed = true
     stop = startYespo()
     await Promise.resolve()
-    expect(document.getElementById('hub-yespo')).toBeNull()
-    expect((window as unknown as QueueWindow).eS).toBeUndefined()
+    expect(document.getElementById('hub-yespo')).not.toBeNull()
+    expect((window as unknown as QueueWindow).eS).toBeDefined()
   })
   it('loads the supplied script once and queues exactly one init in its supplied format', async () => {
     stop = startYespo()

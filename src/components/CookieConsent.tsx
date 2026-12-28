@@ -1,37 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useQuery } from '@tanstack/react-query'
-import { needsAnswer, onConsentChange, readChoice, saveChoices } from '../lib/consent'
-import { readTrackingScripts } from '../lib/trackingScripts'
+import { browserOptOut, canTrack, saveChoices } from '../lib/consent'
 
 export default function CookieConsent() {
   const [open, setOpen] = useState(false)
   const [settings, setSettings] = useState(false)
   const [analytics, setAnalytics] = useState(false)
   const [advertising, setAdvertising] = useState(false)
-  const trackers = useQuery({ queryKey: ['tracking-scripts'], queryFn: readTrackingScripts, refetchInterval: 60_000 })
-  const trackingEnabled = trackers.data?.some(row => row.enabled === true) ?? false
-  const privacySignal = typeof navigator !== 'undefined' && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
-  useEffect(() => {
-    if (settings) return
-    let live = true
-    const check = () => {
-      if (!trackingEnabled) { setOpen(false); return }
-      void needsAnswer(['analytics', 'advertising']).then(required => {
-        if (live) setOpen(required)
-      })
-    }
-    check()
-    const stop = onConsentChange(check)
-    return () => { live = false; stop() }
-  }, [trackingEnabled, settings])
+  const [privacySignal, setPrivacySignal] = useState(false)
   function choose(granted: boolean) {
     saveChoices({ analytics: granted ? 'granted' : 'denied', advertising: granted ? 'granted' : 'denied' })
     setOpen(false)
   }
-  function showSettings() {
-    setAnalytics(readChoice('analytics') === 'granted')
-    setAdvertising(readChoice('advertising') === 'granted')
+  async function showSettings() {
+    const [analyticsAllowed, advertisingAllowed] = await Promise.all([canTrack('analytics'), canTrack('advertising')])
+    setPrivacySignal(browserOptOut())
+    setAnalytics(analyticsAllowed)
+    setAdvertising(advertisingAllowed)
     setSettings(true)
     setOpen(true)
   }

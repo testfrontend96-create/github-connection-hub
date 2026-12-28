@@ -29,11 +29,11 @@ describe('Hyros advertising permission', () => {
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
   })
-  it('does not treat regional permission or analytics acceptance as advertising acceptance', async () => {
+  it('loads with regional advertising permission when no opt-out applies', async () => {
     consent.allowed = true
     stop = startHyros()
     await Promise.resolve()
-    expect(document.getElementById('hub-hyros')).toBeNull()
+    expect(document.getElementById('hub-hyros')).not.toBeNull()
   })
   it('loads once after explicit acceptance and stops the running document on withdrawal', async () => {
     stop = startHyros()

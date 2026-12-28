@@ -1,3 +1,9 @@
+# Browser opt-outs without automatic popups
+- [x] Remove automatic privacy popups worldwide and retain manual Cookie settings.
+- [x] Honor Global Privacy Control and Do Not Track for analytics and advertising, including saved acceptance.
+- [x] Keep optional tracking off in consent-required and unresolved regions without manual acceptance; allow enabled trackers elsewhere unless opted out.
+- [x] Verify regional defaults, browser signals, manual settings and tracker requests: 83 tests and five desktop/phone browser scenarios pass; provider delivery intercepted.
+
 # Tracking Scripts descriptions
 - [x] Show the owner-supplied Google Tag Manager, Google Analytics, Hyros and Yespo descriptions in the Analytics Tracking Scripts tab.
 - [x] Verify the four descriptions render in the signed-in Admin panel on desktop and phone, and that the visitor privacy panel no longer shows them; 74 tests pass and the build is clean.

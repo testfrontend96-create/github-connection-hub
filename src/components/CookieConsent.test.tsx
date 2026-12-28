@@ -1,69 +1,51 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-const state = vi.hoisted(() => ({ rows: [] as { provider: string; enabled: boolean }[], answered: false, fail: false }))
-vi.mock('../lib/trackingScripts', () => ({ readTrackingScripts: async () => {
-  if (state.fail) throw new Error('Settings unavailable')
-  return state.rows
-} }))
+const state = vi.hoisted(() => ({ allowed: false, optOut: false }))
 vi.mock('../lib/consent', () => ({
-  needsAnswer: async () => !state.answered,
-  onConsentChange: () => () => {},
-  readChoice: () => undefined,
+  browserOptOut: () => state.optOut,
+  canTrack: async () => state.allowed && !state.optOut,
   saveChoices: vi.fn(),
 }))
+import { saveChoices } from '../lib/consent'
 import CookieConsent from './CookieConsent'
-const providers = ['google_analytics', 'gtm', 'hyros', 'yespo']
-describe('privacy popup follows installed tracker switches', () => {
-  beforeEach(() => { state.rows = providers.map(provider => ({ provider, enabled: false })); state.answered = false; state.fail = false })
+
+describe('Manual privacy settings without automatic popups', () => {
+  beforeEach(() => { state.allowed = false; state.optOut = false; vi.clearAllMocks() })
   afterEach(cleanup)
-  function mount() {
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    render(<QueryClientProvider client={client}><CookieConsent /></QueryClientProvider>)
-    return client
-  }
-  it('does not automatically ask when all four scripts are off, but allows manual settings', async () => {
-    const client = mount()
-    await waitFor(() => expect(client.getQueryState(['tracking-scripts'])?.status).toBe('success'))
+  it.each([false, true])('never automatically opens when regional tracking permission is %s', allowed => {
+    state.allowed = allowed
+    render(<CookieConsent />)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cookie settings' })).toBeInTheDocument()
+  })
+  it('allows a visitor to manually accept or reject the separate purposes', async () => {
+    render(<CookieConsent />)
     fireEvent.click(screen.getByRole('button', { name: 'Cookie settings' }))
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Save choices' }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  })
-  it.each(providers)('asks unanswered visitors when %s is enabled', async provider => {
-    state.rows = state.rows.map(row => ({ ...row, enabled: row.provider === provider }))
-    mount()
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
-  })
-  it('does not ask visitors who already answered', async () => {
-    state.rows = state.rows.map(row => ({ ...row, enabled: true })); state.answered = true
-    const client = mount()
-    await waitFor(() => expect(client.getQueryState(['tracking-scripts'])?.status).toBe('success'))
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-  })
-  it('restores the prompt after re-enabling and hides it after disabling all trackers', async () => {
-    const client = mount()
-    await waitFor(() => expect(client.getQueryState(['tracking-scripts'])?.status).toBe('success'))
-    state.rows = state.rows.map(row => ({ ...row, enabled: true }))
-    await client.invalidateQueries({ queryKey: ['tracking-scripts'] })
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
-    state.rows = state.rows.map(row => ({ ...row, enabled: false }))
-    await client.invalidateQueries({ queryKey: ['tracking-scripts'] })
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  })
-  it('does not show the automatic popup before settings can be loaded', async () => {
-    state.fail = true; const client = mount()
-    await waitFor(() => expect(client.getQueryState(['tracking-scripts'])?.status).toBe('error'))
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-  })
-  it('opens as a non-blocking bottom panel', async () => {
-    state.rows = state.rows.map(row => ({ ...row, enabled: true }))
-    mount()
     const dialog = await screen.findByRole('dialog')
     expect(dialog).not.toHaveAttribute('aria-modal')
     expect(document.body.style.overflow).not.toBe('hidden')
     expect(document.querySelector('.cookie-dock')).not.toBeNull()
-    expect(document.querySelector('.cookie-backdrop')).toBeNull()
+    const analytics = screen.getByRole('checkbox', { name: 'Analytics, provided by Lovable and Google' })
+    const advertising = screen.getByRole('checkbox', { name: 'Advertising, provided by Hyros and Yespo' })
+    expect(analytics).not.toBeChecked(); expect(advertising).not.toBeChecked()
+    fireEvent.click(analytics)
+    fireEvent.click(screen.getByRole('button', { name: 'Save choices' }))
+    expect(saveChoices).toHaveBeenCalledWith({ analytics: 'granted', advertising: 'denied' })
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+  it('shows effective regional permission in manual settings', async () => {
+    state.allowed = true; render(<CookieConsent />)
+    fireEvent.click(screen.getByRole('button', { name: 'Cookie settings' }))
+    expect(await screen.findByRole('checkbox', { name: 'Analytics, provided by Lovable and Google' })).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'Advertising, provided by Hyros and Yespo' })).toBeChecked()
+  })
+  it('locks both purposes off when the browser opts out', async () => {
+    state.allowed = true; state.optOut = true; render(<CookieConsent />)
+    fireEvent.click(screen.getByRole('button', { name: 'Cookie settings' }))
+    const analytics = await screen.findByRole('checkbox', { name: 'Analytics, provided by Lovable and Google' })
+    const advertising = screen.getByRole('checkbox', { name: 'Advertising, provided by Hyros and Yespo' })
+    expect(analytics).toBeDisabled(); expect(analytics).not.toBeChecked()
+    expect(advertising).toBeDisabled(); expect(advertising).not.toBeChecked()
+    expect(screen.getByText('Your browser’s privacy signal applies. Analytics and advertising consent are off.')).toBeInTheDocument()
   })
 })

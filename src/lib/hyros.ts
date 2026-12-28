@@ -9,7 +9,7 @@ export function hyrosScriptUrl(pageUrl: string) {
   return `${HYROS_URL}?ph=${HYROS_PRODUCT_HASH}&tag=!clicked&ref_url=${encodeURIComponent(pageUrl)}`
 }
 
-/** Hyros can inspect forms, so explicit advertising acceptance is required everywhere. */
+/** Honor the shared regional advertising permission and browser opt-outs. */
 export function startHyros() {
   if (typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
       new URLSearchParams(location.search).has('preview')) return () => {}
@@ -24,9 +24,10 @@ export function startHyros() {
   }
   const load = async () => {
     if (disposed || reloading) return
-    if (readChoice('advertising') !== 'granted') { reset(); return }
-    if (!await canTrack('advertising') || disposed || reloading) return
-    if (readChoice('advertising') !== 'granted') { reset(); return }
+    if (readChoice('advertising') === 'denied') { reset(); return }
+    const allowed = await canTrack('advertising')
+    if (disposed || reloading) return
+    if (!allowed || readChoice('advertising') === 'denied') { reset(); return }
     if (document.querySelector(`script[src^="${HYROS_URL}"]`)) return
     const script = document.createElement('script')
     script.id = 'hub-hyros'
