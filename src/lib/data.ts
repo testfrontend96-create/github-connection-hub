@@ -4,6 +4,8 @@
 // inbound blog/podcast/report/how-to reference is attached, exactly as the Python
 // generator did.
 import instagramRaw from '../data/instagram.json'
+import instagramDecember26 from '../assets/instagram/DhbW6kYE2Tq.webp.asset.json'
+import instagramDecember25 from '../assets/instagram/DhYc5fiEwXL.webp.asset.json'
 import instagramDecember23Tree from '../assets/instagram/DhTiMmMEjKu.webp.asset.json'
 import instagramDecember23Nutmeg from '../assets/instagram/DhTZcn2khfv.webp.asset.json'
 import instagramDecember21 from '../assets/instagram/DhOF6J6CLPh.webp.asset.json'
@@ -210,6 +212,8 @@ rebuildContent()
 
 export const instagram: Any = clone(instagramRaw)
 const instagramArtwork: Record<string, string> = {
+  DhbW6kYE2Tq: instagramDecember26.url,
+  DhYc5fiEwXL: instagramDecember25.url,
   DhTiMmMEjKu: instagramDecember23Tree.url,
   DhTZcn2khfv: instagramDecember23Nutmeg.url,
   DhOF6J6CLPh: instagramDecember21.url,

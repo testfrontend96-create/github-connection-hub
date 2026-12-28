@@ -1,3 +1,7 @@
+# Latest Instagram refresh
+- [x] Import the two missing posts from @biohackers.world.media: December 26 cranberries and December 25 Santa, with original uncropped pictures and exact links.
+- [x] Verify pictures and exact post links on the homepage and pictures on Social at desktop and phone widths; browser checks passed.
+
 # Anonymous Hub Traffic Stats
 - [x] Restore anonymous page views and reading time in the main totals, charts and page list while keeping optional scripts consent-controlled.
 - [x] Verify anonymous payloads, period/source filtering, Admin access and desktop/phone browser display; 41 tests passed and private read grants verified. Public timing submissions were intercepted to avoid altering real counts.
