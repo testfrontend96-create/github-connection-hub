@@ -17,8 +17,8 @@
 
 .adm-glow{position:fixed;inset:0;pointer-events:none;opacity:.7;
   background:radial-gradient(900px 480px at 12% -8%,rgba(10,132,255,.12),transparent 65%),radial-gradient(760px 420px at 92% 4%,rgba(142,124,255,.12),transparent 62%)}
-.adm-page{--adm-page-inset:40px;padding:16px 20px}
-.adm-wrap{position:relative;max-width:1100px;margin:0 auto}
+.adm-page{--adm-page-inset:40px;--adm-wrap-w:min(max(1100px, 80vw), 100vw - var(--adm-page-inset));padding:16px 20px}
+.adm-wrap{position:relative;max-width:var(--adm-wrap-w);margin:0 auto}
 .adm-full{padding:16px;display:flex;flex-direction:column;gap:14px;height:100vh}
 .adm-center{display:grid;place-items:center;padding:24px;
   background:radial-gradient(900px 480px at 12% -8%,rgba(10,132,255,.12),transparent 65%),radial-gradient(760px 420px at 92% 4%,rgba(142,124,255,.12),transparent 62%),#fff}
@@ -52,7 +52,7 @@
 
 /* view switcher */
 .adm-switch-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-16px 0 14px;padding:12px 20px;background:var(--a-panel);border-bottom:1px solid var(--a-line2)}
-.adm-page>.adm-wrap>.adm-switch-row{margin-left:calc((min(1100px, 100vw - var(--adm-page-inset)) - 100vw)/2);margin-right:calc((min(1100px, 100vw - var(--adm-page-inset)) - 100vw)/2)}
+.adm-page>.adm-wrap>.adm-switch-row{margin-left:calc((var(--adm-wrap-w) - 100vw)/2);margin-right:calc((var(--adm-wrap-w) - 100vw)/2)}
 .adm-full .adm-switch-row{margin:-16px -16px 0}
 .adm-account-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto;max-width:100%}
 .adm-account-tools>.adm-pill{height:38px}
