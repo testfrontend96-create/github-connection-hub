@@ -5,12 +5,12 @@ import { supabase } from '../integrations/supabase/client'
 import { A, E, EP, H, KIND_LABEL, PR, T, faqs, instagram, social } from '../lib/data'
 import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
-import { SOURCE_LABEL, TRAFFIC_SOURCES } from '../lib/trafficSource'
+import { SOURCE_LABEL } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
-import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -96,7 +96,7 @@ export function Analytics() {
         <div className="adm-an-sections adm-an-sources" role="group" aria-label="Traffic source">
           <button type="button" className={source === 'people' ? 'is-on' : ''} aria-pressed={source === 'people'} onClick={() => { resetPages(); setSource('people') }}><b>All except Bots</b><span>{(data.sources || []).filter(s => s.source !== 'bot').reduce((n, s) => n + s.views, 0)} views</span></button>
           <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => { resetPages(); setSource('') }}><b>All sources</b><span>{(data.sources || []).reduce((n, s) => n + s.views, 0)} views</span></button>
-          {TRAFFIC_SOURCES.map((s) => {
+          {sortAnalyticsSources(data.sources || []).map((s) => {
             const views = data.sources?.find(r => r.source === s)?.views || 0
             const total = (data.sources || []).reduce((n, r) => n + r.views, 0)
             return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => { resetPages(); setSource(s) }}><b>{SOURCE_LABEL[s]}</b><span>{views} views · {total ? Math.round(views / total * 100) : 0}%</span></button>

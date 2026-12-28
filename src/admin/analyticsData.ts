@@ -1,5 +1,5 @@
 /** Shapes the Hub's own visit records for the Admin Analytics page. */
-import type { TrafficSource } from '../lib/trafficSource'
+import { TRAFFIC_SOURCES, type TrafficSource } from '../lib/trafficSource'
 
 export type AnalyticsSourceFilter = TrafficSource | '' | 'people'
 export const DEFAULT_ANALYTICS_SOURCE: AnalyticsSourceFilter = 'people'
@@ -28,6 +28,18 @@ export type AnalyticsData = {
 }
 
 export const ANALYTICS_PERIODS: [number, string][] = [[1, '1 day'], [3, '3 days'], [7, '7 days'], [30, '30 days'], [90, '90 days']]
+
+/** Keep the overview filters first, then rank regular sources by views, with Unknown and Bots last. */
+export function sortAnalyticsSources(sources: AnalyticsData['sources']): TrafficSource[] {
+  const views = new Map<TrafficSource, number>()
+  for (const row of sources) views.set(row.source, (views.get(row.source) ?? 0) + row.views)
+  const regular = TRAFFIC_SOURCES.filter(source => source !== 'unknown' && source !== 'bot')
+  return [
+    ...regular.sort((a, b) => (views.get(b) ?? 0) - (views.get(a) ?? 0) || TRAFFIC_SOURCES.indexOf(a) - TRAFFIC_SOURCES.indexOf(b)),
+    'unknown',
+    'bot',
+  ]
+}
 
 /** Display every matching entry in screenfuls of 100, without limiting tracking. */
 export function analyticsPage<T>(items: T[], requested: number) {
