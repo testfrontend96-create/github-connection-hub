@@ -113,9 +113,12 @@ export function Analytics() {
             return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => { resetPages(); setSource(s) }}><b>{SOURCE_LABEL[s]}</b><span>{views} views · {total ? Math.round(views / total * 100) : 0}%</span></button>
           })}
         </div>
-        {!!referrers.total && <details className="adm-an-block"><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details>}
-        {source === 'people' ? <p className="adm-hint">Known bots are hidden by default.</p> : source && <p className="adm-hint">Showing {SOURCE_LABEL[source]} in the totals, chart and page list.</p>}
-        {!!data.anonymous_views && <p className="adm-hint">{data.anonymous_views.toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>}
+        <div className="adm-an-referrers-slot"><details className="adm-an-block" style={{ visibility: referrers.total ? 'visible' : 'hidden' }}><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details></div>
+        <div className="adm-an-source-note">
+          <p className="adm-hint" style={{ visibility: source === 'people' ? 'visible' : 'hidden' }}>Known bots are hidden by default.</p>
+          {Object.entries(SOURCE_LABEL).map(([key, label]) => <p key={key} className="adm-hint" style={{ visibility: source === key ? 'visible' : 'hidden' }}>Showing {label} in the totals, chart and page list.</p>)}
+        </div>
+        <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>
       </div>
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>

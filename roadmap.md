@@ -1,3 +1,7 @@
+# Stable Traffic sources explanations
+- [x] Reserve stable space for source explanations, anonymous-view notes and the collapsed referring-sites control.
+- [x] Check all 10 source filters on desktop and phone: By section retains its exact vertical position; all 86 tests pass.
+
 # Analytics filter scroll
 - [x] Keep filter, search and pagination updates in place and preserve content during loading.
 - [x] Verify filter scroll position in signed-in desktop and phone Analytics; Traffic Sources and By section retain exact scroll positions, and search stays in its current area.
