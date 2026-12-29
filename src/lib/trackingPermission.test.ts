@@ -13,6 +13,7 @@ import { trackPageTime } from './pageTime'
 import { anonymousTrafficSource, beginTrafficArrival, currentTrafficArrival, currentVisit, resetTrafficArrival } from './trafficSource'
 import { recordView } from './viewRecorder'
 import { recordBasicPageView } from './basicPageViews'
+import { anonymousTrafficEndpoint } from './anonymousTraffic'
 
 describe('Hub tracking permission', () => {
   const fetch = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => ({ ok: true }))
@@ -44,10 +45,16 @@ describe('Hub tracking permission', () => {
     beginTrafficArrival('/podcast')
     recordBasicPageView('/podcast', 'basic-one'); recordBasicPageView('/podcast', 'basic-one')
     expect(fetch).toHaveBeenCalledTimes(1)
+    expect(fetch.mock.calls[0]?.[0]).toBe('https://biohacking-hub.lovable.app/api/anonymous-traffic')
     const options = fetch.mock.calls[0]?.[1] as RequestInit | undefined
-    expect(options).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' })
+    expect(options).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=UTF-8' } })
     expect(JSON.parse(String(options?.body))).toEqual({ _kind: 'page', _slug: 'podcast', _source: 'direct', automated: false })
     expect(sessionStorage.length).toBe(0)
+  })
+  it('routes proxied main-site visits directly to the Hub origin and keeps local hosts same-origin', () => {
+    expect(anonymousTrafficEndpoint('www.biohackers.world')).toBe('https://biohacking-hub.lovable.app/api/anonymous-traffic')
+    expect(anonymousTrafficEndpoint('biohackers.world')).toBe('https://biohacking-hub.lovable.app/api/anonymous-traffic')
+    expect(anonymousTrafficEndpoint('biohacking-hub.lovable.app')).toBe('/api/anonymous-traffic')
   })
   it('does not mix basic totals with accepted visits or count private pages', () => {
     state.choice = 'granted'; recordBasicPageView('/podcast', 'accepted')

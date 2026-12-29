@@ -9,25 +9,40 @@ const input = z.object({
   automated: z.boolean(),
 }).strict()
 const pages = new Set(['home', 'blog', 'podcast', 'knowledge-base', 'biohackers', 'reports', 'social'])
+const ALLOWED_HOSTS = new Set(['www.biohackers.world', 'biohackers.world', 'biohacking-hub.lovable.app'])
 type Counter = (name: 'count_basic_page_view' | 'count_basic_page_time', args: {
   _kind: string; _slug: string; _source: string; _seconds?: number
 }) => PromiseLike<{ error: unknown }>
 
+function responseHeaders(origin: string | null, allowed: boolean): Record<string, string> {
+  const base: Record<string, string> = { 'Cache-Control': 'no-store' }
+  if (origin && allowed) {
+    base['Access-Control-Allow-Origin'] = origin
+    base['Access-Control-Allow-Methods'] = 'POST, OPTIONS'
+    base['Access-Control-Allow-Headers'] = 'Content-Type'
+    base['Access-Control-Max-Age'] = '86400'
+    base['Vary'] = 'Origin'
+  }
+  return base
+}
+
 /** Only the resulting source category reaches Cloud. No address, agent, cookie or token is saved. */
 export async function recordAnonymousTraffic(request: Request, count: Counter): Promise<Response> {
-  const headers = { 'Cache-Control': 'no-store' }
-  if (request.method !== 'POST') return new Response(null, { status: 405, headers })
   // Refuse cross-site browser submissions. Proxy hostnames may differ from the public Origin.
   const origin = request.headers.get('origin')
+  let allowedOrigin = true
   if (origin) {
     let host: string
-    try { host = new URL(origin).hostname } catch { return new Response(null, { status: 403, headers }) }
+    try { host = new URL(origin).hostname.toLowerCase() } catch { return new Response(null, { status: 403, headers: responseHeaders(null, false) }) }
     const own = new URL(request.url).hostname
-    if (host !== own && !['www.biohackers.world', 'biohackers.world', 'biohacking-hub.lovable.app'].includes(host)) {
-      return new Response(null, { status: 403, headers })
-    }
+    allowedOrigin = host === own || ALLOWED_HOSTS.has(host)
+    if (!allowedOrigin) return new Response(null, { status: 403, headers: responseHeaders(null, false) })
   }
-  if (!request.headers.get('content-type')?.startsWith('application/json')) return new Response(null, { status: 415, headers })
+  const headers = responseHeaders(origin, allowedOrigin)
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers })
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers })
+  const contentType = request.headers.get('content-type')?.toLowerCase() ?? ''
+  if (!contentType.startsWith('application/json') && !contentType.startsWith('text/plain')) return new Response(null, { status: 415, headers })
   const text = await request.text()
   if (text.length > 2048) return new Response(null, { status: 413, headers })
   let body: unknown

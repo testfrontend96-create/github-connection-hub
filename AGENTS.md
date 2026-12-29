@@ -49,4 +49,4 @@
 - The platform relay strips `User-Agent` from function requests and puts the visitor's address in `sb-forwarded-for`; send the agent in the request body and read that header, never the first `x-forwarded-for` entry.
 
 - Keep unconsented Hub views in `basic_page_totals` and durations in aggregate `basic_page_durations`; merge through Admin-only `hub_traffic_stats` and `hub_content_usage`, not individual visit records, so counts and time never require visitor identity.
-- Send new anonymous counts through the mounted `/api/anonymous-traffic` server route using the existing shared bot rules; forward only aggregate arguments to Cloud and never fall back to unchecked browser RPCs, so bot checks do not require visitor records.
+- Send new anonymous counts through `/api/anonymous-traffic` (posting directly to the Hub origin with CORS from proxied main-site hosts, since `/hub` forwarding only allows GET/HEAD) using the shared bot rules; forward only aggregate arguments to Cloud and never fall back to unchecked browser RPCs, so bot classification works without visitor records.

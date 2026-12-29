@@ -3,16 +3,18 @@ import { recordAnonymousTraffic } from './anonymousTraffic.server'
 
 const chrome = 'Mozilla/5.0 AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
 const payload = { _kind: 'page', _slug: 'blog', _source: 'direct', automated: false }
-function request(body: unknown = payload, agent = chrome, language = 'en-US', origin = 'https://www.biohackers.world') {
+function request(body: unknown = payload, agent = chrome, language = 'en-US', origin = 'https://www.biohackers.world', contentType = 'text/plain;charset=UTF-8') {
   return new Request('https://biohacking-hub.lovable.app/api/anonymous-traffic', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': agent, 'Accept-Language': language, Origin: origin },
+    method: 'POST', headers: { 'Content-Type': contentType, 'User-Agent': agent, 'Accept-Language': language, Origin: origin },
     body: JSON.stringify(body),
   })
 }
 describe('Anonymous bot filtering', () => {
   it.each(['Googlebot/2.1', 'GPTBot/1.0', 'facebookexternalhit/1.1', 'HeadlessChrome/131', 'python-requests/2.32'])('counts %s under Bots without saving its agent', async agent => {
     const count = vi.fn().mockResolvedValue({ error: null })
-    expect((await recordAnonymousTraffic(request(payload, agent), count)).status).toBe(204)
+    const res = await recordAnonymousTraffic(request(payload, agent), count)
+    expect(res.status).toBe(204)
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://www.biohackers.world')
     expect(count).toHaveBeenCalledWith('count_basic_page_view', { _kind: 'page', _slug: 'blog', _source: 'bot' })
   })
   it('honors browser automation even with a normal agent', async () => {
@@ -42,8 +44,30 @@ describe('Anonymous bot filtering', () => {
   })
   it('refuses cross-site browser submissions', async () => {
     const count = vi.fn()
-    expect((await recordAnonymousTraffic(request(payload, chrome, 'en-US', 'https://example.org'), count)).status).toBe(403)
+    const res = await recordAnonymousTraffic(request(payload, chrome, 'en-US', 'https://example.org'), count)
+    expect(res.status).toBe(403)
+    expect(res.headers.get('access-control-allow-origin')).toBeNull()
     expect(count).not.toHaveBeenCalled()
+  })
+  it('answers CORS preflight for www.biohackers.world and blocks other origins', async () => {
+    const count = vi.fn()
+    const ok = await recordAnonymousTraffic(new Request('https://biohacking-hub.lovable.app/api/anonymous-traffic', {
+      method: 'OPTIONS', headers: { Origin: 'https://www.biohackers.world' },
+    }), count)
+    expect(ok.status).toBe(204)
+    expect(ok.headers.get('access-control-allow-origin')).toBe('https://www.biohackers.world')
+    expect(ok.headers.get('access-control-allow-methods')).toBe('POST, OPTIONS')
+    const blocked = await recordAnonymousTraffic(new Request('https://biohacking-hub.lovable.app/api/anonymous-traffic', {
+      method: 'OPTIONS', headers: { Origin: 'https://example.org' },
+    }), count)
+    expect(blocked.status).toBe(403)
+    expect(count).not.toHaveBeenCalled()
+  })
+  it('still accepts application/json payloads', async () => {
+    const count = vi.fn().mockResolvedValue({ error: null })
+    const res = await recordAnonymousTraffic(request(payload, chrome, 'en-US', 'https://biohacking-hub.lovable.app', 'application/json'), count)
+    expect(res.status).toBe(204)
+    expect(count).toHaveBeenCalledWith('count_basic_page_view', { _kind: 'page', _slug: 'blog', _source: 'direct' })
   })
   it('reports failures without exposing stored data or retrying unchecked counters', async () => {
     const count = vi.fn().mockResolvedValue({ error: 'unavailable' })
