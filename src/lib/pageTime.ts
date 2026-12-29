@@ -6,6 +6,7 @@ import { popularityPath } from './topicPopularity'
 import { isLikelyBot, timeTarget } from './viewTarget'
 import { anonymousTrafficSource, currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
+import { sendAnonymousTraffic } from './anonymousTraffic'
 
 const ENDPOINT = `${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/page_time`
 const KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']
@@ -47,11 +48,7 @@ function startPageTime(path: string): () => void {
       const seconds = timer.take(performance.now())
       if (seconds < 5) return
       // One aggregate sample per page, with no ID, referral, agent, cookies or browsing history.
-      void fetch(`${import.meta.env['VITE_SUPABASE_URL']}/rest/v1/rpc/count_basic_page_time`, {
-        method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
-        headers: { apikey: KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ _kind: target.kind, _slug: target.slug, _seconds: seconds, _source: source }),
-      }).catch(() => {})
+      sendAnonymousTraffic({ _kind: target.kind, _slug: target.slug, _seconds: seconds, _source: source })
     }
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', finish)

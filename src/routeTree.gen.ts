@@ -22,6 +22,7 @@ import { Route as PublicReportsRouteImport } from './routes/_public/reports'
 import { Route as PublicSearchRouteImport } from './routes/_public/search'
 import { Route as PublicSocialRouteImport } from './routes/_public/social'
 import { Route as AdminSplatRouteImport } from './routes/admin.$'
+import { Route as ApiAnonymousTrafficRouteImport } from './routes/api/anonymous-traffic'
 import { Route as PublicArticlesSlugRouteImport } from './routes/_public/articles.$slug'
 import { Route as PublicBiohackersIndexRouteImport } from './routes/_public/biohackers/index'
 import { Route as PublicBiohackersSlugRouteImport } from './routes/_public/biohackers/$slug'
@@ -96,6 +97,11 @@ const AdminSplatRoute = AdminSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiAnonymousTrafficRoute = ApiAnonymousTrafficRouteImport.update({
+  id: '/api/anonymous-traffic',
+  path: '/api/anonymous-traffic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PublicArticlesSlugRoute = PublicArticlesSlugRouteImport.update({
   id: '/articles/$slug',
   path: '/articles/$slug',
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof PublicSearchRoute
   '/social': typeof PublicSocialRoute
   '/admin/$': typeof AdminSplatRoute
+  '/api/anonymous-traffic': typeof ApiAnonymousTrafficRoute
   '/articles/$slug': typeof PublicArticlesSlugRoute
   '/biohackers/$slug': typeof PublicBiohackersSlugRoute
   '/interests/$slug': typeof PublicInterestsSlugRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/search': typeof PublicSearchRoute
   '/social': typeof PublicSocialRoute
   '/admin/$': typeof AdminSplatRoute
+  '/api/anonymous-traffic': typeof ApiAnonymousTrafficRoute
   '/': typeof PublicIndexRoute
   '/articles/$slug': typeof PublicArticlesSlugRoute
   '/biohackers/$slug': typeof PublicBiohackersSlugRoute
@@ -202,6 +210,7 @@ export interface FileRoutesById {
   '/_public/search': typeof PublicSearchRoute
   '/_public/social': typeof PublicSocialRoute
   '/admin/$': typeof AdminSplatRoute
+  '/api/anonymous-traffic': typeof ApiAnonymousTrafficRoute
   '/_public/': typeof PublicIndexRoute
   '/_public/articles/$slug': typeof PublicArticlesSlugRoute
   '/_public/biohackers/$slug': typeof PublicBiohackersSlugRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/admin/$'
+    | '/api/anonymous-traffic'
     | '/articles/$slug'
     | '/biohackers/$slug'
     | '/interests/$slug'
@@ -250,6 +260,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/admin/$'
+    | '/api/anonymous-traffic'
     | '/'
     | '/articles/$slug'
     | '/biohackers/$slug'
@@ -274,6 +285,7 @@ export interface FileRouteTypes {
     | '/_public/search'
     | '/_public/social'
     | '/admin/$'
+    | '/api/anonymous-traffic'
     | '/_public/'
     | '/_public/articles/$slug'
     | '/_public/biohackers/$slug'
@@ -289,6 +301,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   PublicRoute: typeof PublicRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
+  ApiAnonymousTrafficRoute: typeof ApiAnonymousTrafficRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/$'
       preLoaderRoute: typeof AdminSplatRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/api/anonymous-traffic': {
+      id: '/api/anonymous-traffic'
+      path: '/api/anonymous-traffic'
+      fullPath: '/api/anonymous-traffic'
+      preLoaderRoute: typeof ApiAnonymousTrafficRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_public/articles/$slug': {
       id: '/_public/articles/$slug'
@@ -510,6 +530,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   PublicRoute: PublicRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
+  ApiAnonymousTrafficRoute: ApiAnonymousTrafficRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

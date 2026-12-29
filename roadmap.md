@@ -1,3 +1,7 @@
+# Anonymous bot filtering
+- [x] Send future anonymous views and reading time through server-side bot checks, saving aggregate categories only.
+- [x] Verify crawler, automation, human-source preservation and anonymous payloads; 108 tests pass, browser reports use the mounted endpoint and real server validation rejects private/identifying input. Browser count delivery was intercepted to leave live totals unchanged; independent review found no high-severity issues.
+
 # Stable Traffic sources explanations
 - [x] Reserve stable space for source explanations, anonymous-view notes and the collapsed referring-sites control.
 - [x] Check all 10 source filters on desktop and phone: By section retains its exact vertical position; all 86 tests pass.

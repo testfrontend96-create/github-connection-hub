@@ -118,7 +118,7 @@ export function Analytics() {
           <p className="adm-hint" style={{ visibility: source === 'people' ? 'visible' : 'hidden' }}>Known bots are hidden by default.</p>
           {Object.entries(SOURCE_LABEL).map(([key, label]) => <p key={key} className="adm-hint" style={{ visibility: source === key ? 'visible' : 'hidden' }}>Showing {label} in the totals, chart and page list.</p>)}
         </div>
-        <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} anonymous page views have no recorded traffic source or visitor identity. They appear under Unknown and are included in All sources and All except Bots; their bot status cannot be determined. Reading time is recorded when the page is left; older anonymous views have no saved reading time or hourly breakdown.</p>
+        <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} older anonymous page views have no recorded source or visitor identity and remain Unknown. New anonymous views are checked for named crawlers and automated browsers, which appear under Bots; only aggregate counts and time are saved. Historical anonymous views cannot be reliably reclassified. Reading time is recorded when the page is left; older views may have no saved time or hourly breakdown.</p>
       </div>
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>
