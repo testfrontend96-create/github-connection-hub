@@ -1,3 +1,7 @@
+# Traffic Stats refresh
+- [x] Add a top-right refresh button that updates both statistics and Hub activity without reloading or resetting filters.
+- [x] Verify refresh, failure recovery and desktop/phone layout; 85 tests pass and signed-in browser checks confirm both datasets update without a document reload.
+
 # Browser opt-outs without automatic popups
 - [x] Remove automatic privacy popups worldwide and retain manual Cookie settings.
 - [x] Honor Global Privacy Control and Do Not Track for analytics and advertising, including saved acceptance.

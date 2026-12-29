@@ -1,5 +1,6 @@
 // Admin-only overview of the Hub's own visit records: views and time spent per page.
 import { useEffect, useMemo, useState } from 'react'
+import { RefreshCw } from 'lucide-react'
 import { useSearchParams } from '@/lib/hubRouter'
 import { supabase } from '../integrations/supabase/client'
 import { A, E, EP, H, KIND_LABEL, PR, T, faqs, instagram, social } from '../lib/data'
@@ -29,30 +30,38 @@ export function Analytics() {
   const [q, setQ] = useState('')
   const [section, setSection] = useState('')
   const [source, setSource] = useState<AnalyticsSourceFilter>(DEFAULT_ANALYTICS_SOURCE)
+  const [refreshVersion, setRefreshVersion] = useState(0)
+  const [statsLoading, setStatsLoading] = useState(true)
+  const [activityLoading, setActivityLoading] = useState(true)
+  const refreshing = statsLoading || activityLoading
+  useEffect(() => { setData(null) }, [days, source])
+  useEffect(() => { setActivity(null) }, [days])
   useEffect(() => {
     let live = true
     setError('')
-    setData(null)
+    setStatsLoading(true)
     // Settled views are re-checked for bots once per visit to Analytics, before the figures load.
     botSweep ||= Promise.resolve(supabase.rpc('classify_bot_views')).then(() => {}, () => {})
     botSweep.then(() => supabase.rpc('hub_traffic_stats', { _days: days, ...(source ? { _source: source } : {}) })).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setError(error?.message || 'Analytics are available to Admins only.')
       else setData(data as unknown as AnalyticsData)
-    })
+    }).catch(() => { if (live) setError('Unable to refresh traffic stats. Please try again.') })
+      .finally(() => { if (live) setStatsLoading(false) })
     return () => { live = false }
-  }, [days, source])
+  }, [days, source, refreshVersion])
   useEffect(() => {
     let live = true
     setActivityError('')
-    setActivity(null)
-    supabase.rpc('hub_activity_analytics', { _days: days }).then(({ data, error }) => {
+    setActivityLoading(true)
+    Promise.resolve(supabase.rpc('hub_activity_analytics', { _days: days })).then(({ data, error }) => {
       if (!live) return
       if (error || !data) setActivityError(error?.message || 'Hub activity is available to Admins only.')
       else setActivity((data as unknown as HubActivityData).activity || [])
-    })
+    }).catch(() => { if (live) setActivityError('Unable to refresh Hub activity. Please try again.') })
+      .finally(() => { if (live) setActivityLoading(false) })
     return () => { live = false }
-  }, [days])
+  }, [days, refreshVersion])
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), publishDate: analyticsPublishDate(p.kind, KNOWN[p.kind]?.[p.slug]?.date), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
@@ -88,8 +97,10 @@ export function Analytics() {
   return <section className="adm-card adm-analytics" aria-label="Traffic Stats">
     <div className="adm-card-head">
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
+      <button type="button" className="adm-pill adm-an-refresh" disabled={refreshing} onClick={() => setRefreshVersion(version => version + 1)}><RefreshCw size={15} aria-hidden="true" />{refreshing ? 'Refreshing…' : 'Refresh data'}</button>
     </div>
     {error && <p className="adm-err">{error}</p>}
+    {activityError && <p className="adm-err">{activityError}</p>}
     {!data && !error && <p className="adm-hint">Loading…</p>}
     {data && t && stats && <>
       <div className="adm-an-block">
@@ -143,7 +154,7 @@ export function Analytics() {
       </div>
       <div className="adm-an-block">
         <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
-        {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{activityError && <p className="adm-err">{activityError}</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
+        {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
         <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         <div className="adm-an-scroll">
           <table className="adm-an-table">
