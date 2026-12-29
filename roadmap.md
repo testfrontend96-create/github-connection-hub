@@ -1,3 +1,7 @@
+# Analytics filter scroll
+- [x] Keep filter, search and pagination updates in place and preserve content during loading.
+- [x] Verify filter scroll position in signed-in desktop and phone Analytics; Traffic Sources and By section retain exact scroll positions, and search stays in its current area.
+
 # Traffic Stats refresh
 - [x] Add a top-right refresh button that updates both statistics and Hub activity without reloading or resetting filters.
 - [x] Verify refresh, failure recovery and desktop/phone layout; 85 tests pass and signed-in browser checks confirm both datasets update without a document reload.

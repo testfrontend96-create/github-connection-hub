@@ -20,8 +20,8 @@ let botSweep: Promise<void> | null = null
 
 export function Analytics() {
   const [params, setParams] = useSearchParams()
-  const setPage = (key: string, n: number) => setParams(previous => { const next = new URLSearchParams(previous); next.set(key, String(n)); return next }, { replace: true })
-  const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true })
+  const setPage = (key: string, n: number) => setParams(previous => { const next = new URLSearchParams(previous); next.set(key, String(n)); return next }, { replace: true, preventScrollReset: true })
+  const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true, preventScrollReset: true })
   const [days, setDays] = useState(30)
   const [data, setData] = useState<AnalyticsData | null>(null)
   const [activity, setActivity] = useState<HubActivity[] | null>(null)
@@ -34,8 +34,6 @@ export function Analytics() {
   const [statsLoading, setStatsLoading] = useState(true)
   const [activityLoading, setActivityLoading] = useState(true)
   const refreshing = statsLoading || activityLoading
-  useEffect(() => { setData(null) }, [days, source])
-  useEffect(() => { setActivity(null) }, [days])
   useEffect(() => {
     let live = true
     setError('')

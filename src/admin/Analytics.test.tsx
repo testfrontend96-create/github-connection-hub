@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { AnalyticsData } from './analyticsData'
 
-const state = vi.hoisted(() => ({ rpc: vi.fn() }))
+const state = vi.hoisted(() => ({ rpc: vi.fn(), setParams: vi.fn() }))
 vi.mock('../integrations/supabase/client', () => ({ supabase: { rpc: state.rpc } }))
-vi.mock('@/lib/hubRouter', () => ({ useSearchParams: () => [new URLSearchParams(), vi.fn()] }))
+vi.mock('@/lib/hubRouter', () => ({ useSearchParams: () => [new URLSearchParams(), state.setParams] }))
 vi.mock('../lib/data', () => ({ A: {}, E: {}, EP: {}, H: {}, KIND_LABEL: {}, PR: {}, T: {}, faqs: [], instagram: { posts: [], account: { handle: 'test' } }, social: [] }))
 import { Analytics } from './Analytics'
 
@@ -14,9 +14,31 @@ function stats(views: number, days = 30): AnalyticsData {
 describe('Traffic Stats refresh', () => {
   beforeEach(() => {
     state.rpc.mockReset()
+    state.setParams.mockReset()
     state.rpc.mockImplementation(async (name: string, args?: { _days: number }) => ({ data: name === 'hub_traffic_stats' ? stats(12, args?._days) : { activity: [] }, error: null }))
   })
   afterEach(cleanup)
+  it('keeps content mounted during filter loading and avoids scroll resets for filter and search changes', async () => {
+    render(<Analytics />)
+    await screen.findByRole('button', { name: 'Refresh data' })
+    const sourceButton = screen.getByRole('button', { name: /^Direct / })
+    const sectionButton = screen.getByRole('button', { name: /^Hub / })
+    state.rpc.mockImplementation(() => new Promise(() => {}))
+    fireEvent.click(sourceButton)
+    expect(screen.getByRole('button', { name: /^Direct / })).toBe(sourceButton)
+    expect(screen.getByText('12', { selector: 'dd' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Hub / })).toBe(sectionButton)
+    fireEvent.click(sectionButton)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search' }), { target: { value: 'Hub' } })
+    fireEvent.click(screen.getByRole('button', { name: '7 days' }))
+    expect(screen.queryByText('Loading…')).not.toBeInTheDocument()
+    expect(state.setParams).toHaveBeenCalledTimes(4)
+    for (const call of state.setParams.mock.calls) {
+      expect(call[1]).toEqual({ replace: true, preventScrollReset: true })
+      const next = call[0](new URLSearchParams('tab=analytics&analyticsPage=2&referrerPage=3'))
+      expect(next.toString()).toBe('tab=analytics')
+    }
+  })
   it('refreshes both datasets, retains filters and visible figures, and prevents duplicate refreshes', async () => {
     render(<Analytics />)
     await screen.findByRole('button', { name: 'Refresh data' })
