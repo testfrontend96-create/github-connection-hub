@@ -185,8 +185,6 @@ const STATIC: Record<string, { title: string; description: string; section?: str
   '/biohackers': { title: 'Top Biohackers: Experts & Speakers', description: 'Profiles of leading biohackers, longevity researchers and Biohackers World speakers, with their focus areas, backgrounds and links.', section: 'Top Biohackers' },
   '/social': { title: 'Follow Biohackers World', description: 'Find Biohackers World on Instagram, YouTube, podcasts and other social platforms for daily biohacking tips and conference updates.', section: 'Social' },
   '/reports': { title: 'Biohacking Reports & Industry Statistics', description: 'Industry statistics, original surveys and conference reports from Biohackers World.', section: 'Reports' },
-  '/about': { title: 'How the Biohacking Hub Works', description: 'The Biohacking Hub is organised around interests and goals, topics, and individual knowledge entries, so you can start from what you want to fix.', section: 'How the Hub works' },
-  '/search': { title: 'Search', description: 'Search across supplements, compounds, biomarkers, protocols, articles, episodes and how-to guides.', noindex: true },
 }
 
 /** Head data for a visited address (router path without the mount prefix). */
@@ -240,7 +238,7 @@ const day = (s?: string) => (/^\d{4}-\d{2}-\d{2}/.test(String(s || '')) ? String
 /** Every indexable page; dates only where the content records its own. */
 export function sitemapEntries(): SitemapEntry[] {
   return [
-    ...['/', '/blog', '/podcast', '/knowledge-base', '/biohackers', '/social', '/reports', '/about'].map((path) => ({ path })),
+    ...['/', '/blog', '/podcast', '/knowledge-base', '/biohackers', '/social', '/reports'].map((path) => ({ path })),
     ...topics.map((t) => ({ path: `/topics/${t['slug']}` })),
     ...problems.map((p) => ({ path: `/interests/${p['slug']}` })),
     ...articles.map((a) => ({ path: `/articles/${a['slug']}`, lastmod: day(a['date']) })),

@@ -42,6 +42,9 @@ describe('content browsing', () => {
     expect(searchRoute('supplements')).toBe('/knowledge-base?type=molecule')
     expect(searchRoute('molecule')).toBe('/knowledge-base?type=molecule')
   })
+  it('does not send queries to the retired standalone Search page', () => {
+    expect(searchRoute('zzzzzz-no-match-928374')).toBeNull()
+  })
   it('supports Compounds as a separate Knowledge Base category', () => {
     const items = [{name: 'Example compound', summary: '', type: 'compound', topics: []}, {name: 'Example supplement', summary: '', type: 'molecule', topics: []}]
     expect(KIND_LABEL.compound).toBe('Compound')

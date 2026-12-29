@@ -111,7 +111,7 @@ export default function KnowledgeBase() {
             </Link>
           ))}
         </div>
-        {hits.length === 0 && <p className="lede">No entries match those filters yet. Try a broader combination, or <Link to="/search">search the whole Hub</Link>.</p>}
+        {hits.length === 0 && <p className="lede">No entries match those filters yet. Try a broader combination.</p>}
         </div>{statsLayout === 'rail' && <aside className="kb-shell-side">{statList}</aside>}</div>
       </div></section>
     </>

@@ -13,7 +13,7 @@ describe('view tracking', () => {
     expect(viewTarget('/problems/low-energy')).toBeNull()
   })
   it('leaves article, episode, admin and unknown pages to their own handling', () => {
-    for (const p of ['/articles/a', '/podcast/ep-1', '/admin', '/nope', '/knowledge/Bad_Slug']) expect(viewTarget(p)).toBeNull()
+    for (const p of ['/articles/a', '/podcast/ep-1', '/admin', '/about', '/search', '/nope', '/knowledge/Bad_Slug']) expect(viewTarget(p)).toBeNull()
   })
   it('filters out visitors that can be recognised as bots', () => {
     const chrome = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'

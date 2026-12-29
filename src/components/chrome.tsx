@@ -5,7 +5,6 @@ import { Link, useLocation, useNavigate } from '@/lib/hubRouter'
 import { PRODUCT_NAV, SUB_CHANNELS, BRAND_URL, ACADEMY_URL, TICKETS_URL, topics } from '../lib/data'
 import { TnArrow, IconClose, IconSearch } from './icons'
 import { recordTrail } from './ui'
-import { searchRoute } from '../lib/searchRoute'
 import { HubSearch } from './HubSearch'
 import navLogo from '../assets/sales-nav-logo.png.asset.json'
 import { Img } from './Img'
@@ -130,7 +129,7 @@ export function TopNav() {
         </div>}
       </header>
       {/* anchored to the page, not the fixed header: scrolls away with the heading band */}
-      {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && pathname !== '/search' && <div className="hub-nav-sub">
+      {pathname !== '/' && pathname !== '/podcast' && pathname !== '/blog' && pathname !== '/biohackers' && pathname !== '/knowledge-base' && <div className="hub-nav-sub">
           <div className="hub-nav-sub-row">
           <HubSectionNav activeHref={active?.[0]} />
           <Button className="hub-nav-integrated-search" aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><IconSearch /><span>Search</span></Button>
@@ -197,10 +196,8 @@ export function Footer() {
           </div>
           <div><h5>Knowledge</h5>
             <Link to="/knowledge-base">Insights</Link>
-            <Link to="/search">Search the Hub</Link>
             <Link to="/blog">Articles</Link>
             <Link to="/podcast">Podcast</Link>
-            <Link to="/about">How the Hub works</Link>
           </div>
           <div><h5>Topics</h5><div className="foot-topics">{[topics.slice(0, Math.ceil(topics.length / 2)), topics.slice(Math.ceil(topics.length / 2))].map((column, index) => <div key={index}>{column.map((t) => <Link key={t['slug']} to={`/topics/${t['slug']}`}>{t['name']}</Link>)}</div>)}</div></div>
           <div><h5>Biohackers World</h5>

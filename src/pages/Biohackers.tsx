@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from '@/lib/hubRouter'
+import { Link, useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { PersonPhoto, Mention, OpenBiohackerCard } from '../components/ui'
 import { IconArrow } from '../components/icons'
@@ -12,7 +12,14 @@ const fold = (s: string) => (s || '').toLowerCase().normalize('NFD').replace(/[Ì
 
 export default function Biohackers() {
   const famous = useMemo(() => hackers.filter((b) => !b['speaker']), [])
-  const [q, setQ] = useState('')
+  const [params, setParams] = useSearchParams()
+  const q = params.get('q') || ''
+  const setQ = (value: string) => setParams(previous => {
+    const next = new URLSearchParams(previous)
+    if (value) next.set('q', value)
+    else next.delete('q')
+    return next
+  }, { replace: true, preventScrollReset: true })
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [sort, setSort] = useState<'az' | 'za'>('az')
   const [submissionOpen, setSubmissionOpen] = useState(false)

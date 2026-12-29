@@ -81,7 +81,6 @@ export function Analytics() {
     : [0, Math.floor((chartRows.length - 1) / 2), chartRows.length - 1])].filter(i => i >= 0 && i < chartRows.length)
   const hubCatalog: HubRow[] = [
     { key: 'page:home', title: 'Hub', type: 'Hub page', url: '/' },
-    { key: 'page:search', title: 'Search', type: 'Search', url: '/search' },
     ...Object.values(PR).map((interest: any) => ({ key: `problem:${interest.slug}`, title: interest.title || interest.name || interest.slug, type: 'Interest', url: `/interests/${interest.slug}` })),
     ...instagram['posts'].map((post: any) => ({ key: `instagram:${post.id}`, title: post.alt || `Post from @${instagram['account'].handle}`, type: 'Instagram post', url: post.permalink, external: true })),
     ...social.map(platform => ({ key: `social:${socialPlatformId(platform)}`, title: platform['name'], type: 'Social media platform', url: platform['url'], external: true })),

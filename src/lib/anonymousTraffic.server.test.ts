@@ -35,7 +35,7 @@ describe('Anonymous bot filtering', () => {
     await recordAnonymousTraffic(request({ ...payload, _seconds: 10 }, 'GPTBot/1.0'), count)
     expect(count).toHaveBeenCalledWith('count_basic_page_time', { _kind: 'page', _slug: 'blog', _source: 'bot', _seconds: 10 })
   })
-  it.each([{ ...payload, visit: 'private-id' }, { ...payload, agent: chrome }, { ...payload, _slug: 'admin' }, { ...payload, _source: 'fake' }, { ...payload, _seconds: 1801 }])('rejects invalid or identifying input', async body => {
+  it.each([{ ...payload, visit: 'private-id' }, { ...payload, agent: chrome }, { ...payload, _slug: 'admin' }, { ...payload, _slug: 'about' }, { ...payload, _slug: 'search' }, { ...payload, _source: 'fake' }, { ...payload, _seconds: 1801 }])('rejects invalid or identifying input', async body => {
     const count = vi.fn()
     expect((await recordAnonymousTraffic(request(body), count)).status).toBe(400)
     expect(count).not.toHaveBeenCalled()

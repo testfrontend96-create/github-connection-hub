@@ -20,7 +20,7 @@ export function shouldCountView(lastCounted: string | null | undefined, now: num
 
 const PAGES: Record<string, string> = {
   '/': 'home', '/blog': 'blog', '/podcast': 'podcast', '/knowledge-base': 'knowledge-base',
-  '/biohackers': 'biohackers', '/reports': 'reports', '/social': 'social', '/about': 'about', '/search': 'search',
+  '/biohackers': 'biohackers', '/reports': 'reports', '/social': 'social',
 }
 const DETAIL: Record<string, ViewKind> = { knowledge: 'entity', biohackers: 'biohacker', topics: 'topic', interests: 'problem' }
 

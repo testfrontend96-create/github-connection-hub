@@ -1,5 +1,5 @@
-// Decides where the header search sends a query: a Hub area, a preset Knowledge Base filter, or full search.
-import { entities, articles, episodes, howtos, topics } from './data'
+// Decides where Hub search sends a query: a Hub area, a preset Knowledge Base filter, or a matching directory.
+import { entities, articles, episodes, hackers, howtos, topics } from './data'
 
 const enc = encodeURIComponent
 const AREAS: [RegExp, string][] = [
@@ -17,9 +17,10 @@ const KINDS: [RegExp, string][] = [
   [/^concepts?$/, 'concept'], [/^devices?$/, 'device'], [/^diagnostics?$/, 'diagnostic'], [/^environmental$/, 'environmental'], [/^(how ?tos?|how-tos?|guides?)$/, 'howto'],
 ]
 
-export function searchRoute(raw: string): string {
+export function searchRoute(raw: string): string | null {
   const q = raw.trim()
   const n = q.toLowerCase().replace(/\s+/g, ' ')
+  if (!n) return null
   for (const [re, to] of AREAS) if (re.test(n)) return to
   for (const [re, type] of KINDS) if (re.test(n)) return `/knowledge-base?type=${type}`
   const topic = topics.find(t => t['name']?.toLowerCase() === n || t['slug'] === n)
@@ -38,5 +39,7 @@ export function searchRoute(raw: string): string {
   if (ep > art) return `/podcast?q=${enc(q)}`
   if (art) return `/blog?q=${enc(q)}`
   if (kb.some(e => e.text.toLowerCase().includes(n))) return `/knowledge-base?q=${enc(q)}`
-  return `/search?q=${enc(q)}`
+  const person = hackers.some(h => (h['name'] + ' ' + (h['title'] || '') + ' ' + (h['known'] || '') + ' ' + (h['summary'] || '')).toLowerCase().includes(n))
+  if (person) return `/biohackers?q=${enc(q)}`
+  return null
 }

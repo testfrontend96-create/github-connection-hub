@@ -62,8 +62,9 @@ export function HubSearch({ initial, onClose }: { initial: string; onClose: () =
     e.preventDefault()
     if (!q.trim()) return
     const enc = encodeURIComponent(q.trim())
-    const to = area === 'blog' ? `/blog?q=${enc}` : area === 'podcast' ? `/podcast?q=${enc}` : area === 'biohackers' ? `/search?q=${enc}`
+    const to = area === 'blog' ? `/blog?q=${enc}` : area === 'podcast' ? `/podcast?q=${enc}` : area === 'biohackers' ? `/biohackers?q=${enc}`
       : area === 'knowledge' ? `/knowledge-base?${kbType !== 'all' ? `type=${kbType}&` : ''}q=${enc}` : searchRoute(q)
+    if (!to) return
     navigate(to); onClose()
   }
 

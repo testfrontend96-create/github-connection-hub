@@ -1,8 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { pageHead } from '../../lib/seoHead'
-import Simple from '../../pages/Simple'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// The standalone About page is retired; its old address returns to the Hub permanently.
 export const Route = createFileRoute('/_public/about')({
-  head: ({ match }) => pageHead(match),
-  component: () => <Simple which="about" />,
+  beforeLoad: ({ location }) => {
+    throw redirect({
+      to: '/', statusCode: 301, replace: true,
+      ...(location.hash ? { hash: location.hash } : {}),
+    })
+  },
 })

@@ -8,7 +8,7 @@ const input = z.object({
   _seconds: z.number().int().min(5).max(1800).optional(),
   automated: z.boolean(),
 }).strict()
-const pages = new Set(['home', 'blog', 'podcast', 'knowledge-base', 'biohackers', 'reports', 'social', 'about', 'search'])
+const pages = new Set(['home', 'blog', 'podcast', 'knowledge-base', 'biohackers', 'reports', 'social'])
 type Counter = (name: 'count_basic_page_view' | 'count_basic_page_time', args: {
   _kind: string; _slug: string; _source: string; _seconds?: number
 }) => PromiseLike<{ error: unknown }>
