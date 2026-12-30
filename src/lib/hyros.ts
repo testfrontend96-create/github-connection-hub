@@ -2,16 +2,18 @@ import { canTrack, onConsentChange, readChoice } from './consent'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
 import { reloadAdvertisingPage } from './advertisingReload'
 
-const HYROS_URL = 'https://222443.t.hyros.com/v1/lst/universal-script'
+export const HYROS_ACCOUNT_ID = '222443'
 const HYROS_PRODUCT_HASH = 'f355d93cf174aa8a51eab33ca7e1af24b7db024017876257eeb87801f652b294'
 
-export function hyrosScriptUrl(pageUrl: string) {
-  return `${HYROS_URL}?ph=${HYROS_PRODUCT_HASH}&tag=!clicked&ref_url=${encodeURIComponent(pageUrl)}`
+export function hyrosScriptUrl(pageUrl: string, accountId = HYROS_ACCOUNT_ID) {
+  return `https://${encodeURIComponent(accountId.trim())}.t.hyros.com/v1/lst/universal-script?ph=${HYROS_PRODUCT_HASH}&tag=!clicked&ref_url=${encodeURIComponent(pageUrl)}`
 }
 
 /** Honor the shared regional advertising permission and browser opt-outs. */
-export function startHyros() {
-  if (typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
+export function startHyros(container = HYROS_ACCOUNT_ID) {
+  const accountId = container.trim()
+  const baseUrl = `https://${encodeURIComponent(accountId)}.t.hyros.com/v1/lst/universal-script`
+  if (!accountId || typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
       new URLSearchParams(location.search).has('preview')) return () => {}
   let disposed = false
   let inserted = false
@@ -28,12 +30,12 @@ export function startHyros() {
     const allowed = await canTrack('advertising')
     if (disposed || reloading) return
     if (!allowed || readChoice('advertising') === 'denied') { reset(); return }
-    if (document.querySelector(`script[src^="${HYROS_URL}"]`)) return
+    if (Array.from(document.scripts).some(script => script.src.startsWith(baseUrl))) return
     const script = document.createElement('script')
     script.id = 'hub-hyros'
     script.type = 'text/javascript'
     script.async = true
-    script.src = hyrosScriptUrl(document.URL)
+    script.src = hyrosScriptUrl(document.URL, accountId)
     inserted = true
     document.head.appendChild(script)
   }

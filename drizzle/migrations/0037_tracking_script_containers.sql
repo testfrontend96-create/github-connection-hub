@@ -1,0 +1,1 @@
+ALTER TABLE public.tracking_scripts ADD COLUMN container text NOT NULL DEFAULT '';

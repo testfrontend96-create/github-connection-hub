@@ -490,15 +490,18 @@ export type Database = {
       }
       tracking_scripts: {
         Row: {
+          container: string
           enabled: boolean
           provider: string
         }
         ComputedFields: never
         Insert: {
+          container?: string
           enabled?: boolean
           provider: string
         }
         Update: {
+          container?: string
           enabled?: boolean
           provider?: string
         }

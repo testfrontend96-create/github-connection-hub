@@ -63,6 +63,12 @@ describe('Yespo marketing tracking', () => {
     expect((window as unknown as QueueWindow).eS).toBe(existing)
     expect(existing).toHaveBeenCalledExactlyOnceWith('init')
   })
+  it('uses a newly supplied script ID', async () => {
+    consent.allowed = true
+    stop = startYespo('NEWSCRIPT123')
+    await Promise.resolve()
+    expect(document.getElementById('hub-yespo')?.getAttribute('src')).toBe('https://statics.yespo.io/scripts/NEWSCRIPT123.js')
+  })
   it('blocks rejected advertising and privacy-signal denials', async () => {
     consent.choice = 'denied'
     consent.allowed = false

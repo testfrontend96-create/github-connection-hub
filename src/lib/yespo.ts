@@ -2,7 +2,11 @@ import { canTrack, onConsentChange, readChoice } from './consent'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
 import { reloadAdvertisingPage } from './advertisingReload'
 
-export const YESPO_SCRIPT_URL = 'https://statics.yespo.io/scripts/906FD9BB03884FC2ADCC9EDCD633B4DE.js'
+export const YESPO_SCRIPT_ID = '906FD9BB03884FC2ADCC9EDCD633B4DE'
+export function yespoScriptUrl(scriptId = YESPO_SCRIPT_ID) {
+  return `https://statics.yespo.io/scripts/${encodeURIComponent(scriptId.trim())}.js`
+}
+export const YESPO_SCRIPT_URL = yespoScriptUrl()
 type YespoQueue = {
   (...args: unknown[]): void
   q?: IArguments[]
@@ -21,8 +25,9 @@ function initializeYespo() {
   target.eS('init')
 }
 
-export function startYespo() {
-  if (typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
+export function startYespo(container = YESPO_SCRIPT_ID) {
+  const scriptUrl = yespoScriptUrl(container)
+  if (!container.trim() || typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
       new URLSearchParams(location.search).has('preview')) return () => {}
   let disposed = false
   let inserted = false
@@ -38,12 +43,12 @@ export function startYespo() {
     const allowed = await canTrack('advertising')
     if (disposed || reloading) return
     if (!allowed || readChoice('advertising') === 'denied') { reset(); return }
-    if (document.querySelector(`script[src="${YESPO_SCRIPT_URL}"]`)) return
+    if (Array.from(document.scripts).some(script => script.src === scriptUrl)) return
     initializeYespo()
     const script = document.createElement('script')
     script.id = 'hub-yespo'
     script.async = true
-    script.src = YESPO_SCRIPT_URL
+    script.src = scriptUrl
     inserted = true
     document.head.appendChild(script)
   }

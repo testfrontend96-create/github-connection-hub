@@ -5,8 +5,9 @@ import { reloadAdvertisingPage } from './advertisingReload'
 export const GTM_CONTAINER_ID = 'GTM-NLLPX26L'
 
 /** Uses the existing data layer and consent defaults; never installs a second Google tag. */
-export function startGoogleTagManager() {
-  if (typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
+export function startGoogleTagManager(container = GTM_CONTAINER_ID) {
+  const id = container.trim()
+  if (!id || typeof window === 'undefined' || !googleAnalyticsPublicHost(location.hostname) ||
       new URLSearchParams(location.search).has('preview')) return () => {}
 
   let disposed = false
@@ -23,7 +24,7 @@ export function startGoogleTagManager() {
     const script = document.createElement('script')
     script.id = 'hub-gtm'
     script.async = true
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`
     inserted = true
     document.head.appendChild(script)
   }

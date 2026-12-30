@@ -1,3 +1,7 @@
+# Tracking Script containers
+- [x] Add Admin-only editable identifiers for Google Analytics, Google Tag Manager, Hyros and Yespo in Tracking Scripts.
+- [x] Verify saved values, simulated container saves, provider script URLs and desktop/phone layout; 160 tests pass.
+
 # Traffic Log time zone check
 - [x] Compare each logged view's browser time zone with the country its address reports and mark disagreements in the Location column.
 - [x] Verify in the signed-in Admin screen: a United States address with a Shanghai time zone reads "United States | Time zone says China", matching pairs show no mark, and searching "Shanghai" or "China" finds them; 131 tests pass.

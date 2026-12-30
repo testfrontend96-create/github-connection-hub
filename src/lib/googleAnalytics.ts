@@ -5,14 +5,18 @@ export function googleAnalyticsPublicHost(host: string) {
   return ['www.biohackers.world', 'biohackers.world', 'biohacking-hub.lovable.app'].includes(host.toLowerCase())
 }
 
+export function googleAnalyticsContainer() {
+  return import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY'] ?? ''
+}
+
 export function googleAnalyticsConfig() {
   return { allow_google_signals: false, allow_ad_personalization_signals: false }
 }
 
 let started = false
 /** Google sends the initial page view and tracks history navigation itself. */
-export function startGoogleAnalytics() {
-  const id = import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY']
+export function startGoogleAnalytics(container = googleAnalyticsContainer()) {
+  const id = container.trim()
   if (!id || !googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview') || started) return () => {}
   started = true
   let loaded = false

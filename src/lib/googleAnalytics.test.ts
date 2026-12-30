@@ -29,6 +29,12 @@ describe('Google page views with strict consent', () => {
     state.allowed = false; state.listener?.(); await Promise.resolve()
     expect(reload).toHaveBeenCalledTimes(1)
   })
+  it('uses a newly supplied measurement ID', async () => {
+    state.allowed = true
+    stop = startGoogleAnalytics('G-NEW-TEST')
+    await Promise.resolve()
+    expect(document.querySelector('script[src*="/gtag/js"]')?.getAttribute('src')).toContain('id=G-NEW-TEST')
+  })
   it('never loads after its pending consent check is cancelled', async () => {
     state.allowed = true; stop = startGoogleAnalytics(); stop()
     await Promise.resolve()

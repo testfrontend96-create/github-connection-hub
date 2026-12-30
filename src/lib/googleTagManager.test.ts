@@ -43,6 +43,12 @@ describe('Tag Manager installation', () => {
     expect(layer[1]).toMatchObject({ event: 'gtm.js' })
     expect(document.querySelector('script[src*="/gtag/js"]')).toBeNull()
   })
+  it('uses a newly supplied container', async () => {
+    consent.allowed = true
+    stop = startGoogleTagManager('GTM-NEW123')
+    await Promise.resolve()
+    expect(document.getElementById('hub-gtm')?.getAttribute('src')).toBe('https://www.googletagmanager.com/gtm.js?id=GTM-NEW123')
+  })
   it.each(['localhost', 'id-preview--123.lovable.app'])('does not load on %s', async (hostname) => {
     vi.stubGlobal('location', { hostname, search: '' })
     consent.allowed = true

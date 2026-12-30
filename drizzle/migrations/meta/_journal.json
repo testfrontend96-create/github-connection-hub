@@ -260,6 +260,13 @@
       "when": 1798593229394,
       "tag": "0036_traffic_detail_log",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1798655488621,
+      "tag": "0037_tracking_script_containers",
+      "breakpoints": true
     }
   ]
 }

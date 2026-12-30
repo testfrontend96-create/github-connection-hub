@@ -74,6 +74,10 @@ describe('Hyros advertising permission', () => {
     await Promise.resolve()
     expect(document.getElementById('hub-hyros')).toBeNull()
   })
+  it('uses a newly supplied account ID', () => {
+    const url = new URL(hyrosScriptUrl('https://www.biohackers.world/hub', '333555'))
+    expect(url.origin).toBe('https://333555.t.hyros.com')
+  })
   it('preserves the supplied endpoint and encodes the full page address exactly once', () => {
     const page = 'https://www.biohackers.world/hub/podcast?utm_source=test&x=a%20b'
     const url = new URL(hyrosScriptUrl(page))
