@@ -16,6 +16,7 @@ import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
 import { FieldInput, Modal } from './fields'
 import { MentionAssist } from './MentionAssist'
 import { EpisodeTagAssist } from './EpisodeTagAssist'
+import { EpisodeTagReview } from './EpisodeTagReview'
 import { I } from './icons'
 import { DraftProvider, useDrafts } from './Drafts'
 import { overlayRows } from './draftState'
@@ -619,6 +620,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
         </div>}
         <button type="button" className="adm-btn" onClick={() => open()}>{I.plus} Add {def.singular}</button>
       </div>
+      {def.kind === 'episode' && rows ? <EpisodeTagReview rows={rows} write={write} /> : null}
       {insightsTabs}
       <div className="adm-toolbar">
         <AdminSearch value={q} onChange={setQ} />

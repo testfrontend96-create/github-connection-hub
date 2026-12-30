@@ -62,6 +62,12 @@ export function episodeForMentionScan(episode: ScanEpisode): ScanArticle {
   return { title: episode.title || '', excerpt: episode.description || '', body: episode.takeaways || [] }
 }
 
+/** An episode is worth tagging when either its primary topic or its Insights items are missing. */
+export function episodeNeedsTags(episode: { topics?: unknown; entities?: unknown }): boolean {
+  const hasTags = (value: unknown) => Array.isArray(value) && value.some(item => typeof item === 'string' && !!item.trim())
+  return !hasTags(episode.topics) || !hasTags(episode.entities)
+}
+
 export function episodeScanDue(words: number, scannedAt: number | null): boolean {
   if (words < MIN_EPISODE_SCAN_WORDS) return false
   if (scannedAt == null) return true

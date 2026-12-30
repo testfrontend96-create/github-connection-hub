@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { episodeForMentionScan, episodePlainText, episodeScanDue, episodeWordCount, mergeEpisodeTopic, scanEpisodeTopics } from './episodeTags'
+import { episodeForMentionScan, episodeNeedsTags, episodePlainText, episodeScanDue, episodeWordCount, mergeEpisodeTopic, scanEpisodeTopics } from './episodeTags'
 import { scanMentions } from './mentionScan'
 
 const topics = [
@@ -30,6 +30,13 @@ describe('podcast episode tag scanning', () => {
     expect(episodeScanDue(20, null)).toBe(true)
     expect(episodeScanDue(25, 20)).toBe(false)
     expect(episodeScanDue(40, 20)).toBe(true)
+  })
+
+  it('finds episodes missing either topics or Insights items', () => {
+    expect(episodeNeedsTags({ topics: [], entities: [] })).toBe(true)
+    expect(episodeNeedsTags({ topics: ['sleep'], entities: [] })).toBe(true)
+    expect(episodeNeedsTags({ topics: [], entities: ['magnesium'] })).toBe(true)
+    expect(episodeNeedsTags({ topics: ['sleep'], entities: ['magnesium'] })).toBe(false)
   })
 
   it('passes the description and takeaways to both scans', () => {

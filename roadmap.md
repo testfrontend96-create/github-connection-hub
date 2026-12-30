@@ -1,3 +1,6 @@
+# One-time podcast episode tag scan
+- [ ] Scan the 115 currently untagged episodes once and stage topic/Insights suggestions for owner review, without a permanent bulk-scan button.
+
 # Tracking Script containers
 - [x] Add Admin-only editable identifiers for Google Analytics, Google Tag Manager, Hyros and Yespo in Tracking Scripts.
 - [x] Verify saved values, simulated container saves, provider script URLs and desktop/phone layout; 160 tests pass.

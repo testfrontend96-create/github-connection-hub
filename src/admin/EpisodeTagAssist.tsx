@@ -1,9 +1,8 @@
 // Podcast tags: automatic keyword and AI scans for new episodes, with manual scans for existing ones.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { supabase } from '../integrations/supabase/client'
-import { KINDS } from '../lib/contentKinds'
-import { entryAbout, mergeMentions, scanMentions, type ScanEntry } from '../lib/mentionScan'
-import { MIN_EPISODE_SCAN_WORDS, episodeForMentionScan, episodePlainText, episodeScanDue, episodeWordCount, mergeEpisodeTopic, scanEpisodeTopics, topicAbout, type ScanTopic } from '../lib/episodeTags'
+import { mergeMentions } from '../lib/mentionScan'
+import { MIN_EPISODE_SCAN_WORDS, episodeScanDue, episodeWordCount, mergeEpisodeTopic } from '../lib/episodeTags'
+import { episodeTagCatalog, keywordEpisodeTags, semanticEpisodeTags } from './episodeTagging'
 import { canEdit } from './role'
 import { FieldInput } from './fields'
 import { I } from './icons'
@@ -17,8 +16,8 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
 export function EpisodeTagAssist({ fields, episode, isNew, onChange }: { fields: Field[]; episode: any; isNew: boolean; onChange: (key: string, next: string[]) => void }) {
   const topicField = fields.find((field): field is ChipsField => field.k === 'topics' && field.type === 'chips')
   const entityField = fields.find((field): field is ChipsField => field.k === 'entities' && field.type === 'chips')
-  const topics = useMemo(() => (KINDS.topic.base() as ScanTopic[]), [])
-  const entries = useMemo(() => (KINDS.entity.base() as any[]).map(entry => ({ slug: KINDS.entity.key(entry), name: entry.name, aka: entry.aka, summary: entry.summary }) as ScanEntry), [])
+  const catalog = useMemo(() => episodeTagCatalog(), [])
+  const { topics, entries } = catalog
   const names = useMemo(() => new Map([...topics.map(topic => [topic.slug, topic.name || topic.slug] as [string, string]), ...entries.map(entry => [entry.slug, entry.name || entry.slug] as [string, string])]), [topics, entries])
   const topicValue: string[] = Array.isArray(episode.topics) ? episode.topics : []
   const entityValue: string[] = Array.isArray(episode.entities) ? episode.entities : []
@@ -71,7 +70,7 @@ export function EpisodeTagAssist({ fields, episode, isNew, onChange }: { fields:
   }
   const localFound = () => {
     const current = live.current.episode
-    return { topics: scanEpisodeTopics(current, topics), entities: scanMentions(episodeForMentionScan(current), entries) }
+    return keywordEpisodeTags(current, catalog)
   }
 
   const scan = (manual = false) => {
@@ -93,18 +92,8 @@ export function EpisodeTagAssist({ fields, episode, isNew, onChange }: { fields:
     const localAdded = apply(found.topics, found.entities, automatic)
     scannedAt.current = live.current.words
     try {
-      const { data, error } = await supabase.functions.invoke('suggest-mentions', { body: {
-        kind: 'episode',
-        title: current.title || '',
-        text: episodePlainText(current),
-        entries: entries.map(entry => ({ slug: entry.slug, name: entry.name || entry.slug, about: entryAbout(entry) })),
-        topics: topics.map(topic => ({ slug: topic.slug, name: topic.name || topic.slug, about: topicAbout(topic) })),
-      } })
-      if (error) {
-        const detail = await (error as any).context?.json?.().catch(() => null)
-        throw new Error(detail?.error || 'The AI scan could not finish. Keyword suggestions were kept.')
-      }
-      const aiAdded = apply(Array.isArray(data?.topics) ? data.topics : [], Array.isArray(data?.slugs) ? data.slugs : [], automatic)
+      const data = await semanticEpisodeTags(current, catalog)
+      const aiAdded = apply(data.topics, data.entities, automatic)
       scannedAt.current = live.current.words
       setStatus({ kind: 'done', text: doneText(combined(localAdded, aiAdded), true) })
     } catch (error: any) {
