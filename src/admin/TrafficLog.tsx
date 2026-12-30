@@ -23,6 +23,28 @@ export function agentLabel(agent: string | null): string {
   const device = /iPhone/.test(agent) ? 'iPhone' : /iPad/.test(agent) ? 'iPad' : /Android/.test(agent) ? 'Android' : /Windows/.test(agent) ? 'Windows' : /Mac OS X/.test(agent) ? 'Mac' : /Linux|X11/.test(agent) ? 'Linux' : ''
   return [browser || 'Other', device].filter(Boolean).join(' · ')
 }
+const countryNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null
+/** The country's full name; the hosting reports only a two-letter code. */
+export function countryName(code: string | null): string {
+  const key = (code || '').trim().toUpperCase()
+  if (!key) return ''
+  if (key === 'XX') return 'Unknown country'
+  if (key === 'T1') return 'Tor network'
+  if (!/^[A-Z]{2}$/.test(key)) return code || ''
+  try { return countryNames?.of(key) || key } catch { return key }
+}
+/** Two-letter codes of the countries whose full name contains the typed text, so a search by name finds them. */
+export function countryCodesFor(term: string): string[] {
+  const wanted = term.trim().toLowerCase()
+  if (wanted.length < 3) return []
+  const found: string[] = []
+  for (let a = 65; a <= 90; a += 1) for (let b = 65; b <= 90; b += 1) {
+    const code = String.fromCharCode(a, b)
+    const name = countryName(code)
+    if (name !== code && name.toLowerCase().includes(wanted)) found.push(code)
+  }
+  return found.slice(0, 20)
+}
 /** Keeps a typed search from breaking the filter it is placed into. */
 export const logSearchTerm = (q: string) => q.replace(/[,()%*\\"]/g, ' ').trim().slice(0, 100)
 
@@ -49,7 +71,7 @@ export function TrafficLog() {
       try {
         const settings = await supabase.from('traffic_detail_settings').select('active_until, started_by').maybeSingle()
         let query = supabase.from('traffic_detail_log').select('*', { count: 'exact' }).order('id', { ascending: false }).range((page - 1) * LOG_PAGE_SIZE, page * LOG_PAGE_SIZE - 1)
-        if (term) query = query.or(['ip', 'path', 'user_agent', 'network', 'country', 'city', 'source', 'referrer'].map(column => `${column}.ilike.%${term}%`).join(','))
+        if (term) query = query.or([...['ip', 'path', 'user_agent', 'network', 'country', 'region', 'city', 'source', 'referrer'].map(column => `${column}.ilike.%${term}%`), ...countryCodesFor(term).map(code => `country.eq.${code}`)].join(','))
         const log = await query
         if (!live) return
         if (settings.error || log.error) setError(settings.error?.message || log.error?.message || 'Unable to load the traffic log.')
@@ -116,7 +138,7 @@ export function TrafficLog() {
               <td>{sourceLabel(row)}</td>
               <td className="num">{row.seconds ? formatDuration(row.seconds) : '—'}</td>
               <td>{row.ip ? <button type="button" className="adm-log-link" title="Show only this address" onClick={() => { setPage(1); setQ(row.ip || '') }}>{row.ip}</button> : '—'}</td>
-              <td>{[row.city, row.region, row.country].filter(Boolean).join(', ') || '—'}</td>
+              <td>{[row.city, row.region, countryName(row.country)].filter(Boolean).join(', ') || '—'}</td>
               <td>{row.network || '—'}</td>
               <td title={row.user_agent || ''}>{agentLabel(row.user_agent)}</td>
               <td><button type="button" className="adm-pill" aria-expanded={open === row.id} onClick={() => setOpen(open === row.id ? null : row.id)}>{open === row.id ? 'Hide' : 'Details'}</button></td>

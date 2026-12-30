@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('../integrations/supabase/client', () => ({ supabase: {} }))
-import { agentLabel, logSearchTerm } from './TrafficLog'
+import { agentLabel, countryCodesFor, countryName, logSearchTerm } from './TrafficLog'
 
 describe('Traffic Log helpers', () => {
   it('names browsers, devices and crawlers', () => {
@@ -12,5 +12,12 @@ describe('Traffic Log helpers', () => {
   it('keeps search text from altering the filter', () => {
     expect(logSearchTerm(' 203.0.113.9 ')).toBe('203.0.113.9')
     expect(logSearchTerm('a,b)%c')).toBe('a b  c')
+  })
+  it('writes countries out in full and finds them by name', () => {
+    expect(countryName('US')).toBe('United States')
+    expect(countryName('ec')).toBe('Ecuador')
+    expect(countryName(null)).toBe('')
+    expect(countryCodesFor('united states')).toContain('US')
+    expect(countryCodesFor('us')).toEqual([])
   })
 })
