@@ -31,13 +31,16 @@ export function TrackingControls() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey }),
   })
   return <section className="adm-card adm-tracking" aria-label="Tracking Scripts">
-    <div className="adm-card-head"><div><p>Website-wide controls, saved immediately. Turning a script on still requires the visitor’s permission.</p></div></div>
+    <div className="adm-card-head"><div><p>Website-wide controls. Turning a script on requires your confirmation; turning it off saves immediately. Visitor privacy choices still apply.</p></div></div>
     <div className="adm-tracking-list">
       <TrackingOption label="Hub Analytics" description="Anonymous page views and time on page. Additional visit details require permission. Always on." checked disabled locked muted />
       <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked muted />
       {settings.data && TRACKING_SCRIPTS.map(([provider, label, description]) => {
         const row = settings.data.find(item => item.provider === provider)
-        return <TrackingOption key={provider} label={label} description={description} checked={row?.enabled ?? false} disabled={!row || save.isPending || settings.isFetching} onChange={enabled => save.mutate({ provider, enabled })} />
+        return <TrackingOption key={provider} label={label} description={description} checked={row?.enabled ?? false} disabled={!row || save.isPending || settings.isFetching} onChange={enabled => {
+          if (enabled && !window.confirm(`Turn on ${label} website-wide? Visitor privacy choices, regional permission requirements and browser opt-outs will still apply.`)) return
+          save.mutate({ provider, enabled })
+        }} />
       })}
     </div>
     {settings.isPending && <p className="adm-hint">Loading tracking settings…</p>}

@@ -21,6 +21,7 @@ import { TrackingControls } from './TrackingControls'
 const providers = ['google_analytics', 'gtm', 'hyros', 'yespo']
 describe('Tracking Scripts panel', () => {
   beforeEach(() => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
     state.rows = providers.map(provider => ({ provider, enabled: true }))
     state.save.mockReset()
     state.save.mockImplementation(async ({ provider, enabled }) => {
@@ -28,7 +29,7 @@ describe('Tracking Scripts panel', () => {
       return { provider, enabled }
     })
   })
-  afterEach(cleanup)
+  afterEach(() => { cleanup(); vi.restoreAllMocks() })
   function mount() {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     render(<QueryClientProvider client={client}><TrackingControls /></QueryClientProvider>)
@@ -54,7 +55,25 @@ describe('Tracking Scripts panel', () => {
     const gtm = await screen.findByRole('switch', { name: 'Google Tag Manager (GTM)' })
     expect(gtm).not.toBeChecked()
     fireEvent.click(gtm)
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('Turn on Google Tag Manager (GTM) website-wide?'))
     await waitFor(() => expect(state.save).toHaveBeenCalledTimes(1))
     expect(state.save.mock.calls[0]?.[0]).toEqual({ provider: 'gtm', enabled: true })
+  })
+  it.each(['Google Analytics', 'Google Tag Manager (GTM)', 'Hyros', 'Yespo'])('does not enable %s when confirmation is cancelled', async label => {
+    state.rows = state.rows.map(row => ({ ...row, enabled: false }))
+    vi.mocked(window.confirm).mockReturnValue(false)
+    mount()
+    const toggle = await screen.findByRole('switch', { name: label })
+    fireEvent.click(toggle)
+    expect(window.confirm).toHaveBeenCalledTimes(1)
+    expect(state.save).not.toHaveBeenCalled()
+    expect(toggle).not.toBeChecked()
+  })
+  it('turns a script off immediately without confirmation', async () => {
+    mount()
+    fireEvent.click(await screen.findByRole('switch', { name: 'Google Analytics' }))
+    await waitFor(() => expect(state.save).toHaveBeenCalledTimes(1))
+    expect(state.save.mock.calls[0]?.[0]).toEqual({ provider: 'google_analytics', enabled: false })
+    expect(window.confirm).not.toHaveBeenCalled()
   })
 })
