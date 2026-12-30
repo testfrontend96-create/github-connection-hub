@@ -151,7 +151,7 @@ export function TrafficLog() {
               <td>{row.ip ? <button type="button" className="adm-log-link" title="Show only this address" onClick={() => { setPage(1); setQ(row.ip || '') }}>{row.ip}</button> : '—'}</td>
               <td>
                 <span>{[row.city, row.region, countryName(row.country)].filter(Boolean).join(', ') || '—'}</span>
-                {conflict && <small className="adm-log-warn">Time zone says {countryName(conflict)}</small>}
+                {conflict && <small className="adm-log-warn">Time zone: {countryName(conflict)}</small>}
               </td>
               <td>{row.network || '—'}</td>
               <td title={row.user_agent || ''}>{agentLabel(row.user_agent)}</td>
