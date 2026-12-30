@@ -743,3 +743,20 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-analytics .adm-card-head>.adm-seg button{height:auto;min-height:40px;padding:8px 10px;line-height:1.5;white-space:nowrap;justify-content:center}
 }
 @media (max-width:760px){.adm-an-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-an-totals dd{font-size:22px}}
+
+/* Traffic Log */
+.adm-log-switch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
+.adm-log-switch p{margin:0;font-size:14px;color:var(--a-text)}
+.adm-log-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.adm-log-bar h3{margin:0}
+.adm-log-table td{vertical-align:top}
+.adm-log-table td b{font-weight:600;word-break:break-word}
+.adm-log-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm-log-link{padding:0;border:0;background:none;font:inherit;color:var(--a-accent);cursor:pointer;font-variant-numeric:tabular-nums}
+.adm-log-link:hover{text-decoration:underline}
+.adm-log-more td{background:#f9f9fa}
+.adm-log-more dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px;margin:0 0 12px}
+.adm-log-more dt{font-size:12px;font-weight:600;color:var(--a-muted)}
+.adm-log-more dd{margin:0;font-size:13px;word-break:break-word}
+.adm-log-more h4{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--a-muted)}
+.adm-log-more pre{margin:0;padding:12px;max-height:320px;overflow:auto;border:1px solid var(--a-line);border-radius:12px;background:#fff;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word}

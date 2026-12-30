@@ -21,6 +21,7 @@ import { overlayRows } from './draftState'
 import { History, changeTypes } from './History'
 import { Analytics } from './Analytics'
 import { TrackingControls } from './TrackingControls'
+import { TrafficLog } from './TrafficLog'
 import { askDelete, ConfirmHost } from './Confirm'
 import { resolveHero, resolveSocialHero, startHereValue, heroLayoutValue, type HeroLayout, type StartHere, type SocialHeroSelection } from '../lib/homeSelection'
 import { setAdminRole, adminRole, canManageTeam, canViewCounts, type AdminRole } from './role'
@@ -300,10 +301,10 @@ function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTa
 
 function AnalyticsPanel() {
   const [params, setParams] = useSearchParams()
-  const selected = params.get('analyticsTab') === 'scripts' ? 'scripts' : 'traffic'
+  const selected = params.get('analyticsTab') === 'scripts' ? 'scripts' : params.get('analyticsTab') === 'log' ? 'log' : 'traffic'
   return <section className="adm-analytics-panel" aria-label="Analytics">
     <nav className="adm-analytics-tabs" aria-label="Analytics sections">
-      {([['traffic', 'Traffic Stats'], ['scripts', 'Tracking Scripts']] as const).map(([key, label]) => <button key={key} type="button" className={selected === key ? 'is-on' : ''} aria-pressed={selected === key} onClick={() => setParams(previous => {
+      {([['traffic', 'Traffic Stats'], ['log', 'Traffic Log'], ['scripts', 'Tracking Scripts']] as const).map(([key, label]) => <button key={key} type="button" className={selected === key ? 'is-on' : ''} aria-pressed={selected === key} onClick={() => setParams(previous => {
         const next = new URLSearchParams(previous)
         if (key === 'traffic') next.delete('analyticsTab')
         else next.set('analyticsTab', key)
@@ -311,6 +312,7 @@ function AnalyticsPanel() {
       })}>{label}</button>)}
     </nav>
     <div hidden={selected !== 'traffic'}><Analytics /></div>
+    {selected === 'log' && <TrafficLog />}
     <div hidden={selected !== 'scripts'}><TrackingControls /></div>
   </section>
 }

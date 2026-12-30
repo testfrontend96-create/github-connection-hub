@@ -1,3 +1,8 @@
+# Temporary Traffic Log
+- [x] Admin-started detailed per-view log (Analytics → Traffic Log) with start/stop, search, details and delete.
+- [x] Owner confirmed full IP addresses are saved in the log.
+- [ ] Owner: publish, then press Start logging in Analytics → Traffic Log.
+
 # Anonymous bot filtering
 - [x] Send future anonymous views and reading time through server-side bot checks, saving aggregate categories only.
 - [x] Verify crawler, automation, human-source preservation and anonymous payloads; 108 tests pass, browser reports use the mounted endpoint and real server validation rejects private/identifying input. Browser count delivery was intercepted to leave live totals unchanged; independent review found no high-severity issues.

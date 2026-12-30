@@ -504,6 +504,140 @@ export type Database = {
         }
         Relationships: []
       }
+      traffic_detail_log: {
+        Row: {
+          accept_language: string | null
+          asn: string | null
+          bot_reason: string | null
+          cf: Json | null
+          city: string | null
+          claimed_source: string | null
+          cores: number | null
+          country: string | null
+          created_at: string
+          dpr: number | null
+          headers: Json | null
+          host: string | null
+          id: number
+          ip: string | null
+          kind: string | null
+          languages: string | null
+          memory: number | null
+          navigation: string | null
+          network: string | null
+          path: string | null
+          platform: string | null
+          referrer: string | null
+          region: string | null
+          screen: string | null
+          seconds: number | null
+          slug: string | null
+          source: string | null
+          tab_id: string | null
+          timezone: string | null
+          touch: number | null
+          user_agent: string | null
+          view_id: string | null
+          viewport: string | null
+          webdriver: boolean | null
+        }
+        ComputedFields: never
+        Insert: {
+          accept_language?: string | null
+          asn?: string | null
+          bot_reason?: string | null
+          cf?: Json | null
+          city?: string | null
+          claimed_source?: string | null
+          cores?: number | null
+          country?: string | null
+          created_at?: string
+          dpr?: number | null
+          headers?: Json | null
+          host?: string | null
+          id?: never
+          ip?: string | null
+          kind?: string | null
+          languages?: string | null
+          memory?: number | null
+          navigation?: string | null
+          network?: string | null
+          path?: string | null
+          platform?: string | null
+          referrer?: string | null
+          region?: string | null
+          screen?: string | null
+          seconds?: number | null
+          slug?: string | null
+          source?: string | null
+          tab_id?: string | null
+          timezone?: string | null
+          touch?: number | null
+          user_agent?: string | null
+          view_id?: string | null
+          viewport?: string | null
+          webdriver?: boolean | null
+        }
+        Update: {
+          accept_language?: string | null
+          asn?: string | null
+          bot_reason?: string | null
+          cf?: Json | null
+          city?: string | null
+          claimed_source?: string | null
+          cores?: number | null
+          country?: string | null
+          created_at?: string
+          dpr?: number | null
+          headers?: Json | null
+          host?: string | null
+          id?: never
+          ip?: string | null
+          kind?: string | null
+          languages?: string | null
+          memory?: number | null
+          navigation?: string | null
+          network?: string | null
+          path?: string | null
+          platform?: string | null
+          referrer?: string | null
+          region?: string | null
+          screen?: string | null
+          seconds?: number | null
+          slug?: string | null
+          source?: string | null
+          tab_id?: string | null
+          timezone?: string | null
+          touch?: number | null
+          user_agent?: string | null
+          view_id?: string | null
+          viewport?: string | null
+          webdriver?: boolean | null
+        }
+        Relationships: []
+      }
+      traffic_detail_settings: {
+        Row: {
+          active_until: string | null
+          id: boolean
+          started_at: string | null
+          started_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active_until?: string | null
+          id?: boolean
+          started_at?: string | null
+          started_by?: string | null
+        }
+        Update: {
+          active_until?: string | null
+          id?: boolean
+          started_at?: string | null
+          started_by?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -532,6 +666,10 @@ export type Database = {
       classify_bot_views_internal: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      clear_traffic_detail: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       count_basic_page_time: {
         Args: {
@@ -616,6 +754,11 @@ export type Database = {
           role: string
         }[]
       }
+      log_traffic_detail: { Args: { _row: Json }; Returns: undefined }
+      log_traffic_detail_time: {
+        Args: { _seconds: number; _view: string }
+        Returns: undefined
+      }
       my_admin_role: { Args: Record<PropertyKey, never>; Returns: string }
       my_team_role: { Args: Record<PropertyKey, never>; Returns: string }
       page_time_stats: {
@@ -697,6 +840,7 @@ export type Database = {
         Args: { new_role: string; target_email: string }
         Returns: undefined
       }
+      set_traffic_detail: { Args: { _hours: number }; Returns: string }
       sync_admin_role: { Args: { _uid: string }; Returns: undefined }
       team_members: {
         Args: Record<PropertyKey, never>

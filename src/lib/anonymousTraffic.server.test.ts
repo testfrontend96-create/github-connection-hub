@@ -77,3 +77,50 @@ describe('Anonymous bot filtering', () => {
     expect(count).toHaveBeenCalledTimes(1)
   })
 })
+describe('Temporary Traffic Log', () => {
+  const view = '3f0c2a6e-8a1b-4c7d-9e2f-1a2b3c4d5e6f'
+  const detail = { view, path: '/blog?q=sleep', referrer: 'https://news.example/post', screen: '1440x900', timezone: 'America/Los_Angeles' }
+  const logger = (on = true) => ({ active: vi.fn().mockResolvedValue(on), view: vi.fn().mockResolvedValue({ error: null }), time: vi.fn().mockResolvedValue({ error: null }) })
+  it('hands the view’s details to the log only, never to the counters', async () => {
+    const count = vi.fn().mockResolvedValue({ error: null })
+    const log = logger()
+    const req = request({ ...payload, detail })
+    req.headers.set('cf-connecting-ip', '203.0.113.9')
+    req.headers.set('cookie', 'secret=1')
+    expect((await recordAnonymousTraffic(req, count, log)).status).toBe(204)
+    expect(count).not.toHaveBeenCalled()
+    const row = log.view.mock.calls[0]?.[0]
+    expect(row).toMatchObject({ view_id: view, kind: 'page', slug: 'blog', path: '/blog?q=sleep', source: 'direct', claimed_source: 'direct', bot_reason: null, ip: '203.0.113.9', user_agent: chrome, accept_language: 'en-US', screen: '1440x900' })
+    expect(row.headers).not.toHaveProperty('cookie')
+  })
+  it('logs a crawler under Bots with the reason and the source it reported', async () => {
+    const log = logger()
+    await recordAnonymousTraffic(request({ ...payload, _source: 'internal', detail }, 'GPTBot/1.0'), vi.fn().mockResolvedValue({ error: null }), log)
+    expect(log.view.mock.calls[0]?.[0]).toMatchObject({ source: 'bot', bot_reason: 'known_bot', claimed_source: 'internal' })
+  })
+  it('matches reading time to its view', async () => {
+    const log = logger()
+    await recordAnonymousTraffic(request({ ...payload, _seconds: 42, detail: { view } }), vi.fn().mockResolvedValue({ error: null }), log)
+    expect(log.time).toHaveBeenCalledWith(view, 42)
+    expect(log.view).not.toHaveBeenCalled()
+  })
+  it('asks the browser for details only while the log is on', async () => {
+    const count = vi.fn().mockResolvedValue({ error: null })
+    const on = await recordAnonymousTraffic(request(), count, logger(true))
+    expect(on.status).toBe(200)
+    expect(await on.json()).toEqual({ log: true })
+    expect((await recordAnonymousTraffic(request(), count, logger(false))).status).toBe(204)
+    expect(count).toHaveBeenCalledTimes(2)
+  })
+  it('still counts the view when the log fails', async () => {
+    const count = vi.fn().mockResolvedValue({ error: null })
+    const log = { active: vi.fn().mockRejectedValue(new Error('down')), view: vi.fn(), time: vi.fn() }
+    expect((await recordAnonymousTraffic(request(), count, log)).status).toBe(204)
+    expect(count).toHaveBeenCalledTimes(1)
+  })
+  it('refuses details it does not expect', async () => {
+    const log = logger()
+    expect((await recordAnonymousTraffic(request({ ...payload, detail: { ...detail, email: 'a@b.co' } }), vi.fn(), log)).status).toBe(400)
+    expect(log.view).not.toHaveBeenCalled()
+  })
+})

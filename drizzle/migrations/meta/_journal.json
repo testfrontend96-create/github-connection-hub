@@ -253,6 +253,13 @@
       "when": 1798592573865,
       "tag": "0035_newsletter_signup_spam_check",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798593229394,
+      "tag": "0036_traffic_detail_log",
+      "breakpoints": true
     }
   ]
 }
