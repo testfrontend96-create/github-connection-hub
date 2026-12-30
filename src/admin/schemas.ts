@@ -94,7 +94,7 @@ export const KIND_DEFS: KindDef[] = [
       { k: 'spotifyUrl', label: 'Spotify link', type: 'url' },
       { k: 'description', label: 'About this episode', type: 'textarea', wide: true, ph: 'What the conversation covers. Leave an empty line between paragraphs.', group: { title: 'About this episode', sub: 'The description shown under the episode heading.', ex: 'ep-about' } },
       { k: 'takeaways', label: 'Key takeaways', type: 'list', min: 3, add: 'Add takeaway', bullet: true, wide: true, ph: 'A key takeaway, in one sentence', group: { title: 'Takeaways', sub: 'Short bullet points shown in the Key takeaways box.', ex: 'ep-takeaways' } },
-      { k: 'topics', label: 'Topics', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Tags', sub: 'Where the episode shows up across the Hub.', ex: 'ep-tags' } },
+      { k: 'topics', label: 'Topics', type: 'chips', options: TOPIC_OPTS, wide: true, group: { title: 'Tags', sub: 'Where the episode shows up across the Hub. New episodes are scanned for a primary topic and Insights items.', ex: 'ep-tags' } },
       { k: 'entities', label: 'Insights items', type: 'chips', options: ENTITY_OPTS, wide: true },
     ],
   },

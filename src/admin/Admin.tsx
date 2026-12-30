@@ -15,6 +15,7 @@ import { mergeArticleDetail } from '../lib/articleDetailMerge'
 import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
 import { FieldInput, Modal } from './fields'
 import { MentionAssist } from './MentionAssist'
+import { EpisodeTagAssist } from './EpisodeTagAssist'
 import { I } from './icons'
 import { DraftProvider, useDrafts } from './Drafts'
 import { overlayRows } from './draftState'
@@ -804,7 +805,7 @@ function Editor({ def, item, existing, updatedAt, onClose, onSave, onRestore }: 
               </div>{EX_PAGE[def.kind] && (gr.g.ex || (def.kind === 'article' && EX_KEY[gr.g.title])) && (
                 <button type="button" className="adm-icon-btn" data-tip={`See where this shows on a real ${def.singular}`} aria-label="See an example" onClick={() => setExample(gr.g?.ex || EX_KEY[gr.g?.title || ''] || null)}>{I.expand}</button>
               )}</div>
-              <div className="adm-form">{gr.fs.map(cell)}</div>
+              <div className="adm-form">{def.kind === 'episode' && gr.g?.ex === 'ep-tags' ? <EpisodeTagAssist fields={gr.fs} episode={v} isNew={!!_new} onChange={(key, x) => setV((cur: any) => setPath(cur, key, x))} /> : gr.fs.map(cell)}</div>
             </section>
           ) : gr.fs.map(cell))
         })()}
