@@ -27,6 +27,13 @@ describe('Anonymous bot filtering', () => {
     await recordAnonymousTraffic(request({ ...payload, _source: source }), count)
     expect(count.mock.calls[0]?.[1]).toEqual({ _kind: 'page', _slug: 'blog', _source: source })
   })
+  it('counts an ordinary-looking browser under Bots when it arrived on an old-site filter link', async () => {
+    const count = vi.fn().mockResolvedValue({ error: null })
+    await recordAnonymousTraffic(request({ ...payload, legacy: true }), count)
+    expect(count.mock.calls[0]?.[1]).toEqual({ _kind: 'page', _slug: 'blog', _source: 'bot' })
+    await recordAnonymousTraffic(request({ ...payload, legacy: true, _seconds: 12 }), count)
+    expect(count.mock.calls[1]).toEqual(['count_basic_page_time', { _kind: 'page', _slug: 'blog', _source: 'bot', _seconds: 12 }])
+  })
   it('does not classify people using Instagram’s in-app browser as bots', async () => {
     const count = vi.fn().mockResolvedValue({ error: null })
     await recordAnonymousTraffic(request(payload, `${chrome} Instagram 361.0`), count)
@@ -92,6 +99,11 @@ describe('Temporary Traffic Log', () => {
     const row = log.view.mock.calls[0]?.[0]
     expect(row).toMatchObject({ view_id: view, kind: 'page', slug: 'blog', path: '/blog?q=sleep', source: 'direct', claimed_source: 'direct', bot_reason: null, ip: '203.0.113.9', user_agent: chrome, accept_language: 'en-US', screen: '1440x900' })
     expect(row.headers).not.toHaveProperty('cookie')
+  })
+  it('logs an old-site filter link under Bots with its own reason', async () => {
+    const log = logger()
+    await recordAnonymousTraffic(request({ ...payload, legacy: true, detail }), vi.fn().mockResolvedValue({ error: null }), log)
+    expect(log.view.mock.calls[0]?.[0]).toMatchObject({ source: 'bot', bot_reason: 'legacy_link', claimed_source: 'direct' })
   })
   it('logs a crawler under Bots with the reason and the source it reported', async () => {
     const log = logger()

@@ -1,7 +1,7 @@
 // Server-side checks for one page view: what the browser may send, and which visitors are automated.
 export const VIEW_KINDS = ['article', 'episode', 'entity', 'biohacker', 'topic', 'problem', 'page'] as const
 export const VIEW_SOURCES = ['direct', 'search', 'internal', 'social', 'referral', 'campaign', 'unknown'] as const
-export type BotReason = 'known_bot' | 'automation'
+export type BotReason = 'known_bot' | 'automation' | 'legacy_link'
 export type ViewInput = { kind: string; slug: string; source: string; referrer: string; visit: string | null; automated: boolean; agent: string }
 
 /** Search, AI, social-preview and SEO crawlers that name themselves. In-app browsers (Instagram, LinkedInApp) are people. */

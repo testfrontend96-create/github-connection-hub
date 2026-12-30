@@ -4,7 +4,7 @@ import { A, E, EP, H, PR, T } from './data'
 import { createActiveTimer } from './activeTime'
 import { popularityPath } from './topicPopularity'
 import { isLikelyBot, timeTarget } from './viewTarget'
-import { anonymousTrafficSource, currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
+import { anonymousTrafficSource, arrivedOnLegacyLink, currentTrafficArrival, currentVisit, type TrafficArrival } from './trafficSource'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
 import { sendAnonymousTraffic } from './anonymousTraffic'
 
@@ -34,6 +34,7 @@ function startPageTime(path: string): () => void {
   if (readChoice('analytics') !== 'granted') {
     if (!googleAnalyticsPublicHost(location.hostname) || new URLSearchParams(location.search).has('preview')) return none
     const source = anonymousTrafficSource()
+    const legacy = arrivedOnLegacyLink()
     const timer = createActiveTimer(performance.now(), document.visibilityState === 'visible')
     let finished = false
     const onVisibility = () => {
@@ -48,7 +49,7 @@ function startPageTime(path: string): () => void {
       const seconds = timer.take(performance.now())
       if (seconds < 5) return
       // One aggregate sample per page, with no ID, referral, agent, cookies or browsing history.
-      sendAnonymousTraffic({ _kind: target.kind, _slug: target.slug, _seconds: seconds, _source: source })
+      sendAnonymousTraffic({ _kind: target.kind, _slug: target.slug, _seconds: seconds, _source: source, ...(legacy ? { legacy: true as const } : {}) })
     }
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', finish)

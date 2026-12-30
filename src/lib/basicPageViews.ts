@@ -2,7 +2,7 @@ import { readChoice } from './consent'
 import { googleAnalyticsPublicHost } from './googleAnalytics'
 import { popularityPath } from './topicPopularity'
 import { timeTarget } from './viewTarget'
-import { anonymousTrafficSource } from './trafficSource'
+import { anonymousTrafficSource, arrivedOnLegacyLink } from './trafficSource'
 import { sendAnonymousTraffic } from './anonymousTraffic'
 
 // Deduplication lives only in the open document, never in browser storage.
@@ -14,5 +14,5 @@ export function recordBasicPageView(path: string, navigationKey: string) {
   const target = timeTarget(popularityPath(path))
   if (!target) return
   lastNavigation = navigationKey
-  sendAnonymousTraffic({ _kind: target.kind, _slug: target.slug, _source: anonymousTrafficSource() })
+  sendAnonymousTraffic({ _kind: target.kind, _slug: target.slug, _source: anonymousTrafficSource(), ...(arrivedOnLegacyLink() ? { legacy: true as const } : {}) })
 }

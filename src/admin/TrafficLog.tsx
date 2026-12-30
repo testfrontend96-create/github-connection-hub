@@ -54,7 +54,7 @@ export function timezoneLocation(timezone: string | null): string {
   return countryName(countryForTimezone(timezone))
 }
 
-const sourceLabel = (row: Row) => row.source === 'bot' ? `Bots${row.bot_reason === 'known_bot' ? ' · named crawler' : row.bot_reason === 'automation' ? ' · automated browser' : ''}` : SOURCE_LABEL[row.source as TrafficSource] || row.source || '—'
+const sourceLabel = (row: Row) => row.source === 'bot' ? `Bots${row.bot_reason === 'known_bot' ? ' · named crawler' : row.bot_reason === 'automation' ? ' · automated browser' : row.bot_reason === 'legacy_link' ? ' · old filter link' : ''}` : SOURCE_LABEL[row.source as TrafficSource] || row.source || '—'
 
 export function TrafficLog() {
   const [until, setUntil] = useState<string | null>(null)

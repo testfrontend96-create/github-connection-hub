@@ -32,6 +32,12 @@ export function classifyTrafficArrival(url: string, referrer: string, previousPa
   } catch { return { source: 'unknown', referrer: '' } }
 }
 
+/** Old-site Blog filter links (`?categories=443,512`): nothing on the Hub links to them, so only crawlers replaying stale URLs arrive this way. */
+export function legacyFilterLink(search: string): boolean {
+  try { return /^\d+(,\d+)*,?$/.test(new URLSearchParams(search).get('categories') ?? '') } catch { return false }
+}
+
+let legacy = false
 let currentPath = ''
 let previousBrowserPath = ''
 let arrival: TrafficArrival = { source: 'unknown', referrer: '' }
@@ -44,13 +50,16 @@ export function beginTrafficArrival(path: string) {
   if (path === currentPath) return
   arrival = classifyTrafficArrival(location.href, document.referrer, previousBrowserPath)
   currentPath = path
+  legacy = legacyFilterLink(location.search)
   visit = readChoice('analytics') === 'granted' ? newVisit() : ''
   previousBrowserPath = location.pathname
 }
 /** Only the category leaves the browser for anonymous aggregate counters. */
 export const anonymousTrafficSource = (): TrafficSource => arrival.source
+/** Whether the current page was opened through an old-site filter link; only this yes/no leaves the browser, never the address. */
+export const arrivedOnLegacyLink = () => legacy
 export function resetTrafficArrival() {
-  currentPath = ''; previousBrowserPath = ''; visit = ''; arrival = { source: 'unknown', referrer: '' }
+  currentPath = ''; previousBrowserPath = ''; visit = ''; legacy = false; arrival = { source: 'unknown', referrer: '' }
 }
 export const currentTrafficArrival = () => readChoice('analytics') === 'granted' ? ({ ...arrival }) : ({ source: 'unknown' as const, referrer: '' })
 /** One id per page arrival, shared by the view and its reading time so the two can be matched. */

@@ -7,6 +7,8 @@ const input = z.object({
   _source: z.enum(VIEW_SOURCES),
   _seconds: z.number().int().min(5).max(1800).optional(),
   automated: z.boolean(),
+  /** The page was opened through an old-site filter link; the address itself is never sent. */
+  legacy: z.literal(true).optional(),
   detail: z.object({
     view: z.string().uuid(), tab: z.string().uuid().optional(),
     path: z.string().max(500).optional(), host: z.string().max(100).optional(), referrer: z.string().max(500).optional(),
@@ -96,8 +98,8 @@ export async function recordAnonymousTraffic(request: Request, count: Counter, l
   try { body = JSON.parse(text) } catch { return new Response(null, { status: 400, headers }) }
   const parsed = input.safeParse(body)
   if (!parsed.success || (parsed.data._kind === 'page' && !pages.has(parsed.data._slug))) return new Response(null, { status: 400, headers })
-  const { automated, detail, ...args } = parsed.data
-  const bot = agentBotReason(request.headers.get('user-agent'), automated, request.headers.get('accept-language'))
+  const { automated, legacy, detail, ...args } = parsed.data
+  const bot = agentBotReason(request.headers.get('user-agent'), automated, request.headers.get('accept-language')) ?? (legacy ? 'legacy_link' as const : null)
   const source = bot ? 'bot' : args._source
   // A details report follows a view that is already counted, so it only reaches the log.
   if (detail && args._seconds === undefined) {

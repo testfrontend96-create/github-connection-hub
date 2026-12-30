@@ -66,7 +66,7 @@ function post(body: unknown) {
 }
 
 /** Aggregate reports; never fall back to the old unchecked direct counter. Details follow only when the server says the Admin Traffic Log is on. */
-export function sendAnonymousTraffic(args: { _kind: string; _slug: string; _source: string; _seconds?: number }) {
+export function sendAnonymousTraffic(args: { _kind: string; _slug: string; _source: string; _seconds?: number; legacy?: true }) {
   const automated = navigator.webdriver === true
   if (args._seconds !== undefined) {
     const view = takeDetailView(args._kind, args._slug)

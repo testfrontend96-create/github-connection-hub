@@ -1,6 +1,6 @@
 import { readChoice } from './consent'
 import { isLikelyBot, shouldCountView, type ViewKind } from './viewTarget'
-import { currentTrafficArrival, currentVisit } from './trafficSource'
+import { arrivedOnLegacyLink, currentTrafficArrival, currentVisit } from './trafficSource'
 import { recordView, viewRecord } from './viewRecorder'
 // Content edits made in the admin panel, loaded before the site renders.
 // Built-in JSON stays the base; rows here add, replace, hide or delete items.
@@ -225,7 +225,7 @@ export function trackView(kind: ViewKind, slug: string) {
   const now = Date.now()
   if (!shouldCountView(sessionStorage.getItem(key), now)) return
   sessionStorage.setItem(key, String(now))
-  recordView(viewRecord(kind, slug, currentTrafficArrival(), currentVisit(), isLikelyBot(navigator.userAgent, navigator.webdriver), navigator.userAgent || ''))
+  recordView(viewRecord(kind, slug, currentTrafficArrival(), currentVisit(), isLikelyBot(navigator.userAgent, navigator.webdriver) || arrivedOnLegacyLink(), navigator.userAgent || ''))
 }
 
 /** Saves a public form entry (Update list, newsletter) for the admin Inbox. */
