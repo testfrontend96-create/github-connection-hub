@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('../integrations/supabase/client', () => ({ supabase: {} }))
-import { agentLabel, countryCodesFor, countryName, logSearchTerm, timezoneConflict } from './TrafficLog'
+import { agentLabel, countryCodesFor, countryName, logSearchTerm, timezoneLocation } from './TrafficLog'
 import { countryForTimezone } from '../lib/timezoneCountry'
 
 describe('Traffic Log helpers', () => {
@@ -29,13 +29,12 @@ describe('Traffic Log helpers', () => {
     expect(countryForTimezone(null)).toBe('')
     expect(countryForTimezone('Mars/Olympus_Mons')).toBe('')
   })
-  it('flags a location whose time zone points somewhere else', () => {
-    expect(timezoneConflict({ country: 'US', timezone: 'Asia/Shanghai' })).toBe('CN')
-    expect(timezoneConflict({ country: 'us', timezone: 'Asia/Shanghai' })).toBe('CN')
-    expect(timezoneConflict({ country: 'CN', timezone: 'Asia/Shanghai' })).toBe('')
-    expect(timezoneConflict({ country: 'US', timezone: 'America/New_York' })).toBe('')
-    expect(timezoneConflict({ country: null, timezone: 'Asia/Shanghai' })).toBe('')
-    expect(timezoneConflict({ country: 'US', timezone: null })).toBe('')
-    expect(countryName(timezoneConflict({ country: 'US', timezone: 'Asia/Shanghai' }))).toBe('China')
+  it('names the location indicated by a time zone independently of the IP country', () => {
+    expect(timezoneLocation('Asia/Shanghai')).toBe('China')
+    expect(timezoneLocation('America/New_York')).toBe('United States')
+    expect(timezoneLocation('Europe/Berlin')).toBe('Germany')
+    expect(timezoneLocation('')).toBe('')
+    expect(timezoneLocation(null)).toBe('')
+    expect(timezoneLocation('Mars/Olympus_Mons')).toBe('')
   })
 })

@@ -753,7 +753,6 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-log-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
 .adm-log-link{padding:0;border:0;background:none;font:inherit;color:var(--a-accent);cursor:pointer;font-variant-numeric:tabular-nums}
 .adm-log-link:hover{text-decoration:underline}
-.adm-log-warn{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--a-danger)}
 .adm-log-more td{background:#f9f9fa}
 .adm-log-more dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px;margin:0 0 12px}
 .adm-log-more dt{font-size:12px;font-weight:600;color:var(--a-muted)}

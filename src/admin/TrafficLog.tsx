@@ -49,12 +49,9 @@ export function countryCodesFor(term: string): string[] {
 /** Keeps a typed search from breaking the filter it is placed into. */
 export const logSearchTerm = (q: string) => q.replace(/[,()%*\\"]/g, ' ').trim().slice(0, 100)
 
-/** The country the visitor's time zone points to when it disagrees with the country their address reports. */
-export function timezoneConflict(row: Pick<Row, 'country' | 'timezone'>): string {
-  const zone = countryForTimezone(row.timezone)
-  const reported = (row.country || '').trim().toUpperCase()
-  if (!zone || !reported || zone === reported) return ''
-  return zone
+/** The full country name indicated by the visitor's browser time zone. */
+export function timezoneLocation(timezone: string | null): string {
+  return countryName(countryForTimezone(timezone))
 }
 
 const sourceLabel = (row: Row) => row.source === 'bot' ? `Bots${row.bot_reason === 'known_bot' ? ' · named crawler' : row.bot_reason === 'automation' ? ' · automated browser' : ''}` : SOURCE_LABEL[row.source as TrafficSource] || row.source || '—'
@@ -139,9 +136,8 @@ export function TrafficLog() {
       <AdminSearch value={q} onChange={value => { setPage(1); setQ(value) }} />
       <div className="adm-an-scroll">
         <table className="adm-an-table adm-log-table">
-          <thead><tr><th>Time (Pacific)</th><th>Page</th><th>Source</th><th className="num">Time on page</th><th>IP address</th><th>Location</th><th>Network</th><th>Browser</th><th><span className="adm-sr">Details</span></th></tr></thead>
+          <thead><tr><th>Time (Pacific)</th><th>Page</th><th>Source</th><th className="num">Time on page</th><th>IP address</th><th>IP Location</th><th>Time Zone</th><th>Network</th><th>Browser</th><th><span className="adm-sr">Details</span></th></tr></thead>
           <tbody>{(rows || []).map(row => {
-            const conflict = timezoneConflict(row)
             return <Fragment key={row.id}>
             <tr>
               <td className="adm-log-nowrap">{when(row.created_at)}</td>
@@ -149,15 +145,13 @@ export function TrafficLog() {
               <td>{sourceLabel(row)}</td>
               <td className="num">{row.seconds ? formatDuration(row.seconds) : '—'}</td>
               <td>{row.ip ? <button type="button" className="adm-log-link" title="Show only this address" onClick={() => { setPage(1); setQ(row.ip || '') }}>{row.ip}</button> : '—'}</td>
-              <td>
-                <span>{[row.city, row.region, countryName(row.country)].filter(Boolean).join(', ') || '—'}</span>
-                {conflict && <small className="adm-log-warn">Time zone: {countryName(conflict)}</small>}
-              </td>
+              <td>{[row.city, row.region, countryName(row.country)].filter(Boolean).join(', ') || '—'}</td>
+              <td title={row.timezone || ''}>{timezoneLocation(row.timezone) || '—'}</td>
               <td>{row.network || '—'}</td>
               <td title={row.user_agent || ''}>{agentLabel(row.user_agent)}</td>
               <td><button type="button" className="adm-pill" aria-expanded={open === row.id} onClick={() => setOpen(open === row.id ? null : row.id)}>{open === row.id ? 'Hide' : 'Details'}</button></td>
             </tr>
-            {open === row.id && <tr className="adm-log-more"><td colSpan={9}>
+            {open === row.id && <tr className="adm-log-more"><td colSpan={10}>
               <dl>{facts(row).filter(([, value]) => value !== null && value !== '').map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
               <h4>Everything the request carried</h4>
               <pre>{JSON.stringify({ connection: row.cf, headers: row.headers }, null, 2)}</pre>
