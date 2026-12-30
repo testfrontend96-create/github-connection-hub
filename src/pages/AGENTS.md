@@ -1,8 +1,11 @@
+# Public browsing
+- Save every public page's scroll position by router history-entry key in session storage in the shared public layout; restore only history returns so Back/Forward retains the exact position while new navigation starts fresh.
+
 # Blog browsing
-- Save Blog filters, visible count and scroll position by router history-entry key in session storage; restore only history returns so Back retains the exact visit while new navigation starts fresh.
+- Save Blog filters and visible count by router history-entry key in session storage; the shared public layout restores the scroll position, so Back retains the exact visit while new navigation starts fresh.
 
 # Podcast browsing
-- Save Podcast filters and scroll position by router history-entry key in session storage; restore only history returns so Back retains the exact visit while new navigation starts fresh.
+- Save Podcast filters by router history-entry key in session storage; the shared public layout restores the scroll position, so Back retains the exact visit while new navigation starts fresh.
 
 # Episode artwork links
 - Resolve the episode picture and Listen on buttons from the same platform links per render; pictures open YouTube in a new tab so background link corrections and channel fallbacks remain consistent.

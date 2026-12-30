@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigationType, useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { EpisodeCard } from '../components/ui'
@@ -33,19 +33,11 @@ export default function Podcast() {
     // Only on arrival: later filter changes belong to the visitor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useLayoutEffect(() => {
-    if (!saved) return
-    window.scrollTo({ top: saved.scrollY, behavior: 'instant' })
-    const frame = requestAnimationFrame(() => window.scrollTo({ top: saved.scrollY, behavior: 'instant' }))
-    return () => cancelAnimationFrame(frame)
-  }, [saved])
   useEffect(() => {
-    const remember = () => savePodcastVisit(sessionStorage, key, { query, topic, scrollY: window.scrollY })
+    const remember = () => savePodcastVisit(sessionStorage, key, { query, topic })
     remember()
-    window.addEventListener('scroll', remember, { passive: true })
     window.addEventListener('pagehide', remember)
     return () => {
-      window.removeEventListener('scroll', remember)
       window.removeEventListener('pagehide', remember)
     }
   }, [key, query, topic])

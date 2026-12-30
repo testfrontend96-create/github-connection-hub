@@ -1,6 +1,6 @@
 import { BLOG_INITIAL_ARTICLE_COUNT } from './browsing'
 
-export type BlogVisit = { query: string; topic: string; shown: number; scrollY: number }
+export type BlogVisit = { query: string; topic: string; shown: number }
 type VisitStorage = Pick<Storage, 'getItem' | 'setItem'>
 const storageKey = (key: string) => `hub:blog-visit:${key}`
 
@@ -8,11 +8,10 @@ export function readBlogVisit(storage: VisitStorage, key: string): BlogVisit | u
   try {
     const raw = storage.getItem(storageKey(key))
     if (!raw) return
-    const visit = JSON.parse(raw)
-    if (typeof visit.query !== 'string' || typeof visit.topic !== 'string' ||
-      !Number.isInteger(visit.shown) || visit.shown < BLOG_INITIAL_ARTICLE_COUNT ||
-      !Number.isFinite(visit.scrollY) || visit.scrollY < 0) return
-    return visit
+    const { query, topic, shown } = JSON.parse(raw) as Partial<BlogVisit>
+    if (typeof query !== 'string' || typeof topic !== 'string' ||
+      typeof shown !== 'number' || !Number.isInteger(shown) || shown < BLOG_INITIAL_ARTICLE_COUNT) return
+    return { query, topic, shown }
   } catch { return }
 }
 

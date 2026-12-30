@@ -10,12 +10,13 @@ import { trackPageTime } from '../lib/pageTime'
 import { beginTrafficArrival } from '../lib/trafficSource'
 import { recordPageView, recordRankingView, refreshTopicRanking } from '../lib/topicRanking'
 import { recordBasicPageView } from '../lib/basicPageViews'
+import { readPageScroll, savePageScroll } from '../lib/pageScroll'
 
 export const Route = createFileRoute('/_public')({
   component: PublicLayout,
 })
 
-function ScrollToTop() {
+function ScrollMemory() {
   const { pathname, key } = useLocation()
   const navigationType = useNavigationType()
   useLayoutEffect(() => {
@@ -24,9 +25,23 @@ function ScrollToTop() {
     return () => { window.history.scrollRestoration = previous }
   }, [])
   useLayoutEffect(() => {
-    if ((pathname === '/blog' || pathname === '/podcast') && navigationType === 'POP') return
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    const savedY = navigationType === 'POP' ? readPageScroll(sessionStorage, key) : undefined
+    const top = savedY ?? 0
+    window.scrollTo({ top, behavior: 'instant' })
+    // Let the newly rendered page finish its first layout before restoring again.
+    const frame = requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
   }, [pathname, key, navigationType])
+  useEffect(() => {
+    const remember = () => savePageScroll(sessionStorage, key, window.scrollY)
+    remember()
+    window.addEventListener('scroll', remember, { passive: true })
+    window.addEventListener('pagehide', remember)
+    return () => {
+      window.removeEventListener('scroll', remember)
+      window.removeEventListener('pagehide', remember)
+    }
+  }, [key, pathname])
   return null
 }
 
@@ -57,7 +72,7 @@ function PublicLayout() {
   }, [])
   return (
     <PlayerProvider>
-      <ScrollToTop />
+      <ScrollMemory />
       <TopNav />
       <main id="main">
         <Fragment key={contentVersion}><Outlet /></Fragment>

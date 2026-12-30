@@ -8,7 +8,7 @@ export const Route = createFileRoute('/_public/podcast/')({
   component: PodcastPage,
 })
 
-// A fresh Podcast per history entry, so Back restores that visit's filters and position.
+// A fresh Podcast per history entry, so Back restores that visit's filters.
 function PodcastPage() {
   const { key } = useLocation()
   return <Podcast key={key} />

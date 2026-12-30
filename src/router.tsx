@@ -31,7 +31,7 @@ export const getRouter = () => {
         },
       },
     } : {}),
-    // The Hub restores positions itself: every page opens at the top and Blog/Podcast return to the saved visit.
+    // The public layout restores every page's saved position; fresh navigations start at the top.
     scrollRestoration: false,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,

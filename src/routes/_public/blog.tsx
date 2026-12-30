@@ -8,7 +8,7 @@ export const Route = createFileRoute('/_public/blog')({
   component: BlogPage,
 })
 
-// A fresh Blog per history entry, so Back restores that visit's filters and position.
+// A fresh Blog per history entry, so Back restores that visit's filters and loaded articles.
 function BlogPage() {
   const { key } = useLocation()
   return <Blog key={key} />
