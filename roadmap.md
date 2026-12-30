@@ -1,6 +1,7 @@
 # Public Back navigation
 - [x] Restore the exact scroll position on every public page for Back/Forward by history entry; fresh navigation starts at the top.
 - [x] Verify Knowledge Base, Blog with Load more, and Podcast on desktop and phone; 178 app tests plus three Blog storage tests pass.
+- [x] Keep fresh Insights anchor links working while preventing them from overriding a restored Back position; both browser paths pass.
 
 # Podcast Back navigation
 - [x] Restore Podcast search/topic choices and exact scroll position when returning from an episode with browser Back; fresh visits still start at the top.

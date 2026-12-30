@@ -1,5 +1,5 @@
 # Public browsing
-- Save every public page's scroll position by router history-entry key in session storage in the shared public layout; restore only history returns so Back/Forward retains the exact position while new navigation starts fresh.
+- Save every public page's scroll position by router history-entry key in session storage in the shared public layout; restore only history returns so Back/Forward retains the exact position while new navigation starts fresh. Insights anchor links still open their entry, but must not override a restored Back position.
 
 # Blog browsing
 - Save Blog filters and visible count by router history-entry key in session storage; the shared public layout restores the scroll position, so Back retains the exact visit while new navigation starts fresh.

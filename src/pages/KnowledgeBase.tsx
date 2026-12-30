@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useSearchParams } from '@/lib/hubRouter'
+import { Link, useLocation, useNavigationType, useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { Tag, Mention } from '../components/ui'
 import { MobileSearchButton, SearchField } from '../components/controls'
@@ -8,6 +8,7 @@ import { entities, howtos, faqs, topics, E, T, KIND_LABEL, pretty } from '../lib
 import { filterKnowledge, knowledgeEntryKey } from '../lib/browsing'
 import { useTopicRankingVersion } from '../lib/topicRanking'
 import { trackFaqOpen } from '../lib/faqTracking'
+import { readPageScroll } from '../lib/pageScroll'
 
 const KINDS = ['topic', 'molecule', 'compound', 'biomarker', 'protocol', 'concept', 'device', 'diagnostic', 'environmental', 'howto', 'faq']
 const STAT_ORDER = ['topic', 'biomarker', 'protocol', 'molecule', 'compound', 'device', 'diagnostic', 'environmental', 'concept', 'howto', 'faq']
@@ -30,7 +31,8 @@ export default function KnowledgeBase() {
   const [q, setQ] = useState(params.get('q') || '')
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   useEffect(() => { const v = params.get('q'); if (v !== null) setQ(v) }, [params])
-  const { hash } = useLocation()
+  const { hash, key } = useLocation()
+  const navigationType = useNavigationType()
   const kind = KINDS.includes(params.get('type') || '') ? params.get('type') || 'all' : 'all'
   const setKind = (value: string) => { const next = new URLSearchParams(params); if (value === 'all') next.delete('type'); else next.set('type', value); setParams(next, { replace: true, preventScrollReset: true }) }
   const [openSlug, setOpenSlug] = useState<string | null>(null)
@@ -45,10 +47,13 @@ export default function KnowledgeBase() {
   const hits = filterKnowledge(ordered, q, kind, 'all')
   useEffect(() => {
     if (!hash) return
-    setOpenSlug(decodeURIComponent(hash.slice(1)))
-    const frame = requestAnimationFrame(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: 'start' }))
+    const slug = decodeURIComponent(hash.slice(1))
+    setOpenSlug(slug)
+    // A history return already has its exact position; a direct anchor link still scrolls to its entry.
+    if (navigationType === 'POP' && readPageScroll(sessionStorage, key) !== undefined) return
+    const frame = requestAnimationFrame(() => document.getElementById(slug)?.scrollIntoView({ block: 'start' }))
     return () => cancelAnimationFrame(frame)
-  }, [hash, kind])
+  }, [hash, kind, key, navigationType])
 
   const statList = <div className={'kb-counts kb-counts--' + statsLayout} role="group" aria-label="Entries by type">
     <button type="button" data-kind="all" className={'kb-count' + (kind === 'all' ? ' is-active' : '')} aria-pressed={kind === 'all'} onClick={() => setKind('all')}>

@@ -34,7 +34,6 @@ function ScrollMemory() {
   }, [pathname, key, navigationType])
   useEffect(() => {
     const remember = () => savePageScroll(sessionStorage, key, window.scrollY)
-    remember()
     window.addEventListener('scroll', remember, { passive: true })
     window.addEventListener('pagehide', remember)
     return () => {
