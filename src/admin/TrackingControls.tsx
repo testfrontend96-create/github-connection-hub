@@ -31,14 +31,14 @@ export function TrackingControls() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey }),
   })
   return <section className="adm-card adm-tracking" aria-label="Tracking Scripts">
-    <div className="adm-card-head"><div><p>Website-wide controls. Turning a script on requires your confirmation; turning it off saves immediately. Visitor privacy choices still apply.</p></div></div>
+    <div className="adm-card-head"><div><p>Website-wide controls. Turning a script on or off requires your confirmation. Visitor privacy choices still apply.</p></div></div>
     <div className="adm-tracking-list">
       <TrackingOption label="Hub Analytics" description="Anonymous page views and time on page. Additional visit details require permission. Always on." checked disabled locked muted />
       <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked muted />
       {settings.data && TRACKING_SCRIPTS.map(([provider, label, description]) => {
         const row = settings.data.find(item => item.provider === provider)
         return <TrackingOption key={provider} label={label} description={description} checked={row?.enabled ?? false} disabled={!row || save.isPending || settings.isFetching} onChange={enabled => {
-          if (enabled && !window.confirm(`Turn on ${label} website-wide? Visitor privacy choices, regional permission requirements and browser opt-outs will still apply.`)) return
+          if (!window.confirm(`Turn ${enabled ? 'on' : 'off'} ${label} website-wide? ${enabled ? 'Visitor privacy choices, regional permission requirements and browser opt-outs will still apply.' : 'This stops the Hub-installed script but does not delete its existing data or control copies on the main website or inside GTM.'}`)) return
           save.mutate({ provider, enabled })
         }} />
       })}

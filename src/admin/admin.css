@@ -214,7 +214,7 @@ textarea.adm-field{resize:vertical;line-height:1.5}
 .adm-tracking-switch input:focus-visible+span{outline:2px solid var(--a-accent);outline-offset:3px}
 .adm-tracking-switch:has(input:disabled){cursor:default}
 .adm-tracking-switch input:disabled{cursor:default}
-.adm-tracking-note{margin-top:16px}
+.adm .adm-tracking-note{margin-top:28px}
 
 .adm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .adm-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;border:1px solid var(--a-line2)!important;padding:5px 12px;font-size:12.5px;color:rgba(16,18,32,.72)!important}

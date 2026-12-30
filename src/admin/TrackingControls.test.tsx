@@ -69,11 +69,20 @@ describe('Tracking Scripts panel', () => {
     expect(state.save).not.toHaveBeenCalled()
     expect(toggle).not.toBeChecked()
   })
-  it('turns a script off immediately without confirmation', async () => {
+  it.each(['Google Analytics', 'Google Tag Manager (GTM)', 'Hyros', 'Yespo'])('does not disable %s when confirmation is cancelled', async label => {
+    vi.mocked(window.confirm).mockReturnValue(false)
+    mount()
+    const toggle = await screen.findByRole('switch', { name: label })
+    fireEvent.click(toggle)
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining(`Turn off ${label} website-wide?`))
+    expect(state.save).not.toHaveBeenCalled()
+    expect(toggle).toBeChecked()
+  })
+  it('turns a script off after confirmation', async () => {
     mount()
     fireEvent.click(await screen.findByRole('switch', { name: 'Google Analytics' }))
     await waitFor(() => expect(state.save).toHaveBeenCalledTimes(1))
     expect(state.save.mock.calls[0]?.[0]).toEqual({ provider: 'google_analytics', enabled: false })
-    expect(window.confirm).not.toHaveBeenCalled()
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('Turn off Google Analytics website-wide?'))
   })
 })
