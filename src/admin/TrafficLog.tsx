@@ -5,6 +5,7 @@ import { supabase } from '../integrations/supabase/client'
 import type { Tables } from '../integrations/supabase/types'
 import { SOURCE_LABEL, type TrafficSource } from '../lib/trafficSource'
 import { formatDuration } from '../lib/activeTime'
+import { countryForTimezone } from '../lib/timezoneCountry'
 import { AdminSearch } from './AdminSearch'
 import { askDelete } from './Confirm'
 
@@ -48,6 +49,14 @@ export function countryCodesFor(term: string): string[] {
 /** Keeps a typed search from breaking the filter it is placed into. */
 export const logSearchTerm = (q: string) => q.replace(/[,()%*\\"]/g, ' ').trim().slice(0, 100)
 
+/** The country the visitor's time zone points to when it disagrees with the country their address reports. */
+export function timezoneConflict(row: Pick<Row, 'country' | 'timezone'>): string {
+  const zone = countryForTimezone(row.timezone)
+  const reported = (row.country || '').trim().toUpperCase()
+  if (!zone || !reported || zone === reported) return ''
+  return zone
+}
+
 const sourceLabel = (row: Row) => row.source === 'bot' ? `Bots${row.bot_reason === 'known_bot' ? ' · named crawler' : row.bot_reason === 'automation' ? ' · automated browser' : ''}` : SOURCE_LABEL[row.source as TrafficSource] || row.source || '—'
 
 export function TrafficLog() {
@@ -71,7 +80,7 @@ export function TrafficLog() {
       try {
         const settings = await supabase.from('traffic_detail_settings').select('active_until, started_by').maybeSingle()
         let query = supabase.from('traffic_detail_log').select('*', { count: 'exact' }).order('id', { ascending: false }).range((page - 1) * LOG_PAGE_SIZE, page * LOG_PAGE_SIZE - 1)
-        if (term) query = query.or([...['ip', 'path', 'user_agent', 'network', 'country', 'region', 'city', 'source', 'referrer'].map(column => `${column}.ilike.%${term}%`), ...countryCodesFor(term).map(code => `country.eq.${code}`)].join(','))
+        if (term) query = query.or([...['ip', 'path', 'user_agent', 'network', 'country', 'region', 'city', 'source', 'referrer', 'timezone'].map(column => `${column}.ilike.%${term}%`), ...countryCodesFor(term).map(code => `country.eq.${code}`)].join(','))
         const log = await query
         if (!live) return
         if (settings.error || log.error) setError(settings.error?.message || log.error?.message || 'Unable to load the traffic log.')
@@ -131,14 +140,19 @@ export function TrafficLog() {
       <div className="adm-an-scroll">
         <table className="adm-an-table adm-log-table">
           <thead><tr><th>Time (Pacific)</th><th>Page</th><th>Source</th><th className="num">Time on page</th><th>IP address</th><th>Location</th><th>Network</th><th>Browser</th><th><span className="adm-sr">Details</span></th></tr></thead>
-          <tbody>{(rows || []).map(row => <Fragment key={row.id}>
+          <tbody>{(rows || []).map(row => {
+            const conflict = timezoneConflict(row)
+            return <Fragment key={row.id}>
             <tr>
               <td className="adm-log-nowrap">{when(row.created_at)}</td>
               <td><b>{row.path || `${row.kind}:${row.slug}`}</b>{row.referrer && <small>from {row.referrer}</small>}</td>
               <td>{sourceLabel(row)}</td>
               <td className="num">{row.seconds ? formatDuration(row.seconds) : '—'}</td>
               <td>{row.ip ? <button type="button" className="adm-log-link" title="Show only this address" onClick={() => { setPage(1); setQ(row.ip || '') }}>{row.ip}</button> : '—'}</td>
-              <td>{[row.city, row.region, countryName(row.country)].filter(Boolean).join(', ') || '—'}</td>
+              <td>
+                <span>{[row.city, row.region, countryName(row.country)].filter(Boolean).join(', ') || '—'}</span>
+                {conflict && <small className="adm-log-warn">Time zone says {countryName(conflict)}</small>}
+              </td>
               <td>{row.network || '—'}</td>
               <td title={row.user_agent || ''}>{agentLabel(row.user_agent)}</td>
               <td><button type="button" className="adm-pill" aria-expanded={open === row.id} onClick={() => setOpen(open === row.id ? null : row.id)}>{open === row.id ? 'Hide' : 'Details'}</button></td>
@@ -148,7 +162,8 @@ export function TrafficLog() {
               <h4>Everything the request carried</h4>
               <pre>{JSON.stringify({ connection: row.cf, headers: row.headers }, null, 2)}</pre>
             </td></tr>}
-          </Fragment>)}</tbody>
+          </Fragment>
+          })}</tbody>
         </table>
       </div>
       {total > 0 && <nav className="adm-an-pagination" aria-label="Traffic log pagination">

@@ -1,3 +1,7 @@
+# Traffic Log time zone check
+- [x] Compare each logged view's browser time zone with the country its address reports and mark disagreements in the Location column.
+- [x] Verify in the signed-in Admin screen: a United States address with a Shanghai time zone reads "United States | Time zone says China", matching pairs show no mark, and searching "Shanghai" or "China" finds them; 131 tests pass.
+
 # Temporary Traffic Log
 - [x] Admin-started detailed per-view log (Analytics → Traffic Log) with start/stop, search, details and delete.
 - [x] Owner confirmed full IP addresses are saved in the log.
