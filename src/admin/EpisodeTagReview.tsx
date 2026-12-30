@@ -20,10 +20,11 @@ export function EpisodeTagReview({ rows, write }: Props) {
   const started = useRef(false)
   useEffect(() => {
     if (started.current || !canEdit()) return
-    started.current = true
     let active = true
     supabase.from('site_settings').select('value').eq('key', 'episode_tag_review').maybeSingle().then(async ({ data, error }) => {
       if (!active || error) return
+      if (started.current) return
+      started.current = true
       const suggestions = suggestionsOf(data?.value)
       if (!suggestions.length) return
       const episodes = KINDS.episode.base()

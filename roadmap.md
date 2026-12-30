@@ -1,5 +1,6 @@
 # One-time podcast episode tag scan
-- [ ] Scan the 115 currently untagged episodes once and stage topic/Insights suggestions for owner review, without a permanent bulk-scan button.
+- [x] Scan all 115 untagged episodes once: 113 review suggestions saved, 111 with topics and 90 with Insights; no AI failures or permanent scan button.
+- [x] Verify suggestions stage in Admin, episode tag selections display, phone layout fits and discard leaves public content unchanged; 172 tests pass.
 
 # Tracking Script containers
 - [x] Add Admin-only editable identifiers for Google Analytics, Google Tag Manager, Hyros and Yespo in Tracking Scripts.

@@ -1,4 +1,5 @@
 import { cleanup, render, waitFor } from '@testing-library/react'
+import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { EpisodeTagReview } from './EpisodeTagReview'
 
@@ -31,6 +32,13 @@ describe('one-time episode tag review', () => {
     const write = vi.fn().mockResolvedValue(true)
     render(<EpisodeTagReview rows={[]} write={write} />)
     await waitFor(() => expect(write).toHaveBeenCalledWith('feed-only-episode', { data: { topics: ['sleep'], entities: ['magnesium'] } }, 'edit'))
+  })
+
+  it('stages suggestions once under development remount checks', async () => {
+    const write = vi.fn().mockResolvedValue(true)
+    render(<StrictMode><EpisodeTagReview rows={[]} write={write} /></StrictMode>)
+    await waitFor(() => expect(stage).toHaveBeenCalledTimes(1))
+    expect(write).toHaveBeenCalledTimes(1)
   })
 
   it('does nothing when no one-time review is waiting', async () => {
