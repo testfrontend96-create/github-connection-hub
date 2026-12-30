@@ -19,6 +19,7 @@ import { rankArticleTags } from '../lib/articleTagRelevance'
 import { ArticleTags } from '../components/ArticleTags'
 import { trackFaqOpen } from '../lib/faqTracking'
 import { embeddedNewsletterLocation, newsletterEntry } from '../lib/newsletterLocation'
+import { SIGNUP_TRAP_FIELD, signupSpamReason } from '../lib/newsletterSpam'
 
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
@@ -65,12 +66,21 @@ function Share({ title, url }: { title: string; url: string }) {
   )
 }
 
+/** Off-screen field that people never see; automated form fillers complete it and give themselves away. */
+function SignupTrap() {
+  return <div className="art-news-trap" aria-hidden="true"><input type="text" name={SIGNUP_TRAP_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" /></div>
+}
+
 function useNewsletterSignup(formLocation: string) {
   const [done, setDone] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
-  const submit = async (fields: Record<string, string>) => {
+  const submit = async (fields: Record<string, string>, trap = '') => {
     if (pending) return
+    const spam = signupSpamReason(fields['email'] || '', trap)
+    // A filled trap field means an automated form filler: look successful, save nothing.
+    if (spam === 'trap') { setDone(true); return }
+    if (spam) { setError('Please enter a real email address.'); return }
     setPending(true)
     setError('')
     try {
@@ -93,8 +103,9 @@ function NewsletterTeaser({ formLocation = 'Top of article' }: { formLocation?: 
         <p>Latest articles and research to your inbox</p>
       </div>
       {done ? <p className="art-news-done" role="status">You've successfully subscribed!</p> :
-      <form className="art-news-quick" onSubmit={e => { e.preventDefault(); const email = (new FormData(e.currentTarget).get('email') as string || '').trim().slice(0, 255); void submit({ email }) }}>
+      <form className="art-news-quick" onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); const email = (f.get('email') as string || '').trim().slice(0, 255); void submit({ email }, String(f.get(SIGNUP_TRAP_FIELD) || '')) }}>
         <input type="email" name="email" required maxLength={255} aria-label="Email" placeholder="Your email" />
+        <SignupTrap />
         <button type="submit" className="art-news-jump" disabled={pending}>{pending ? 'Subscribing…' : 'Subscribe'}</button>
         {error && <p role="alert">{error}</p>}
       </form>}
@@ -108,7 +119,7 @@ function Newsletter() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const v = (k: string) => String(f.get(k) || '').trim().slice(0, 255)
-    void save({ firstName: v('firstname'), lastName: v('lastname'), email: v('user_email'), phone: v('phone') })
+    void save({ firstName: v('firstname'), lastName: v('lastname'), email: v('user_email'), phone: v('phone') }, v(SIGNUP_TRAP_FIELD))
   }
   return (
     <div className="art-news art-news--full" id="subscribe" ref={useHueTracking() as any}>
@@ -124,6 +135,7 @@ function Newsletter() {
           <label><span>Last name*</span><input type="text" name="lastname" required autoComplete="family-name" /></label>
           <label><span>Email*</span><input type="email" name="user_email" required autoComplete="email" /></label>
           <label><span>Phone number (optional)</span><input type="tel" name="phone" autoComplete="tel" /></label>
+          <SignupTrap />
         </form>
       )}
     </div>
