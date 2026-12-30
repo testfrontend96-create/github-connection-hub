@@ -1,3 +1,7 @@
+# Podcast Back navigation
+- [x] Restore Podcast search/topic choices and exact scroll position when returning from an episode with browser Back; fresh visits still start at the top.
+- [x] Verify the named episode on desktop and phone, plus topic restoration; 175 tests pass and the build is clean.
+
 # One-time podcast episode tag scan
 - [x] Scan all 115 untagged episodes once: 113 review suggestions saved, 111 with topics and 90 with Insights; no AI failures or permanent scan button.
 - [x] Verify suggestions stage in Admin, episode tag selections display, phone layout fits and discard leaves public content unchanged; 172 tests pass.

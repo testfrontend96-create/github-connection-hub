@@ -1,20 +1,54 @@
-import { useEffect, useState } from 'react'
-import { useSearchParams } from '@/lib/hubRouter'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { useLocation, useNavigationType, useSearchParams } from '@/lib/hubRouter'
 import { HubSectionNav, PageHead } from '../components/chrome'
 import { EpisodeCard } from '../components/ui'
 import { Button, MobileSearchButton, SearchField } from '../components/controls'
 import { episodes, PILLARS, T } from '../lib/data'
 import { filterEpisodes } from '../lib/browsing'
+import { readPodcastVisit, savePodcastVisit } from '../lib/podcastVisit'
+import { useHydrated } from '../lib/hydration'
 import podLogo from '../assets/biohack-your-world-logo-white.svg.asset.json'
 import { Img } from '../components/Img'
 
 export default function Podcast() {
   const [params] = useSearchParams()
-  const [query, setQuery] = useState(params.get('q') || '')
+  const { key } = useLocation()
+  const navigationType = useNavigationType()
+  // A full page load starts from the server copy; its saved visit is applied right after.
+  const hydrated = useHydrated()
+  const [saved, setSaved] = useState(() => hydrated && navigationType === 'POP' ? readPodcastVisit(sessionStorage, key) : undefined)
+  const [query, setQuery] = useState(saved?.query ?? params.get('q') ?? '')
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
-  useEffect(() => { const v = params.get('q'); if (v !== null) setQuery(v) }, [params])
-  const [topic, setTopic] = useState(() => { const t = params.get('topic'); return t && T[t] ? t : 'all' })
+  const topicParam = params.get('topic')
+  const validTopic = (value?: string | null) => value && T[value] ? value : 'all'
+  const [topic, setTopic] = useState(validTopic(saved?.topic ?? topicParam))
   const hits = filterEpisodes(episodes, query, topic)
+  useEffect(() => {
+    if (saved || navigationType !== 'POP') return
+    const visit = readPodcastVisit(sessionStorage, key)
+    if (!visit) return
+    setSaved(visit)
+    setQuery(visit.query)
+    setTopic(validTopic(visit.topic))
+    // Only on arrival: later filter changes belong to the visitor.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useLayoutEffect(() => {
+    if (!saved) return
+    window.scrollTo({ top: saved.scrollY, behavior: 'instant' })
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: saved.scrollY, behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [saved])
+  useEffect(() => {
+    const remember = () => savePodcastVisit(sessionStorage, key, { query, topic, scrollY: window.scrollY })
+    remember()
+    window.addEventListener('scroll', remember, { passive: true })
+    window.addEventListener('pagehide', remember)
+    return () => {
+      window.removeEventListener('scroll', remember)
+      window.removeEventListener('pagehide', remember)
+    }
+  }, [key, query, topic])
   return (
     <>
       <PageHead compact accent="#5757D7" title="Podcast"

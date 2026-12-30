@@ -24,7 +24,7 @@ function ScrollToTop() {
     return () => { window.history.scrollRestoration = previous }
   }, [])
   useLayoutEffect(() => {
-    if (pathname === '/blog' && navigationType === 'POP') return
+    if ((pathname === '/blog' || pathname === '/podcast') && navigationType === 'POP') return
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, key, navigationType])
   return null
