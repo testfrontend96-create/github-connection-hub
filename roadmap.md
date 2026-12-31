@@ -1,6 +1,6 @@
 # Page and image freshness
-- [x] Compare three fresh preview loads before and after background updates: title, image address and heading-only layout stayed identical; no browser errors.
-- [ ] Identify what reverted in the owner's existing preview tab; waits on the picture/title/layout answer and a hard reload of that tab. Do not change published content or layout without identifying the mismatch.
+- [x] Compare all three story cards across three fresh preview loads before and after background updates: titles and image addresses stayed identical; no browser errors. Saved lead, Blog and Podcast selections are all Latest.
+- [ ] Identify the owner's expected main, second and podcast stories; waits on their titles/pictures or screenshot. Do not replace saved selections or delete pictures before identifying the mismatch.
 - [x] Reload published content afresh, remove old browser snapshots, and prevent caching page responses while keeping immutable pictures efficient.
 - [x] Verify replaced pictures remove their previous image element; desktop and phone reloads discard stale snapshots and restore the current page and picture. All 198 tests pass; independent review found no high-severity issues.
 
