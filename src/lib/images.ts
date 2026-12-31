@@ -14,10 +14,11 @@ export function webpUrl(source?: string, maxWidth?: number): string {
   return optimized(source, maxWidth, false)
 }
 
-// Pictures uploaded in Admin sit in private storage behind signed links, which
-// the optimizer must never receive. Set this once that storage is public: their
-// unsigned public address can then be resized like any other public picture.
-export const UPLOADS_PUBLIC = false
+// Pictures uploaded in Admin are saved as signed links, which
+// the optimizer must never receive. Their storage is public, so their
+// unsigned public address is resized like any other public picture. Turn this
+// off if that storage is ever made private again.
+export const UPLOADS_PUBLIC = true
 const UPLOAD_PATH = /^\/storage\/v1\/object\/sign\/(hub-media\/.+)$/
 
 /** The unsigned public address of an Admin upload, or null when `source` is not one. */
