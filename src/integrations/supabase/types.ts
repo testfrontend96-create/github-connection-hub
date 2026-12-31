@@ -736,6 +736,14 @@ export type Database = {
         Returns: Json
       }
       hub_basic_analytics: { Args: { _days?: number }; Returns: Json }
+      hub_content_median_usage: {
+        Args: { _kind: string }
+        Returns: {
+          median_seconds: number
+          slug: string
+          views: number
+        }[]
+      }
       hub_content_usage: {
         Args: { _kind: string }
         Returns: {

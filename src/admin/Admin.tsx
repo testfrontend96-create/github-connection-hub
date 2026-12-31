@@ -39,7 +39,7 @@ import { contentFilterCounts, DEFAULT_CONTENT_FILTER, matchesContentFilter, type
 import { INITIAL_INSTAGRAM_LIMIT, INSTAGRAM_EXPAND_SIZE, nextInstagramLimit } from './instagramPagination'
 import { featureChooserFromParams, featureChooserParams } from './featureChooser'
 import { adminTabFromParams, adminTabParams, type AdminTab } from './navigation'
-import { formatTimeStatistic, formatViewStatistic, hasUsageStats } from './usageStats'
+import { formatTimeStatistic, formatViewStatistic, hasUsageStats, medianUsageTimes } from './usageStats'
 import { AdminSearch } from './AdminSearch'
 import { popularSections } from './popularSections'
 import { sortSocialPlatforms, moveSocialPlatform, dragSocialPlatform } from '../lib/socialOrder'
@@ -423,7 +423,7 @@ function RowMeta({ def, x, updated, views, time }: { def: KindDef; x: any; updat
       {isArticle ? <>{pub && <span className="adm-publish-date" data-tip="Published">{pub}</span>}{x._origin === 'edited' && <span className="adm-updated">Updated{upd && <i data-tip="Last updated">{upd}</i>}</span>}</> : pub && <span className={plainDates ? "adm-publish-date" : "adm-mpill"} data-tip="Published">{!plainDates && I.globe}{pub}</span>}
       {!isArticle && who}
       {!isArticle && def.kind !== 'episode' && views !== undefined && <span className="adm-mpill" data-tip="Page views, last 30 days">{I.eye}{formatViewStatistic(views)}</span>}
-      {time !== undefined && <span className="adm-read-time" data-tip="Average active time on page, last 30 days">{I.clock}{formatTimeStatistic(time)}</span>}
+      {time !== undefined && <span className="adm-read-time" data-tip="Median active time on page, last 30 days">{I.clock}{formatTimeStatistic(time)}</span>}
       {rest && <span className="adm-meta-rest">{rest}</span>}
     </span>
   )
@@ -513,8 +513,8 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
   const showViews = canViewCounts()
   useEffect(() => {
     if (!showViews || !hasUsageStats(def.kind)) return
-    supabase.rpc('hub_content_usage', { _kind: def.kind }).then(({ data }) => {
-      setTimes(Object.fromEntries((data || []).map(r => [r.slug, Number(r.avg_seconds) || 0])))
+    supabase.rpc('hub_content_median_usage', { _kind: def.kind }).then(({ data }) => {
+      setTimes(medianUsageTimes(data || []))
       setViews(Object.fromEntries((data || []).map(r => [r.slug, Number(r.views) || 0])))
     })
   }, [def.kind, showViews])
@@ -643,7 +643,7 @@ function ContentManager({ def, insightsTabs, embedded = false }: { def: KindDef;
             const img = def.image?.(x)
             return (
               <li key={x._slug} data-platform-slug={reorderable ? x._slug : undefined} className={'adm-row' + (platformDrag?.slug === x._slug ? ' is-dragging' : '') + (platformDrag?.target === x._slug && platformDrag.slug !== x._slug ? ' is-drag-target' : '') + (def.kind === 'article' ? ' adm-row--article' : def.kind === 'episode' ? ' adm-row--episode' : '') + (showViews ? '' : ' adm-row--no-views') + (showViews && hasUsageStats(def.kind) ? ' adm-row--stats' : '') + (x._visible ? '' : ' is-hidden')}>
-                {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug]?.toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Average active time on page, last 30 days" aria-label={times[x._slug] ? `Average active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No average active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
+                {showViews && hasUsageStats(def.kind) && <span className="adm-article-views"><span data-tip="Page views, last 30 days" aria-label={views?.[x._slug] ? `${views[x._slug]?.toLocaleString('en-US')} views, last 30 days` : 'No page views yet, last 30 days'}>{I.eye}<span className="adm-view-count">{formatViewStatistic(views?.[x._slug])}</span></span><span className="adm-read-time" data-tip="Median active time on page, last 30 days" aria-label={times[x._slug] ? `Median active time ${formatTimeStatistic(times[x._slug])}, last 30 days` : 'No median active time yet, last 30 days'}>{I.clock}{formatTimeStatistic(times[x._slug])}</span></span>}
                 {def.image && <span className="adm-thumb">{img ? <Img src={img} maxW={240} alt="" loading="lazy" /> : I.image}</span>}
                 <div className="adm-row-main adm-row-main--expand">
                   <button type="button" className="adm-row-expand" onClick={() => setExpanded(expanded === x._slug ? null : x._slug)} aria-expanded={expanded === x._slug} aria-label={`Show more details for ${def.title(x) || 'Untitled'}`} />
