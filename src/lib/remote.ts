@@ -102,12 +102,19 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number): Promis
   return { loaded, complete }
 }
 
+// The editor preview swaps changed code into the open page. That starts this
+// file afresh, so the content in use is kept on the page itself and picked up
+// again; otherwise the page would fall back to the built-in content until reloaded.
+const openPage = typeof window === 'undefined' ? null : (window as unknown as { __hubContentInUse?: Loaded })
+
 function render(loaded: Loaded) {
   const { links, ...content } = loaded
   remote = content
   rendered = loaded
+  if (openPage) openPage.__hubContentInUse = loaded
   setPlatformLinkCatalog(links)
 }
+if (openPage?.__hubContentInUse) render(openPage.__hubContentInUse)
 
 // "Most popular" shifts with every visit, so it never counts as a content change.
 // Both sides are compared as light copies: a page starts from one, and text only

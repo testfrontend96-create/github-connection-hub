@@ -36,4 +36,10 @@ describe('fresh content on reload', () => {
     expect(currentContent().rows[0]?.data['title']).toBe('First published title')
     expect(state.reads).toBe(1)
   })
+  it('keeps the content in use when the editor preview swaps this file for a changed copy', async () => {
+    await loadRemote()
+    vi.resetModules()
+    const swapped = await import('./remote')
+    expect(swapped.currentContent().rows[0]?.data['title']).toBe('First published title')
+  })
 })
