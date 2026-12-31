@@ -105,7 +105,18 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number): Promis
 // The editor preview swaps changed code into the open page. That starts this
 // file afresh, so the content in use is kept on the page itself and picked up
 // again; otherwise the page would fall back to the built-in content until reloaded.
-const openPage = typeof window === 'undefined' ? null : (window as unknown as { __hubContentInUse?: Loaded })
+const openPage = typeof window === 'undefined' ? null : (window as unknown as { __hubContentInUse?: Loaded; __hubOnReturn?: () => void })
+
+function onTabReturn() {
+  if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
+}
+/** Asks for fresh content when the visitor comes back to the tab; the newest copy of this file always answers. */
+function watchTabReturn() {
+  if (!openPage || typeof document === 'undefined') return
+  const first = !openPage.__hubOnReturn
+  openPage.__hubOnReturn = onTabReturn
+  if (first) document.addEventListener('visibilitychange', () => openPage.__hubOnReturn?.())
+}
 
 function render(loaded: Loaded) {
   const { links, ...content } = loaded
@@ -114,7 +125,10 @@ function render(loaded: Loaded) {
   if (openPage) openPage.__hubContentInUse = loaded
   setPlatformLinkCatalog(links)
 }
-if (openPage?.__hubContentInUse) render(openPage.__hubContentInUse)
+if (openPage?.__hubContentInUse) {
+  render(openPage.__hubContentInUse)
+  if (openPage.__hubOnReturn) watchTabReturn()
+}
 
 // "Most popular" shifts with every visit, so it never counts as a content change.
 // Both sides are compared as light copies: a page starts from one, and text only
@@ -182,9 +196,7 @@ export function onContentChange(listener: () => void) {
  * Built-in content is only the fallback when a service is unavailable.
  */
 export async function loadRemote(): Promise<void> {
-  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
-  })
+  watchTabReturn()
   clearSnapshot()
   try {
     const { loaded, complete } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
@@ -236,9 +248,7 @@ export function startLiveContent() {
   if (liveStarted || typeof document === 'undefined') return
   liveStarted = true
   clearSnapshot()
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
-  })
+  watchTabReturn()
   // The fresh server copy lacks the browser's own Apple lookup.
   // It is refreshed only once the page has finished loading and the browser is idle,
   // so the download never competes with the first screen's pictures and page code.

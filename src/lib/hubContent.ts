@@ -18,7 +18,10 @@ export async function loadRootData(full = false, requestContent?: HubContent): P
   return data
 }
 
-let lastApplied: HubContent | null = null
+// Kept on the page itself in the browser, so a changed copy of this file swapped in
+// by the editor preview does not adopt the page-load content again over newer content.
+const openPage = typeof window === 'undefined' ? null : (window as unknown as { __hubLastApplied?: HubContent })
+let lastApplied: HubContent | null = openPage?.__hubLastApplied ?? null
 
 /** Idempotent: call before anything reads the content lists (head data and the first draw). */
 export function applyRootData(data: RootData | undefined) {
@@ -27,5 +30,6 @@ export function applyRootData(data: RootData | undefined) {
   // (a background refresh, or the full content Admin waited for).
   if (!data || data.content === lastApplied) return
   lastApplied = data.content
+  if (openPage) openPage.__hubLastApplied = data.content
   if (adoptContent(data.content)) rebuildContent()
 }
