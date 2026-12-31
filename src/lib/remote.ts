@@ -9,6 +9,7 @@ import { APPLE_LOOKUP_URL, parseAppleLinkCatalog, setPlatformLinkCatalog, withBr
 import { clearSnapshot, contentChanged } from './remoteCache'
 import { contentDetail, slimContent, type ContentDetail, type DetailKind } from './contentWeight'
 import { checkSiteVersion } from './siteVersion'
+import { readSavedContent } from './savedContent'
 
 // A first visit waits this long for the podcast services before showing built-in episodes.
 const FIRST_VISIT_WAIT_MS = 2500
@@ -59,7 +60,7 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number, light =
   const onServer = typeof window === 'undefined'
   const [saved, feed, platform, apple] = await Promise.all([
     // Saved items, story selections, settings and the popular lists arrive in one database answer.
-    withTimeout(supabase.rpc('hub_page_content', { _light: light }), 3000),
+    withTimeout(readSavedContent(light), 3000),
     withTimeout(supabase.functions.invoke('podcast-feed', { method: 'GET' }), functionsMs),
     withTimeout(supabase.functions.invoke('platform-links', { method: 'GET' }), functionsMs),
     // Apple sometimes refuses server requests, so the browser asks Apple directly too.
@@ -202,8 +203,8 @@ export async function loadRemote(): Promise<void> {
 export type HubContent = Loaded
 
 /**
- * Each document request reads published content afresh. Never serve a previous
- * request's content and refresh it after drawing an outdated page.
+ * Public documents may reuse anonymous published content for up to 15 seconds
+ * at the serving location. Full Admin reads and browser refreshes stay uncached.
  * Pages get the light copy; `full` (Admin) gets everything.
  */
 export async function loadServerContent(_now = Date.now(), full = false): Promise<Loaded> {

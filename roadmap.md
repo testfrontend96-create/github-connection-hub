@@ -1,3 +1,8 @@
+# Short-lived public content copy
+- [x] Add anonymous-only, location-local published-content caching with the owner's 15-second maximum age; Admin and browser refreshes bypass it.
+- [x] Verify expiry, cache failures, Admin bypass and preview reloads; 209 tests pass and the independent review is clean.
+- [ ] Measure real location-cache hits and speed improvements — waits on publishing; local preview has no edge cache.
+
 # Page and image freshness
 - [x] Compare all three story cards across three fresh preview loads before and after background updates: titles and image addresses stayed identical; no browser errors. Saved lead, Blog and Podcast selections are all Latest.
 - [ ] Identify the owner's expected main, second and podcast stories; waits on their titles/pictures or screenshot. Do not replace saved selections or delete pictures before identifying the mismatch.

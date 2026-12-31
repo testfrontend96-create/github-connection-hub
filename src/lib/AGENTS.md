@@ -33,3 +33,4 @@
 - Keep the content in use, the page-load copy marker and the tab-return listener on `window` (`remote.ts`, `hubContent.ts`), because the editor preview swaps changed files into the open page and fresh module state would fall back to built-in content.
 - Read saved items, story selections, settings and popular lists through the one `hub_page_content` database function (light or full) and fetch a detail page's own item alone (`serverDetail`), because each extra database round trip delays the first byte of every page.
 - Start installed trackers only after the page's `load` event and an idle moment (`startInstalledTracking`), so their downloads never compete with the first screen.
+- Cache only anonymous light `hub_page_content` answers in the serving location's Cache API, with a strict age bound measured before the read; full Admin and browser reads bypass it, and cache unavailability falls back to a fresh read. Never cache HTML, sessions, errors or pending promises.

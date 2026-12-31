@@ -1,4 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+vi.mock('./savedContent', async () => {
+  const { supabase } = await import('../integrations/supabase/client')
+  return { readSavedContent: (light: boolean) => supabase.rpc('hub_page_content', { _light: light }) }
+})
 const state = vi.hoisted(() => ({ title: 'First published title', image: '/first.webp', reads: 0 }))
 vi.mock('../integrations/supabase/client', () => ({ supabase: {
   rpc: async (name: string) => {

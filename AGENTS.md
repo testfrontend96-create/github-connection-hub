@@ -42,7 +42,7 @@
 - Balance small editorial copy through BalancedStoryGrid's width-aware measurements, so preview clamping preserves full titles and metadata across mixed-content rows.
 - Share YouTube validation, catalog and pagination in `_shared/youtube.ts`; unconfirmed buttons open the channel.
 - Detail Hub row sits outside the fixed header, scrolling away.
-- Reloads fetch current published content; page/data responses use no-store, immutable assets stay cached, and open pages refresh in place (see `src/lib/AGENTS.md`).
+- Reloads use published content with the owner's bounded short-lived public copy; page/data responses use no-store, Admin bypasses the copy, immutable assets stay cached, and open pages refresh in place (see `src/lib/AGENTS.md`).
 - Keep automatic topic popularity in `topicPopularity.ts` and `topicRanking.ts`, backed by public aggregate RPCs over daily Hub counts; count only public topic/article navigation and refresh lists without remounting active filters, so ranking stays fresh without losing reader state.
 - Register Reports in the shared content-kind and Admin schema layers, using hidden-by-default merge and creation values, so explicit saved visibility governs every public consumer without a separate publishing path.
 - Record Hub page views through the `record-view` function (rules in its `rules.ts`, saved by the service-only `record_page_view`), with the browser's direct insert only as the outage fallback; reclassification always keeps `original_source`, and settled views are re-checked by `classify_bot_views` when Admin opens Analytics, so bot rules live on the server and stay reversible.
