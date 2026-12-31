@@ -22,7 +22,7 @@
 # Server-drawn pages
 - Pages are drawn on the server first (TanStack Start): one file per address under `src/routes/`, public pages inside the `_public` layout, Admin browser-only (`ssr: false`); import routing helpers from `hubRouter.tsx`, not the router packages, so links, history keys and query updates keep the Hub's behaviour.
 - Nothing that runs while a page is drawn may read `window`, `document`, storage or random values; use `useHydrated()` or an effect, and the root loader's seed for random picks, so the server and the browser draw the same page.
-- The server loads merged content once per instance for a short period (`loadServerContent`) and the root loader hands the browser the light copy of it (`contentWeight.ts`; Admin addresses get the full one); unknown detail slugs throw `notFound()` in the route loader so missing pages answer 404, and retired addresses redirect permanently in `beforeLoad`.
+- Each document fetches current published content (`loadServerContent`); beforeLoad passes its finished result through request context to the root loader, avoiding a second read without reusing another request's copy. The root hands the browser the light copy (`contentWeight.ts`; Admin gets the full one); unknown detail slugs throw `notFound()` and retired addresses redirect permanently.
 
 # Startup weight
 - Load built-in article bodies on demand in the article route's loader (`loadBuiltInDetail`); only Admin reads them all (`src/admin/articleDetailsAll.ts`), so an article page never downloads other articles' text.

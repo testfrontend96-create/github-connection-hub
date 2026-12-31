@@ -23,6 +23,7 @@ export function Img({ src = '', maxW, sizes, onError, ...props }: ImgHTMLAttribu
   const { src: active, ...responsive } = steps[step] ?? { src: first }
   return (
     <img
+      key={active}
       {...props}
       {...responsive}
       src={active}

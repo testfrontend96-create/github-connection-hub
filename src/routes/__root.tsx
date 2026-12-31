@@ -17,10 +17,14 @@ const UPLOAD_ORIGIN: string = import.meta.env['VITE_SUPABASE_URL'] || ''
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Admin edits and the live podcast feed are in place before any page checks or draws its content.
-  beforeLoad: async () => {
-    if (typeof window === 'undefined') applyRootData({ content: await loadServerContent(), seed: 0 })
+  beforeLoad: async ({ location }) => {
+    if (typeof window !== 'undefined') return { requestContent: undefined }
+    const full = /^\/admin(\/|$)/.test(location.pathname)
+    const requestContent = await loadServerContent(undefined, full)
+    if (!full) applyRootData({ content: requestContent, seed: 0 })
+    return { requestContent }
   },
-  loader: ({ location }) => loadRootData(/^\/admin(\/|$)/.test(location.pathname)),
+  loader: ({ location, context }) => loadRootData(/^\/admin(\/|$)/.test(location.pathname), context.requestContent),
   // The browser keeps what the server sent; newer content arrives through the background refresh.
   staleTime: Infinity,
   head: ({ loaderData }) => {

@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { HUB_MOUNTS, hubPath, mountForHost, setServerMount } from "./lib/hubAddress";
+import { freshPageResponse } from "./lib/pageFreshness";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -98,12 +99,12 @@ export default {
         const files = hostEnv(request, env)?.ASSETS;
         if (files && /\.[a-z0-9]+$/i.test(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
           const file = await files.fetch(asked);
-          if (file.status !== 404) return file;
+          if (file.status !== 404) return freshPageResponse(file);
         }
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(asked, env, ctx);
-      return mountRedirect(await normalizeCatastrophicSsrResponse(response), mount);
+      return freshPageResponse(mountRedirect(await normalizeCatastrophicSsrResponse(response), mount));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

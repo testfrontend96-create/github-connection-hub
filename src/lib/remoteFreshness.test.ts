@@ -1,0 +1,39 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+const state = vi.hoisted(() => ({ title: 'First published title', image: '/first.webp', reads: 0 }))
+vi.mock('../integrations/supabase/client', () => ({ supabase: {
+  from: (table: string) => ({ select: () => {
+    if (table === 'content_items') return { range: async () => {
+      state.reads += 1
+      return { data: [{ kind: 'article', slug: 'story', visible: true, deleted: false, sort: null, data: { title: state.title, image: state.image } }] }
+    } }
+    return Promise.resolve({ data: [] })
+  } }),
+  rpc: async () => ({ data: [] }),
+  functions: { invoke: async (name: string) => ({ data: name === 'podcast-feed' ? { episodes: [{ title: 'Episode' }] } : { links: {} } }) },
+} }))
+import { currentContent, loadRemote, loadServerContent } from './remote'
+import { REMOTE_CACHE_KEY } from './remoteCache'
+
+describe('fresh content on reload', () => {
+  beforeEach(() => {
+    state.title = 'First published title'; state.image = '/first.webp'; state.reads = 0
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}')))
+  })
+  afterEach(() => { localStorage.clear(); vi.unstubAllGlobals() })
+  it('reads newer published title and picture on consecutive document loads without waiting a minute', async () => {
+    const before = await loadServerContent()
+    state.title = 'Latest published title'; state.image = '/latest.webp'
+    const after = await loadServerContent()
+    expect(before.rows[0]?.data['title']).toBe('First published title')
+    expect(after.rows[0]?.data['title']).toBe('Latest published title')
+    expect(after.rows[0]?.data['image']).toBe('/latest.webp')
+    expect(state.reads).toBe(2)
+  })
+  it('removes old browser snapshots and starts from the published content instead', async () => {
+    localStorage.setItem(REMOTE_CACHE_KEY, JSON.stringify({ at: Date.now(), content: { rows: [{ data: { title: 'Outdated saved title' } }] } }))
+    await loadRemote()
+    expect(localStorage.getItem(REMOTE_CACHE_KEY)).toBeNull()
+    expect(currentContent().rows[0]?.data['title']).toBe('First published title')
+    expect(state.reads).toBe(1)
+  })
+})

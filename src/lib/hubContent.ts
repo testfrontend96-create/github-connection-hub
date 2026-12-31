@@ -8,12 +8,12 @@ export type RootData = {
   seed: number
 }
 
-/** Root loader: on the server, a fresh-enough full load; in the browser, what is already on screen. */
-export async function loadRootData(full = false): Promise<RootData> {
+/** Reuse only this request's beforeLoad result, never another request's copy. */
+export async function loadRootData(full = false, requestContent?: HubContent): Promise<RootData> {
   const seed = Math.floor(Math.random() * 0x7fffffff)
   if (typeof window !== 'undefined') return { content: currentContent(), seed }
   // Pages start from the light copy; Admin edits whole items and gets everything.
-  const data = { content: await loadServerContent(undefined, full), seed }
+  const data = { content: requestContent ?? await loadServerContent(undefined, full), seed }
   if (!full) applyRootData(data)
   return data
 }

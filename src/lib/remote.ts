@@ -6,7 +6,7 @@ import { recordView, viewRecord } from './viewRecorder'
 // Built-in JSON stays the base; rows here add, replace, hide or delete items.
 import { supabase } from '../integrations/supabase/client'
 import { APPLE_LOOKUP_URL, parseAppleLinkCatalog, setPlatformLinkCatalog, withBrowserAppleLinks, type PlatformCatalog } from './platformCatalog'
-import { clearSnapshot, contentChanged, readSnapshot, writeSnapshot } from './remoteCache'
+import { clearSnapshot, contentChanged } from './remoteCache'
 import { contentDetail, slimContent, type ContentDetail, type DetailKind } from './contentWeight'
 import { checkSiteVersion } from './siteVersion'
 
@@ -171,27 +171,19 @@ export function onContentChange(listener: () => void) {
 }
 
 /**
- * Loads admin edits and the live podcast feed. A returning visitor starts from
- * the copy saved on their last visit and is refreshed in the background; a
- * first visit waits briefly for the live services, then falls back to the
- * built-in content while they finish.
+ * Loads current published content, never a browser snapshot from a prior visit.
+ * Built-in content is only the fallback when a service is unavailable.
  */
 export async function loadRemote(): Promise<void> {
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
   })
-  const saved = readSnapshot<Loaded>()
-  if (saved) {
-    render(saved.content)
-    void refreshInBackground()
-    return
-  }
+  clearSnapshot()
   try {
     const { loaded, complete } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
     render(loaded)
     lastCheck = Date.now()
-    if (complete) writeSnapshot(loaded)
-    else void refreshInBackground()
+    if (!complete) void refreshInBackground()
   } catch {
     remote = EMPTY
   }
@@ -201,61 +193,25 @@ export async function loadRemote(): Promise<void> {
 // The server loads the same content the browser used to fetch before drawing,
 // so a page arrives complete. The browser then starts from that exact copy.
 
-/** How long one server instance reuses a full load before asking again. */
-const SERVER_CACHE_MS = 60 * 1000
-let serverCache: { at: number; loaded: Loaded; slim: Loaded; complete: boolean } | null = null
-const cached = (loaded: Loaded, complete: boolean) => ({ at: Date.now(), loaded, slim: slimContent(loaded), complete })
-
 export type HubContent = Loaded
 
-/** Refreshes a server copy without making the current request wait for it. */
-async function refreshServerContent(previous: Loaded, startedAt: number) {
-  try {
-    const { loaded, complete } = await fetchRemote(previous, 9000)
-    serverCache = cached(loaded, complete)
-  } catch {
-    // The timestamp also prevents the root loader's second read from starting
-    // another refresh. A failed attempt becomes eligible again immediately.
-    if (serverCache?.loaded === previous && serverCache.at === startedAt) serverCache = { ...serverCache, at: 0 }
-  }
-}
-
-async function serverCopy(now: number): Promise<{ loaded: Loaded; slim: Loaded }> {
-  if (serverCache) {
-    // A partial load is retried soon rather than kept for the full period.
-    const freshFor = serverCache.complete ? SERVER_CACHE_MS : 5000
-    if (now - serverCache.at < freshFor) return serverCache
-    // Stale-while-revalidate: the visitor gets the last good page immediately.
-    // Mark the attempt before starting it, since beforeLoad and the root loader
-    // both read this content during the same request. The refresh owns its
-    // promise; no request ever awaits another request's work.
-    const previous = serverCache
-    serverCache = { ...serverCache, at: now }
-    void refreshServerContent(previous.loaded, now)
-    return previous
-  }
-  try {
-    const { loaded, complete } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
-    serverCache = cached(loaded, complete)
-    return serverCache
-  } catch {
-    const empty = { ...EMPTY, links: {} }
-    return { loaded: empty, slim: empty }
-  }
-}
-
 /**
- * The content a server render reads: a recent load, or the built-in content when
- * the services are unreachable. Pages get the light copy; `full` (Admin) gets everything.
+ * Each document request reads published content afresh. Never serve a previous
+ * request's content and refresh it after drawing an outdated page.
+ * Pages get the light copy; `full` (Admin) gets everything.
  */
-export async function loadServerContent(now = Date.now(), full = false): Promise<Loaded> {
-  const copy = await serverCopy(now)
-  return full ? copy.loaded : copy.slim
+export async function loadServerContent(_now = Date.now(), full = false): Promise<Loaded> {
+  try {
+    const { loaded } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
+    return full ? loaded : slimContent(loaded)
+  } catch {
+    return { ...EMPTY, links: {} }
+  }
 }
 
 /** On the server: what the light copy left out for one item. */
 export const serverDetail = async (kind: DetailKind, key: string): Promise<ContentDetail> =>
-  contentDetail((await serverCopy(Date.now())).loaded, kind, key)
+  contentDetail(await loadServerContent(undefined, true), kind, key)
 
 /** What the pages are currently drawn from (the built-in content before any load). */
 export const currentContent = (): Loaded => rendered ?? { ...EMPTY, links: {} }
@@ -272,10 +228,11 @@ let liveStarted = false
 export function startLiveContent() {
   if (liveStarted || typeof document === 'undefined') return
   liveStarted = true
+  clearSnapshot()
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
   })
-  // The server copy can be up to a minute old and lacks the browser's own Apple lookup.
+  // The fresh server copy lacks the browser's own Apple lookup.
   // It is refreshed only once the page has finished loading and the browser is idle,
   // so the download never competes with the first screen's pictures and page code.
   const begin = () => {

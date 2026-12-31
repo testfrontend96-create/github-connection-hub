@@ -1,3 +1,7 @@
+# Page and image freshness
+- [x] Reload published content afresh, remove old browser snapshots, and prevent caching page responses while keeping immutable pictures efficient.
+- [x] Verify replaced pictures remove their previous image element; desktop and phone reloads discard stale snapshots and restore the current page and picture. All 198 tests pass; independent review found no high-severity issues.
+
 # Startup weight and picture sizes
 - [x] Article pages load only their own article text (was every article's text, 3.2 MB); Admin keeps all bodies in its own file.
 - [x] Homepage and card pictures offer smaller versions for small screens; picture hosts are connected early; the background content refresh waits until the page has loaded.
@@ -5,7 +9,7 @@
 - [ ] Offered, not started: stop bundling the full content library into the startup file and repeating all episodes in every page (needs pages to receive only their own content).
 
 # Homepage performance fixes
-- [x] Serve the last good server content immediately when its short cache expires, refreshing it behind the request without duplicate refreshes.
+- [x] Superseded by latest-content reloads: each document now reads published content afresh rather than serving the last server copy.
 - [x] Load the homepage lead image immediately at high priority with explicit dimensions; keep Admin styling on the Admin route only.
 - [x] Verify desktop/phone hero layout and Admin styling in the browser; all 178 app tests pass and the production build is clean, with Admin CSS referenced only by the Admin route.
 
