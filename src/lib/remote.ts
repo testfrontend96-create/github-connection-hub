@@ -174,16 +174,39 @@ let serverCache: { at: number; loaded: Loaded; complete: boolean } | null = null
 
 export type HubContent = Loaded
 
+/** Refreshes a server copy without making the current request wait for it. */
+async function refreshServerContent(previous: Loaded, startedAt: number) {
+  try {
+    const { loaded, complete } = await fetchRemote(previous, 9000)
+    serverCache = { at: Date.now(), loaded, complete }
+  } catch {
+    // The timestamp also prevents the root loader's second read from starting
+    // another refresh. A failed attempt becomes eligible again immediately.
+    if (serverCache?.loaded === previous && serverCache.at === startedAt) serverCache = { ...serverCache, at: 0 }
+  }
+}
+
 /** The content a server render reads: a recent full load, or the built-in content when the services are unreachable. */
 export async function loadServerContent(now = Date.now()): Promise<Loaded> {
-  // A partial load is retried soon rather than kept for the full period.
-  if (serverCache && now - serverCache.at < (serverCache.complete ? SERVER_CACHE_MS : 5000)) return serverCache.loaded
+  if (serverCache) {
+    // A partial load is retried soon rather than kept for the full period.
+    const freshFor = serverCache.complete ? SERVER_CACHE_MS : 5000
+    if (now - serverCache.at < freshFor) return serverCache.loaded
+    // Stale-while-revalidate: the visitor gets the last good page immediately.
+    // Mark the attempt before starting it, since beforeLoad and the root loader
+    // both read this content during the same request. The refresh owns its
+    // promise; no request ever awaits another request's work.
+    const previous = serverCache.loaded
+    serverCache = { ...serverCache, at: now }
+    void refreshServerContent(previous, now)
+    return previous
+  }
   try {
-    const { loaded, complete } = await fetchRemote(serverCache?.loaded ?? null, FIRST_VISIT_WAIT_MS)
+    const { loaded, complete } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
     serverCache = { at: Date.now(), loaded, complete }
     return loaded
   } catch {
-    return serverCache?.loaded ?? { ...EMPTY, links: {} }
+    return { ...EMPTY, links: {} }
   }
 }
 

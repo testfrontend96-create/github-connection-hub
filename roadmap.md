@@ -1,3 +1,8 @@
+# Homepage performance fixes
+- [x] Serve the last good server content immediately when its short cache expires, refreshing it behind the request without duplicate refreshes.
+- [x] Load the homepage lead image immediately at high priority with explicit dimensions; keep Admin styling on the Admin route only.
+- [x] Verify desktop/phone hero layout and Admin styling in the browser; all 178 app tests pass and the production build is clean, with Admin CSS referenced only by the Admin route.
+
 # Public Back navigation
 - [x] Restore the exact scroll position on every public page for Back/Forward by history entry; fresh navigation starts at the top.
 - [x] Verify Knowledge Base, Blog with Load more, and Podcast on desktop and phone; 178 app tests plus three Blog storage tests pass.

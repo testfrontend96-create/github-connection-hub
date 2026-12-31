@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '../lib/seo'
 import { BRAND_FAVICON } from '../lib/favicon'
 import { hubPath } from '../lib/hubAddress'
+import adminCss from '../admin/admin.css?url'
 
 // The editor is browser-only: it is never drawn on the server and its code loads on demand.
 const Admin = lazy(() => import('../admin/Admin'))
@@ -15,7 +16,10 @@ export const Route = createFileRoute('/admin')({
       { name: 'description', content: DEFAULT_DESCRIPTION },
       { name: 'robots', content: 'noindex, nofollow' },
     ],
-    links: [{ rel: 'icon', type: 'image/webp', href: hubPath(BRAND_FAVICON) }],
+    links: [
+      { rel: 'icon', type: 'image/webp', href: hubPath(BRAND_FAVICON) },
+      { rel: 'stylesheet', href: hubPath(adminCss) },
+    ],
   }),
   pendingComponent: AdminLoading,
   component: AdminPage,

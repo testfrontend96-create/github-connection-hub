@@ -3,7 +3,6 @@ import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
 import hubCss from '../hub.css?url'
 import overridesCss from '../overrides.css?url'
-import adminCss from '../admin/admin.css?url'
 import { ADMIN_RETURN_KEY, hubBase, hubPath } from '../lib/hubAddress'
 import { applyRootData, loadRootData } from '../lib/hubContent'
 import { loadServerContent, startLiveContent } from '../lib/remote'
@@ -38,7 +37,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: 'preconnect', href: 'https://images.weserv.nl', crossOrigin: 'anonymous' },
         { rel: 'stylesheet', href: hubPath(hubCss) },
         { rel: 'stylesheet', href: hubPath(overridesCss) },
-        { rel: 'stylesheet', href: hubPath(adminCss) },
       ],
       scripts: [
         { children: CONSENT_DEFAULTS_SCRIPT },

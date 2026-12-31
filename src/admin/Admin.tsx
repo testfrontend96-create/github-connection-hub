@@ -42,7 +42,6 @@ import { AdminSearch } from './AdminSearch'
 import { popularSections } from './popularSections'
 import { sortSocialPlatforms, moveSocialPlatform, dragSocialPlatform } from '../lib/socialOrder'
 import { H, instagram, instagramTop } from '../lib/data'
-import './admin.css'
 
 const OWNER = 'mykyta.b@biohackers.world'
 const saved = () => window.dispatchEvent(new Event('hub-admin-saved'))
