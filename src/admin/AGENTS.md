@@ -9,3 +9,5 @@
 - One-time episode tag reviews use the non-public `site_settings` key `episode_tag_review`; `EpisodeTagReview` stages its suggestions and stages deletion of that payload with the same Publish changes, so no permanent bulk-scan button is needed.
 - Both mention scans judge by meaning: the in-browser scan adds an entry when several distinct related ideas from `src/lib/mentionConcepts.ts` appear (one stray phrase never tags), and the AI scan receives each entry's description; add related ideas there when a new entry should be found without its name.
 - Knowledge Base entries use the same `RichBody` editor and block list as articles (`blocks` on the entry, rendered by the article `Block`); `src/lib/entryBody.ts` upgrades older saved `sections` on read (`upgradeRows`), so no saved row needs rewriting. Blog-only promo boxes are hidden for entries.
+
+- Page Performance runs same-origin visible browser samples, not simulated Lighthouse tests; keep historical lab comparisons separate and persist bounded history in Admin-only `page_performance_runs`, so scores and timing methods are never misrepresented.

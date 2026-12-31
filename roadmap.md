@@ -341,3 +341,8 @@
 - [ ] Main homepage picture for phones: waits on public storage being allowed in workspace Settings → Data (still refused Dec 30); then set `UPLOADS_PUBLIC`.
 - [ ] Re-measure live speed after the owner publishes.
 
+
+# Analytics Page Performance
+- [x] Add prior mobile/desktop comparisons with percentages.
+- [x] Add repeatable browser benchmarks, private saved history and Google PageSpeed link.
+- [x] Verify real benchmark saving/reload, failure/retry paths, Admin-only policies and desktop/phone layout; independent review is clean.

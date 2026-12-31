@@ -267,6 +267,13 @@
       "when": 1798655488621,
       "tag": "0037_tracking_script_containers",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798686722858,
+      "tag": "0038_page_performance_runs",
+      "breakpoints": true
     }
   ]
 }

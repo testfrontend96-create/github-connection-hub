@@ -317,6 +317,31 @@ export type Database = {
         }
         Relationships: []
       }
+      page_performance_runs: {
+        Row: {
+          created_at: string
+          id: string
+          metrics: NonNullable<Json>
+          url: string
+          width: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          metrics: NonNullable<Json>
+          url: string
+          width: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          metrics?: NonNullable<Json>
+          url?: string
+          width?: number
+        }
+        Relationships: []
+      }
       page_time: {
         Row: {
           id: number

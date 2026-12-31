@@ -107,7 +107,7 @@
 
 /* cards & lists */
 .adm-card{border:1px solid var(--a-line);background:rgba(16,18,32,.025);border-radius:22px;padding:12px 24px 24px;margin-bottom:18px}
-.adm-analytics-tabs{display:flex;align-items:stretch;gap:4px;max-width:100%;margin-bottom:-1px;position:relative;z-index:1}
+.adm-analytics-tabs{display:flex;align-items:stretch;gap:4px;max-width:100%;overflow-x:auto;margin-bottom:-1px;position:relative;z-index:1}
 .adm-analytics-tabs button{display:flex;align-items:center;white-space:nowrap;height:38px;padding:8px 16px;font-size:15px;font-weight:400;line-height:1.5;justify-content:center;border:1px solid var(--a-line);border-radius:14px 14px 0 0;background:var(--a-panel);color:var(--a-muted)}
 .adm-analytics-tabs button.is-on{background:#f9f9fa;color:var(--a-text);border-bottom-color:#f9f9fa}
 .adm-analytics-tabs button:focus-visible{outline:2px solid var(--a-accent);outline-offset:-4px}
@@ -769,3 +769,12 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-episode-tag-fields{display:grid;gap:18px;margin-top:14px}
 .adm-episode-tag-field{min-width:0}
 .adm-episode-tag-field>.adm-label{display:block;margin-bottom:8px}
+
+/* Page Performance: reuse Analytics tables and rhythm. */
+.adm-perf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.adm-performance .adm-hint{margin-top:12px}
+.adm-performance details{margin-top:16px}
+.adm-performance summary{cursor:pointer;font-size:13px}
+.adm-performance .adm-perf-better{color:#217545}
+.adm-performance .adm-perf-worse{color:#aa3a30}
+.adm-performance .adm-seg{flex-wrap:wrap;height:auto}
