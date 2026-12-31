@@ -11,6 +11,7 @@ import { KINDS, upgradeRows, defaultContentVisibility, type Kind } from '../lib/
 import { mergeRows, keyOf } from '../lib/overrides'
 import type { ContentRow, HomeFeature } from '../lib/remote'
 import { builtInDetail } from './articleDetailsAll'
+import { provideWholeEntries } from './entryDetailsAll'
 import { mergeArticleDetail } from '../lib/articleDetailMerge'
 import { KIND_DEFS, getPath, setPath, type KindDef } from './schemas'
 import { FieldInput, Modal } from './fields'
@@ -42,6 +43,8 @@ import { AdminSearch } from './AdminSearch'
 import { popularSections } from './popularSections'
 import { sortSocialPlatforms, moveSocialPlatform, dragSocialPlatform } from '../lib/socialOrder'
 import { H, instagram, instagramTop } from '../lib/data'
+
+provideWholeEntries()
 
 const OWNER = 'mykyta.b@biohackers.world'
 const saved = () => window.dispatchEvent(new Event('hub-admin-saved'))

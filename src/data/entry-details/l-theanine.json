@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Amino acid from tea (Camellia sinensis)"
+    },
+    {
+      "label": "Typical dose",
+      "value": "100 to 200 mg"
+    },
+    {
+      "label": "Onset",
+      "value": "About 30 to 60 minutes"
+    },
+    {
+      "label": "Common pairing",
+      "value": "Roughly 2 parts L-theanine to 1 part caffeine"
+    },
+    {
+      "label": "In a cup of green tea",
+      "value": "About 10 to 25 mg"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "L-theanine crosses into the brain and increases alpha brain waves, the pattern seen in relaxed wakefulness. Trials show small reductions in stress and anxiety ratings and modest improvements in attention tasks."
+    },
+    {
+      "t": "p",
+      "text": "Combined with caffeine it tends to improve focus and accuracy while reducing the jitteriness caffeine can cause. Evidence for sleep is more limited: it may help people fall asleep more calmly, not act as a sedative."
+    },
+    {
+      "t": "h2",
+      "text": "How people use it",
+      "id": "how-people-use-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "With morning coffee, 100 to 200 mg to take the edge off caffeine.",
+        "Before a stressful task for calmer concentration.",
+        "In the evening, 200 mg as part of a wind-down routine.",
+        "Through several cups of green tea across the day."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Well tolerated in studies at usual doses.",
+        "May lower blood pressure slightly; check with a clinician if you take blood pressure medicine.",
+        "Safety data in pregnancy and breastfeeding are limited.",
+        "Choose products tested by an independent lab."
+      ]
+    }
+  ]
+}

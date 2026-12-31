@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Sleep architecture stage (N3)"
+    },
+    {
+      "label": "Typical amount",
+      "value": "13–23 percent of total sleep in healthy adults"
+    },
+    {
+      "label": "When it occurs",
+      "value": "Predominantly in the first half of the night"
+    },
+    {
+      "label": "Measured by",
+      "value": "Polysomnography (gold standard); wearables estimate it"
+    },
+    {
+      "label": "Declines with",
+      "value": "Age, alcohol, late eating, elevated evening temperature"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why deep sleep matters",
+      "id": "why-deep-sleep-matters"
+    },
+    {
+      "t": "p",
+      "text": "During slow-wave sleep the brain shifts into large synchronised waves, growth hormone pulses, and the glymphatic system increases clearance of metabolic byproducts including beta-amyloid. This is the physiological basis for the link between long-term poor sleep and neurodegenerative risk."
+    },
+    {
+      "t": "p",
+      "text": "Because deep sleep is concentrated early in the night, going to bed two hours late does not simply shorten sleep evenly — it disproportionately cuts deep sleep, while sleeping in disproportionately preserves REM."
+    },
+    {
+      "t": "h2",
+      "text": "What reduces deep sleep",
+      "id": "what-reduces-deep-sleep"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Alcohol — sedates initially, then fragments the second half of the night and suppresses REM.",
+        "Late large meals, which keep core temperature and digestive activity elevated.",
+        "A warm bedroom; core temperature must fall to initiate and sustain slow-wave sleep.",
+        "Caffeine consumed within eight to ten hours of bed, even when sleep onset feels unaffected.",
+        "Inconsistent sleep timing, which flattens circadian amplitude."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "A note on wearable accuracy",
+      "id": "a-note-on-wearable-accuracy"
+    },
+    {
+      "t": "p",
+      "text": "Consumer wearables infer sleep stages from heart rate, movement and temperature rather than measuring brain activity. Stage-level accuracy against polysomnography is moderate — good enough to track your own trends, not good enough to treat a single night as a clinical measurement."
+    },
+    {
+      "t": "p",
+      "text": "Use the trend line. If your deep sleep average rises over three weeks after you move dinner earlier, that is a usable signal."
+    }
+  ]
+}

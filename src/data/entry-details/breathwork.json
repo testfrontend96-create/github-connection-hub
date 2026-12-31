@@ -1,0 +1,53 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Autonomic regulation protocol"
+    },
+    {
+      "label": "Resonance frequency",
+      "value": "Roughly 5–6 breaths per minute"
+    },
+    {
+      "label": "Session length",
+      "value": "5–20 minutes"
+    },
+    {
+      "label": "Fastest-acting on",
+      "value": "HRV, subjective anxiety, sleep onset"
+    },
+    {
+      "label": "Safety note",
+      "value": "Never practise breath-holding in or near water"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why slow breathing works",
+      "id": "why-slow-breathing-works"
+    },
+    {
+      "t": "p",
+      "text": "Breathing at about six breaths per minute synchronises the natural oscillations in heart rate and blood pressure, producing a resonance effect that maximises heart rate variability. This is direct, measurable vagal stimulation, and it is available for free in five minutes."
+    },
+    {
+      "t": "p",
+      "text": "Extending the exhale relative to the inhale is the key variable. Exhalation activates parasympathetic output; a longer exhale shifts the balance toward rest."
+    },
+    {
+      "t": "h2",
+      "text": "Three protocols worth knowing",
+      "id": "three-protocols-worth-knowing"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Resonance breathing — inhale 4 seconds, exhale 6 seconds, for 5 to 20 minutes. The best general-purpose practice.",
+        "Cyclic sighing — a double inhale through the nose followed by a long exhale. In a controlled trial it outperformed mindfulness meditation for daily mood improvement over one month.",
+        "Box breathing — equal counts of inhale, hold, exhale, hold. Widely used for acute stress and pre-performance focus.",
+        "Rapid hyperventilation styles produce a very different, sympathetic response. They can be useful but are not relaxation practices, and must never be done in water."
+      ]
+    }
+  ]
+}

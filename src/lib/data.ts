@@ -33,7 +33,7 @@ import instagramNovember9 from '../assets/instagram/DfihBiqDfu5.webp.asset.json'
 import { KINDS, upgradeRows, defaultContentVisibility, type Kind } from './contentKinds'
 import { mergeRows, strip } from './overrides'
 import { sortSocialPlatforms } from './socialOrder'
-import { remoteRows } from './remote'
+import { contentIsSlim, remoteRows } from './remote'
 import { guideUrl } from './browsing'
 import { sentenceCase } from './sentenceCase'
 import { rankTopics } from './topicPopularity'
@@ -89,8 +89,13 @@ export const SUB_TOPICS: [string, string][] = []
 const fill = <X,>(target: X[], items: X[]) => { target.length = 0; for (const item of items) target.push(item) }
 const refill = (target: Record<string, Any>, items: Record<string, Any>) => { for (const k of Object.keys(target)) delete target[k]; Object.assign(target, items) }
 
+let builtSlim = false
+/** True while the lists were built from the light copy (contentWeight.ts). */
+export const listsAreSlim = () => builtSlim
+
 /** Builds every list from the built-in content plus the live content loaded so far. */
 export function rebuildContent() {
+  builtSlim = contentIsSlim()
   fill(topics, live('topic').filter((t: Any) => !RETIRED.has(t['slug'])))
   fill(entities, live('entity'))
   // An entry added in Admin without a "Last updated" date takes the day it was saved, so date lines never break.

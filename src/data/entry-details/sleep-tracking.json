@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Wearables, under-mattress sensors and phone apps"
+    },
+    {
+      "label": "Signals used",
+      "value": "Movement, heart rate, heart rate variability, temperature, sound"
+    },
+    {
+      "label": "Most reliable outputs",
+      "value": "Total sleep time, bedtime and wake time consistency"
+    },
+    {
+      "label": "Least reliable outputs",
+      "value": "Minutes in each sleep stage"
+    },
+    {
+      "label": "Clinical standard",
+      "value": "A sleep study (polysomnography)"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What trackers can tell you",
+      "id": "what-trackers-can-tell-you"
+    },
+    {
+      "t": "p",
+      "text": "Consumer devices infer sleep from movement and heart signals, not from brain activity. Compared with laboratory sleep studies, the better wearables detect sleep versus wake well but tend to miss quiet wakefulness and misjudge stages."
+    },
+    {
+      "t": "p",
+      "text": "That is enough to answer useful questions: how regular your schedule is, how much time you actually spend asleep, and whether late caffeine, alcohol or evening exercise change your nights. Phone-only apps that rely on the microphone or mattress movement are the least accurate."
+    },
+    {
+      "t": "h2",
+      "text": "Using the data well",
+      "id": "using-the-data-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Watch weekly averages, not single nights.",
+        "Track sleep duration and consistency before worrying about stages.",
+        "Test one change at a time for a week or two.",
+        "Compare the numbers with how you feel during the day."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Limits to keep in mind",
+      "id": "limits-to-keep-in-mind"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Worrying about scores can itself worsen sleep, sometimes called orthosomnia.",
+        "Trackers cannot diagnose sleep apnea or insomnia.",
+        "Loud snoring, gasping or persistent daytime sleepiness needs a medical assessment.",
+        "Take a break from tracking if it raises anxiety."
+      ]
+    }
+  ]
+}

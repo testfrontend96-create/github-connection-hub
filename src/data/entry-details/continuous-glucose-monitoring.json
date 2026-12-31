@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Measurement tool"
+    },
+    {
+      "label": "Wear period",
+      "value": "10–14 days per sensor"
+    },
+    {
+      "label": "Measures",
+      "value": "Interstitial glucose, lagging blood glucose by 5–15 minutes"
+    },
+    {
+      "label": "Best use",
+      "value": "A time-limited experiment to learn your own responses"
+    },
+    {
+      "label": "Caution",
+      "value": "Non-diabetic reference ranges are not well established"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it is genuinely good for",
+      "id": "what-it-is-genuinely-good-for"
+    },
+    {
+      "t": "p",
+      "text": "A CGM turns abstract nutrition advice into personal feedback. You learn that your oats spike you but your colleague oats do not, that a ten minute walk after dinner flattens the curve, that a poor night of sleep raises your whole next-day baseline."
+    },
+    {
+      "t": "p",
+      "text": "Those are durable lessons. Most people extract them within two weeks and do not need to keep wearing a sensor."
+    },
+    {
+      "t": "h2",
+      "text": "How to run a useful two-week experiment",
+      "id": "how-to-run-a-useful-two-week-experiment"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Week one: eat normally, change nothing, and simply record. You need a baseline.",
+        "Week two: test one variable at a time — meal order, a post-meal walk, an earlier dinner, swapping a specific food.",
+        "Log sleep and training alongside, because both shift the whole glucose curve.",
+        "Look at the area under the curve and the return-to-baseline time, not just the peak height.",
+        "Repeat any surprising result before you act on it. Sensor noise is real."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "The over-interpretation trap",
+      "id": "the-over-interpretation-trap"
+    },
+    {
+      "t": "p",
+      "text": "Healthy people have glucose excursions. A rise after a meal is normal physiology, not damage. There is no agreed evidence base defining optimal non-diabetic CGM ranges, which means much of the advice built on them is extrapolation."
+    },
+    {
+      "t": "p",
+      "text": "Avoiding every spike can push people toward unnecessarily restrictive eating. Judge by trends, and by whether the underlying blood markers improve."
+    }
+  ]
+}

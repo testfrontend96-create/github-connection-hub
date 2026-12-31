@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Essential polyunsaturated fatty acids"
+    },
+    {
+      "label": "Typical dose",
+      "value": "1–2 g combined EPA + DHA per day"
+    },
+    {
+      "label": "Food sources",
+      "value": "Oily fish, algae, (ALA from flax, chia, walnuts)"
+    },
+    {
+      "label": "Tested by",
+      "value": "Omega-3 Index (target above 8 percent)"
+    },
+    {
+      "label": "Note",
+      "value": "Plant ALA converts to EPA/DHA at a very low rate"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why the ratio matters",
+      "id": "why-the-ratio-matters"
+    },
+    {
+      "t": "p",
+      "text": "Modern diets deliver far more omega-6 than omega-3. Both families compete for the same enzymes, and the balance shifts which signalling molecules your body produces — those that initiate inflammation, or those that resolve it. Raising omega-3 intake shifts membrane composition over a period of months, not days."
+    },
+    {
+      "t": "p",
+      "text": "The Omega-3 Index measures EPA and DHA as a percentage of red blood cell fatty acids and is the most informative single test. Levels below 4 percent are associated with elevated cardiovascular risk in observational data."
+    },
+    {
+      "t": "h2",
+      "text": "What the evidence supports",
+      "id": "what-the-evidence-supports"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Triglyceride reduction — consistent and dose-dependent, the strongest finding.",
+        "Cognitive and mood support — moderate evidence, strongest for EPA-dominant formulas in depressive symptoms.",
+        "Exercise recovery — reduced muscle soreness and inflammatory markers in several trials.",
+        "Cardiovascular events — mixed results across large trials, with dose and formulation likely explaining much of the disagreement."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Choosing a supplement",
+      "id": "choosing-a-supplement"
+    },
+    {
+      "t": "p",
+      "text": "Read the label for the EPA and DHA content rather than the total fish oil weight; a 1000 mg capsule often contains only 300 mg of actual omega-3. Triglyceride and re-esterified triglyceride forms absorb somewhat better than ethyl esters."
+    },
+    {
+      "t": "p",
+      "text": "Oxidation is a real issue. Rancid fish oil is common. Store it cold, buy from suppliers publishing oxidation values, and stop if capsules smell strongly."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Cellular process"
+    },
+    {
+      "label": "Nobel Prize",
+      "value": "Yoshinori Ohsumi, 2016"
+    },
+    {
+      "label": "Triggered by",
+      "value": "Energy restriction, exercise, low insulin, some stressors"
+    },
+    {
+      "label": "Suppressed by",
+      "value": "mTOR activation — feeding, particularly protein"
+    },
+    {
+      "label": "Human measurement",
+      "value": "Very difficult; no reliable consumer test exists"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "Cells accumulate damaged proteins and worn-out organelles. Autophagy tags and delivers them to lysosomes for breakdown, and the components are reused. Mitophagy, the selective version for mitochondria, is particularly relevant to aging because damaged mitochondria leak reactive oxygen species."
+    },
+    {
+      "t": "p",
+      "text": "In yeast, worms and mice, enhancing autophagy extends lifespan. That is a robust finding and the reason the field matters."
+    },
+    {
+      "t": "h2",
+      "text": "The claim that runs ahead of the evidence",
+      "id": "the-claim-that-runs-ahead-of-the-evidence"
+    },
+    {
+      "t": "p",
+      "text": "You will frequently read that autophagy switches on at a specific number of fasting hours. That number does not come from human data. Most of the timing claims are extrapolated from rodents, whose metabolic rate is several times higher — a mouse fasting 24 hours is not equivalent to a human fasting 24 hours."
+    },
+    {
+      "t": "p",
+      "text": "Measuring autophagy in a living human is genuinely hard. It requires tissue biopsy and markers that are difficult to interpret. Anyone giving you a precise hour count is going beyond what is known."
+    },
+    {
+      "t": "h2",
+      "text": "What reliably increases it",
+      "id": "what-reliably-increases-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Exercise — one of the best-documented autophagy stimuli in human tissue.",
+        "Energy restriction over days, rather than a specific fasting hour.",
+        "Sleep, during which brain clearance processes are most active.",
+        "Some evidence for heat stress and for specific compounds such as spermidine, though human outcome data is limited."
+      ]
+    }
+  ]
+}

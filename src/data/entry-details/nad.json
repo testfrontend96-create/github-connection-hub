@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Coenzyme"
+    },
+    {
+      "label": "Core roles",
+      "value": "Energy metabolism, DNA repair, sirtuin activity"
+    },
+    {
+      "label": "Age-related change",
+      "value": "Declines substantially across tissues with age"
+    },
+    {
+      "label": "Raised by",
+      "value": "NMN, NR, niacin, exercise, fasting"
+    },
+    {
+      "label": "Depleted by",
+      "value": "DNA damage, chronic inflammation, alcohol"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "The two jobs of NAD+",
+      "id": "the-two-jobs-of-nad"
+    },
+    {
+      "t": "p",
+      "text": "The first job is metabolic. NAD+ cycles between its oxidised and reduced forms to shuttle electrons through glycolysis, the citric acid cycle and oxidative phosphorylation. Without it, mitochondria cannot convert fuel into ATP."
+    },
+    {
+      "t": "p",
+      "text": "The second job is regulatory. Sirtuins — enzymes linked to stress resistance and metabolic control — consume NAD+ to function, as do PARP enzymes that repair damaged DNA. When DNA damage is high, PARP activity drains the NAD+ pool, which is one proposed link between accumulated damage and metabolic decline."
+    },
+    {
+      "t": "h2",
+      "text": "Raising NAD+ without a supplement",
+      "id": "raising-nad-without-a-supplement"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Exercise, particularly endurance work, upregulates the enzymes of the NAD+ salvage pathway.",
+        "Fasting and energy restriction increase the NAD+ to NADH ratio.",
+        "Reducing alcohol intake removes a significant NAD+ consumer.",
+        "Sleep and circadian alignment matter — NAD+ synthesis follows a daily rhythm."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Where the uncertainty sits",
+      "id": "where-the-uncertainty-sits"
+    },
+    {
+      "t": "p",
+      "text": "That NAD+ declines with age is not in dispute. What is in dispute is whether raising circulating NAD+ with an oral precursor restores function inside the specific tissues that matter, and whether that produces a health benefit you would notice."
+    },
+    {
+      "t": "p",
+      "text": "This is the central open question of the NAD+ field, and it is why the Hub grades NAD+ biology as strong but NAD+ supplements as emerging."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Foundational concept"
+    },
+    {
+      "label": "Master clock",
+      "value": "Suprachiasmatic nucleus in the hypothalamus"
+    },
+    {
+      "label": "Primary input",
+      "value": "Light detected by retinal ganglion cells"
+    },
+    {
+      "label": "Peripheral clocks",
+      "value": "Liver, gut, muscle — entrained partly by meal timing"
+    },
+    {
+      "label": "Consequence of misalignment",
+      "value": "Impaired glucose control, mood, and sleep quality"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "One master clock, many local clocks",
+      "id": "one-master-clock-many-local-clocks"
+    },
+    {
+      "t": "p",
+      "text": "The suprachiasmatic nucleus keeps time using light signals from specialised retinal cells that respond to blue-weighted wavelengths. It then coordinates clocks in nearly every tissue — liver, pancreas, gut, muscle, immune cells."
+    },
+    {
+      "t": "p",
+      "text": "Those peripheral clocks are also entrained by feeding. Eat at a time that contradicts the light signal — a large meal at midnight — and the central and peripheral clocks fall out of phase. This internal desynchrony is a plausible mechanism behind the metabolic problems seen in shift workers."
+    },
+    {
+      "t": "h2",
+      "text": "Why light timing dominates",
+      "id": "why-light-timing-dominates"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Morning outdoor light advances the clock and sets melatonin onset roughly 14 to 16 hours later.",
+        "Evening bright light delays the clock and suppresses melatonin.",
+        "Indoor lighting is dim by biological standards — often 100 to 500 lux against 10,000 or more outdoors.",
+        "The effect is dose-dependent on intensity, duration and timing, and consistency compounds it."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Chronotype is real, but flexible",
+      "id": "chronotype-is-real-but-flexible"
+    },
+    {
+      "t": "p",
+      "text": "Genuine chronotype variation exists and is partly genetic. Forcing a late chronotype into an early schedule produces social jetlag with real metabolic and mood consequences."
+    },
+    {
+      "t": "p",
+      "text": "That said, most self-described night owls are dealing with a delayed phase driven by bright evenings and dark mornings — which is reversible with light timing rather than fixed by genetics."
+    }
+  ]
+}

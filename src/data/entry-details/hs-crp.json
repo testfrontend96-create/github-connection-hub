@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Inflammation marker"
+    },
+    {
+      "label": "Low risk",
+      "value": "Below 1.0 mg/L"
+    },
+    {
+      "label": "Average risk",
+      "value": "1.0–3.0 mg/L"
+    },
+    {
+      "label": "High risk",
+      "value": "Above 3.0 mg/L"
+    },
+    {
+      "label": "Caution",
+      "value": "Acute infection or hard training can spike it temporarily"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Acute versus chronic signal",
+      "id": "acute-versus-chronic-signal"
+    },
+    {
+      "t": "p",
+      "text": "CRP rises sharply during infection — values in the tens or hundreds are an acute-phase response, not a longevity signal. The marker of interest here is the persistent low-grade elevation between 1 and 3 mg/L or above, measured when you are well."
+    },
+    {
+      "t": "p",
+      "text": "That chronic elevation is what the term inflammaging describes: a slow background inflammatory tone that increases with age and correlates with most age-related disease."
+    },
+    {
+      "t": "h2",
+      "text": "Testing correctly",
+      "id": "testing-correctly"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Do not test within two weeks of an infection, vaccination or injury.",
+        "Avoid testing within 48 hours of an unusually hard training session.",
+        "Repeat at least twice, several weeks apart, before drawing conclusions.",
+        "Interpret alongside ApoB, fasting insulin and body composition, not alone."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "What lowers chronic inflammation",
+      "id": "what-lowers-chronic-inflammation"
+    },
+    {
+      "t": "p",
+      "text": "The interventions that work are unglamorous: reducing visceral fat, sleeping adequately, regular aerobic exercise, adequate omega-3 intake, treating periodontal disease, and moderating alcohol."
+    },
+    {
+      "t": "p",
+      "text": "Sauna use has some of the more interesting supporting data, with observational cohorts linking frequent use to lower inflammatory markers and cardiovascular mortality."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Home air filtration device"
+    },
+    {
+      "label": "Filter to look for",
+      "value": "True HEPA, which captures 99.97 percent of particles 0.3 micrometres in size"
+    },
+    {
+      "label": "Key specification",
+      "value": "CADR — clean air delivery rate"
+    },
+    {
+      "label": "Sizing rule",
+      "value": "A smoke CADR of at least two-thirds of the room's area in square feet"
+    },
+    {
+      "label": "Avoid",
+      "value": "Ozone generators and ionisers that produce ozone"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does and does not do",
+      "id": "what-it-does-and-does-not-do"
+    },
+    {
+      "t": "p",
+      "text": "HEPA filters trap the fine particles (PM2.5) most strongly linked with heart and lung disease, along with pollen, mould spores and pet dander. Trials in homes show indoor particle levels falling by around half or more, with small improvements in blood pressure and allergy and asthma symptoms."
+    },
+    {
+      "t": "p",
+      "text": "A particle filter does not remove gases. Odours and chemical vapours need a substantial activated carbon filter, and carbon dioxide and radon need ventilation. A purifier adds to opening windows and using an extractor fan; it does not replace them."
+    },
+    {
+      "t": "h2",
+      "text": "Choosing one",
+      "id": "choosing-one"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Match the CADR to the room: for a 300 square foot room, look for a smoke CADR of about 200 or more.",
+        "Choose a simple mechanical HEPA filter over models that rely on ionisation, UV or 'plasma'.",
+        "Check noise at the setting you will actually use, especially for a bedroom.",
+        "Look up the price and lifespan of replacement filters before buying.",
+        "Add an activated carbon stage if smoke or odours are a concern."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Getting the most from it",
+      "id": "getting-the-most-from-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Put it in the room where you spend the most time — for most people, the bedroom.",
+        "Keep doors and windows closed while it runs.",
+        "Run it continuously on a low or automatic setting rather than in short bursts.",
+        "Leave space around it for airflow.",
+        "Replace filters on schedule; a clogged filter moves little air.",
+        "Turn it up during cooking, wildfire smoke and pollen season."
+      ]
+    }
+  ]
+}

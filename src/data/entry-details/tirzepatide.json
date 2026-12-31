@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Prescription dual GIP and GLP-1 receptor agonist"
+    },
+    {
+      "label": "Brand names",
+      "value": "Mounjaro (type 2 diabetes) and Zepbound (weight management)"
+    },
+    {
+      "label": "How it is taken",
+      "value": "Injection under the skin once a week, with the dose raised gradually"
+    },
+    {
+      "label": "Average weight loss",
+      "value": "About 21 percent at the top dose over 72 weeks in the SURMOUNT-1 trial"
+    },
+    {
+      "label": "Not for",
+      "value": "People with a personal or family history of medullary thyroid cancer or MEN2; not for use in pregnancy"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "GLP-1 and GIP are hormones released by the gut after eating. Tirzepatide activates the receptors for both: it slows stomach emptying, reduces appetite and food cravings through the brain, and helps the pancreas release insulin when blood sugar is high."
+    },
+    {
+      "t": "p",
+      "text": "In the SURMOUNT-1 trial, adults with obesity lost an average of about 15 to 21 percent of body weight over 72 weeks, depending on dose, alongside diet and exercise advice. Blood pressure, blood sugar, triglycerides and sleep apnoea also improved. Trials reporting its effect on heart attacks and strokes are still being completed and published."
+    },
+    {
+      "t": "h2",
+      "text": "Side effects and risks",
+      "id": "side-effects-and-risks"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Nausea, diarrhoea, constipation and vomiting are common, mostly while the dose is being increased.",
+        "Less common but serious: pancreatitis, gallbladder problems and worsening of diabetic eye disease.",
+        "It carries a warning about thyroid C-cell tumours seen in rodents.",
+        "It can make oral contraceptives less reliable around dose changes.",
+        "Fast weight loss includes muscle as well as fat."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using it well",
+      "id": "using-it-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "It is a prescription medicine: obtain it only from a licensed prescriber and pharmacy, never from unregulated online sellers.",
+        "Eat enough protein and do resistance training to protect muscle.",
+        "Smaller meals, less fat and plenty of fluid ease stomach side effects.",
+        "In the SURMOUNT-4 trial, people who stopped regained much of the weight within a year, so it works as long-term treatment.",
+        "Sleep, activity and food quality still shape how well you do."
+      ]
+    }
+  ]
+}

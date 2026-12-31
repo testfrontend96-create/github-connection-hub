@@ -30,11 +30,17 @@ const hackerBase = (() => {
   return list
 })()
 
+// Built-in entry bodies live outside the startup code (entryDetails.ts). Admin,
+// which edits whole entries, supplies them here; public pages never do.
+let entryBody: ((slug: string) => Any | undefined) | null = null
+export const provideEntryBodies = (read: (slug: string) => Any | undefined) => { entryBody = read }
+const withBody = (e: Any): Any => ({ ...e, ...(entryBody?.(e['slug']) ?? {}) })
+
 export const KINDS = {
   report: { base: () => clone(reportsRaw as Any[]), key: (x: Any) => x['slug'] },
   article: { base: () => clone(articlesRaw as Any[]), key: (x: Any) => x['slug'] },
   episode: { base: () => mergeEpisodeFeed(clone(episodesRaw as Any[]), feedEpisodes()), key: (x: Any) => x['slug'] },
-  entity: { base: () => [...clone(molecules as Any[]), ...clone(biomarkers as Any[]), ...clone(protocols as Any[])], key: (x: Any) => x['slug'] },
+  entity: { base: () => [...clone(molecules as Any[]), ...clone(biomarkers as Any[]), ...clone(protocols as Any[])].map(withBody), key: (x: Any) => x['slug'] },
   howto: { base: () => clone(howtosRaw as Any[]), key: (x: Any) => x['slug'] },
   biohacker: { base: () => clone(hackerBase), key: (x: Any) => x['slug'] },
   topic: { base: () => clone(topicsRaw).map(withTopicArtwork), key: (x: Any) => x['slug'] },

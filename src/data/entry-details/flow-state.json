@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Psychological state of deep focus"
+    },
+    {
+      "label": "Described by",
+      "value": "Mihaly Csikszentmihalyi, in the 1970s"
+    },
+    {
+      "label": "Key conditions",
+      "value": "Clear goals, immediate feedback, challenge matched to skill"
+    },
+    {
+      "label": "Needs",
+      "value": "An uninterrupted block of time"
+    },
+    {
+      "label": "Biggest obstacles",
+      "value": "Interruptions, multitasking and fatigue"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How flow happens",
+      "id": "how-flow-happens"
+    },
+    {
+      "t": "p",
+      "text": "Flow tends to appear when a task is hard enough to demand full attention but not so hard that it causes anxiety. Clear goals and quick feedback let you adjust continuously without stopping to evaluate yourself."
+    },
+    {
+      "t": "p",
+      "text": "It cannot be forced, but its conditions can be arranged. Research links regular flow experiences with higher productivity, creativity and wellbeing, though much of the evidence relies on self-report."
+    },
+    {
+      "t": "h2",
+      "text": "Setting up for flow",
+      "id": "setting-up-for-flow"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Choose one clearly defined task with a visible end point.",
+        "Block 60 to 90 minutes and silence notifications.",
+        "Pick a difficulty slightly above your comfort level.",
+        "Start with a short routine that signals focus, such as the same music or place."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Foundations that make it easier",
+      "id": "foundations-that-make-it-easier"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Enough sleep the night before.",
+        "Regular exercise, which improves attention.",
+        "Moderate caffeine, taken early.",
+        "A brief mindfulness practice to train steady attention."
+      ]
+    }
+  ]
+}

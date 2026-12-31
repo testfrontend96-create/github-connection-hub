@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Laboratory DNA analysis from saliva or blood"
+    },
+    {
+      "label": "Consumer kits",
+      "value": "Check a selection of known variants, not your whole genome"
+    },
+    {
+      "label": "Most actionable",
+      "value": "Single-gene conditions such as BRCA1/2, Lynch syndrome and familial hypercholesterolaemia"
+    },
+    {
+      "label": "Does not change",
+      "value": "Your DNA — one good test is enough for life"
+    },
+    {
+      "label": "Think about first",
+      "value": "Privacy, and effects on life or disability insurance"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What a test can tell you",
+      "id": "what-a-test-can-tell-you"
+    },
+    {
+      "t": "p",
+      "text": "Tests fall into three broad kinds. Consumer genotyping kits look at several hundred thousand common variants. Clinical panels sequence specific genes in full to find rare, high-impact changes. Whole genome sequencing reads almost everything, and produces the most data and the most uncertain findings."
+    },
+    {
+      "t": "p",
+      "text": "The strongest results are single-gene findings that change medical care: inherited cancer risk, inherited high cholesterol, and how you process certain medicines. Variants such as APOE4 shift the odds of Alzheimer's disease without deciding the outcome."
+    },
+    {
+      "t": "h2",
+      "text": "Where the limits are",
+      "id": "where-the-limits-are"
+    },
+    {
+      "t": "p",
+      "text": "Most common conditions — heart disease, diabetes, obesity — are shaped by thousands of small genetic effects plus how you live. Polygenic risk scores add these up, but for most people they move the estimate only modestly, and they are less accurate for people of non-European ancestry."
+    },
+    {
+      "t": "p",
+      "text": "Diet, supplement and training plans sold on the basis of a handful of genes, including MTHFR, are not supported by good evidence. A consumer kit that reports a serious variant should always be confirmed by a clinical laboratory before anyone acts on it."
+    },
+    {
+      "t": "h2",
+      "text": "Before you test",
+      "id": "before-you-test"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Decide what you want to learn; a targeted clinical test often answers it better than a broad kit.",
+        "Read how the company stores, shares and deletes your data.",
+        "In the US, the law protects against genetic discrimination in health insurance and employment, but not in life, disability or long-term-care insurance.",
+        "Results can reveal unexpected family relationships.",
+        "For a serious finding, a genetic counsellor can explain what it means for you and your relatives."
+      ]
+    }
+  ]
+}

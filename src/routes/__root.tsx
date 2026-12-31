@@ -20,7 +20,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   beforeLoad: async () => {
     if (typeof window === 'undefined') applyRootData({ content: await loadServerContent(), seed: 0 })
   },
-  loader: () => loadRootData(),
+  loader: ({ location }) => loadRootData(/^\/admin(\/|$)/.test(location.pathname)),
   // The browser keeps what the server sent; newer content arrives through the background refresh.
   staleTime: Infinity,
   head: ({ loaderData }) => {

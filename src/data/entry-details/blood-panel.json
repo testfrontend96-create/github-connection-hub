@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Laboratory blood test"
+    },
+    {
+      "label": "Core components",
+      "value": "Complete blood count, metabolic panel, lipid panel, HbA1c"
+    },
+    {
+      "label": "Common additions",
+      "value": "ApoB, Lp(a), hs-CRP, ferritin, vitamin D, thyroid and sex hormones"
+    },
+    {
+      "label": "Preparation",
+      "value": "Often an 8 to 12 hour fast, in the morning"
+    },
+    {
+      "label": "Sensible frequency",
+      "value": "Yearly for most healthy adults"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it shows",
+      "id": "what-it-shows"
+    },
+    {
+      "t": "p",
+      "text": "A complete blood count looks at red and white cells and platelets. A metabolic panel covers electrolytes, kidney function, liver enzymes and glucose, and a lipid panel measures cholesterol and triglycerides."
+    },
+    {
+      "t": "p",
+      "text": "Reference ranges describe the middle 95% of a tested population, so a small proportion of results in healthy people fall outside them by chance. The direction of change across several tests, read alongside symptoms and history, is more informative than one flagged value."
+    },
+    {
+      "t": "h2",
+      "text": "Getting a reliable result",
+      "id": "getting-a-reliable-result"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Test at a similar time of day, ideally in the morning.",
+        "Fast if asked, and drink water.",
+        "Avoid hard exercise and alcohol for 24 hours beforehand.",
+        "Stop biotin supplements for two to three days before the test."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using results well",
+      "id": "using-results-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Compare with your own previous results.",
+        "Recheck an unexpected value before acting on it.",
+        "Review results with a clinician who knows your history.",
+        "Testing dozens of markers without a question in mind increases false alarms."
+      ]
+    }
+  ]
+}

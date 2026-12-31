@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Pulsed electromagnetic field treatment"
+    },
+    {
+      "label": "Established use",
+      "value": "Non-healing bone fractures and support of spinal fusion"
+    },
+    {
+      "label": "Other studied uses",
+      "value": "Osteoarthritis pain; depression, using a related high-intensity technique"
+    },
+    {
+      "label": "Typical home session",
+      "value": "15 to 30 minutes"
+    },
+    {
+      "label": "Avoid with",
+      "value": "Pacemakers and other implanted electronic devices"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Pulsed fields induce tiny electrical currents in tissue, which in bone appear to stimulate the cells that lay down new tissue. This is the basis for bone growth stimulators prescribed after fractures that have not healed."
+    },
+    {
+      "t": "p",
+      "text": "For knee osteoarthritis, reviews report small to moderate improvements in pain and function. Home wellness mats use far lower intensities than medical devices, and the settings vary so much that results from one device cannot be assumed for another."
+    },
+    {
+      "t": "h2",
+      "text": "Choosing a device",
+      "id": "choosing-a-device"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Check which condition, if any, the device is cleared for.",
+        "Look for published intensity and frequency settings.",
+        "Be sceptical of claims to treat many unrelated conditions.",
+        "For a diagnosed problem, ask a clinician which device was used in trials."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Generally well tolerated, with few reported side effects.",
+        "Do not use with a pacemaker, cochlear implant or insulin pump.",
+        "Avoid during pregnancy, as safety has not been studied.",
+        "People with epilepsy or active cancer should take medical advice first."
+      ]
+    }
+  ]
+}

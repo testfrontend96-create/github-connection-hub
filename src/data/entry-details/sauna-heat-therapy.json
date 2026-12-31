@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Hormetic stress protocol"
+    },
+    {
+      "label": "Studied protocol",
+      "value": "4–7 sessions per week, 15–20 min, 80–100°C"
+    },
+    {
+      "label": "Mechanisms",
+      "value": "Heat shock proteins, plasma volume, endothelial function"
+    },
+    {
+      "label": "Strongest data",
+      "value": "Observational cohorts, notably from Finland"
+    },
+    {
+      "label": "Cautions",
+      "value": "Dehydration, pregnancy, low blood pressure, alcohol"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "The cohort evidence",
+      "id": "the-cohort-evidence"
+    },
+    {
+      "t": "p",
+      "text": "The Kuopio Ischaemic Heart Disease study followed over two thousand Finnish men for two decades. Those using a sauna four to seven times weekly had substantially lower cardiovascular and all-cause mortality than those using it once a week, with a clear dose-response relationship."
+    },
+    {
+      "t": "p",
+      "text": "This is observational data, so confounding cannot be excluded — sauna frequency may track with leisure time, income and health. But the dose-response gradient and plausible mechanisms make it one of the more compelling non-pharmacological findings in longevity research."
+    },
+    {
+      "t": "h2",
+      "text": "What heat stress does physiologically",
+      "id": "what-heat-stress-does-physiologically"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Raises core temperature and heart rate to a level comparable with moderate aerobic exercise.",
+        "Induces heat shock proteins, which assist protein folding and cellular stress resistance.",
+        "Expands plasma volume, an adaptation that also improves endurance performance.",
+        "Improves endothelial function and reduces arterial stiffness over weeks of regular use.",
+        "Increases the depth of subsequent sleep, likely through the post-sauna drop in core temperature."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Practical use",
+      "id": "practical-use"
+    },
+    {
+      "t": "p",
+      "text": "Fifteen to twenty minutes at traditional sauna temperatures, four or more times per week, matches the protocols in the cohort data. Infrared saunas operate much cooler and have far less outcome evidence, though they are more tolerable for beginners."
+    },
+    {
+      "t": "p",
+      "text": "Rehydrate with water and electrolytes. Do not drink alcohol in or before a sauna — this combination accounts for a meaningful share of sauna-related deaths in Finland."
+    }
+  ]
+}

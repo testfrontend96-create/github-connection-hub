@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Specialist health consultation"
+    },
+    {
+      "label": "Provided by",
+      "value": "Certified genetic counselors or clinical geneticists"
+    },
+    {
+      "label": "Common reasons",
+      "value": "Family history of cancer or heart disease, pregnancy planning, an unexpected DNA test result"
+    },
+    {
+      "label": "Covers",
+      "value": "Test choice, interpretation and next steps"
+    },
+    {
+      "label": "Consumer tests",
+      "value": "Health findings should be confirmed in a clinical lab"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why it matters",
+      "id": "why-it-matters"
+    },
+    {
+      "t": "p",
+      "text": "A genetic result is a probability, not a verdict. Most common conditions depend on many genes plus lifestyle, while a few single-gene variants, such as BRCA1 and BRCA2, change risk substantially and call for specific screening."
+    },
+    {
+      "t": "p",
+      "text": "Consumer DNA tests check only a limited set of variants and can produce false positives. A counselor puts results into the context of personal and family history and arranges confirmatory testing when needed."
+    },
+    {
+      "t": "h2",
+      "text": "When to consider it",
+      "id": "when-to-consider-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Several relatives with the same cancer, or cancer at a young age.",
+        "Early heart disease or sudden death in the family.",
+        "Before or during pregnancy, to discuss carrier screening.",
+        "After a worrying result from a consumer DNA test."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How to prepare",
+      "id": "how-to-prepare"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Collect health details for three generations of relatives where possible.",
+        "Bring any previous genetic reports.",
+        "Write down what you want to learn and how results might change your choices.",
+        "Ask about privacy and insurance implications before testing."
+      ]
+    }
+  ]
+}

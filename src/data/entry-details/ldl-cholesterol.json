@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Blood lipid, part of the standard lipid panel"
+    },
+    {
+      "label": "Often quoted as optimal",
+      "value": "Below 100 mg/dL (2.6 mmol/L)"
+    },
+    {
+      "label": "Target at higher risk",
+      "value": "Below 70 mg/dL, and below 55 mg/dL at very high risk"
+    },
+    {
+      "label": "How it is reported",
+      "value": "Usually calculated from total cholesterol, HDL and triglycerides"
+    },
+    {
+      "label": "Better marker when they disagree",
+      "value": "ApoB, which counts the particles themselves"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What LDL cholesterol measures",
+      "id": "what-ldl-cholesterol-measures"
+    },
+    {
+      "t": "p",
+      "text": "LDL particles carry cholesterol from the liver to the rest of the body. When there are more of them in the blood for longer, more become trapped in artery walls and start the build-up of plaque. Evidence from genetics, long-term population studies and drug trials all points the same way: risk tracks with cumulative exposure."
+    },
+    {
+      "t": "p",
+      "text": "The standard result is an estimate of the cholesterol inside those particles, not a count of them. In people with high triglycerides or insulin resistance the estimate can look fine while the particle number, measured as ApoB, is high."
+    },
+    {
+      "t": "h2",
+      "text": "What moves it",
+      "id": "what-moves-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Genetics set the baseline; very high levels from a young age suggest familial hypercholesterolaemia.",
+        "Saturated fat raises it; replacing it with unsaturated fat lowers it.",
+        "Soluble fibre from oats, beans and psyllium lowers it modestly.",
+        "Very-low-carbohydrate diets raise it sharply in some people.",
+        "An underactive thyroid raises it; so can the menopause transition."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using the number",
+      "id": "using-the-number"
+    },
+    {
+      "t": "p",
+      "text": "A single result means more alongside the rest of the picture: age, blood pressure, smoking, family history, Lp(a) and ApoB. Targets tighten as overall risk rises."
+    },
+    {
+      "t": "p",
+      "text": "When lifestyle changes are not enough, statins, ezetimibe and PCSK9 inhibitors lower LDL substantially and reduce heart attacks and strokes in trials. That decision belongs with a clinician who can weigh your overall risk."
+    }
+  ]
+}

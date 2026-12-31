@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Overnight diagnostic test"
+    },
+    {
+      "label": "Two forms",
+      "value": "In-lab polysomnography or a simpler home sleep apnoea test"
+    },
+    {
+      "label": "Key result",
+      "value": "Apnoea–hypopnoea index (AHI): breathing interruptions per hour"
+    },
+    {
+      "label": "AHI ranges",
+      "value": "Under 5 normal, 5–14 mild, 15–29 moderate, 30 or more severe"
+    },
+    {
+      "label": "Ask about one if",
+      "value": "You snore loudly, stop breathing in sleep or wake unrefreshed"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it measures",
+      "id": "what-it-measures"
+    },
+    {
+      "t": "p",
+      "text": "A home test uses a finger sensor, a small nasal tube and a chest belt to record breathing, oxygen and heart rate in your own bed. It is designed to detect obstructive sleep apnoea and is usually the first step for adults with typical symptoms."
+    },
+    {
+      "t": "p",
+      "text": "An in-lab study adds sensors on the scalp, face and legs to record sleep stages, limb movements and heart rhythm. It is used when a home test is unclear, or when the question is about something other than apnoea, such as narcolepsy, unusual night-time behaviour or periodic limb movements."
+    },
+    {
+      "t": "h2",
+      "text": "Who should consider one",
+      "id": "who-should-consider-one"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Loud, regular snoring, or pauses in breathing noticed by a partner.",
+        "Waking up choking, gasping or with a dry mouth and headache.",
+        "Daytime sleepiness despite enough hours in bed.",
+        "High blood pressure that is hard to control, or atrial fibrillation.",
+        "A wearable repeatedly showing overnight oxygen dips — a reason to test, not a diagnosis."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Why it is worth doing",
+      "id": "why-it-is-worth-doing"
+    },
+    {
+      "t": "p",
+      "text": "Sleep apnoea is common and mostly undiagnosed. Untreated, it fragments sleep and is linked with high blood pressure, heart rhythm problems, stroke, insulin resistance and accidents caused by sleepiness."
+    },
+    {
+      "t": "p",
+      "text": "It is also very treatable: CPAP, oral appliances, weight loss, positional therapy and in some cases surgery or medication can restore normal breathing and dramatically improve how people feel."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Attention and awareness training"
+    },
+    {
+      "label": "Typical practice",
+      "value": "10 to 20 minutes a day"
+    },
+    {
+      "label": "Best-studied programme",
+      "value": "Eight-week Mindfulness-Based Stress Reduction (MBSR)"
+    },
+    {
+      "label": "Best-supported benefits",
+      "value": "Lower anxiety, depression symptoms, stress and pain distress"
+    },
+    {
+      "label": "Equipment",
+      "value": "None"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "A large review of trials found that mindfulness programmes produce small to moderate improvements in anxiety, depression and pain, comparable to other active treatments. Mindfulness-based cognitive therapy is recommended in several countries for preventing relapse of depression."
+    },
+    {
+      "t": "p",
+      "text": "Evidence for better sleep, lower blood pressure and sharper attention is promising but weaker, and claims about reshaping the brain or slowing ageing rest mostly on small studies. It is a useful skill, not a cure-all."
+    },
+    {
+      "t": "h2",
+      "text": "How to start",
+      "id": "how-to-start"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sit comfortably, set a timer for five to ten minutes, and close or lower your eyes.",
+        "Rest your attention on the feeling of breathing.",
+        "When you notice you are thinking, gently return to the breath — that return is the exercise.",
+        "Practise at the same time each day; consistency matters more than length.",
+        "Guided recordings help in the first weeks.",
+        "Try other forms if sitting does not suit you: walking, body scan or loving-kindness practice."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Things to know",
+      "id": "things-to-know"
+    },
+    {
+      "t": "p",
+      "text": "A busy mind is normal and does not mean it is not working. Benefits build over weeks, much like physical training."
+    },
+    {
+      "t": "p",
+      "text": "A minority of people find that intensive practice brings up difficult emotions or anxiety. Anyone with a history of trauma or serious mental illness may do better with a qualified teacher than alone."
+    }
+  ]
+}

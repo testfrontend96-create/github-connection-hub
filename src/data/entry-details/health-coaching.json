@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Behaviour-change support"
+    },
+    {
+      "label": "Typical format",
+      "value": "Regular sessions over 3 to 6 months"
+    },
+    {
+      "label": "Recognised credential",
+      "value": "NBC-HWC, from the National Board for Health & Wellness Coaching"
+    },
+    {
+      "label": "Best-supported outcomes",
+      "value": "Weight, blood sugar control, activity levels and medication adherence"
+    },
+    {
+      "label": "Not a substitute for",
+      "value": "Diagnosis or treatment by a licensed clinician"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What a coach does",
+      "id": "what-a-coach-does"
+    },
+    {
+      "t": "p",
+      "text": "Most people know what would improve their health; the hard part is doing it consistently. Coaching uses goal-setting, motivational interviewing and regular check-ins to turn intentions into routines."
+    },
+    {
+      "t": "p",
+      "text": "Trials show modest improvements in weight, HbA1c and physical activity, especially in people with chronic conditions. A biohacking-focused coach adds interpretation of wearable and lab data, which makes their training and scope of practice especially important."
+    },
+    {
+      "t": "h2",
+      "text": "How to choose one",
+      "id": "how-to-choose-one"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Check for an accredited certification and relevant education.",
+        "Ask how they use data and when they refer to a doctor.",
+        "Look for a clear program length, price and measure of progress.",
+        "Have a trial conversation to see whether the style suits you."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Red flags",
+      "id": "red-flags"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Diagnosing conditions or changing prescription medicines.",
+        "Selling large supplement bundles as part of the program.",
+        "Guaranteed results or one protocol for everyone.",
+        "Ordering extensive tests without explaining why."
+      ]
+    }
+  ]
+}

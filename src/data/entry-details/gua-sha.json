@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Tool-assisted massage technique"
+    },
+    {
+      "label": "Tool",
+      "value": "A smooth stone or steel plate, often jade or rose quartz"
+    },
+    {
+      "label": "Facial pressure",
+      "value": "Light, with the tool held nearly flat to the skin"
+    },
+    {
+      "label": "Shown in studies",
+      "value": "Higher local blood flow; short-term relief of neck and back pain"
+    },
+    {
+      "label": "Not shown",
+      "value": "Lasting lifting or wrinkle reduction"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Small studies of body gua sha found a several-fold increase in surface blood flow for a short time and short-term improvement in chronic neck and low back pain. The red marks are small vessels leaking under the skin and fade within days."
+    },
+    {
+      "t": "p",
+      "text": "Facial gua sha has almost no controlled research. Its visible effects, less puffiness and a temporary glow, are consistent with moving fluid and increasing circulation, and they last hours, not weeks."
+    },
+    {
+      "t": "h2",
+      "text": "How to do facial gua sha",
+      "id": "how-to-do-facial-gua-sha"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Apply facial oil so the tool glides.",
+        "Hold the tool almost flat against the skin.",
+        "Stroke from the centre of the face outward, and from jaw to ear.",
+        "Repeat each stroke three to five times with light pressure.",
+        "Wash the tool after each use."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Avoid it if",
+      "id": "avoid-it-if"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "You have active acne, rosacea, sunburn or broken skin.",
+        "You take blood thinners or bruise easily.",
+        "You have had recent fillers or botulinum toxin.",
+        "Strokes leave bruising on the face, which means the pressure is too high."
+      ]
+    }
+  ]
+}

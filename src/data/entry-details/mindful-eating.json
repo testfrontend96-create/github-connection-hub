@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Eating behaviour practice"
+    },
+    {
+      "label": "Core habits",
+      "value": "Eat slowly, without screens, and check hunger before and during meals"
+    },
+    {
+      "label": "Fullness signals",
+      "value": "Take roughly 20 minutes to register"
+    },
+    {
+      "label": "Best-supported benefit",
+      "value": "Less binge and emotional eating"
+    },
+    {
+      "label": "Weight loss",
+      "value": "Modest and inconsistent across studies"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "Fullness hormones rise gradually over a meal, so eating quickly makes it easy to overshoot before the signal arrives. Eating while distracted also reduces memory of the meal, which leads to more snacking later."
+    },
+    {
+      "t": "p",
+      "text": "Mindful eating applies the attention skills of mindfulness to meals. It is not a diet and sets no food rules; the aim is to respond to physical hunger instead of stress, boredom or habit."
+    },
+    {
+      "t": "h2",
+      "text": "How to practise",
+      "id": "how-to-practise"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sit down to eat and put the phone away.",
+        "Rate your hunger before starting and halfway through.",
+        "Take smaller bites and put the fork down between them.",
+        "Notice flavour and texture in the first few mouthfuls.",
+        "Stop when comfortably satisfied, not full."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Common obstacles",
+      "id": "common-obstacles"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Rushed meals: start with one unhurried meal a day.",
+        "Emotional eating: pause and name the feeling first.",
+        "Skipping meals, which leads to fast, heavy eating later.",
+        "Anyone with a history of an eating disorder should work with a specialist."
+      ]
+    }
+  ]
+}

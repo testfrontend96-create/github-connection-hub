@@ -1,0 +1,72 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Botanical supplement"
+    },
+    {
+      "label": "Main studied components",
+      "value": "Curcuminoids, including curcumin"
+    },
+    {
+      "label": "Food versus extract",
+      "value": "Culinary turmeric and concentrated extracts are not equivalent"
+    },
+    {
+      "label": "Safety concern",
+      "value": "Some enhanced-absorption products have been linked to liver injury"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Turmeric versus curcumin",
+      "id": "turmeric-versus-curcumin"
+    },
+    {
+      "t": "p",
+      "text": "Turmeric is the plant material used as a spice. Curcumin is one of its constituents; extracts may concentrate curcuminoids. A turmeric powder capsule and a highly bioavailable curcumin formulation are not interchangeable."
+    },
+    {
+      "t": "h2",
+      "text": "What the evidence says",
+      "id": "what-the-evidence-says"
+    },
+    {
+      "t": "p",
+      "text": "Turmeric and curcumin have been studied for osteoarthritis and other conditions. Research is difficult to compare because formulations, doses and study quality vary. NCCIH concludes that evidence is not sufficient to definitively establish benefit for health purposes."
+    },
+    {
+      "t": "h2",
+      "text": "Absorption is not the same as benefit",
+      "id": "absorption-is-not-the-same-as-benefit"
+    },
+    {
+      "t": "p",
+      "text": "Some products add piperine from black pepper or use other technologies to increase absorption. Greater bioavailability is not proof of better outcomes and can also change safety. Evidence from one formulation should not automatically be applied to another."
+    },
+    {
+      "t": "h2",
+      "text": "Safety and interactions",
+      "id": "safety-and-interactions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Oral products can cause digestive upset; culinary use does not establish the safety of concentrated extracts.",
+        "Liver injury has been reported with some turmeric or curcumin supplements, particularly enhanced-bioavailability formulations.",
+        "Stop the supplement and seek medical advice for symptoms such as dark urine, yellowing of the skin or eyes, or unusual fatigue.",
+        "Discuss concentrated products with a clinician, particularly during pregnancy, with liver disease, or when taking medication."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Sources",
+      "id": "sources"
+    },
+    {
+      "t": "p",
+      "text": "[NCCIH: Turmeric — usefulness and safety](https://www.nccih.nih.gov/health/turmeric)"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Light-pressure massage technique"
+    },
+    {
+      "label": "Medical use",
+      "value": "Lymphedema, as part of complete decongestive therapy"
+    },
+    {
+      "label": "Pressure",
+      "value": "Very light; lymph vessels sit just under the skin"
+    },
+    {
+      "label": "The system has no pump",
+      "value": "Movement, muscle contraction and breathing drive lymph flow"
+    },
+    {
+      "label": "Not shown",
+      "value": "Detoxification or weight loss"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How the lymphatic system works",
+      "id": "how-the-lymphatic-system-works"
+    },
+    {
+      "t": "p",
+      "text": "The lymphatic system collects fluid that leaks out of blood vessels, filters it through lymph nodes and returns it to the bloodstream. It also carries immune cells. Unlike the blood circulation, it relies on body movement to keep fluid flowing."
+    },
+    {
+      "t": "p",
+      "text": "In lymphedema, trained therapists use manual drainage alongside compression and exercise. In cosmetic use, light strokes along the face and neck shift fluid for a few hours, which explains the less puffy look."
+    },
+    {
+      "t": "h2",
+      "text": "Ways to support lymph flow",
+      "id": "ways-to-support-lymph-flow"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Walk and move regularly through the day.",
+        "Practise slow, deep diaphragmatic breathing.",
+        "Use light strokes toward the collarbones, armpits or groin.",
+        "Stay hydrated and limit long periods of sitting."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "When to take medical advice first",
+      "id": "when-to-take-medical-advice-first"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sudden swelling in one limb, which can signal a blood clot.",
+        "Heart failure or kidney disease.",
+        "Active infection or cellulitis.",
+        "Current or recent cancer treatment; see a certified lymphedema therapist."
+      ]
+    }
+  ]
+}

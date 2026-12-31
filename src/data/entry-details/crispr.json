@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Gene-editing technology"
+    },
+    {
+      "label": "Key parts",
+      "value": "A guide RNA and a Cas enzyme"
+    },
+    {
+      "label": "Recognition",
+      "value": "2020 Nobel Prize in Chemistry to Doudna and Charpentier"
+    },
+    {
+      "label": "First approved therapy",
+      "value": "Casgevy, for sickle cell disease and beta thalassemia"
+    },
+    {
+      "label": "Main risk",
+      "value": "Off-target edits elsewhere in the genome"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "The guide RNA is written to match one stretch of DNA. Cas9 follows it, cuts both strands at that spot, and the cell's own repair machinery either disables the gene or inserts a supplied template."
+    },
+    {
+      "t": "p",
+      "text": "Base editing and prime editing are refinements that change individual letters with fewer unintended breaks. Trials are testing one-time edits to lower LDL cholesterol and to treat inherited blindness and some cancers."
+    },
+    {
+      "t": "h2",
+      "text": "Where it is being used",
+      "id": "where-it-is-being-used"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Blood disorders, by editing a patient's own stem cells.",
+        "Engineered immune cells for cancer.",
+        "Experimental one-time treatments for inherited high cholesterol.",
+        "Research, crops and diagnostics."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Limits and ethics",
+      "id": "limits-and-ethics"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Edits in the wrong place could cause harm, so long follow-up is required.",
+        "Delivering the editor to the right tissue remains difficult.",
+        "Editing embryos or reproductive cells is prohibited in most countries.",
+        "Do-it-yourself CRISPR kits and injections are unsafe and unproven."
+      ]
+    }
+  ]
+}

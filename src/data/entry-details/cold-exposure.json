@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Hormetic stress protocol"
+    },
+    {
+      "label": "Common practice",
+      "value": "2–5 minutes at 10–15°C, 2–4 times per week"
+    },
+    {
+      "label": "Best-supported effect",
+      "value": "Mood and alertness via catecholamine release"
+    },
+    {
+      "label": "Key caution",
+      "value": "Blunts hypertrophy if done soon after resistance training"
+    },
+    {
+      "label": "Contraindications",
+      "value": "Cardiac conditions, pregnancy, Raynaud phenomenon"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What cold actually does",
+      "id": "what-cold-actually-does"
+    },
+    {
+      "t": "p",
+      "text": "Cold water immersion triggers a large release of noradrenaline — studies report increases of 200 to 300 percent that persist for an hour or more. This underlies the reported improvements in mood, alertness and focus, which are among the most consistently reproduced findings in the area."
+    },
+    {
+      "t": "p",
+      "text": "Cold also activates brown adipose tissue and increases non-shivering thermogenesis, which is the basis for the metabolic claims. Effects on body composition in humans are real but small."
+    },
+    {
+      "t": "h2",
+      "text": "The training timing problem",
+      "id": "the-training-timing-problem"
+    },
+    {
+      "t": "p",
+      "text": "Cold immersion immediately after resistance training reduces the inflammatory signalling that drives muscle adaptation. Multiple trials show attenuated hypertrophy and strength gains when cold is applied within a few hours of lifting."
+    },
+    {
+      "t": "p",
+      "text": "This does not make cold useless for athletes — it is still effective for acute recovery between competition rounds or during dense fixture periods, where recovering fast matters more than adapting maximally. It does mean you should separate cold from strength sessions by at least four to six hours if growth is the goal."
+    },
+    {
+      "t": "h2",
+      "text": "A reasonable starting protocol",
+      "id": "a-reasonable-starting-protocol"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Start with the end of a normal shower at the coldest comfortable setting for 30 to 60 seconds.",
+        "Progress to immersion at 10 to 15°C for two to three minutes; colder is not better.",
+        "Two to four exposures per week, totalling around 11 minutes, is the commonly cited target from the available literature.",
+        "Breathe slowly and deliberately. The goal is to stay calm in the stress response, which is much of the transferable benefit.",
+        "Do not combine with breath-holding in water. Shallow water blackout is a genuine and fatal risk."
+      ]
+    }
+  ]
+}

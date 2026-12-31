@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Herbal root extract"
+    },
+    {
+      "label": "Typical dose",
+      "value": "300 to 600 mg a day of standardised root extract"
+    },
+    {
+      "label": "Best-supported effects",
+      "value": "Lower perceived stress and anxiety; modestly better sleep"
+    },
+    {
+      "label": "Time to effect",
+      "value": "Around four to eight weeks"
+    },
+    {
+      "label": "Avoid in",
+      "value": "Pregnancy, thyroid disorders, autoimmune disease and liver problems unless advised by a doctor"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Across several small randomised trials, adults taking ashwagandha extract for six to twelve weeks reported less stress and anxiety than those on placebo, with lower morning cortisol. Sleep quality improves modestly, more so in people with insomnia."
+    },
+    {
+      "t": "p",
+      "text": "Some trials in men who lift weights report small gains in strength and testosterone. These studies are short, small and often funded by manufacturers, so the size of the effects should be treated with caution."
+    },
+    {
+      "t": "h2",
+      "text": "How people use it",
+      "id": "how-people-use-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Choose a root extract standardised for withanolides from a brand that uses independent testing.",
+        "Take 300 mg once or twice a day with food.",
+        "Take it in the evening if sleep is the goal.",
+        "Allow at least four weeks before judging it.",
+        "Many users take breaks, since trials rarely run beyond three months."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "The most common side effects are drowsiness, stomach upset and loose stools.",
+        "Rare cases of liver injury have been reported; stop if you notice dark urine, itching or yellowing skin.",
+        "It can raise thyroid hormone levels and may interfere with thyroid medication.",
+        "Avoid during pregnancy.",
+        "It may add to the effect of sedatives and of medicines for blood sugar or blood pressure.",
+        "Some countries, including Denmark, have restricted its sale on safety grounds."
+      ]
+    }
+  ]
+}

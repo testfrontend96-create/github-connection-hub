@@ -1,0 +1,72 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Essential trace mineral"
+    },
+    {
+      "label": "Adult recommended intake",
+      "value": "11 mg/day for men; 8 mg/day for women in US guidance"
+    },
+    {
+      "label": "Adult upper limit",
+      "value": "40 mg/day from food and supplements in US guidance"
+    },
+    {
+      "label": "Long-term excess risk",
+      "value": "Copper deficiency"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What zinc does",
+      "id": "what-zinc-does"
+    },
+    {
+      "t": "p",
+      "text": "Zinc supports normal immune function, growth, protein synthesis and wound healing. It is supplied by foods such as meat, seafood, beans, nuts and fortified cereals. Nutritional requirements differ with age, pregnancy and breastfeeding."
+    },
+    {
+      "t": "h2",
+      "text": "When supplementation may matter",
+      "id": "when-supplementation-may-matter"
+    },
+    {
+      "t": "p",
+      "text": "A supplement may be appropriate when intake is inadequate or deficiency is identified. Benefits from correcting deficiency should not be confused with claims that extra zinc improves health in someone already meeting their needs."
+    },
+    {
+      "t": "h2",
+      "text": "Reading the label",
+      "id": "reading-the-label"
+    },
+    {
+      "t": "p",
+      "text": "Compare the elemental zinc amount per serving, not the total weight of the salt. Count zinc from multivitamins, separate supplements and other products. The US adult upper limit is 40 mg/day from all sources unless a clinician directs otherwise."
+    },
+    {
+      "t": "h2",
+      "text": "Safety and interactions",
+      "id": "safety-and-interactions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Excess zinc can cause nausea, vomiting and other digestive symptoms.",
+        "Long-term high intake can reduce copper absorption and lead to copper deficiency.",
+        "Zinc interacts with certain antibiotics and penicillamine; ask a pharmacist about dose separation.",
+        "Avoid intranasal zinc products, which have been linked to loss of smell."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Sources",
+      "id": "sources"
+    },
+    {
+      "t": "p",
+      "text": "[NIH Office of Dietary Supplements: Zinc](https://ods.od.nih.gov/factsheets/zinc-consumer/)"
+    }
+  ]
+}

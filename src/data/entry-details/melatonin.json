@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Hormone (neurohormone)"
+    },
+    {
+      "label": "Effective dose",
+      "value": "0.3–1 mg is usually sufficient"
+    },
+    {
+      "label": "Common retail dose",
+      "value": "5–10 mg — often far above physiological need"
+    },
+    {
+      "label": "Best use case",
+      "value": "Circadian shifting, jet lag, delayed sleep phase"
+    },
+    {
+      "label": "Suppressed by",
+      "value": "Evening light, especially short-wavelength"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Timing signal, not a sedative",
+      "id": "timing-signal-not-a-sedative"
+    },
+    {
+      "t": "p",
+      "text": "Melatonin tells the body that night has begun. It does not force sleep the way a hypnotic drug does. Taken at the wrong time it can shift your clock in the wrong direction, which is why people sometimes report feeling worse rather than better."
+    },
+    {
+      "t": "p",
+      "text": "For advancing a late sleep schedule, a small dose taken several hours before the intended bedtime is the evidence-supported approach — not a large dose at lights-out."
+    },
+    {
+      "t": "h2",
+      "text": "The dose problem",
+      "id": "the-dose-problem"
+    },
+    {
+      "t": "p",
+      "text": "Physiological nocturnal melatonin peaks at a level reached by roughly 0.3 mg orally. Commercial products commonly contain 5 or 10 mg, which produces blood levels many times higher than the body ever makes and can leave a morning hangover."
+    },
+    {
+      "t": "p",
+      "text": "Studies comparing low and high doses generally find no added benefit above about 1 mg for sleep onset in healthy adults."
+    },
+    {
+      "t": "h2",
+      "text": "What suppresses your own melatonin",
+      "id": "what-suppresses-your-own-melatonin"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Bright light in the two to three hours before bed, particularly blue-weighted light.",
+        "Late, large meals and alcohol, which disrupt the whole sleep architecture.",
+        "Irregular sleep timing, which weakens the amplitude of the entire circadian signal.",
+        "Insufficient morning daylight, which sets the timer for evening melatonin onset."
+      ]
+    }
+  ]
+}

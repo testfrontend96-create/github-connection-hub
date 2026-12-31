@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Amino acid derivative"
+    },
+    {
+      "label": "Standard dose",
+      "value": "3–5 g per day, no cycling required"
+    },
+    {
+      "label": "Best form",
+      "value": "Creatine monohydrate (no benefit shown for pricier forms)"
+    },
+    {
+      "label": "Time to saturation",
+      "value": "3–4 weeks at 5 g per day"
+    },
+    {
+      "label": "Cost",
+      "value": "Among the cheapest evidence-backed supplements"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How creatine works",
+      "id": "how-creatine-works"
+    },
+    {
+      "t": "p",
+      "text": "Muscle stores creatine as phosphocreatine, a rapid phosphate donor. During the first seconds of maximal effort, phosphocreatine regenerates ATP faster than any other pathway. Supplementing raises stored phosphocreatine by roughly 20 to 40 percent, which translates into more total work per session and, over months, more strength and lean mass."
+    },
+    {
+      "t": "p",
+      "text": "The brain uses the same system. Neurons are energetically expensive, and brain phosphocreatine buffers ATP during demanding cognitive work."
+    },
+    {
+      "t": "h2",
+      "text": "Beyond the gym",
+      "id": "beyond-the-gym"
+    },
+    {
+      "t": "p",
+      "text": "The most interesting recent work on creatine is cognitive. Effects are clearest under energetic stress — sleep deprivation, high mental load, or in vegetarians who start with lower baseline stores. In well-rested omnivores, cognitive effects are small."
+    },
+    {
+      "t": "p",
+      "text": "There is also a growing body of research in older adults, where creatine combined with resistance training shows better preservation of lean mass and functional strength than training alone."
+    },
+    {
+      "t": "h2",
+      "text": "Common misconceptions",
+      "id": "common-misconceptions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Creatine is not a steroid. It is a naturally occurring compound also found in meat and fish.",
+        "It does not damage healthy kidneys. It does raise serum creatinine, a lab value, which can look alarming without causing harm — mention supplementation before blood work.",
+        "Loading phases are optional. They saturate stores in about a week instead of a month; the endpoint is identical.",
+        "Some initial weight gain is intracellular water in muscle, not fat."
+      ]
+    }
+  ]
+}

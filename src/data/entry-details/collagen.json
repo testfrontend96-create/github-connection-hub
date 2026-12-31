@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Structural protein, taken as hydrolysed peptides"
+    },
+    {
+      "label": "Typical dose",
+      "value": "2.5 to 15 grams a day"
+    },
+    {
+      "label": "Time to effect",
+      "value": "Eight to twelve weeks"
+    },
+    {
+      "label": "Best-supported effects",
+      "value": "Modest gains in skin hydration and elasticity; some relief of joint pain"
+    },
+    {
+      "label": "Limitation",
+      "value": "Not a complete protein — it lacks tryptophan"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "The body makes less collagen from the mid-twenties onwards, and sun exposure, smoking and high blood sugar speed its breakdown. Swallowed collagen is digested into amino acids and small peptides; it does not travel intact to the skin."
+    },
+    {
+      "t": "p",
+      "text": "Some of these peptides do reach the bloodstream and appear to signal the cells that build collagen to produce more. Pooled trials show measurable but modest improvements in skin and joint symptoms; independent trials tend to find smaller effects than industry-funded ones."
+    },
+    {
+      "t": "h2",
+      "text": "How people use it",
+      "id": "how-people-use-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Take 2.5 to 10 grams daily for skin; 10 to 15 grams for joints and tendons.",
+        "It dissolves in coffee, smoothies or water, and timing does not matter for skin.",
+        "For tendons and ligaments, some protocols take it with vitamin C 30 to 60 minutes before exercise.",
+        "Bovine and marine collagen perform similarly; choose a product tested for heavy metals.",
+        "Give it three months before deciding whether it helps."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "What matters more",
+      "id": "what-matters-more"
+    },
+    {
+      "t": "p",
+      "text": "For skin, daily sunscreen, not smoking and a retinoid have far stronger evidence than any supplement. For joints and tendons, progressive loading through exercise does most of the work."
+    },
+    {
+      "t": "p",
+      "text": "Collagen is poor at building muscle because it is low in leucine and missing tryptophan. Count it as an extra, not as part of your daily protein target."
+    }
+  ]
+}

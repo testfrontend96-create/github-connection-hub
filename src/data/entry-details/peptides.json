@@ -1,0 +1,78 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Short amino-acid chains (typically 2–50 residues)"
+    },
+    {
+      "label": "How they act",
+      "value": "Signalling molecules — they bind receptors to trigger a response"
+    },
+    {
+      "label": "Well-established examples",
+      "value": "Insulin, GLP-1 agonists (semaglutide), growth-hormone analogues"
+    },
+    {
+      "label": "Biohacking-popular examples",
+      "value": "BPC-157, TB-500, CJC-1295, ipamorelin"
+    },
+    {
+      "label": "Regulatory note",
+      "value": "Many research peptides are not approved for human use; status varies by country"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What a peptide actually is",
+      "id": "what-a-peptide-actually-is"
+    },
+    {
+      "t": "p",
+      "text": "A peptide is a short chain of amino acids — the same building blocks as proteins, just fewer of them. The line between a long peptide and a small protein is arbitrary, usually drawn around 50 amino acids. What makes peptides interesting is that many act as precise signalling molecules: they bind a receptor and tell a cell to do one specific thing."
+    },
+    {
+      "t": "p",
+      "text": "That specificity is why peptides are some of the most important drugs in medicine. Insulin is a peptide. So are the GLP-1 agonists now used for diabetes and weight loss. The question for biohacking is not whether peptides work — some of the best-evidenced drugs in the world are peptides — but whether the particular peptides sold for recovery and anti-aging have the evidence their marketing implies."
+    },
+    {
+      "t": "h2",
+      "text": "The two very different categories",
+      "id": "the-two-very-different-categories"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Approved peptide drugs — insulin, semaglutide, growth-hormone analogues. Large trials, known safety profiles, prescribed and regulated.",
+        "Research and grey-market peptides — BPC-157, TB-500, CJC-1295, ipamorelin and others. Popular for healing, recovery and growth-hormone release, but human evidence is thin to absent and quality control is unregulated.",
+        "Treating the second group as if it carried the evidence of the first is the central mistake in peptide biohacking."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "What the evidence supports",
+      "id": "what-the-evidence-supports"
+    },
+    {
+      "t": "p",
+      "text": "For the approved peptides, the data is robust and the use cases are specific and medical. For the biohacking-popular compounds, most human claims rest on animal studies, in-vitro work or anecdote. BPC-157, for instance, shows promising tissue-healing effects in rodents but has essentially no controlled human trials."
+    },
+    {
+      "t": "p",
+      "text": "Purity is a separate problem. Research peptides are sold \"not for human use\", are not pharmaceutically regulated, and independent testing regularly finds mislabelled dose or contamination. Even a peptide that worked could be undermined by what is actually in the vial."
+    },
+    {
+      "t": "h2",
+      "text": "How to think about it",
+      "id": "how-to-think-about-it"
+    },
+    {
+      "t": "p",
+      "text": "Peptides are a real and powerful class of molecule, and the approved ones belong in a conversation with a physician. The research peptides are an experiment with an unknown compound at an unknown dose, and should be treated as such — not as a settled recovery tool."
+    },
+    {
+      "t": "p",
+      "text": "The measurable return for most people is still far higher from protein adequacy, training and sleep than from any peptide bought online."
+    }
+  ]
+}

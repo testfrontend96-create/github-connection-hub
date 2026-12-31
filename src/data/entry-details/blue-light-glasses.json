@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Light-filtering eyewear"
+    },
+    {
+      "label": "Two kinds",
+      "value": "Clear or lightly tinted daytime lenses, and amber or orange evening lenses"
+    },
+    {
+      "label": "Useful for",
+      "value": "Evening wear, two to three hours before bed"
+    },
+    {
+      "label": "Not shown to help",
+      "value": "Eye strain from screens"
+    },
+    {
+      "label": "Free alternative",
+      "value": "Dimmer, warmer lighting and night mode on devices"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Blue-rich light in the evening tells the brain it is still daytime and delays melatonin. Small trials find that amber lenses, which block most blue light, can improve sleep in people with insomnia and in shift workers, and help those with a delayed body clock. Results in good sleepers are mixed."
+    },
+    {
+      "t": "p",
+      "text": "For eye comfort the picture is different. A Cochrane review of trials concluded that blue-light-filtering lenses probably make no difference to eye strain from computer use compared with ordinary lenses. Screen-related eye strain is caused mainly by reduced blinking and long periods of close focus."
+    },
+    {
+      "t": "h2",
+      "text": "Choosing a pair",
+      "id": "choosing-a-pair"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "For sleep, choose amber or orange lenses that block most light below about 500 nanometres.",
+        "Clear lenses typically filter only 10 to 20 percent of blue light — too little to affect the body clock.",
+        "Look for a published transmission chart, not just a marketing claim.",
+        "Wrap-around or close-fitting frames stop light entering from the sides.",
+        "Prescription wearers can use fit-over styles."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using them well",
+      "id": "using-them-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Put them on two to three hours before bed, not during the day — daytime blue light keeps you alert and your body clock on time.",
+        "Dim overhead lights as well; total brightness matters as much as colour.",
+        "Do not wear tinted lenses while driving at night.",
+        "For eye strain, follow the 20-20-20 rule: every 20 minutes look at something 20 feet away for 20 seconds.",
+        "Keep a regular bedtime; glasses cannot make up for an irregular schedule."
+      ]
+    }
+  ]
+}

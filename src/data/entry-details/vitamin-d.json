@@ -1,0 +1,65 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Fat-soluble vitamin / prohormone"
+    },
+    {
+      "label": "Typical dose",
+      "value": "1000–4000 IU per day, guided by blood level"
+    },
+    {
+      "label": "Target blood level",
+      "value": "Commonly 30–50 ng/mL (75–125 nmol/L)"
+    },
+    {
+      "label": "Cofactors",
+      "value": "Magnesium, vitamin K2"
+    },
+    {
+      "label": "Tested by",
+      "value": "Serum 25-hydroxyvitamin D"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why deficiency is so common",
+      "id": "why-deficiency-is-so-common"
+    },
+    {
+      "t": "p",
+      "text": "Synthesis requires UVB reaching bare skin at a sufficient solar angle. Above roughly 37 degrees latitude, that does not happen for several months of the year. Indoor work, sunscreen, darker skin pigmentation and age all reduce production further."
+    },
+    {
+      "t": "p",
+      "text": "This is the rare case where a blood test is genuinely worth doing before supplementing, because both the starting point and the dose response vary enormously between people."
+    },
+    {
+      "t": "h2",
+      "text": "The cofactor question",
+      "id": "the-cofactor-question"
+    },
+    {
+      "t": "p",
+      "text": "Vitamin D increases calcium absorption. Vitamin K2 helps direct that calcium into bone rather than soft tissue, and magnesium is required by the enzymes that activate vitamin D. High-dose vitamin D without adequate magnesium can leave people feeling worse rather than better."
+    },
+    {
+      "t": "p",
+      "text": "For most people this argues for moderate, consistent dosing alongside adequate magnesium rather than occasional megadoses."
+    },
+    {
+      "t": "h2",
+      "text": "What it does and does not do",
+      "id": "what-it-does-and-does-not-do"
+    },
+    {
+      "t": "p",
+      "text": "Correcting a genuine deficiency reliably improves bone health markers and reduces the risk of acute respiratory infection modestly. Large trials in already-replete populations have generally not shown additional benefit, which is the usual pattern for nutrient supplementation."
+    },
+    {
+      "t": "p",
+      "text": "In short: fix a deficiency, do not chase a supraphysiological number."
+    }
+  ]
+}

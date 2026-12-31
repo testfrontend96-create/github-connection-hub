@@ -4,7 +4,9 @@ import { entryBlocks, sectionsToBlocks, upgradeEntry } from '../src/lib/entryBod
 import { KIND_DEFS } from '../src/admin/schemas'
 
 const files = ['molecules', 'biomarkers', 'protocols']
-const load = async () => (await Promise.all(files.map((n) => Bun.file(`src/data/entities-${n}.json`).json()))).flat()
+// Each entry's body and key facts sit in their own file, loaded only by that entry's page and Admin.
+const load = async () => Promise.all((await Promise.all(files.map((n) => Bun.file(`src/data/entities-${n}.json`).json()))).flat()
+  .map(async (e: any) => ({ ...e, ...(await Bun.file(`src/data/entry-details/${e.slug}.json`).json()) })))
 
 describe('Knowledge Base entry body', () => {
   it('turns headed sections into blocks without dropping a paragraph or a bullet', () => {
@@ -34,6 +36,7 @@ describe('Knowledge Base entry body', () => {
     expect(all.length).toBeGreaterThan(90)
     for (const e of all) {
       expect(e.sections).toBeUndefined()
+      expect(e.keyFacts.length).toBeGreaterThan(0)
       expect(e.blocks.length).toBeGreaterThan(1)
       expect(e.blocks[0].t).toBe('h2')
       expect(docToBlocks(blocksToDoc(e.blocks))).toEqual(e.blocks)

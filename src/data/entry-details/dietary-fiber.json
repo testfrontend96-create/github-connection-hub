@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Non-digestible plant carbohydrate"
+    },
+    {
+      "label": "Recommended intake",
+      "value": "About 25 g a day for women and 38 g for men, or 14 g per 1,000 kcal"
+    },
+    {
+      "label": "Typical intake",
+      "value": "Around 15 g a day in Western diets"
+    },
+    {
+      "label": "Cholesterol effect",
+      "value": "About 3 g of oat beta-glucan a day lowers LDL cholesterol"
+    },
+    {
+      "label": "Best sources",
+      "value": "Legumes, oats, whole grains, vegetables, fruit, nuts and seeds"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why it matters",
+      "id": "why-it-matters"
+    },
+    {
+      "t": "p",
+      "text": "Higher fiber intake is consistently linked with lower rates of heart disease, type 2 diabetes, bowel cancer and early death. Part of the effect is direct: slower glucose absorption, lower cholesterol and greater fullness after meals."
+    },
+    {
+      "t": "p",
+      "text": "The rest comes through the microbiome. Fermentable fibers feed beneficial bacteria, which produce short-chain fatty acids such as butyrate that nourish the cells of the colon."
+    },
+    {
+      "t": "h2",
+      "text": "Easy ways to get more",
+      "id": "easy-ways-to-get-more"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Start the day with oats or another whole grain.",
+        "Add beans or lentils to one meal a day.",
+        "Eat whole fruit instead of juice.",
+        "Keep the skins on vegetables and potatoes.",
+        "Swap refined bread, rice and pasta for whole-grain versions."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Practical notes",
+      "id": "practical-notes"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Increase gradually over a few weeks to limit gas and bloating.",
+        "Drink more water as intake rises.",
+        "Psyllium is a well-studied supplement when food falls short.",
+        "People with bowel disease should take individual advice."
+      ]
+    }
+  ]
+}

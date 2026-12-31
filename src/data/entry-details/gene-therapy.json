@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Medical treatment that alters gene activity"
+    },
+    {
+      "label": "Usual delivery",
+      "value": "Modified viruses such as AAV, or lipid nanoparticles"
+    },
+    {
+      "label": "Approved examples",
+      "value": "Luxturna for inherited blindness; Zolgensma for spinal muscular atrophy"
+    },
+    {
+      "label": "Typical dosing",
+      "value": "Often a single treatment"
+    },
+    {
+      "label": "Main limits",
+      "value": "Immune reactions, very high cost and uncertain durability"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "Many inherited diseases come from one faulty gene. Gene therapy delivers a correct copy to the affected cells, or silences a harmful one, so the cells can make the protein they were missing."
+    },
+    {
+      "t": "p",
+      "text": "Treatment can be given directly into the body or to cells removed, modified in a lab and returned. Early setbacks in the field led to stricter safety monitoring, and approved therapies now follow patients for many years."
+    },
+    {
+      "t": "h2",
+      "text": "Where it is used today",
+      "id": "where-it-is-used-today"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Inherited retinal disease and spinal muscular atrophy.",
+        "Hemophilia A and B.",
+        "Sickle cell disease and beta thalassemia.",
+        "Certain blood cancers, through engineered immune cells."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "What to be wary of",
+      "id": "what-to-be-wary-of"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Clinics offering gene therapy for anti-ageing or performance outside clinical trials.",
+        "Treatments without regulatory approval or published human data.",
+        "Germline editing, which would pass changes to children and is banned in most countries.",
+        "Genuine therapies are given in specialist centres with long-term follow-up."
+      ]
+    }
+  ]
+}

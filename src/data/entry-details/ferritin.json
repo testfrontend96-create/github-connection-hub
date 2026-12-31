@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Iron storage protein, measured in blood"
+    },
+    {
+      "label": "Typical lab range",
+      "value": "Roughly 15–150 ng/mL for women and 30–400 ng/mL for men; ranges vary by lab"
+    },
+    {
+      "label": "Suggests low iron",
+      "value": "Below about 30 ng/mL"
+    },
+    {
+      "label": "Raised by",
+      "value": "Inflammation, infection, liver disease and iron overload"
+    },
+    {
+      "label": "Usually tested with",
+      "value": "Transferrin saturation, haemoglobin and hs-CRP"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why ferritin matters",
+      "id": "why-ferritin-matters"
+    },
+    {
+      "t": "p",
+      "text": "Iron carries oxygen in red blood cells and is needed to make energy in every cell. Ferritin falls before haemoglobin does, so stores can be empty — with fatigue, poor exercise tolerance, hair shedding or restless legs — long before a blood count shows anaemia."
+    },
+    {
+      "t": "p",
+      "text": "People who menstruate, pregnant women, endurance athletes, frequent blood donors and those eating little or no meat are the groups most often low."
+    },
+    {
+      "t": "h2",
+      "text": "Reading the number",
+      "id": "reading-the-number"
+    },
+    {
+      "t": "p",
+      "text": "A ferritin below about 30 ng/mL makes iron deficiency very likely. A normal or high number does not always rule it out: ferritin rises with inflammation, so a result taken during illness, or alongside a raised hs-CRP, can look falsely reassuring."
+    },
+    {
+      "t": "p",
+      "text": "A persistently high ferritin deserves a follow-up rather than a supplement. Common causes are inflammation, alcohol, fatty liver and metabolic problems; a high transferrin saturation alongside it points towards hereditary iron overload."
+    },
+    {
+      "t": "h2",
+      "text": "Raising or lowering it",
+      "id": "raising-or-lowering-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Confirm low iron with a blood test before supplementing — excess iron is harmful.",
+        "Iron is absorbed best on an empty stomach with vitamin C, and away from coffee, tea and calcium.",
+        "Taking iron every other day is absorbed about as well as daily dosing and is often easier on the stomach.",
+        "Find the reason for a low level: heavy periods, low intake or blood loss from the gut.",
+        "High ferritin with high transferrin saturation needs medical assessment; regular blood donation is one treatment."
+      ]
+    }
+  ]
+}

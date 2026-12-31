@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Autonomic nervous system marker"
+    },
+    {
+      "label": "Common metric",
+      "value": "RMSSD, measured in milliseconds"
+    },
+    {
+      "label": "Measured by",
+      "value": "Wearables, chest straps, morning readiness apps"
+    },
+    {
+      "label": "Normal range",
+      "value": "Highly individual — compare only to your own baseline"
+    },
+    {
+      "label": "Best measurement window",
+      "value": "During sleep or on waking, consistently"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What HRV actually measures",
+      "id": "what-hrv-actually-measures"
+    },
+    {
+      "t": "p",
+      "text": "A healthy heart does not beat like a metronome. The interval between beats varies slightly with breathing and with autonomic input. High variability indicates strong parasympathetic — vagal — influence, which is the state associated with rest, digestion and recovery. Low variability indicates sympathetic dominance: stress, illness, poor sleep, alcohol, or accumulated training load."
+    },
+    {
+      "t": "p",
+      "text": "The number itself is nearly meaningless across people. A 25 ms RMSSD may be normal for one person and alarming for another. The signal is the deviation from your own rolling baseline."
+    },
+    {
+      "t": "h2",
+      "text": "What moves HRV",
+      "id": "what-moves-hrv"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Alcohol — the single most reliable HRV suppressor; effects are visible for one to two nights.",
+        "Sleep debt and late sleep timing.",
+        "Training load, especially high-intensity work in the preceding 24 hours.",
+        "Illness, often one to two days before symptoms appear.",
+        "Psychological stress and unresolved cognitive load.",
+        "Slow breathing practice, sauna, and consistent aerobic training raise it over weeks."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How to use it without obsessing",
+      "id": "how-to-use-it-without-obsessing"
+    },
+    {
+      "t": "p",
+      "text": "Use a seven-day rolling average rather than daily readings. A single low day is noise; three consecutive low days against your baseline is information — usually that the total load across training, sleep, alcohol and stress exceeds what you are recovering from."
+    },
+    {
+      "t": "p",
+      "text": "The most common failure mode is anxiety about the number, which itself lowers HRV. Treat it as one input alongside subjective energy and performance, not a verdict."
+    }
+  ]
+}

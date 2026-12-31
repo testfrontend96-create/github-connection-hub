@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { getRouteApi } from '@tanstack/react-router'
 import { useParams, Link } from '@/lib/hubRouter'
 import { PageHead } from '../components/chrome'
 import { Tag, ArticleCard, EpisodeCard } from '../components/ui'
@@ -12,10 +13,14 @@ import { Img } from '../components/Img'
 const PICS = import.meta.glob('../assets/knowledge/webp/*.asset.json', { eager: true, import: 'default' }) as Record<string, { url: string }>
 const pic = (slug: string) => PICS[`../assets/knowledge/webp/${slug}.asset.json`]?.url
 
+const entityRoute = getRouteApi('/_public/knowledge/$slug')
+
 export default function Entity() {
+  const { detail } = entityRoute.useLoaderData()
   const { slug } = useParams()
   const exampleParam = useExampleParam()
-  const e = slug ? E[slug] : undefined
+  // The lists carry entries without their body and key facts; this page's loader supplies its own.
+  const e = slug && E[slug] ? { ...E[slug], ...detail } : undefined
   if (!e) return <NotFound />
   const tl = (e['topics'] || []).filter((t: string) => t in T)
   const rel = [...e['_related']].sort((a: string, b: string) => E[a]?.['name'].localeCompare(E[b]?.['name']))

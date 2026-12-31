@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Androgen steroid hormone"
+    },
+    {
+      "label": "Typical adult male range",
+      "value": "Roughly 300–1,000 ng/dL total testosterone, depending on the lab"
+    },
+    {
+      "label": "Typical adult female range",
+      "value": "Roughly 15–70 ng/dL, depending on the lab"
+    },
+    {
+      "label": "Best time to test",
+      "value": "Morning, ideally fasted, confirmed on two separate days"
+    },
+    {
+      "label": "Change with age",
+      "value": "Falls by about 1% a year from midlife in men"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What testosterone does",
+      "id": "what-testosterone-does"
+    },
+    {
+      "t": "p",
+      "text": "In both sexes testosterone helps build and maintain muscle and bone, drives libido, supports red blood cell production and influences mood, motivation and energy. Men make far more of it, but women need it too, and some of it is converted to estrogen in both."
+    },
+    {
+      "t": "p",
+      "text": "Most testosterone in blood is bound to proteins, mainly SHBG and albumin; only a small share is free. Total testosterone is the usual first test, and free testosterone or SHBG is added when the total does not match the symptoms."
+    },
+    {
+      "t": "h2",
+      "text": "What lowers it",
+      "id": "what-lowers-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Short or broken sleep, including untreated sleep apnea.",
+        "Excess body fat, especially around the middle, and type 2 diabetes.",
+        "Heavy alcohol use and long-term opioid or steroid medicines.",
+        "Very hard training combined with too little food.",
+        "Ageing, and conditions of the testes or pituitary gland."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Testing and treatment",
+      "id": "testing-and-treatment"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Test in the morning, when levels are highest, and repeat a low result before acting on it.",
+        "A diagnosis of low testosterone needs both consistent symptoms and repeatedly low readings.",
+        "Sleep, weight loss, strength training and less alcohol can raise levels meaningfully in many men.",
+        "Testosterone therapy is a prescription treatment; it lowers sperm production and can raise red blood cell count, so it needs regular blood monitoring.",
+        "Supplements sold as testosterone boosters have little reliable evidence behind them."
+      ]
+    }
+  ]
+}

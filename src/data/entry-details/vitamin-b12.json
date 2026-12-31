@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Essential water-soluble vitamin"
+    },
+    {
+      "label": "Daily requirement",
+      "value": "2.4 micrograms for adults"
+    },
+    {
+      "label": "Deficiency",
+      "value": "Blood level below about 200 pg/mL; 200–300 is borderline"
+    },
+    {
+      "label": "Most at risk",
+      "value": "Vegans and vegetarians, adults over 60, and users of metformin or acid-reducing medicine"
+    },
+    {
+      "label": "Follow-up test",
+      "value": "Methylmalonic acid (MMA) when the result is borderline"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why it matters",
+      "id": "why-it-matters"
+    },
+    {
+      "t": "p",
+      "text": "Low B12 causes tiredness, a sore tongue, pins and needles in the hands and feet, poor balance, memory problems and low mood, and eventually a form of anaemia with large red blood cells. Nerve damage can become permanent if deficiency goes untreated for long."
+    },
+    {
+      "t": "p",
+      "text": "It develops slowly because the liver stores several years' supply, so symptoms can appear long after intake or absorption fell. Folic acid can mask the anaemia while nerve damage continues, which is why B12 itself should be measured."
+    },
+    {
+      "t": "h2",
+      "text": "Who should check their level",
+      "id": "who-should-check-their-level"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Anyone eating little or no animal food.",
+        "Adults over 60, as stomach acid and absorption decline.",
+        "People who have taken metformin or acid-reducing medicine for years.",
+        "Those with coeliac or Crohn's disease, or who have had stomach or weight-loss surgery.",
+        "Anyone with unexplained fatigue, numbness or memory changes."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Supplementing",
+      "id": "supplementing"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Vegans need a reliable source: fortified foods or a supplement.",
+        "Common oral doses are 250 to 1,000 micrograms a day; only a small fraction is absorbed, and excess is excreted.",
+        "Cyanocobalamin and methylcobalamin both work; cyanocobalamin is the most studied and stable.",
+        "High-dose tablets work as well as injections for most people; injections are used when absorption is severely impaired.",
+        "If your level is already normal, extra B12 has not been shown to boost energy."
+      ]
+    }
+  ]
+}

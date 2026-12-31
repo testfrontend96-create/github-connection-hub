@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "LED light therapy (photobiomodulation)"
+    },
+    {
+      "label": "Wavelength",
+      "value": "About 570–590 nm"
+    },
+    {
+      "label": "Reaches",
+      "value": "The upper layers of the skin"
+    },
+    {
+      "label": "Typical session",
+      "value": "10 to 20 minutes, several times a week"
+    },
+    {
+      "label": "Evidence",
+      "value": "Small studies; less than for red or blue light"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it is used for",
+      "id": "what-it-is-used-for"
+    },
+    {
+      "t": "p",
+      "text": "Yellow, or amber, light is absorbed in the superficial skin, where it is thought to reduce redness and support circulation. A few small studies report improvements in skin texture and faster settling of redness after laser treatment."
+    },
+    {
+      "t": "p",
+      "text": "Red light penetrates deeper and has stronger evidence for collagen and wrinkles, while blue light targets acne bacteria. Many masks combine several colours for this reason."
+    },
+    {
+      "t": "h2",
+      "text": "Using it at home",
+      "id": "using-it-at-home"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Start with clean, dry skin free of products.",
+        "Follow the device's timing; more is not better.",
+        "Use the eye protection supplied.",
+        "Expect any change to take 8 to 12 weeks of regular use."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Generally well tolerated; it does not contain UV.",
+        "Avoid if you take medicines that make skin light-sensitive.",
+        "Check with a doctor if you have epilepsy, an eye condition or melasma.",
+        "Choose a device with stated wavelengths and safety certification."
+      ]
+    }
+  ]
+}

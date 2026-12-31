@@ -1,0 +1,81 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Behavioural protocol"
+    },
+    {
+      "label": "Highest-leverage change",
+      "value": "Consistent wake time, seven days per week"
+    },
+    {
+      "label": "Bedroom temperature",
+      "value": "16–19°C for most people"
+    },
+    {
+      "label": "Morning light",
+      "value": "10–30 minutes of outdoor light within an hour of waking"
+    },
+    {
+      "label": "Time to see results",
+      "value": "One to three weeks"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Do these first",
+      "id": "do-these-first"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Fix your wake time, including weekends. Consistency has a larger effect on sleep quality than duration alone.",
+        "Get outdoor light within an hour of waking. Even on an overcast day, outdoor light is many times brighter than indoor lighting and is the strongest circadian signal you have.",
+        "Stop caffeine 8 to 10 hours before bed.",
+        "Stop alcohol, or accept that it will fragment the second half of your night.",
+        "Finish eating 3 hours before bed."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Then the environment",
+      "id": "then-the-environment"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Cool the room to 16 to 19°C. Core temperature must fall for sleep to initiate and deepen.",
+        "Make it genuinely dark, or use a properly fitted mask.",
+        "Dim household lighting after sunset; overhead lights are the main evening melatonin suppressor.",
+        "Remove the phone from arm reach — this is about the behavioural loop, not just the blue light."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Only then, supplements",
+      "id": "only-then-supplements"
+    },
+    {
+      "t": "p",
+      "text": "Magnesium glycinate, glycine, L-theanine and low-dose melatonin all have some supporting evidence, and all of them are small effects compared with the behavioural changes above."
+    },
+    {
+      "t": "p",
+      "text": "The common failure pattern is buying the supplement stack while keeping a 1am bedtime, an 8am alarm, evening screens and afternoon coffee. The supplements cannot compete with those inputs."
+    },
+    {
+      "t": "h2",
+      "text": "When to stop self-experimenting",
+      "id": "when-to-stop-self-experimenting"
+    },
+    {
+      "t": "p",
+      "text": "Loud snoring, witnessed pauses in breathing, waking unrefreshed after adequate hours, or persistent insomnia lasting more than three months are reasons to see a clinician rather than to buy another device. Sleep apnoea is common, under-diagnosed and treatable."
+    },
+    {
+      "t": "p",
+      "text": "CBT-I — cognitive behavioural therapy for insomnia — outperforms sleep medication for chronic insomnia in head-to-head trials and is the appropriate first-line treatment."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Essential mineral"
+    },
+    {
+      "label": "Typical adult requirement",
+      "value": "1,000–1,200 mg/day total, depending on age and sex"
+    },
+    {
+      "label": "Common forms",
+      "value": "Calcium carbonate and calcium citrate"
+    },
+    {
+      "label": "Absorption partner",
+      "value": "Vitamin D"
+    },
+    {
+      "label": "Label to check",
+      "value": "Elemental calcium per serving"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Calcium and bone health",
+      "id": "calcium-and-bone-health"
+    },
+    {
+      "t": "p",
+      "text": "Most calcium is stored in bones and teeth. Vitamin D supports calcium absorption. Adequate nutrition and weight-bearing activity support bone health; calcium supplements alone are not a complete osteoporosis prevention or treatment plan."
+    },
+    {
+      "t": "h2",
+      "text": "Food first and dietary gaps",
+      "id": "food-first-and-dietary-gaps"
+    },
+    {
+      "t": "p",
+      "text": "Milk, yogurt, cheese, fortified drinks, some vegetables and fish eaten with their bones provide calcium. US guidance recommends 1,000 mg/day for adults aged 19–50, 1,200 mg/day for women aged 51–70 and adults over 70, and 1,000 mg/day for men aged 51–70. These totals include food and supplements, not just a supplement dose."
+    },
+    {
+      "t": "h2",
+      "text": "Carbonate versus citrate",
+      "id": "carbonate-versus-citrate"
+    },
+    {
+      "t": "p",
+      "text": "Calcium carbonate is generally taken with food. Calcium citrate is less dependent on stomach acid and can be taken with or without food. Compare elemental calcium rather than compound weight; absorption is generally better when individual supplemental doses are 500 mg or less."
+    },
+    {
+      "t": "h2",
+      "text": "Safety and interactions",
+      "id": "safety-and-interactions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Supplements can cause constipation, bloating or gas.",
+        "Some studies link supplemental calcium to a higher risk of kidney stones; discuss use if you have a history of stones or kidney disease.",
+        "Excess calcium can be harmful. Count food, supplements and calcium-containing medicines together.",
+        "Calcium can interfere with levothyroxine and certain antibiotics; ask a pharmacist how far apart to take them."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Sources",
+      "id": "sources"
+    },
+    {
+      "t": "p",
+      "text": "[NIH Office of Dietary Supplements: Calcium](https://ods.od.nih.gov/factsheets/calcium-consumer/)"
+    }
+  ]
+}

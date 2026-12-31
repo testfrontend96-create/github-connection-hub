@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Blood lipid, part of the standard lipid panel"
+    },
+    {
+      "label": "Normal",
+      "value": "Below 150 mg/dL (1.7 mmol/L) fasting"
+    },
+    {
+      "label": "High",
+      "value": "200–499 mg/dL; 500 or more is very high"
+    },
+    {
+      "label": "What many aim for",
+      "value": "Below 100 mg/dL"
+    },
+    {
+      "label": "Moves fastest with",
+      "value": "Sugar, refined carbohydrate, alcohol and exercise"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What triglycerides tell you",
+      "id": "what-triglycerides-tell-you"
+    },
+    {
+      "t": "p",
+      "text": "After a meal, fat and surplus carbohydrate are packaged into triglycerides and sent through the blood to be burned or stored. When the level stays high between meals, the liver is usually producing more than the body is clearing — a pattern closely tied to insulin resistance and fatty liver."
+    },
+    {
+      "t": "p",
+      "text": "Raised triglycerides are linked with a higher risk of heart disease, and levels of 500 mg/dL or more also raise the risk of pancreatitis. Divided by HDL cholesterol, the result gives a rough, free proxy for insulin resistance: a ratio above about 3 (in mg/dL) is a common warning sign."
+    },
+    {
+      "t": "h2",
+      "text": "What raises them",
+      "id": "what-raises-them"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sugary drinks, sweets and refined starches.",
+        "Alcohol, even in moderate amounts in sensitive people.",
+        "Excess body fat around the waist and a sedentary routine.",
+        "Poorly controlled blood sugar or an underactive thyroid.",
+        "Some medicines, including certain steroids, oral oestrogen and retinoids."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How to lower them",
+      "id": "how-to-lower-them"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Cut back on added sugar, refined carbohydrate and alcohol first — this is where most of the change comes from.",
+        "Do regular aerobic exercise; a single session lowers the next day's level.",
+        "Losing 5 to 10 percent of body weight typically lowers triglycerides by around 20 percent.",
+        "Eat oily fish twice a week; prescription-strength omega-3 is used when levels stay high.",
+        "Retest after 8 to 12 weeks, fasting, to see the change."
+      ]
+    }
+  ]
+}

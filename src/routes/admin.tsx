@@ -4,12 +4,20 @@ import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '../lib/seo'
 import { BRAND_FAVICON } from '../lib/favicon'
 import { hubPath } from '../lib/hubAddress'
 import adminCss from '../admin/admin.css?url'
+import { ensureFullContent } from '../lib/remote'
+import { listsAreSlim, rebuildContent } from '../lib/data'
 
 // The editor is browser-only: it is never drawn on the server and its code loads on demand.
 const Admin = lazy(() => import('../admin/Admin'))
 
 export const Route = createFileRoute('/admin')({
   ssr: false,
+  // Reached from a public page, the editor waits for the full content: pages start
+  // from a light copy, and saving from that would cut item text short.
+  beforeLoad: async () => {
+    await ensureFullContent()
+    if (listsAreSlim()) rebuildContent()
+  },
   head: () => ({
     meta: [
       { title: DEFAULT_TITLE },

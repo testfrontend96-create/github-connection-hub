@@ -7,6 +7,7 @@ import { recordView, viewRecord } from './viewRecorder'
 import { supabase } from '../integrations/supabase/client'
 import { APPLE_LOOKUP_URL, parseAppleLinkCatalog, setPlatformLinkCatalog, withBrowserAppleLinks, type PlatformCatalog } from './platformCatalog'
 import { clearSnapshot, contentChanged, readSnapshot, writeSnapshot } from './remoteCache'
+import { contentDetail, slimContent, type ContentDetail, type DetailKind } from './contentWeight'
 import { checkSiteVersion } from './siteVersion'
 
 // A first visit waits this long for the podcast services before showing built-in episodes.
@@ -34,7 +35,8 @@ type Remote = {
   popular: Record<string, string[]>
   feedEpisodes: Record<string, any>[]
 }
-type Loaded = Remote & { links: PlatformCatalog }
+// `slim` marks the light copy every page starts from (contentWeight.ts).
+type Loaded = Remote & { links: PlatformCatalog; slim?: boolean }
 
 const EMPTY: Remote = { rows: [], features: [], settings: {}, popular: {}, feedEpisodes: [] }
 let remote: Remote = EMPTY
@@ -43,6 +45,8 @@ let rendered: Loaded | null = null
 let lastCheck = 0
 let checking = false
 const changeListeners = new Set<() => void>()
+const replaceListeners = new Set<() => void>()
+let refreshing: Promise<void> | null = null
 
 const withTimeout = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
   Promise.race([Promise.resolve(p), new Promise<null>((r) => setTimeout(() => r(null), ms))])
@@ -93,6 +97,8 @@ async function fetchRemote(previous: Loaded | null, functionsMs: number): Promis
     links: serverLinks ? withBrowserAppleLinks(serverLinks, apple ?? {}) : withBrowserAppleLinks(previous?.links ?? {}, apple ?? {}),
   }
   const complete = rowsComplete && !!feats?.data && !!sets?.data && Array.isArray(episodes) && !!serverLinks
+  // A part that kept the light copy's value is still light.
+  if (previous?.slim && !(rowsComplete && Array.isArray(episodes) && episodes.length)) loaded.slim = true
   return { loaded, complete }
 }
 
@@ -104,32 +110,59 @@ function render(loaded: Loaded) {
 }
 
 // "Most popular" shifts with every visit, so it never counts as a content change.
-const comparable = ({ popular: _popular, links: _links, ...content }: Loaded) => content
+// Both sides are compared as light copies: a page starts from one, and text only
+// a detail page shows reaches that page through its own loader.
+const comparable = (loaded: Loaded) => {
+  const { popular: _popular, links: _links, slim: _slim, ...content } = slimContent(loaded)
+  return content
+}
 
 /**
  * Fetches the latest content without holding up the page. Once it has fully
  * arrived it replaces what the open page reads, and listeners redraw the page
  * when anything a visitor can see has changed (see liveContent.ts).
  */
-async function refreshInBackground() {
-  if (checking) return
-  checking = true
+function refreshInBackground(): Promise<void> {
+  if (refreshing) return refreshing
   lastCheck = Date.now()
   void checkSiteVersion()
-  try {
-    const before = rendered
-    const { loaded, complete } = await fetchRemote(before, 9000)
-    if (complete) writeSnapshot(loaded)
-    render(loaded)
-    if (before && contentChanged(comparable(loaded), comparable(before))) changeListeners.forEach((listener) => listener())
-  } catch { /* keep what is on screen */ }
-  finally { checking = false }
+  refreshing = (async () => {
+    try {
+      const before = rendered
+      const { loaded } = await fetchRemote(before, 9000)
+      render(loaded)
+      const changed = !!before && contentChanged(comparable(loaded), comparable(before))
+      ;(changed ? changeListeners : replaceListeners).forEach((listener) => listener())
+    } catch { /* keep what is on screen */ }
+    finally { refreshing = null }
+  })()
+  return refreshing
 }
 
 /** Called on every page switch: a background check, at most once per PAGE_RECHECK_MS. */
 export function checkForNewContent(now = Date.now()) {
   if (now - lastCheck >= PAGE_RECHECK_MS) void refreshInBackground()
 }
+
+/** Runs `listener` whenever a background load has replaced the content, changed or not. */
+export function onContentReplaced(listener: () => void) {
+  replaceListeners.add(listener)
+  return () => { replaceListeners.delete(listener) }
+}
+
+/** True while the pages read the light copy, without the text only detail pages show. */
+export const contentIsSlim = () => !!rendered?.slim
+
+/** Admin edits whole items, so it waits for the full content and never starts from the light copy. */
+export async function ensureFullContent() {
+  if (!rendered?.slim) return
+  await refreshInBackground()
+  if (rendered?.slim) throw new Error('The full content could not be loaded')
+}
+
+/** In the browser: the text left out of the light copy, once the full content is here; undefined before that. */
+export const localDetail = (kind: DetailKind, key: string): ContentDetail | undefined =>
+  rendered && !rendered.slim ? contentDetail(rendered, kind, key) : undefined
 
 /** Runs `listener` after newer content has replaced what the pages read. */
 export function onContentChange(listener: () => void) {
@@ -170,7 +203,8 @@ export async function loadRemote(): Promise<void> {
 
 /** How long one server instance reuses a full load before asking again. */
 const SERVER_CACHE_MS = 60 * 1000
-let serverCache: { at: number; loaded: Loaded; complete: boolean } | null = null
+let serverCache: { at: number; loaded: Loaded; slim: Loaded; complete: boolean } | null = null
+const cached = (loaded: Loaded, complete: boolean) => ({ at: Date.now(), loaded, slim: slimContent(loaded), complete })
 
 export type HubContent = Loaded
 
@@ -178,7 +212,7 @@ export type HubContent = Loaded
 async function refreshServerContent(previous: Loaded, startedAt: number) {
   try {
     const { loaded, complete } = await fetchRemote(previous, 9000)
-    serverCache = { at: Date.now(), loaded, complete }
+    serverCache = cached(loaded, complete)
   } catch {
     // The timestamp also prevents the root loader's second read from starting
     // another refresh. A failed attempt becomes eligible again immediately.
@@ -186,29 +220,42 @@ async function refreshServerContent(previous: Loaded, startedAt: number) {
   }
 }
 
-/** The content a server render reads: a recent full load, or the built-in content when the services are unreachable. */
-export async function loadServerContent(now = Date.now()): Promise<Loaded> {
+async function serverCopy(now: number): Promise<{ loaded: Loaded; slim: Loaded }> {
   if (serverCache) {
     // A partial load is retried soon rather than kept for the full period.
     const freshFor = serverCache.complete ? SERVER_CACHE_MS : 5000
-    if (now - serverCache.at < freshFor) return serverCache.loaded
+    if (now - serverCache.at < freshFor) return serverCache
     // Stale-while-revalidate: the visitor gets the last good page immediately.
     // Mark the attempt before starting it, since beforeLoad and the root loader
     // both read this content during the same request. The refresh owns its
     // promise; no request ever awaits another request's work.
-    const previous = serverCache.loaded
+    const previous = serverCache
     serverCache = { ...serverCache, at: now }
-    void refreshServerContent(previous, now)
+    void refreshServerContent(previous.loaded, now)
     return previous
   }
   try {
     const { loaded, complete } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
-    serverCache = { at: Date.now(), loaded, complete }
-    return loaded
+    serverCache = cached(loaded, complete)
+    return serverCache
   } catch {
-    return { ...EMPTY, links: {} }
+    const empty = { ...EMPTY, links: {} }
+    return { loaded: empty, slim: empty }
   }
 }
+
+/**
+ * The content a server render reads: a recent load, or the built-in content when
+ * the services are unreachable. Pages get the light copy; `full` (Admin) gets everything.
+ */
+export async function loadServerContent(now = Date.now(), full = false): Promise<Loaded> {
+  const copy = await serverCopy(now)
+  return full ? copy.loaded : copy.slim
+}
+
+/** On the server: what the light copy left out for one item. */
+export const serverDetail = async (kind: DetailKind, key: string): Promise<ContentDetail> =>
+  contentDetail((await serverCopy(Date.now())).loaded, kind, key)
 
 /** What the pages are currently drawn from (the built-in content before any load). */
 export const currentContent = (): Loaded => rendered ?? { ...EMPTY, links: {} }

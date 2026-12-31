@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Storage proteins in wheat, barley and rye"
+    },
+    {
+      "label": "Celiac disease",
+      "value": "Affects about 1 in 100 people"
+    },
+    {
+      "label": "Gluten-free label",
+      "value": "Under 20 parts per million"
+    },
+    {
+      "label": "Oats",
+      "value": "Naturally gluten-free but often contaminated during processing"
+    },
+    {
+      "label": "Test before cutting it out",
+      "value": "Celiac blood tests need gluten in the diet to be accurate"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Who needs to avoid it",
+      "id": "who-needs-to-avoid-it"
+    },
+    {
+      "t": "p",
+      "text": "Celiac disease is an autoimmune condition in which gluten damages the lining of the small intestine and impairs nutrient absorption. The only treatment is a strict lifelong gluten-free diet. Wheat allergy is a separate, classic allergic reaction."
+    },
+    {
+      "t": "p",
+      "text": "Non-celiac gluten sensitivity describes symptoms such as bloating, fatigue or brain fog without celiac markers. In many cases the trigger appears to be fermentable carbohydrates in wheat (FODMAPs), not gluten itself."
+    },
+    {
+      "t": "h2",
+      "text": "If you suspect a problem",
+      "id": "if-you-suspect-a-problem"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Get a celiac blood test before removing gluten.",
+        "Keep eating gluten until testing is complete.",
+        "If tests are negative, try a supervised elimination and reintroduction.",
+        "Consider a low-FODMAP trial with a dietitian."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Going gluten-free well",
+      "id": "going-gluten-free-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Choose naturally gluten-free whole foods: rice, quinoa, buckwheat, potatoes, legumes.",
+        "Buy oats labelled gluten-free.",
+        "Watch fiber, iron and B vitamin intake, which often fall.",
+        "Gluten-free processed foods are not healthier by default."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Field of biology; gene regulation"
+    },
+    {
+      "label": "Main mechanisms",
+      "value": "DNA methylation, histone modification, non-coding RNA"
+    },
+    {
+      "label": "Changes with",
+      "value": "Age, smoking, diet, exercise, stress and environment"
+    },
+    {
+      "label": "Epigenetic clocks",
+      "value": "Horvath, GrimAge, DunedinPACE"
+    },
+    {
+      "label": "Measured from",
+      "value": "Blood or saliva"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "Every cell carries the same DNA, yet a nerve cell and a liver cell behave differently because different genes are active. Epigenetic marks are part of how that is controlled: methyl groups attached to DNA generally silence nearby genes."
+    },
+    {
+      "t": "p",
+      "text": "Epigenetic clocks use methylation at selected sites to estimate biological age or the pace of ageing. Newer clocks predict disease and death risk better than calendar age in large groups, but results for one person can shift between tests and labs."
+    },
+    {
+      "t": "h2",
+      "text": "What is linked to a younger epigenetic age",
+      "id": "what-is-linked-to-a-younger-epigenetic-age"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Not smoking.",
+        "Regular physical activity.",
+        "A diet rich in vegetables, fish and whole foods.",
+        "Healthy weight and good sleep."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using epigenetic tests sensibly",
+      "id": "using-epigenetic-tests-sensibly"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Treat a result as one data point, not a diagnosis.",
+        "Repeat with the same company and method to follow a trend.",
+        "Expect normal variation of a year or more between tests.",
+        "No supplement has been shown to reverse epigenetic age reliably in large trials."
+      ]
+    }
+  ]
+}

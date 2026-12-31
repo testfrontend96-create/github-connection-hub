@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Fat-soluble compound made by the body"
+    },
+    {
+      "label": "Typical dose",
+      "value": "100 to 200 mg a day, taken with food containing fat"
+    },
+    {
+      "label": "Two forms",
+      "value": "Ubiquinone and ubiquinol; the body converts between them"
+    },
+    {
+      "label": "Best evidence",
+      "value": "An add-on in heart failure, and migraine prevention"
+    },
+    {
+      "label": "Interaction",
+      "value": "May reduce the effect of warfarin"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "In the Q-SYMBIO trial, people with heart failure who took 300 mg a day alongside standard treatment had fewer major cardiac events over two years. Trials also suggest that CoQ10 reduces how often migraines occur."
+    },
+    {
+      "t": "p",
+      "text": "Statins lower blood CoQ10, and it is widely taken for statin-related muscle aches, but trials are split on whether it helps. Small studies report modest improvements in blood pressure, fatigue and fertility measures. There is no good evidence that it slows ageing in healthy people."
+    },
+    {
+      "t": "h2",
+      "text": "How people use it",
+      "id": "how-people-use-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Take it with a meal that contains fat; absorption is poor on an empty stomach.",
+        "Split doses above 200 mg.",
+        "Ubiquinol is somewhat better absorbed, but ubiquinone is the form used in most trials and costs less.",
+        "Take it earlier in the day if it disturbs your sleep.",
+        "Allow four to twelve weeks for any effect."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "p",
+      "text": "CoQ10 is well tolerated, even at high doses. Occasional side effects are stomach upset, nausea and insomnia."
+    },
+    {
+      "t": "p",
+      "text": "It is chemically similar to vitamin K and may make warfarin less effective, and it can add slightly to blood-pressure medication. Anyone being treated for a heart condition should mention it to their doctor instead of using it in place of prescribed treatment."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Essential mineral"
+    },
+    {
+      "label": "Typical intake",
+      "value": "200–400 mg elemental per day (supplemental)"
+    },
+    {
+      "label": "Best-studied forms",
+      "value": "Glycinate, citrate, malate, threonate"
+    },
+    {
+      "label": "Time to effect",
+      "value": "Days to weeks"
+    },
+    {
+      "label": "Tested by",
+      "value": "RBC magnesium (serum is a poor proxy)"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What magnesium does in the body",
+      "id": "what-magnesium-does-in-the-body"
+    },
+    {
+      "t": "p",
+      "text": "Magnesium is a cofactor for the enzymes that make and use ATP, which is why low magnesium shows up as fatigue before it shows up as anything else. It also sits inside the NMDA receptor as a natural gate, dampening excitatory signalling in the nervous system — the mechanism behind its reputation as a calming mineral."
+    },
+    {
+      "t": "p",
+      "text": "In muscle, magnesium is the counterpart to calcium. Calcium drives contraction; magnesium permits relaxation. Cramping, twitching eyelids and restless legs are common, though non-specific, signs that intake is low."
+    },
+    {
+      "t": "h2",
+      "text": "Magnesium and sleep",
+      "id": "magnesium-and-sleep"
+    },
+    {
+      "t": "p",
+      "text": "Magnesium supports sleep through two routes: it modulates GABA activity, and it is required for the enzymatic conversion that produces melatonin. Trials in older adults with insomnia show modest improvements in sleep onset time and sleep efficiency. In healthy adults with adequate intake, the effect is smaller."
+    },
+    {
+      "t": "p",
+      "text": "Practically: magnesium is worth trying for sleep, it is inexpensive and low-risk, but it will not override a disrupted circadian rhythm, late caffeine or an inconsistent schedule."
+    },
+    {
+      "t": "h2",
+      "text": "Choosing a form",
+      "id": "choosing-a-form"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Glycinate — best general choice. Well absorbed, gentle on the gut, the glycine itself is mildly sleep-supporting.",
+        "Citrate — well absorbed and cheap, but laxative at higher doses. Useful if constipation is also an issue.",
+        "L-threonate — the form with the most data on crossing into the central nervous system; studied for cognition. Considerably more expensive per mg.",
+        "Malate — often chosen for daytime use and muscle soreness.",
+        "Oxide — poorly absorbed. Common in cheap supplements; mostly a laxative."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety and interactions",
+      "id": "safety-and-interactions"
+    },
+    {
+      "t": "p",
+      "text": "The most common side effect of oral magnesium is loose stools, which is dose- and form-dependent. Magnesium is cleared by the kidneys, so anyone with reduced kidney function should not supplement without medical supervision."
+    },
+    {
+      "t": "p",
+      "text": "Magnesium can reduce absorption of certain antibiotics and thyroid medication; separate doses by several hours."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Behavioural science concept"
+    },
+    {
+      "label": "Core loop",
+      "value": "Cue, routine, reward"
+    },
+    {
+      "label": "Time to automatic",
+      "value": "A median of about 66 days; from 18 to over 250"
+    },
+    {
+      "label": "Most reliable tactic",
+      "value": "An if-then plan tied to an existing routine"
+    },
+    {
+      "label": "Missing a day",
+      "value": "Does not undo progress"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How habits form",
+      "id": "how-habits-form"
+    },
+    {
+      "t": "p",
+      "text": "Each time you repeat an action in response to the same cue, the brain links the two more tightly until the cue triggers the action with little thought. Consistency of context matters more than motivation or willpower."
+    },
+    {
+      "t": "p",
+      "text": "Simple actions become automatic faster than complex ones. This is why starting with a small version of a habit, and attaching it to something you already do, works better than a complete overhaul."
+    },
+    {
+      "t": "h2",
+      "text": "Building a new habit",
+      "id": "building-a-new-habit"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Pick one small action and a specific cue: after I pour my coffee, I take my supplements.",
+        "Make it easy by preparing the environment in advance.",
+        "Track it visibly for the first two months.",
+        "Add the next habit only once the first feels automatic."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Keeping it going",
+      "id": "keeping-it-going"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Plan for obstacles with a fallback version.",
+        "If you miss a day, restart the next day.",
+        "Link the habit to a reason you care about.",
+        "Review monthly and drop what is not helping."
+      ]
+    }
+  ]
+}

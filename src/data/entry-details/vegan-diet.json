@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Dietary pattern"
+    },
+    {
+      "label": "Excludes",
+      "value": "Meat, fish, dairy, eggs and usually honey"
+    },
+    {
+      "label": "Essential supplement",
+      "value": "Vitamin B12"
+    },
+    {
+      "label": "Nutrients to watch",
+      "value": "Iron, zinc, iodine, calcium, vitamin D, omega-3 (EPA and DHA)"
+    },
+    {
+      "label": "Protein sources",
+      "value": "Legumes, tofu, tempeh, seitan, soy milk, nuts and seeds"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Trials and large cohort studies link vegan and other plant-based diets with lower LDL cholesterol, lower blood pressure, lower body weight and a reduced risk of type 2 diabetes. Much of the benefit comes from eating more fiber and less saturated fat."
+    },
+    {
+      "t": "p",
+      "text": "Vegan does not automatically mean healthy; diets built on refined and ultra-processed plant foods lose these advantages. Some studies also find lower bone density and more fractures in vegans with low calcium and protein intake."
+    },
+    {
+      "t": "h2",
+      "text": "Covering the gaps",
+      "id": "covering-the-gaps"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Take a B12 supplement or eat B12-fortified foods daily.",
+        "Eat iron-rich legumes and greens with a source of vitamin C.",
+        "Use iodised salt or a modest iodine supplement.",
+        "Consider an algae-based EPA and DHA supplement.",
+        "Choose calcium-fortified plant milks and tofu set with calcium."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Getting enough protein",
+      "id": "getting-enough-protein"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Include legumes or soy at most meals.",
+        "Combine different plant proteins across the day.",
+        "Aim a little higher than standard targets, as plant protein is slightly less digestible.",
+        "Athletes may find a pea or soy protein powder useful."
+      ]
+    }
+  ]
+}

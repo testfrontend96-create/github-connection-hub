@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Movement and body-awareness concept"
+    },
+    {
+      "label": "Key idea",
+      "value": "The best posture is the next one: vary position often"
+    },
+    {
+      "label": "Break up sitting",
+      "value": "Stand or move every 30 to 60 minutes"
+    },
+    {
+      "label": "Supports it",
+      "value": "Strong back, hip and core muscles"
+    },
+    {
+      "label": "Evidence on back pain",
+      "value": "Slouching alone is not proven to cause it"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence says",
+      "id": "what-the-evidence-says"
+    },
+    {
+      "t": "p",
+      "text": "Research has not found a clear link between a particular sitting or standing shape and back or neck pain. Long periods without moving, low overall activity, stress and poor sleep are more consistent contributors."
+    },
+    {
+      "t": "p",
+      "text": "Posture still matters for function. An upright chest lets the diaphragm move fully, which supports steadier breathing and a stronger voice, and open body language changes how others read you."
+    },
+    {
+      "t": "h2",
+      "text": "Habits that help",
+      "id": "habits-that-help"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Change position regularly and take short movement breaks.",
+        "Set the screen at eye level and keep feet supported.",
+        "Strengthen the upper back, glutes and core two or three times a week.",
+        "Stretch the chest and hip flexors if you sit for long periods."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "When to get help",
+      "id": "when-to-get-help"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Pain that lasts more than a few weeks.",
+        "Numbness, tingling or weakness in an arm or leg.",
+        "Pain after a fall or injury.",
+        "A physiotherapist can assess movement and give targeted exercises."
+      ]
+    }
+  ]
+}

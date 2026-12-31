@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Manual skin and muscle technique"
+    },
+    {
+      "label": "Typical session",
+      "value": "5 to 10 minutes, daily or a few times a week"
+    },
+    {
+      "label": "Immediate effects",
+      "value": "More blood flow, less puffiness, relaxed muscles"
+    },
+    {
+      "label": "Always use",
+      "value": "A facial oil or cream so fingers glide"
+    },
+    {
+      "label": "Direction",
+      "value": "Upward and outward, with light pressure"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it can and cannot do",
+      "id": "what-it-can-and-cannot-do"
+    },
+    {
+      "t": "p",
+      "text": "Massage increases skin blood flow for a short time and helps move fluid, which is why the face looks less puffy and more toned straight afterwards. It also eases tension in the jaw and forehead."
+    },
+    {
+      "t": "p",
+      "text": "A small trial of daily facial exercises over 20 weeks found fuller upper cheeks and a slightly younger rated appearance in middle-aged women. Claims of lifting, collagen building or removing wrinkles go beyond what has been shown."
+    },
+    {
+      "t": "h2",
+      "text": "A simple routine",
+      "id": "a-simple-routine"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Cleanse, then apply a few drops of oil.",
+        "Stroke from the centre of the face outward and up toward the temples.",
+        "Sweep along the jawline from chin to ear.",
+        "Finish with light strokes down the sides of the neck."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "When to avoid it",
+      "id": "when-to-avoid-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Active acne, rosacea flares, eczema or infection.",
+        "Sunburn or broken skin.",
+        "Within two weeks of fillers or botulinum toxin unless your practitioner agrees.",
+        "Heavy pressure, which can irritate skin and break small vessels."
+      ]
+    }
+  ]
+}

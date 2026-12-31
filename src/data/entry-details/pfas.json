@@ -1,0 +1,71 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Persistent synthetic chemicals"
+    },
+    {
+      "label": "Found in",
+      "value": "Drinking water, non-stick and stain-resistant coatings, grease-proof food packaging, firefighting foam"
+    },
+    {
+      "label": "In the body",
+      "value": "Detected in the blood of nearly all people tested in the US"
+    },
+    {
+      "label": "US drinking water limit",
+      "value": "4 parts per trillion each for PFOA and PFOS"
+    },
+    {
+      "label": "Best filter types",
+      "value": "Reverse osmosis and activated carbon"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "The best-studied PFAS, PFOA and PFOS, stay in the body for years. Higher exposure has been linked with raised cholesterol, a weaker antibody response to vaccines, changes in liver enzymes, lower birth weight and pregnancy-related high blood pressure, and with kidney and testicular cancer. The World Health Organization's cancer agency classifies PFOA as carcinogenic to humans."
+    },
+    {
+      "t": "p",
+      "text": "Most of this evidence comes from observational studies, and effects at the low levels typical of the general population are smaller and less certain than in heavily exposed communities. Many newer PFAS have been studied far less."
+    },
+    {
+      "t": "h2",
+      "text": "Where exposure comes from",
+      "id": "where-exposure-comes-from"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Drinking water, particularly near industrial sites, airports and military bases.",
+        "Food, through contaminated water and soil, and some freshwater fish.",
+        "Grease-proof wrappers, takeaway containers and microwave popcorn bags.",
+        "Stain- and water-resistant treatments on carpets, furniture and clothing.",
+        "Household dust, where treated products shed particles.",
+        "Some cosmetics and dental floss."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How to lower your exposure",
+      "id": "how-to-lower-your-exposure"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Check your water supplier's report, or have a private well tested.",
+        "Use a reverse osmosis or activated carbon filter certified for PFAS, and change cartridges on schedule.",
+        "Skip optional stain-resistant and water-repellent treatments.",
+        "Replace non-stick pans that are scratched or flaking; stainless steel and cast iron are alternatives.",
+        "Eat fewer foods from grease-proof packaging.",
+        "Vacuum with a HEPA filter and wipe dust with a damp cloth."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Metabolic hormone marker"
+    },
+    {
+      "label": "Optimal range",
+      "value": "Commonly cited as below 5–7 µIU/mL"
+    },
+    {
+      "label": "Derived metric",
+      "value": "HOMA-IR = (glucose × insulin) / 405"
+    },
+    {
+      "label": "Why it matters",
+      "value": "Rises years before fasting glucose becomes abnormal"
+    },
+    {
+      "label": "Rarely included in",
+      "value": "Standard annual blood panels — usually must be requested"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "The marker standard panels miss",
+      "id": "the-marker-standard-panels-miss"
+    },
+    {
+      "t": "p",
+      "text": "Insulin resistance develops gradually. For years, the pancreas compensates by producing more insulin, and fasting glucose stays in the normal range. By the time glucose rises, considerable beta cell capacity has already been lost."
+    },
+    {
+      "t": "p",
+      "text": "Fasting insulin — and HOMA-IR, which combines it with glucose — reveals that compensation. This is why it appears on almost every serious longevity panel and almost no routine one."
+    },
+    {
+      "t": "h2",
+      "text": "What moves it",
+      "id": "what-moves-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Visceral fat reduction — the single largest lever.",
+        "Resistance training, which increases glucose disposal into muscle independently of insulin.",
+        "Zone 2 aerobic work, improving mitochondrial fat oxidation.",
+        "Sleep — a single week of restricted sleep measurably reduces insulin sensitivity in healthy adults.",
+        "Time-restricted eating, mainly through reduced total intake and improved circadian alignment of meals."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Interpreting it honestly",
+      "id": "interpreting-it-honestly"
+    },
+    {
+      "t": "p",
+      "text": "Reference ranges on lab reports are wide because they describe the population, and a large part of that population is metabolically unwell. A result flagged as normal may still be well above optimal."
+    },
+    {
+      "t": "p",
+      "text": "Track the trend across at least two measurements taken under the same conditions — same fasting duration, similar activity in the preceding days."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Synthetic 15-amino-acid peptide"
+    },
+    {
+      "label": "Evidence base",
+      "value": "Mostly rodent and cell studies; very few small human reports"
+    },
+    {
+      "label": "Regulatory status",
+      "value": "Not approved by the FDA for any use"
+    },
+    {
+      "label": "In sport",
+      "value": "Prohibited by the World Anti-Doping Agency"
+    },
+    {
+      "label": "Main concern",
+      "value": "Unknown long-term safety and unregulated product quality"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the research shows",
+      "id": "what-the-research-shows"
+    },
+    {
+      "t": "p",
+      "text": "In rats, BPC-157 improves healing of tendons, ligaments, muscle and the gut lining, apparently by promoting new blood vessel growth and cell migration. These results are consistent but come largely from a small number of research groups."
+    },
+    {
+      "t": "p",
+      "text": "Controlled human trials are essentially absent, so the right dose, the real benefit and the side effects in people are not known. Its effect on blood vessel growth raises a theoretical concern in anyone with cancer."
+    },
+    {
+      "t": "h2",
+      "text": "Why caution is warranted",
+      "id": "why-caution-is-warranted"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Products are sold as research chemicals and may be mislabelled or contaminated.",
+        "The FDA has flagged it as a substance with significant safety risks for compounding.",
+        "Injected products carry infection risk if not sterile.",
+        "Athletes can test positive and face sanctions."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Proven alternatives for injury recovery",
+      "id": "proven-alternatives-for-injury-recovery"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Progressive loading guided by a physiotherapist.",
+        "Enough protein and total energy to support repair.",
+        "Consistent sleep.",
+        "Medical review of any injury that is not improving."
+      ]
+    }
+  ]
+}

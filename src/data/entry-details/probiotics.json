@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Live micro-organisms, as supplements or in fermented foods"
+    },
+    {
+      "label": "Best evidence",
+      "value": "Preventing diarrhoea caused by antibiotics"
+    },
+    {
+      "label": "Typical dose",
+      "value": "1 to 10 billion CFU or more a day, depending on the strain"
+    },
+    {
+      "label": "Key principle",
+      "value": "Benefits belong to specific strains, not to probiotics in general"
+    },
+    {
+      "label": "Food sources",
+      "value": "Yoghurt, kefir, sauerkraut, kimchi and other unpasteurised fermented foods"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "The strongest evidence is for reducing the risk of diarrhoea during a course of antibiotics, particularly with Lactobacillus rhamnosus GG and the yeast Saccharomyces boulardii. Certain strains ease symptoms of irritable bowel syndrome for some people, and others shorten infectious diarrhoea in children."
+    },
+    {
+      "t": "p",
+      "text": "For healthy adults, the benefit of a daily probiotic is unproven. Most supplement strains pass through without settling in the gut, and effects stop soon after you stop taking them. Claims for mood, immunity, skin and weight are based on early or inconsistent research."
+    },
+    {
+      "t": "h2",
+      "text": "Choosing and using one",
+      "id": "choosing-and-using-one"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Match the strain to the purpose — the full name, including the strain code, should be on the label.",
+        "Check the dose is guaranteed until the expiry date, not only at manufacture.",
+        "During antibiotics, take the probiotic a couple of hours apart from each dose and continue for a week afterwards.",
+        "Give it four weeks; if nothing changes, stop.",
+        "Store as directed — some need refrigeration."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Food first",
+      "id": "food-first"
+    },
+    {
+      "t": "p",
+      "text": "Fermented foods supply live microbes along with other useful compounds. In one Stanford trial, people who ate several servings of fermented foods a day for ten weeks increased the diversity of their gut bacteria and lowered markers of inflammation."
+    },
+    {
+      "t": "p",
+      "text": "Fibre matters just as much: it feeds the bacteria you already have. People who are severely ill or have weakened immune systems should not take probiotics without medical advice, because infections, though rare, have occurred."
+    }
+  ]
+}

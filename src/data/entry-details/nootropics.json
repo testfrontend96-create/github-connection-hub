@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Category of cognitive-support compounds"
+    },
+    {
+      "label": "Common examples",
+      "value": "Caffeine, L-theanine, creatine, bacopa, lion's mane, ginseng, alpha-GPC"
+    },
+    {
+      "label": "Best-supported",
+      "value": "Caffeine for alertness; caffeine with L-theanine for focus"
+    },
+    {
+      "label": "Typical time to effect",
+      "value": "Minutes for stimulants; 8 to 12 weeks for herbs such as bacopa"
+    },
+    {
+      "label": "Regulation",
+      "value": "Sold as supplements; products are not tested for effectiveness before sale"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What counts as a nootropic",
+      "id": "what-counts-as-a-nootropic"
+    },
+    {
+      "t": "p",
+      "text": "The word was coined in the 1970s for compounds that improve learning and memory with few side effects. Today it is used loosely for almost anything marketed for the brain, from coffee to synthetic racetams."
+    },
+    {
+      "t": "p",
+      "text": "Benefits are best documented for a handful of compounds and are usually small in people who are already rested and well fed. No nootropic has been shown to slow brain ageing or prevent dementia."
+    },
+    {
+      "t": "h2",
+      "text": "How to judge a product",
+      "id": "how-to-judge-a-product"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Look for human trials of the exact ingredient and dose, not animal or cell studies.",
+        "Prefer single ingredients over proprietary blends that hide amounts.",
+        "Choose products with third-party testing for purity.",
+        "Change one thing at a time and track sleep, mood and focus for a few weeks."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Risks to know",
+      "id": "risks-to-know"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Stimulant-type nootropics can worsen anxiety, sleep and heart rate.",
+        "Herbal extracts can interact with blood thinners, antidepressants and blood pressure medicines.",
+        "Prescription stimulants used without a diagnosis carry dependence and heart risks.",
+        "Sleep, exercise and blood pressure control matter far more for long-term brain health."
+      ]
+    }
+  ]
+}

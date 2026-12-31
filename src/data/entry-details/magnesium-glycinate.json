@@ -1,0 +1,76 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "Chelated magnesium supplement"
+    },
+    {
+      "label": "Label to check",
+      "value": "Elemental magnesium, not total compound weight"
+    },
+    {
+      "label": "Adult supplemental upper limit",
+      "value": "350 mg/day in US guidance; excludes food magnesium"
+    },
+    {
+      "label": "Evidence",
+      "value": "Essential nutrient; form-specific sleep benefits uncertain"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What magnesium glycinate is",
+      "id": "what-magnesium-glycinate-is"
+    },
+    {
+      "t": "p",
+      "text": "Magnesium glycinate combines magnesium with the amino acid glycine. It is distinct from magnesium citrate, oxide and other salts. Products described as buffered may contain additional magnesium forms, so read the ingredient list."
+    },
+    {
+      "t": "h2",
+      "text": "Why the elemental amount matters",
+      "id": "why-the-elemental-amount-matters"
+    },
+    {
+      "t": "p",
+      "text": "The weight of magnesium glycinate is not the amount of magnesium it provides. Compare the elemental magnesium per serving and add magnesium from all supplements and medicines. US adult guidance limits magnesium from supplements and medications to 350 mg/day unless a healthcare professional recommends otherwise; magnesium naturally present in food is not included."
+    },
+    {
+      "t": "h2",
+      "text": "Sleep and recovery claims",
+      "id": "sleep-and-recovery-claims"
+    },
+    {
+      "t": "p",
+      "text": "Magnesium is needed for normal muscle and nerve function. Correcting inadequate intake is different from demonstrating that glycinate improves sleep in someone whose intake is already adequate. Evidence should not be interpreted as proof that it is a sedative or a treatment for anxiety."
+    },
+    {
+      "t": "h2",
+      "text": "Safety and interactions",
+      "id": "safety-and-interactions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Magnesium supplements can cause diarrhoea, nausea and abdominal cramping.",
+        "Kidney impairment can increase the risk of magnesium accumulating; seek medical advice before supplementation.",
+        "Magnesium can interfere with absorption of certain antibiotics and bisphosphonates. Ask a pharmacist how to separate doses.",
+        "Do not assume that a product marketed for sleep can replace evaluation of persistent insomnia."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Sources",
+      "id": "sources"
+    },
+    {
+      "t": "p",
+      "text": "[NIH Office of Dietary Supplements: Magnesium](https://ods.od.nih.gov/factsheets/magnesium-Consumer/)"
+    },
+    {
+      "t": "p",
+      "text": "[NIH Dietary Supplement Label Database: Magnesium glycinate](https://dsld.od.nih.gov/ingredient/Magnesium+Glycinate)"
+    }
+  ]
+}

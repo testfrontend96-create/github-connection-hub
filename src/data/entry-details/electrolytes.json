@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Essential minerals"
+    },
+    {
+      "label": "The main ones",
+      "value": "Sodium, potassium, magnesium, calcium and chloride"
+    },
+    {
+      "label": "Lost in sweat",
+      "value": "Mostly sodium — roughly a gram per litre, varying widely between people"
+    },
+    {
+      "label": "Extra is useful when",
+      "value": "Exercise lasts over an hour, in heat, on keto, when fasting or with vomiting and diarrhoea"
+    },
+    {
+      "label": "Caution",
+      "value": "High blood pressure, kidney disease or heart failure — ask a doctor first"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What electrolytes do",
+      "id": "what-electrolytes-do"
+    },
+    {
+      "t": "p",
+      "text": "Sodium holds water in the bloodstream and around cells. Potassium balances it inside cells and steadies heart rhythm. Magnesium and calcium govern how muscles contract and relax. When levels drift, the results are fatigue, headache, cramps, dizziness and, in severe cases, dangerous changes in heart rhythm."
+    },
+    {
+      "t": "p",
+      "text": "Sweat is mostly water and sodium. Drinking large amounts of plain water during very long events without replacing sodium can dilute the blood — a condition called hyponatraemia, which can be serious."
+    },
+    {
+      "t": "h2",
+      "text": "When you need more",
+      "id": "when-you-need-more"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Endurance exercise lasting more than about an hour, or any hard session in heat.",
+        "Heavy or salty sweaters — white marks on clothing are a clue.",
+        "The first weeks of a low-carbohydrate or ketogenic diet, when the kidneys shed more sodium.",
+        "Fasts longer than a day.",
+        "Vomiting, diarrhoea or fever.",
+        "For a short workout or a desk day, water and normal meals are enough."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Choosing a product",
+      "id": "choosing-a-product"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "For long exercise, look for roughly 300 to 600 mg of sodium per serving, more for heavy sweaters.",
+        "Sugar is useful during long efforts, where it speeds absorption and supplies fuel; otherwise choose low or no sugar.",
+        "Most people already eat more sodium than recommended, so daily use without a reason adds to the load.",
+        "Potassium is best obtained from food: potatoes, beans, bananas and leafy greens.",
+        "For illness, use an oral rehydration solution, which has the right balance of salts and glucose."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Synthetic growth hormone-releasing hormone analog"
+    },
+    {
+      "label": "Proven effect",
+      "value": "Raises growth hormone and IGF-1 for several days"
+    },
+    {
+      "label": "Often combined with",
+      "value": "Ipamorelin, in unregulated products"
+    },
+    {
+      "label": "Regulatory status",
+      "value": "Not approved by the FDA"
+    },
+    {
+      "label": "In sport",
+      "value": "Prohibited by the World Anti-Doping Agency"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "The body's own growth hormone-releasing hormone lasts only minutes. CJC-1295 is modified to bind to albumin in the blood, which extends its action to about a week and keeps signalling the pituitary to release growth hormone."
+    },
+    {
+      "t": "p",
+      "text": "Early trials confirmed the hormone rise in healthy adults. They did not show benefits for muscle, fat loss, recovery or ageing, and development as a medicine was stopped."
+    },
+    {
+      "t": "h2",
+      "text": "Reported side effects",
+      "id": "reported-side-effects"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Reactions at the injection site.",
+        "Flushing, headache and water retention.",
+        "Raised blood sugar with sustained high growth hormone.",
+        "Possible antibody formation against the peptide."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Why caution is warranted",
+      "id": "why-caution-is-warranted"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "No long-term safety data exist.",
+        "Chronically raised IGF-1 is a theoretical concern for cancer risk.",
+        "Grey-market products vary in purity and dose.",
+        "Growth hormone needs are better assessed by an endocrinologist with proper testing."
+      ]
+    }
+  ]
+}

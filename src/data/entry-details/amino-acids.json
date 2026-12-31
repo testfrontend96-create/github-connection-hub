@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Building blocks of protein"
+    },
+    {
+      "label": "Total used by the body",
+      "value": "20"
+    },
+    {
+      "label": "Essential",
+      "value": "9: histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine"
+    },
+    {
+      "label": "Branched-chain (BCAAs)",
+      "value": "Leucine, isoleucine, valine"
+    },
+    {
+      "label": "Leucine per meal for muscle",
+      "value": "About 2 to 3 g, found in roughly 25 to 30 g of quality protein"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why they matter",
+      "id": "why-they-matter"
+    },
+    {
+      "t": "p",
+      "text": "Proteins are constantly broken down and rebuilt, and the essential amino acids needed for that have to be eaten. A complete protein, such as eggs, dairy, meat, fish or soy, supplies all nine in useful amounts."
+    },
+    {
+      "t": "p",
+      "text": "Most plant proteins are low in one or two essential amino acids, typically lysine in grains and methionine in legumes. Eating a variety across the day covers the gaps."
+    },
+    {
+      "t": "h2",
+      "text": "Getting enough",
+      "id": "getting-enough"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Include a quality protein source at each meal.",
+        "Combine legumes with grains on plant-based diets.",
+        "Soy, quinoa and buckwheat are complete plant proteins.",
+        "Older adults benefit from a little more protein per meal."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "About supplements",
+      "id": "about-supplements"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "BCAA supplements add little if you already eat enough protein.",
+        "Essential amino acid blends can help when appetite or intake is low.",
+        "Whole protein foods or powders supply all amino acids together.",
+        "People with kidney disease should take medical advice on protein."
+      ]
+    }
+  ]
+}

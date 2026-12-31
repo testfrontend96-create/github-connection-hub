@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Pituitary peptide hormone"
+    },
+    {
+      "label": "Largest release",
+      "value": "During deep sleep early in the night"
+    },
+    {
+      "label": "Usual blood marker",
+      "value": "IGF-1, which stays steady through the day"
+    },
+    {
+      "label": "Natural boosters",
+      "value": "Deep sleep, intense exercise and fasting"
+    },
+    {
+      "label": "Change with age",
+      "value": "Declines steadily from early adulthood"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "Growth hormone tells the liver to make IGF-1, and together they support tissue repair, muscle protein building and the release of stored fat. It also raises blood sugar by opposing insulin."
+    },
+    {
+      "t": "p",
+      "text": "True deficiency in adults, usually from pituitary disease, causes low energy, more body fat and weaker bones, and is treated with prescription growth hormone. Giving it to healthy adults adds a little lean mass but not strength, with frequent side effects."
+    },
+    {
+      "t": "h2",
+      "text": "What supports healthy levels",
+      "id": "what-supports-healthy-levels"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Enough deep sleep on a regular schedule.",
+        "Resistance and high-intensity training.",
+        "Keeping body fat, especially around the middle, in a healthy range.",
+        "Avoiding large late-night meals and alcohol, which blunt the night-time pulse."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Risks of taking it without a deficiency",
+      "id": "risks-of-taking-it-without-a-deficiency"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Fluid retention, joint pain and carpal tunnel symptoms.",
+        "Higher blood sugar and diabetes risk.",
+        "Possible promotion of existing cancers.",
+        "Use for anti-ageing or sport is illegal in many countries and banned in competition."
+      ]
+    }
+  ]
+}

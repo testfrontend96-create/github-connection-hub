@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Ethanol; central nervous system depressant"
+    },
+    {
+      "label": "One US standard drink",
+      "value": "14 g of pure alcohol"
+    },
+    {
+      "label": "Sleep effect",
+      "value": "Faster sleep onset but less REM and more waking later in the night"
+    },
+    {
+      "label": "Cancer risk",
+      "value": "Classified as a Group 1 carcinogen"
+    },
+    {
+      "label": "US guideline",
+      "value": "Up to 1 drink a day for women and 2 for men, if you drink at all"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does in the body",
+      "id": "what-it-does-in-the-body"
+    },
+    {
+      "t": "p",
+      "text": "The liver converts alcohol to acetaldehyde, a toxic compound, before clearing it. While this happens, fat burning is put on hold, blood sugar control worsens and heart rate stays elevated overnight, which shows up on wearables as lower heart rate variability."
+    },
+    {
+      "t": "p",
+      "text": "Older studies suggested light drinking protects the heart, but better-designed research has largely explained that away. Risk of high blood pressure, atrial fibrillation, liver disease and cancers of the breast, bowel and throat rises with the amount consumed."
+    },
+    {
+      "t": "h2",
+      "text": "What people notice when they cut back",
+      "id": "what-people-notice-when-they-cut-back"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Deeper, less interrupted sleep within a week or two.",
+        "Lower resting heart rate and higher heart rate variability.",
+        "Lower blood pressure and easier weight control.",
+        "Steadier mood and less next-day anxiety."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Cutting back safely",
+      "id": "cutting-back-safely"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Set alcohol-free days and track them.",
+        "Swap in alcohol-free drinks in social settings.",
+        "Stop drinking at least three hours before bed.",
+        "Heavy daily drinkers should not stop suddenly; withdrawal can be dangerous and needs medical support."
+      ]
+    }
+  ]
+}

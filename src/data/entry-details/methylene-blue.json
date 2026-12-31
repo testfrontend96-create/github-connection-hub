@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Synthetic dye and medicine"
+    },
+    {
+      "label": "Approved use",
+      "value": "Methaemoglobinaemia, given in hospital"
+    },
+    {
+      "label": "Proposed effect",
+      "value": "Helps mitochondria carry electrons and make energy"
+    },
+    {
+      "label": "Human evidence for cognition",
+      "value": "A few small, short studies"
+    },
+    {
+      "label": "Serious interaction",
+      "value": "Antidepressants and other medicines that raise serotonin"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "Inside cells, low concentrations of methylene blue can accept and donate electrons, helping mitochondria keep producing energy when part of that process is impaired. It also acts as an antioxidant in some settings. At high doses the effect reverses and it becomes harmful — the dose range matters."
+    },
+    {
+      "t": "p",
+      "text": "In people, the evidence for brain benefits comes from a small number of studies: a single low dose improved a short-term memory task and increased brain activity on imaging in one trial of healthy adults. Larger trials of a related compound in Alzheimer's disease did not show clear benefit. Claims about ageing are drawn mainly from cell and animal work."
+    },
+    {
+      "t": "h2",
+      "text": "Risks you need to know",
+      "id": "risks-you-need-to-know"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "It blocks an enzyme that breaks down serotonin; combined with SSRIs, SNRIs, MAOIs and some other medicines it can cause serotonin syndrome, which can be life-threatening.",
+        "It can destroy red blood cells in people with G6PD deficiency.",
+        "It should not be used in pregnancy or while breastfeeding.",
+        "Common effects are blue-green urine, a stained mouth, nausea and headache.",
+        "It can interfere with pulse-oximeter readings."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "If you are considering it",
+      "id": "if-you-are-considering-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Talk to a doctor or pharmacist first, particularly if you take any regular medicine.",
+        "Industrial and aquarium-grade products can contain heavy metals; only pharmaceutical-grade material is intended for people.",
+        "No dose for cognitive or longevity use has been established.",
+        "More is not better — higher doses lose the benefit and add risk.",
+        "Sleep, exercise and blood-sugar control have far stronger evidence for protecting mitochondria and the brain."
+      ]
+    }
+  ]
+}

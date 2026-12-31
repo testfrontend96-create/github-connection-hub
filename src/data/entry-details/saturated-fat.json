@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Dietary fat"
+    },
+    {
+      "label": "Main sources",
+      "value": "Fatty and processed meat, butter, cheese, cream, coconut and palm oil"
+    },
+    {
+      "label": "US Dietary Guidelines limit",
+      "value": "Under 10% of daily calories"
+    },
+    {
+      "label": "American Heart Association target",
+      "value": "Under 6% of daily calories"
+    },
+    {
+      "label": "Best replacements",
+      "value": "Olive oil, nuts, seeds, avocado and oily fish"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "Saturated fat reduces the activity of the liver's LDL receptors, so more LDL cholesterol stays in the blood. The size of the rise varies between people and is particularly large in some who follow very high-fat, low-carbohydrate diets."
+    },
+    {
+      "t": "p",
+      "text": "The food source matters. Fermented dairy such as yoghurt and cheese appears more neutral than butter or processed meat. Industrial trans fats, a different type, are clearly harmful and have been largely removed from the food supply."
+    },
+    {
+      "t": "h2",
+      "text": "Practical swaps",
+      "id": "practical-swaps"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Cook with olive or rapeseed oil instead of butter.",
+        "Choose fish, poultry or legumes more often than fatty red meat.",
+        "Snack on nuts instead of pastries.",
+        "Keep coconut oil for occasional use."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "On a high-fat or ketogenic diet",
+      "id": "on-a-high-fat-or-ketogenic-diet"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Check LDL cholesterol or ApoB after two to three months.",
+        "Favour unsaturated fats within the same fat total.",
+        "Add soluble fiber from oats, legumes or psyllium.",
+        "Discuss a large rise in LDL with your doctor."
+      ]
+    }
+  ]
+}

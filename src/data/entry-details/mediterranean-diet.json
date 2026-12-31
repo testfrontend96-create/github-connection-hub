@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Whole-food eating pattern"
+    },
+    {
+      "label": "Main fat",
+      "value": "Extra-virgin olive oil"
+    },
+    {
+      "label": "Eat daily",
+      "value": "Vegetables, fruit, whole grains, beans, nuts and herbs"
+    },
+    {
+      "label": "Eat weekly",
+      "value": "Fish and seafood at least twice; poultry, eggs and dairy in moderation"
+    },
+    {
+      "label": "Headline trial result",
+      "value": "About 30 percent fewer major cardiovascular events"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "In the large Spanish PREDIMED trial, people at high cardiovascular risk who followed a Mediterranean diet with extra olive oil or nuts had about 30 percent fewer heart attacks, strokes and cardiovascular deaths than those advised to eat a low-fat diet."
+    },
+    {
+      "t": "p",
+      "text": "Long-term studies also link the pattern with lower rates of type 2 diabetes, some cancers, depression and cognitive decline, and with longer life. The benefit appears to come from the whole pattern — fibre, unsaturated fat, polyphenols and very little ultra-processed food — rather than any single ingredient."
+    },
+    {
+      "t": "h2",
+      "text": "What to eat",
+      "id": "what-to-eat"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Vegetables at most meals, and fruit instead of dessert.",
+        "Extra-virgin olive oil as the main cooking and dressing fat.",
+        "Beans, lentils or chickpeas several times a week.",
+        "A small handful of nuts most days.",
+        "Fish or seafood at least twice a week, oily fish in particular.",
+        "Whole grains instead of refined ones.",
+        "Red and processed meat, sweets and sugary drinks only occasionally."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Getting started",
+      "id": "getting-started"
+    },
+    {
+      "t": "p",
+      "text": "It is one of the easiest patterns to adopt because nothing is forbidden and it can be built up one swap at a time: olive oil for butter, beans for some of the meat, fruit and nuts for snacks, fish twice a week."
+    },
+    {
+      "t": "p",
+      "text": "Wine is traditional but optional; nobody is advised to start drinking for their health. People who want more protein for muscle can add extra fish, yoghurt, eggs and legumes without leaving the pattern."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Prescription GLP-1 receptor agonist"
+    },
+    {
+      "label": "Brand names",
+      "value": "Ozempic and Rybelsus (type 2 diabetes), Wegovy (weight management)"
+    },
+    {
+      "label": "How it is taken",
+      "value": "Weekly injection under the skin, or a daily tablet"
+    },
+    {
+      "label": "Average weight loss",
+      "value": "About 15 percent over 68 weeks at 2.4 mg in the STEP 1 trial"
+    },
+    {
+      "label": "Not for",
+      "value": "People with a personal or family history of medullary thyroid cancer or MEN2; not for use in pregnancy"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "GLP-1 is released by the gut after meals. Semaglutide is a long-lasting copy of it: it acts on appetite centres in the brain so people feel full sooner and think about food less, slows stomach emptying, and helps the pancreas release insulin when glucose is high."
+    },
+    {
+      "t": "p",
+      "text": "In the STEP 1 trial, adults with obesity lost about 15 percent of body weight on average over 68 weeks. In the SELECT trial of people with overweight and established heart disease but no diabetes, it cut major cardiovascular events by 20 percent."
+    },
+    {
+      "t": "h2",
+      "text": "Side effects and risks",
+      "id": "side-effects-and-risks"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Nausea, vomiting, diarrhoea and constipation are common, especially as the dose rises.",
+        "Less common but serious: pancreatitis, gallbladder disease and worsening of diabetic eye disease.",
+        "It carries a warning about thyroid C-cell tumours seen in rodents.",
+        "Some of the weight lost is muscle.",
+        "It should be stopped well before a planned pregnancy."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using it well",
+      "id": "using-it-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Obtain it only by prescription from a licensed pharmacy; unregulated copies may be mis-dosed or contaminated.",
+        "Eat enough protein and do resistance training to hold on to muscle.",
+        "Raising the dose slowly and eating smaller meals reduces nausea.",
+        "Most people regain much of the weight after stopping, so it is generally a long-term treatment.",
+        "It works best alongside changes in diet, activity and sleep."
+      ]
+    }
+  ]
+}

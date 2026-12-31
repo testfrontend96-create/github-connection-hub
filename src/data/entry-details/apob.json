@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Cardiovascular risk marker"
+    },
+    {
+      "label": "What it counts",
+      "value": "Atherogenic particles (LDL, VLDL, IDL, Lp(a))"
+    },
+    {
+      "label": "Advantage over LDL-C",
+      "value": "Measures particle number, not cholesterol content"
+    },
+    {
+      "label": "Commonly cited targets",
+      "value": "Below 80 mg/dL general; lower with existing risk"
+    },
+    {
+      "label": "Availability",
+      "value": "Inexpensive, widely available, rarely ordered by default"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Particles, not cholesterol",
+      "id": "particles-not-cholesterol"
+    },
+    {
+      "t": "p",
+      "text": "Atherosclerosis begins when an apoB-containing particle crosses the arterial wall and is retained. The probability of that happening scales with how many particles are present, not with how much cholesterol each one carries."
+    },
+    {
+      "t": "p",
+      "text": "Two people can have identical LDL cholesterol with very different particle counts. The one with more, smaller particles carries higher risk — and only ApoB reveals that."
+    },
+    {
+      "t": "h2",
+      "text": "Why it is the better test",
+      "id": "why-it-is-the-better-test"
+    },
+    {
+      "t": "p",
+      "text": "In studies where LDL cholesterol and ApoB disagree, ApoB tracks risk. Several major lipid guidelines now recognise it as a preferred or co-primary target, particularly in people with metabolic syndrome, diabetes or high triglycerides — the exact groups where LDL-C is most misleading."
+    },
+    {
+      "t": "p",
+      "text": "It costs little more than a standard lipid panel, and unlike LDL-C it does not require fasting for a valid result."
+    },
+    {
+      "t": "h2",
+      "text": "What lowers it",
+      "id": "what-lowers-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Reducing saturated fat intake and replacing it with unsaturated sources.",
+        "Soluble fibre, which increases hepatic clearance of apoB particles.",
+        "Weight loss and improved insulin sensitivity, which reduce VLDL production.",
+        "Pharmacological therapy where indicated — a decision for your physician, not a supplement stack."
+      ]
+    }
+  ]
+}

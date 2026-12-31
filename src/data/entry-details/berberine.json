@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Plant alkaloid supplement"
+    },
+    {
+      "label": "Typical dose",
+      "value": "500 mg two or three times a day with meals"
+    },
+    {
+      "label": "Best-supported effects",
+      "value": "Lower fasting glucose, HbA1c, triglycerides and LDL cholesterol"
+    },
+    {
+      "label": "Typical weight change",
+      "value": "About 2 kg in trials"
+    },
+    {
+      "label": "Avoid in",
+      "value": "Pregnancy and breastfeeding; check drug interactions first"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Berberine activates AMPK, an enzyme that senses cellular energy, and it also alters gut bacteria and increases the liver's clearance of LDL. In pooled trials, mostly in people with type 2 diabetes or metabolic syndrome, it lowers HbA1c by roughly half a percentage point and improves triglycerides and LDL cholesterol."
+    },
+    {
+      "t": "p",
+      "text": "Many of these trials are small, short and of mixed quality, and most were carried out in China. There is no evidence yet that berberine reduces heart attacks or extends life."
+    },
+    {
+      "t": "h2",
+      "text": "How people use it",
+      "id": "how-people-use-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Split the dose across meals; it is cleared quickly, and smaller doses are easier on the gut.",
+        "Start with 500 mg once a day and build up over two weeks.",
+        "Check blood sugar and lipids before and after about three months to see whether it is doing anything for you.",
+        "Supplement quality varies widely; look for independent testing."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety and interactions",
+      "id": "safety-and-interactions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Stomach cramps, constipation, diarrhoea and nausea are the most common side effects.",
+        "It adds to the effect of diabetes medicines and can cause low blood sugar.",
+        "It affects liver enzymes that process many drugs and raises levels of ciclosporin; check with a pharmacist if you take regular medication.",
+        "Not for use in pregnancy, breastfeeding or in infants.",
+        "It is not a replacement for prescribed diabetes or cholesterol treatment."
+      ]
+    }
+  ]
+}

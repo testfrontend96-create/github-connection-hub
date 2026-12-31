@@ -25,8 +25,9 @@ import { SIGNUP_TRAP_FIELD, signupSpamReason } from '../lib/newsletterSpam'
 // without one fall back to the short body in articles.json. Admin edits store
 // a `detail` object on the article that overrides the built-in body.
 const articleRoute = getRouteApi('/_public/articles/$slug')
-const detailFor = (slug: string, base: any) => {
-  const edit = A[slug]?.['detail']
+// The lists carry only a saved body's byline and intro; the route loader supplies the whole of it (`saved`).
+const detailFor = (slug: string, base: any, saved: any) => {
+  const edit = saved || A[slug]?.['detail']
   return edit ? { ...(base || {}), ...edit } : base
 }
 
@@ -266,7 +267,7 @@ import { useHydrated } from '../lib/hydration'
 
 export default function Article() {
   const { slug } = useParams()
-  const { detail: builtIn } = articleRoute.useLoaderData()
+  const { detail: builtIn, saved } = articleRoute.useLoaderData()
   const [search] = useSearchParams()
   const previewId = search.get('preview')
   // The preview is saved in this browser tab only, so it is read once the page has taken over from the server copy.
@@ -306,7 +307,7 @@ export default function Article() {
   }, [previewId, preview?.article['title']])
   const a = previewId ? preview?.article : slug ? A[slug] : undefined
   if (!a) return <NotFound />
-  const d = previewId ? { ...(builtIn || {}), ...(a['detail'] || {}) } : detailFor(a['slug'], builtIn || undefined)
+  const d = previewId ? { ...(builtIn || {}), ...(a['detail'] || {}) } : detailFor(a['slug'], builtIn || undefined, saved)
   const ents = rankArticleTags(a, d, E)
   const toc = d ? (d.blocks || []).filter((b: any) => b.t === 'h2') : []
   const author = d?.author || { name: 'Biohackers World', role: 'Editorial team' }

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Finger-worn wearable sensor"
+    },
+    {
+      "label": "What it measures",
+      "value": "Heart rate, HRV, skin temperature, blood oxygen, movement"
+    },
+    {
+      "label": "Most reliable for",
+      "value": "Resting heart rate, overnight HRV, sleep and wake timing"
+    },
+    {
+      "label": "Least reliable for",
+      "value": "Sleep stages, calories burned, daytime exercise heart rate"
+    },
+    {
+      "label": "Battery life",
+      "value": "Typically 4–7 days between charges"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How a smart ring works",
+      "id": "how-a-smart-ring-works"
+    },
+    {
+      "t": "p",
+      "text": "The ring shines small green, red and infrared lights into the finger and reads how much is reflected back, a technique called photoplethysmography. Each heartbeat changes the blood volume under the sensor, which lets the ring calculate heart rate and the beat-to-beat spacing that makes up heart rate variability."
+    },
+    {
+      "t": "p",
+      "text": "The finger is a good place to measure: arteries sit close to the surface and the fit is snug, so overnight signals are usually cleaner than those from a wrist device. A temperature sensor and a motion sensor fill in the rest."
+    },
+    {
+      "t": "h2",
+      "text": "What the numbers are good for",
+      "id": "what-the-numbers-are-good-for"
+    },
+    {
+      "t": "p",
+      "text": "Resting heart rate, overnight HRV and total sleep time agree well with laboratory equipment. Sleep stage estimates are weaker: rings tell sleep from wake accurately, but agree with laboratory staging only around two thirds of the time for deep and REM sleep."
+    },
+    {
+      "t": "p",
+      "text": "The value is in trends, not single nights. A resting heart rate that climbs for several days, an HRV that drops below your own baseline, or a skin temperature that rises often shows up before you feel ill, overtrained or under-recovered."
+    },
+    {
+      "t": "h2",
+      "text": "Getting useful data from it",
+      "id": "getting-useful-data-from-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Wear it for two to three weeks before acting on anything, so the ring can learn your personal baseline.",
+        "Compare yourself with your own average, never with other people's numbers.",
+        "Look at weekly trends for HRV and resting heart rate rather than reacting to one poor night.",
+        "Use readiness or recovery scores as a prompt to check how you feel, not as an instruction.",
+        "If the scores start to make you anxious about sleep, take a break from checking them — worry about sleep data is a recognised cause of worse sleep."
+      ]
+    }
+  ]
+}

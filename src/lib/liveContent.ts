@@ -1,8 +1,8 @@
 // Brings content fetched in the background onto the open page without a reload.
 import { useSyncExternalStore } from 'react'
-import { rebuildContent } from './data'
+import { listsAreSlim, rebuildContent } from './data'
 import { hubPath } from './hubAddress'
-import { onContentChange } from './remote'
+import { contentIsSlim, onContentChange, onContentReplaced } from './remote'
 
 let version = 0
 let waiting = false
@@ -24,6 +24,9 @@ function apply() {
 }
 
 onContentChange(() => { if (busy()) waiting = true; else apply() })
+// A page starts from the light copy. Once the full content is here the lists are
+// refilled in place, without redrawing, so search covers whole descriptions again.
+onContentReplaced(() => { if (listsAreSlim() && !contentIsSlim() && !waiting && !busy()) rebuildContent() })
 
 /** Shows content that arrived while the visitor was busy; call on each page switch. */
 export const applyWaitingContent = () => { if (waiting && !busy()) apply() }

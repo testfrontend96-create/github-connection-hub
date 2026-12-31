@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Low-dose X-ray imaging test"
+    },
+    {
+      "label": "What it measures",
+      "value": "Bone mineral density, fat mass, lean mass, visceral fat"
+    },
+    {
+      "label": "Time needed",
+      "value": "About 10 minutes, lying still and fully clothed"
+    },
+    {
+      "label": "Radiation",
+      "value": "Very low — less than a day of natural background exposure"
+    },
+    {
+      "label": "Sensible frequency",
+      "value": "Every 6–12 months for body composition; every 1–2 years for bone density"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What a DEXA scan shows",
+      "id": "what-a-dexa-scan-shows"
+    },
+    {
+      "t": "p",
+      "text": "The scanner passes two X-ray beams of different energies through the body. Bone, fat and lean tissue absorb them differently, which lets the machine separate the three and map them region by region — arms, legs, trunk, left and right."
+    },
+    {
+      "t": "p",
+      "text": "For biohackers three results matter most: bone mineral density, which predicts fracture risk decades ahead; appendicular lean mass, the muscle on your arms and legs, which tracks closely with healthy ageing; and visceral fat, the fat around the organs that drives metabolic risk even at a normal weight."
+    },
+    {
+      "t": "h2",
+      "text": "Reading the report",
+      "id": "reading-the-report"
+    },
+    {
+      "t": "p",
+      "text": "Bone density is reported as a T-score, which compares you with a healthy young adult, and a Z-score, which compares you with people your own age. A T-score of −1.0 or above is considered normal; −2.5 or below indicates osteoporosis."
+    },
+    {
+      "t": "p",
+      "text": "Body fat percentage attracts the attention, but it is the least actionable number. Lean mass relative to height and the visceral fat estimate say more about long-term health, and change more meaningfully with training and nutrition."
+    },
+    {
+      "t": "h2",
+      "text": "Getting a comparable result",
+      "id": "getting-a-comparable-result"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Use the same machine and the same clinic each time; different scanners can disagree by several percent.",
+        "Scan in the morning, fasted, and normally hydrated — a large meal or dehydration shifts the lean mass reading.",
+        "Avoid hard training the day before, since swollen muscles hold extra water.",
+        "Skip calcium supplements for 24 hours beforehand, as an undissolved tablet can distort the bone reading.",
+        "Do not scan if you are or may be pregnant."
+      ]
+    }
+  ]
+}

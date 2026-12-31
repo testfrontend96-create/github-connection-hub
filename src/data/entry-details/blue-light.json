@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Environmental light exposure"
+    },
+    {
+      "label": "Wavelength",
+      "value": "Roughly 450–495 nm; the body clock responds most around 480 nm"
+    },
+    {
+      "label": "Main effect",
+      "value": "Suppresses melatonin and shifts the body clock"
+    },
+    {
+      "label": "Biggest source",
+      "value": "Daylight — far brighter than any screen"
+    },
+    {
+      "label": "Key window",
+      "value": "The two to three hours before bed"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why blue light matters",
+      "id": "why-blue-light-matters"
+    },
+    {
+      "t": "p",
+      "text": "Specialised cells in the retina contain a pigment called melanopsin that responds most strongly to blue light. They do not help you see; they report brightness directly to the brain's master clock, which uses that signal to decide whether it is day or night."
+    },
+    {
+      "t": "p",
+      "text": "In the morning this is exactly what you want: bright, blue-rich light raises alertness and anchors the body clock. In the evening the same signal tells the brain it is still daytime, holding back melatonin and pushing sleep later."
+    },
+    {
+      "t": "h2",
+      "text": "How big the effect really is",
+      "id": "how-big-the-effect-really-is"
+    },
+    {
+      "t": "p",
+      "text": "Laboratory studies show that evening light can suppress melatonin and delay the body clock. The effect of a phone or laptop on its own is smaller than headlines suggest — studies of evening screen use typically find sleep delayed by around ten minutes."
+    },
+    {
+      "t": "p",
+      "text": "Total brightness and timing matter more than colour alone. Bright overhead lighting in the evening and too little daylight in the morning usually do more harm than a screen. The evidence that screen blue light damages the eyes is weak."
+    },
+    {
+      "t": "h2",
+      "text": "Managing your exposure",
+      "id": "managing-your-exposure"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Get outside within an hour of waking for 10 to 20 minutes, longer on overcast days.",
+        "Dim overhead lights two to three hours before bed and switch to low, warm lamps.",
+        "Turn on night mode and lower screen brightness in the evening.",
+        "Blue-blocking glasses can help in the evening if you cannot control your lighting; wearing them in the daytime works against you.",
+        "Keep the bedroom as dark as possible — even dim light during sleep raises heart rate and impairs next-day glucose control."
+      ]
+    }
+  ]
+}

@@ -22,8 +22,11 @@
 # Server-drawn pages
 - Pages are drawn on the server first (TanStack Start): one file per address under `src/routes/`, public pages inside the `_public` layout, Admin browser-only (`ssr: false`); import routing helpers from `hubRouter.tsx`, not the router packages, so links, history keys and query updates keep the Hub's behaviour.
 - Nothing that runs while a page is drawn may read `window`, `document`, storage or random values; use `useHydrated()` or an effect, and the root loader's seed for random picks, so the server and the browser draw the same page.
-- The server loads merged content once per instance for a short period (`loadServerContent`) and the root loader hands that exact copy to the browser; unknown detail slugs throw `notFound()` in the route loader so missing pages answer 404, and retired addresses redirect permanently in `beforeLoad`.
+- The server loads merged content once per instance for a short period (`loadServerContent`) and the root loader hands the browser the light copy of it (`contentWeight.ts`; Admin addresses get the full one); unknown detail slugs throw `notFound()` in the route loader so missing pages answer 404, and retired addresses redirect permanently in `beforeLoad`.
 
 # Startup weight
 - Load built-in article bodies on demand in the article route's loader (`loadBuiltInDetail`); only Admin reads them all (`src/admin/articleDetailsAll.ts`), so an article page never downloads other articles' text.
 - Give `Img` a `sizes` hint wherever a picture's shown width varies by screen, so `sizeVariants` can offer smaller files; signed upload links are never sent to the optimizer, only their unsigned address once `UPLOADS_PUBLIC` is set.
+- Text only a detail page shows stays out of the content every page starts with: `slimContent` leaves it out, and that page's route loader fetches it (`loadContentDetail`, built-in Insights bodies via `loadBuiltInEntry`) and merges it over the list item, so add new long fields there rather than to the lists. Episode previews must stay longer than the longest list clip.
+- Admin never reads the light copy: its route waits for `ensureFullContent` and it registers built-in entry bodies by a named call (`provideWholeEntries`), because the build drops side-effect-only imports; saving from light content would cut item text short.
+- Import the on-demand body file lists (`articleDetails.ts`, `entryDetails.ts`) dynamically inside loaders and keep schema libraries out of `*.functions.ts` validators that public pages call, since both otherwise land in every page's startup code.

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Wearable light therapy device"
+    },
+    {
+      "label": "Common wavelengths",
+      "value": "Blue about 415 nm, yellow about 590 nm, red about 630 nm, near-infrared about 830 nm"
+    },
+    {
+      "label": "Typical use",
+      "value": "10 to 20 minutes, three to five times a week"
+    },
+    {
+      "label": "Time to results",
+      "value": "About 8 to 12 weeks"
+    },
+    {
+      "label": "Look for",
+      "value": "Stated wavelengths, light output and FDA clearance"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Controlled studies of red and near-infrared LED treatment show modest improvements in wrinkles, skin roughness and collagen density. Blue light reduces mild to moderate inflammatory acne for as long as treatment continues."
+    },
+    {
+      "t": "p",
+      "text": "Most trials used clinic-strength devices. Home masks deliver less energy, so benefits tend to be smaller and slower, and quality varies widely between brands."
+    },
+    {
+      "t": "h2",
+      "text": "Using one well",
+      "id": "using-one-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Cleanse first and use on dry, product-free skin.",
+        "Stick to the recommended session length.",
+        "Be consistent for at least two months before judging it.",
+        "Keep up sunscreen; a mask does not replace sun protection."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Use built-in eye shields or goggles.",
+        "Avoid with photosensitising medicines such as isotretinoin or some antibiotics.",
+        "Check with a doctor if you have epilepsy, migraine triggered by light or an eye condition.",
+        "Stop if skin becomes irritated or darker patches appear."
+      ]
+    }
+  ]
+}

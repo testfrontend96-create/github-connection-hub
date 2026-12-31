@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Prescription blood-sugar-lowering medicine"
+    },
+    {
+      "label": "Approved use",
+      "value": "Type 2 diabetes; also widely prescribed for prediabetes and PCOS"
+    },
+    {
+      "label": "Typical dose",
+      "value": "500 to 2,000 mg a day with meals"
+    },
+    {
+      "label": "Common side effects",
+      "value": "Nausea, diarrhoea and stomach discomfort, usually early on"
+    },
+    {
+      "label": "Long-term watch",
+      "value": "Vitamin B12, which it can lower"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "Metformin acts mainly in the liver and gut. It mildly inhibits energy production in mitochondria, which activates the energy sensor AMPK, reduces the liver's output of glucose and lowers insulin levels. It does not cause weight gain and, used alone, rarely causes low blood sugar."
+    },
+    {
+      "t": "p",
+      "text": "In the Diabetes Prevention Program, metformin reduced progression from prediabetes to diabetes by 31 percent — helpful, but less than the 58 percent achieved by lifestyle change."
+    },
+    {
+      "t": "h2",
+      "text": "The longevity question",
+      "id": "the-longevity-question"
+    },
+    {
+      "t": "p",
+      "text": "Observational studies found that people with diabetes taking metformin sometimes lived as long as, or longer than, people without diabetes, and it extends lifespan in some animal studies. That prompted the proposed TAME trial to test whether it delays age-related disease."
+    },
+    {
+      "t": "p",
+      "text": "The evidence in healthy people is not there yet, and later analyses have weakened the original observations. There is also a trade-off: in trials, metformin blunted some of the gains in fitness and muscle from exercise. For a healthy, active person, exercise is the better-proven intervention."
+    },
+    {
+      "t": "h2",
+      "text": "Safety",
+      "id": "safety"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Stomach upset is common at first; starting low and using slow-release tablets helps.",
+        "Long-term use lowers vitamin B12 in a proportion of users, so periodic testing is sensible.",
+        "Lactic acidosis is rare but serious; the risk is higher with advanced kidney disease or heavy alcohol use.",
+        "Doses are adjusted to kidney function.",
+        "It is a prescription medicine and should be taken only under a doctor's care."
+      ]
+    }
+  ]
+}

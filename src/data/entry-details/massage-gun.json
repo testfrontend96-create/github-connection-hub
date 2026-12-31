@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Handheld percussive massage device"
+    },
+    {
+      "label": "Typical use",
+      "value": "One to two minutes per muscle group"
+    },
+    {
+      "label": "Best-supported effects",
+      "value": "Short-term gains in range of motion; less perceived soreness"
+    },
+    {
+      "label": "Not shown",
+      "value": "Faster muscle repair or better strength and power"
+    },
+    {
+      "label": "Avoid over",
+      "value": "Bones, joints, the front of the neck, injuries and areas of numbness"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the evidence shows",
+      "id": "what-the-evidence-shows"
+    },
+    {
+      "t": "p",
+      "text": "Studies consistently find that a few minutes of percussive massage increases range of motion for a short time without reducing strength, which makes it a reasonable part of a warm-up. It also lowers how sore muscles feel in the days after hard exercise."
+    },
+    {
+      "t": "p",
+      "text": "The effects appear to work through the nervous system — reduced muscle tone and pain sensitivity — rather than by breaking up tissue or flushing out lactate. Research is still limited, with small studies and varied methods, and no clear benefit for performance or objective recovery has been shown."
+    },
+    {
+      "t": "h2",
+      "text": "How to use one",
+      "id": "how-to-use-one"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Before training: 30 to 60 seconds per muscle at moderate speed to loosen up.",
+        "After training or in the evening: one to two minutes per muscle at low speed.",
+        "Let the head float over the muscle and move slowly; there is no need to press hard.",
+        "Stay on the muscle belly and off bone and joints.",
+        "Mild discomfort is fine; sharp pain is a signal to stop."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "When not to use it",
+      "id": "when-not-to-use-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Over fresh injuries, bruises, sprains or inflamed areas.",
+        "On the front or sides of the neck, the spine or the abdomen.",
+        "If you have, or may have, a blood clot, or take blood thinners.",
+        "Over areas with reduced sensation.",
+        "During pregnancy without advice from your clinician.",
+        "Persistent or unexplained pain needs an assessment, not more massage."
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react'
 import { trackView } from '../lib/remote'
 import podLogoB from '../assets/biohack-your-world-logo-black.png.asset.json'
+import { getRouteApi } from '@tanstack/react-router'
 import { Link, useParams } from '@/lib/hubRouter'
+import { fullDescription } from '../lib/contentWeight'
 import { PageHead } from '../components/chrome'
 import { Mention } from '../components/ui'
 import { PlayButton } from '../components/Player'
@@ -20,7 +22,10 @@ const YouTubeMark = () => <svg width="18" height="18" viewBox="0 0 48 48" aria-h
 
 const PLATFORM_LOGO: Record<string, string> = { 'Apple Podcasts': appleLogo.url, Spotify: spotifyLogo.url }
 
+const episodeRoute = getRouteApi('/_public/podcast/$slug')
+
 export default function Episode() {
+  const { detail } = episodeRoute.useLoaderData()
   const { slug } = useParams()
   const exampleParam = useExampleParam()
   // Redraw the Listen on links when a background refresh confirms an exact video.
@@ -58,7 +63,7 @@ export default function Episode() {
             <div className="ep-about">
               <div className="ep-date-mobile">{pretty(p['date'])}</div>
               <h2 className="prof-h">About this episode</h2>
-              <div className="prose">{parseEpisodeDescription(p['description']).map((block, i) => {
+              <div className="prose">{parseEpisodeDescription(fullDescription(p['description'], detail)).map((block, i) => {
                 if (block.type === 'paragraph') return <p key={i}>{block.lines.map((line, j) => <Fragment key={j}>{j > 0 && <br />}{line}</Fragment>)}</p>
                 const items = block.items.map((item, j) => <li key={j}>{item}</li>)
                 return block.type === 'ordered-list' ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>

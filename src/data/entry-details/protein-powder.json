@@ -1,0 +1,71 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Protein supplement"
+    },
+    {
+      "label": "Typical serving",
+      "value": "20 to 30 g of protein"
+    },
+    {
+      "label": "Whey",
+      "value": "Fast-digesting and high in leucine"
+    },
+    {
+      "label": "Casein",
+      "value": "Slow-digesting; often taken in the evening"
+    },
+    {
+      "label": "Plant options",
+      "value": "Pea, soy and rice blends"
+    },
+    {
+      "label": "Quality check",
+      "value": "Third-party tested for contaminants and label accuracy"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "When it helps",
+      "id": "when-it-helps"
+    },
+    {
+      "t": "p",
+      "text": "People who train hard, older adults and those eating in a calorie deficit often need more protein than they comfortably eat. A serving of powder closes that gap without much preparation."
+    },
+    {
+      "t": "p",
+      "text": "Trials show protein supplements add a small extra gain in muscle and strength with resistance training, mainly when total daily intake was otherwise too low. Timing matters far less than the daily total."
+    },
+    {
+      "t": "h2",
+      "text": "Choosing one",
+      "id": "choosing-one"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Whey isolate is low in lactose; concentrate is cheaper.",
+        "Pea and soy blends suit vegan diets and dairy intolerance.",
+        "Look for short ingredient lists with little added sugar.",
+        "Pick products certified by an independent testing programme."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Using it sensibly",
+      "id": "using-it-sensibly"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Use it to top up meals, not replace them.",
+        "One or two servings a day is enough for most people.",
+        "Mix into oats, yoghurt or smoothies for a fuller meal.",
+        "People with kidney disease should check their protein target with a doctor."
+      ]
+    }
+  ]
+}

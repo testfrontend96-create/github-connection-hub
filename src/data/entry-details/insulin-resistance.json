@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Metabolic condition"
+    },
+    {
+      "label": "Early sign",
+      "value": "Raised fasting insulin with normal blood sugar"
+    },
+    {
+      "label": "Simple estimate",
+      "value": "HOMA-IR: fasting glucose (mg/dL) × fasting insulin (µU/mL) ÷ 405"
+    },
+    {
+      "label": "Common clues",
+      "value": "A growing waistline, high triglycerides, low HDL, raised blood pressure"
+    },
+    {
+      "label": "Reversible",
+      "value": "Often, especially when caught early"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it develops",
+      "id": "how-it-develops"
+    },
+    {
+      "t": "p",
+      "text": "Insulin's job is to move glucose out of the blood and into cells. When cells — particularly in muscle and liver — are overfilled with energy, they stop responding as well. The pancreas compensates by producing more insulin, which keeps blood sugar looking normal for years."
+    },
+    {
+      "t": "p",
+      "text": "Eventually the pancreas cannot keep up and glucose begins to climb: first prediabetes, then type 2 diabetes. By then the high insulin has already been promoting fat storage, raising triglycerides and blood pressure, and stressing the arteries."
+    },
+    {
+      "t": "h2",
+      "text": "How to spot it early",
+      "id": "how-to-spot-it-early"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Fasting insulin, and HOMA-IR calculated from it, rise before glucose does.",
+        "A triglyceride-to-HDL ratio above about 3 (in mg/dL) is a useful free clue.",
+        "HbA1c of 5.7 to 6.4 percent indicates prediabetes.",
+        "A waist larger than half your height suggests excess fat around the organs.",
+        "A continuous glucose monitor shows large or prolonged rises after meals."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "What improves it",
+      "id": "what-improves-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Exercise is the most powerful tool: muscle takes up glucose without needing insulin, and both strength and aerobic training help.",
+        "Losing 5 to 10 percent of body weight, especially from the waist, markedly improves sensitivity.",
+        "Walk for 10 to 15 minutes after meals.",
+        "Favour protein, fibre and whole foods over refined carbohydrate and sugary drinks.",
+        "Protect sleep — a few short nights measurably reduce insulin sensitivity.",
+        "Medicines such as metformin and GLP-1 drugs are options to discuss with a doctor."
+      ]
+    }
+  ]
+}

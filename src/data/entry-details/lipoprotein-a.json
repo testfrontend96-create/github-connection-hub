@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Inherited cardiovascular risk marker"
+    },
+    {
+      "label": "Considered high",
+      "value": "50 mg/dL or 125 nmol/L and above"
+    },
+    {
+      "label": "How common",
+      "value": "Raised in roughly 20 percent of people"
+    },
+    {
+      "label": "How often to test",
+      "value": "Once in adulthood is usually enough"
+    },
+    {
+      "label": "Changed by lifestyle",
+      "value": "Very little"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why it matters",
+      "id": "why-it-matters"
+    },
+    {
+      "t": "p",
+      "text": "A high Lp(a) raises the lifetime risk of heart attack, stroke and narrowing of the aortic valve, independently of LDL cholesterol. It helps explain heart disease in people who are otherwise fit, with normal cholesterol and no obvious risk factors, and in families where heart attacks come early."
+    },
+    {
+      "t": "p",
+      "text": "Because the level is inherited, a high result is also a reason for parents, siblings and children to be tested."
+    },
+    {
+      "t": "h2",
+      "text": "What you can and cannot change",
+      "id": "what-you-can-and-cannot-change"
+    },
+    {
+      "t": "p",
+      "text": "Diet and exercise have little effect on Lp(a), and statins do not lower it. PCSK9 inhibitors reduce it by around a quarter, and several medicines designed specifically to lower Lp(a) are in late-stage trials; whether lowering it reduces heart attacks is still being tested."
+    },
+    {
+      "t": "p",
+      "text": "What you can do today is lower everything else: keep LDL cholesterol or ApoB lower than you otherwise would, control blood pressure, stay active and do not smoke."
+    },
+    {
+      "t": "h2",
+      "text": "Getting tested",
+      "id": "getting-tested"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Ask for Lp(a) by name — it is not part of a standard lipid panel.",
+        "Results come in mg/dL or nmol/L; the two cannot be converted exactly.",
+        "One test is usually enough unless it was taken during illness or around menopause.",
+        "Test earlier if there is family history of early heart disease or of high Lp(a).",
+        "Share a high result with close relatives."
+      ]
+    }
+  ]
+}

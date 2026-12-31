@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Adrenal steroid hormone"
+    },
+    {
+      "label": "Daily peak",
+      "value": "About 30 to 45 minutes after waking"
+    },
+    {
+      "label": "Daily low",
+      "value": "Around midnight"
+    },
+    {
+      "label": "Tested in",
+      "value": "Blood, saliva or a 24-hour urine collection"
+    },
+    {
+      "label": "Typical morning blood range",
+      "value": "Roughly 5–25 µg/dL, depending on the lab"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What cortisol does",
+      "id": "what-cortisol-does"
+    },
+    {
+      "t": "p",
+      "text": "Cortisol is not a bad hormone. The morning surge gets you out of bed, releases stored energy and sharpens attention; short bursts during exercise or a deadline help you perform. Problems come when it stays raised late in the day, when it should be falling so that melatonin can rise and sleep can begin."
+    },
+    {
+      "t": "p",
+      "text": "Because it swings so widely over 24 hours, a blood test at 8 a.m. and one at 4 p.m. can differ several-fold and both be normal. Tests are only meaningful when the time of the sample is known."
+    },
+    {
+      "t": "h2",
+      "text": "What keeps it high",
+      "id": "what-keeps-it-high"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Short or irregular sleep and late-night light.",
+        "Ongoing psychological stress without recovery.",
+        "Large amounts of caffeine, especially later in the day.",
+        "Very hard training with too little food or rest.",
+        "Alcohol, which raises cortisol during the night.",
+        "Steroid medicines, and rarely a tumour (Cushing's syndrome)."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Supporting a healthy rhythm",
+      "id": "supporting-a-healthy-rhythm"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Get outdoor light soon after waking and keep a regular wake time.",
+        "Keep caffeine to the morning.",
+        "Balance hard training days with easy ones and enough food.",
+        "Use a short daily wind-down: slow breathing, a walk or meditation.",
+        "See a doctor about extreme tiredness, unexplained weight change or easy bruising — true cortisol disorders are uncommon but serious."
+      ]
+    }
+  ]
+}

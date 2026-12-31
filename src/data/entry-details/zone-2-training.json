@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Aerobic training protocol"
+    },
+    {
+      "label": "Intensity",
+      "value": "Conversational pace; roughly 60–70 percent of max HR"
+    },
+    {
+      "label": "Weekly target",
+      "value": "150–240 minutes, in sessions of 45–60 minutes"
+    },
+    {
+      "label": "Primary adaptation",
+      "value": "Mitochondrial density and fat oxidation"
+    },
+    {
+      "label": "Field test",
+      "value": "You can speak full sentences but would rather not"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why low intensity is the point",
+      "id": "why-low-intensity-is-the-point"
+    },
+    {
+      "t": "p",
+      "text": "Zone 2 sits at the intensity where type I muscle fibres and mitochondrial fat oxidation do most of the work. Training here increases mitochondrial number and efficiency, raises the lactate threshold, and improves the body ability to use fat as fuel — which spares glycogen and improves metabolic flexibility."
+    },
+    {
+      "t": "p",
+      "text": "Going harder feels more productive and produces a different, less specific adaptation. Most recreational athletes train in a grey zone that is too hard to build base and too easy to build top-end capacity."
+    },
+    {
+      "t": "h2",
+      "text": "Finding your zone",
+      "id": "finding-your-zone"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Talk test — you can hold a conversation in full sentences but would prefer to breathe through your nose.",
+        "Nasal breathing — if you must open your mouth to sustain the pace, you are above zone 2.",
+        "Heart rate — approximately 60 to 70 percent of maximum, though formulas are unreliable individually.",
+        "Lactate — 1.7 to 2.0 mmol/L measured with a finger-prick meter is the precise definition.",
+        "Perceived exertion — around 4 or 5 on a 10-point scale."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Why longevity people care",
+      "id": "why-longevity-people-care"
+    },
+    {
+      "t": "p",
+      "text": "Mitochondrial function declines with age and underlies much of the loss in energy, exercise capacity and metabolic control. Zone 2 is the most direct non-pharmacological lever on mitochondrial density available."
+    },
+    {
+      "t": "p",
+      "text": "It also pairs efficiently with a weekly high-intensity session: base volume builds the engine, intervals raise the ceiling. That combination produces the largest gains in VO2 max."
+    }
+  ]
+}

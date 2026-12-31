@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Very-low-carbohydrate eating pattern"
+    },
+    {
+      "label": "Carbohydrate limit",
+      "value": "Usually 20 to 50 grams a day"
+    },
+    {
+      "label": "Nutritional ketosis",
+      "value": "Blood ketones of about 0.5 to 3.0 mmol/L"
+    },
+    {
+      "label": "Time to enter ketosis",
+      "value": "Typically two to four days"
+    },
+    {
+      "label": "Watch",
+      "value": "LDL cholesterol and ApoB, which rise sharply in some people"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "With carbohydrate held very low, insulin falls and the liver converts fat into ketones, which the brain and muscles can use for energy. Appetite often drops, which is a large part of why people eat less on it."
+    },
+    {
+      "t": "p",
+      "text": "Weight falls quickly in the first weeks, partly from water. Over a year, weight loss is similar to other diets that people manage to stick to. Blood sugar, triglycerides and the need for diabetes medication often improve substantially."
+    },
+    {
+      "t": "h2",
+      "text": "What to eat",
+      "id": "what-to-eat"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Meat, fish, eggs and full-fat dairy.",
+        "Non-starchy vegetables: leafy greens, broccoli, courgette, peppers.",
+        "Olive oil, avocado, nuts and seeds.",
+        "Berries in small amounts.",
+        "Avoid bread, pasta, rice, potatoes, sugar and most fruit.",
+        "Favour unsaturated fats and fish over butter and processed meat to protect cholesterol."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Side effects and cautions",
+      "id": "side-effects-and-cautions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "The first week often brings headache, tiredness and cramps — the keto flu — eased by extra fluid, salt, potassium and magnesium.",
+        "Constipation is common; keep fibre up with vegetables and seeds.",
+        "Have a lipid panel checked after two to three months.",
+        "People on diabetes or blood pressure medication need a doctor to adjust doses before starting.",
+        "Not advised in pregnancy, or with pancreatic, liver or certain rare metabolic conditions."
+      ]
+    }
+  ]
+}

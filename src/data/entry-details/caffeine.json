@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Stimulant; adenosine receptor blocker"
+    },
+    {
+      "label": "Peak effect",
+      "value": "About 30 to 60 minutes after drinking"
+    },
+    {
+      "label": "Half-life",
+      "value": "Roughly 5 to 6 hours, with wide variation between people"
+    },
+    {
+      "label": "Upper limit for most adults",
+      "value": "About 400 mg a day, roughly four cups of coffee"
+    },
+    {
+      "label": "In pregnancy",
+      "value": "No more than about 200 mg a day"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How caffeine works",
+      "id": "how-caffeine-works"
+    },
+    {
+      "t": "p",
+      "text": "Adenosine builds up in the brain through the day and makes you sleepy. Caffeine fits into the same receptors without activating them, so the tiredness signal is muted for a few hours."
+    },
+    {
+      "t": "p",
+      "text": "It also raises adrenaline slightly, which improves reaction time and endurance performance. Regular users build tolerance to some of these effects, and stopping abruptly can cause headaches and fatigue for a few days."
+    },
+    {
+      "t": "h2",
+      "text": "Using it well",
+      "id": "using-it-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Keep it to the morning and stop at least eight hours before bed.",
+        "For exercise, about 3 mg per kg of body weight an hour beforehand is a well-studied dose.",
+        "Pairing it with L-theanine can smooth out jitteriness.",
+        "Count all sources: coffee, tea, energy drinks, pre-workouts and some painkillers."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Who should be careful",
+      "id": "who-should-be-careful"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "People with anxiety, insomnia, reflux or heart rhythm problems.",
+        "Anyone pregnant or breastfeeding.",
+        "People who metabolise caffeine slowly and feel wired for many hours.",
+        "Pure caffeine powder is dangerous: a teaspoon can be a lethal dose."
+      ]
+    }
+  ]
+}

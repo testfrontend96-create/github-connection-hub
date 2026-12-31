@@ -1,0 +1,79 @@
+{
+  "keyFacts": [
+    {
+      "label": "Class",
+      "value": "NAD+ precursor (vitamin B3 derivative)"
+    },
+    {
+      "label": "Studied doses",
+      "value": "250–900 mg per day in human trials"
+    },
+    {
+      "label": "Converts to",
+      "value": "NAD+"
+    },
+    {
+      "label": "Evidence in humans",
+      "value": "Small trials; biomarkers improve, outcomes unproven"
+    },
+    {
+      "label": "Regulatory note",
+      "value": "Status varies by country; check local rules"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why NAD+ precursors became a longevity target",
+      "id": "why-nad-precursors-became-a-longevity-target"
+    },
+    {
+      "t": "p",
+      "text": "NAD+ levels fall with age across tissues. Because NAD+ is required by the sirtuins and by PARP enzymes involved in DNA repair, the hypothesis is that restoring NAD+ restores some functions that decline with aging. NMN sits one step from NAD+ in the salvage pathway, which is why it is used as a supplement."
+    },
+    {
+      "t": "p",
+      "text": "Mouse studies have been striking — improvements in insulin sensitivity, mitochondrial function and physical capacity. The honest caveat is that mouse longevity findings have a poor track record of translating to humans."
+    },
+    {
+      "t": "h2",
+      "text": "What the human trials show",
+      "id": "what-the-human-trials-show"
+    },
+    {
+      "t": "p",
+      "text": "Human trials to date are small and short, typically 8 to 12 weeks with a few dozen participants. They consistently show that oral NMN raises blood NAD+ levels in a dose-dependent way, which confirms the mechanism works."
+    },
+    {
+      "t": "p",
+      "text": "Functional results are more mixed. Some trials report improvements in walking distance, muscle insulin sensitivity in prediabetic women, and subjective fatigue. Others find no significant change against placebo. No trial has run long enough to say anything about lifespan or disease risk in humans."
+    },
+    {
+      "t": "h2",
+      "text": "NMN versus NR versus niacin",
+      "id": "nmn-versus-nr-versus-niacin"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "NMN — one step from NAD+, the most-hyped form, moderate human data.",
+        "NR (nicotinamide riboside) — a different precursor with a comparable body of human trials and a clearer regulatory position in several markets.",
+        "Niacin / nicotinic acid — cheap, decades of use, raises NAD+ effectively, but causes flushing at higher doses.",
+        "There is no good head-to-head evidence that any one precursor is superior for healthy adults."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How to think about it",
+      "id": "how-to-think-about-it"
+    },
+    {
+      "t": "p",
+      "text": "NMN is a reasonable experiment for someone who has already addressed sleep, training, body composition and metabolic markers, and who accepts that they are buying a plausible mechanism rather than a proven outcome."
+    },
+    {
+      "t": "p",
+      "text": "It is a poor first purchase. The measurable return per dollar is far higher from cardiorespiratory fitness, protein adequacy and sleep consistency."
+    }
+  ]
+}

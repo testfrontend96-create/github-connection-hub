@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Blood test"
+    },
+    {
+      "label": "Core markers",
+      "value": "TSH, Free T4, Free T3"
+    },
+    {
+      "label": "Typical TSH range",
+      "value": "About 0.4–4.0 mIU/L, depending on the lab"
+    },
+    {
+      "label": "Often added",
+      "value": "TPO antibodies, to check for autoimmune thyroid disease"
+    },
+    {
+      "label": "Can distort results",
+      "value": "High-dose biotin supplements taken in the days before the test"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What the panel measures",
+      "id": "what-the-panel-measures"
+    },
+    {
+      "t": "p",
+      "text": "TSH is made by the pituitary gland and rises when the body senses too little thyroid hormone and falls when there is too much, which makes it the most sensitive single screening marker. Free T4 is the main hormone the thyroid releases, and Free T3 is the active form made from it in the tissues."
+    },
+    {
+      "t": "p",
+      "text": "Thyroid peroxidase (TPO) antibodies show whether the immune system is attacking the gland. That is the usual cause of an underactive thyroid in countries where iodine intake is adequate."
+    },
+    {
+      "t": "h2",
+      "text": "Reading the pattern",
+      "id": "reading-the-pattern"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "High TSH with low Free T4: an underactive thyroid (hypothyroidism).",
+        "High TSH with normal Free T4: subclinical hypothyroidism, often simply rechecked after a few months.",
+        "Low TSH with high Free T4 or Free T3: an overactive thyroid (hyperthyroidism).",
+        "Raised TPO antibodies: autoimmune thyroid disease, most often Hashimoto's.",
+        "Results shift with illness, pregnancy and some medicines, so one abnormal reading is usually repeated."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Getting a reliable result",
+      "id": "getting-a-reliable-result"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Stop biotin supplements for at least two to three days before the test, as they can falsely alter results.",
+        "Test at a similar time of day when comparing results, since TSH varies over 24 hours.",
+        "If you take thyroid medicine, ask whether to take it before or after the blood draw and keep that consistent.",
+        "Bring symptoms to a clinician along with the numbers; treatment decisions rest on both."
+      ]
+    }
+  ]
+}

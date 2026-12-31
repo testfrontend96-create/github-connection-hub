@@ -1,0 +1,66 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Cardiorespiratory fitness marker"
+    },
+    {
+      "label": "Units",
+      "value": "mL of oxygen per kg of bodyweight per minute"
+    },
+    {
+      "label": "Measured by",
+      "value": "Lab gas-exchange test; estimated by wearables"
+    },
+    {
+      "label": "Trainability",
+      "value": "15–20 percent improvement is realistic over months"
+    },
+    {
+      "label": "Age-related decline",
+      "value": "Roughly 10 percent per decade if untrained"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why longevity researchers care about it",
+      "id": "why-longevity-researchers-care-about-it"
+    },
+    {
+      "t": "p",
+      "text": "Large cohort studies comparing cardiorespiratory fitness categories find that the gap in mortality risk between the lowest and highest fitness groups exceeds the gap attributable to smoking, diabetes or hypertension. Moving out of the bottom quartile produces the largest single improvement."
+    },
+    {
+      "t": "p",
+      "text": "The practical reading: VO2 max is not a competitive metric for athletes. It is a functional reserve measure — how much physiological headroom you have as you age."
+    },
+    {
+      "t": "h2",
+      "text": "How to raise it",
+      "id": "how-to-raise-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Build an aerobic base with zone 2 training — three to four hours per week is a common target.",
+        "Add one weekly high-intensity session; 4x4 minute intervals at near-maximal effort is the best-studied protocol.",
+        "Maintain lean mass; VO2 max is normalised to bodyweight, so body composition affects the number.",
+        "Consistency beats intensity over a twelve-month window."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Wearable estimates",
+      "id": "wearable-estimates"
+    },
+    {
+      "t": "p",
+      "text": "Watch-estimated VO2 max derives from the relationship between pace and heart rate during outdoor runs. It is reasonably good at tracking change in one person over time and considerably less reliable as an absolute number."
+    },
+    {
+      "t": "p",
+      "text": "If the absolute value matters to you — for example to compare against age percentile tables — a lab test is worth doing once."
+    }
+  ]
+}

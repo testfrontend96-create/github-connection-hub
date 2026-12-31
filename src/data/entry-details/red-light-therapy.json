@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Photobiomodulation protocol"
+    },
+    {
+      "label": "Wavelengths",
+      "value": "Red 630–670 nm; near-infrared 810–850 nm"
+    },
+    {
+      "label": "Typical session",
+      "value": "10–20 minutes, several times per week"
+    },
+    {
+      "label": "Strongest evidence",
+      "value": "Skin quality, wound healing, some musculoskeletal pain"
+    },
+    {
+      "label": "Weakness of the field",
+      "value": "Inconsistent dosing makes trials hard to compare"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "The proposed mechanism",
+      "id": "the-proposed-mechanism"
+    },
+    {
+      "t": "p",
+      "text": "Cytochrome c oxidase, the final enzyme in the mitochondrial electron transport chain, absorbs light in the red and near-infrared range. The hypothesis is that this displaces inhibitory nitric oxide from the enzyme, briefly increasing ATP production and triggering a mild signalling cascade."
+    },
+    {
+      "t": "p",
+      "text": "The mechanism is plausible and supported by cell work. The gap is between that and a measurable clinical outcome in a healthy person."
+    },
+    {
+      "t": "h2",
+      "text": "Where the evidence is decent",
+      "id": "where-the-evidence-is-decent"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Skin — collagen density, wrinkle depth and wound healing show consistent positive results.",
+        "Musculoskeletal pain and delayed-onset muscle soreness — moderate support.",
+        "Androgenic hair loss — several positive trials with laser devices.",
+        "Transcranial applications for cognition — early, small, and not yet convincing.",
+        "Systemic longevity claims — mechanistic speculation rather than evidence."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "The dosing problem",
+      "id": "the-dosing-problem"
+    },
+    {
+      "t": "p",
+      "text": "Photobiomodulation follows a biphasic dose response: too little does nothing, and too much can be less effective than an intermediate dose. Because trials report irradiance, duration and distance inconsistently, comparing them is unusually difficult."
+    },
+    {
+      "t": "p",
+      "text": "If you buy a device, the number that matters is irradiance at your actual treatment distance, not the sum of the LED wattages on the spec sheet."
+    }
+  ]
+}

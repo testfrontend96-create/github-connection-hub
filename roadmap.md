@@ -334,3 +334,10 @@
 - [x] Link Oleg’s connection and add consent-aware page-view tracking without custom events.
 - [x] Verify consent controls, real Google page-view requests (delivery intercepted), and preview exclusion; two tests and phone checks pass.
 - [ ] Google stream settings: owner must keep Page views and browser-history tracking on and turn off other Enhanced measurement options; this measurement-ID connection cannot change Google settings.
+
+# Lighter startup content
+- [x] Pages start from a light copy of the content (723 KB → 365 KB); episode, article and Insights pages load their own full text. Browser checks on desktop and phone pass.
+- [x] Built-in Insights bodies and key facts moved out of the startup code (main file 1,107 KB → 913 KB); Admin still edits whole entries.
+- [ ] Main homepage picture for phones: waits on public storage being allowed in workspace Settings → Data (still refused Dec 30); then set `UPLOADS_PUBLIC`.
+- [ ] Re-measure live speed after the owner publishes.
+

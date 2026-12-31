@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Eating schedule"
+    },
+    {
+      "label": "Common forms",
+      "value": "16:8 daily window, 5:2 weekly, and alternate-day fasting"
+    },
+    {
+      "label": "Typical weight loss",
+      "value": "Roughly 3 to 8 percent of body weight over several months"
+    },
+    {
+      "label": "Main advantage",
+      "value": "Simple rules that many people find easier to keep"
+    },
+    {
+      "label": "Not suitable for",
+      "value": "Pregnancy, a history of eating disorders, or diabetes treated with insulin unless medically supervised"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "After about 12 hours without food, liver glycogen runs low and the body shifts towards burning fat and producing ketones. Insulin falls, and cell-repair processes such as autophagy increase. Most of this has been shown in animals; how much happens in people on everyday fasting schedules is less clear."
+    },
+    {
+      "t": "p",
+      "text": "In practice the main effect is simpler: fewer hours of eating usually means fewer calories. When trials match calories, intermittent fasting and conventional dieting give similar results for weight, blood sugar, blood pressure and cholesterol."
+    },
+    {
+      "t": "h2",
+      "text": "The main approaches",
+      "id": "the-main-approaches"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "16:8 — eat within an eight-hour window each day and fast for sixteen. This is a form of time-restricted eating.",
+        "5:2 — eat normally five days a week and about 500 to 600 calories on two non-consecutive days.",
+        "Alternate-day fasting — a very low-calorie day followed by a normal day.",
+        "Earlier windows, such as 8 a.m. to 4 p.m., fit the body clock better than late ones.",
+        "Water, black coffee and plain tea do not break a fast."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Doing it well",
+      "id": "doing-it-well"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Start with a 12-hour overnight fast and lengthen it gradually.",
+        "Keep protein high and do resistance training so that the weight lost is fat, not muscle.",
+        "Drink plenty of water; add electrolytes on longer fasts.",
+        "Do not treat the eating window as a licence to overeat — food quality still counts.",
+        "Stop if it brings dizziness, poor sleep, missed periods or a preoccupation with food."
+      ]
+    }
+  ]
+}

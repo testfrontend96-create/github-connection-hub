@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Cellular organelle"
+    },
+    {
+      "label": "Primary output",
+      "value": "ATP via oxidative phosphorylation"
+    },
+    {
+      "label": "Density varies",
+      "value": "From hundreds to thousands per cell by tissue"
+    },
+    {
+      "label": "Best stimulus",
+      "value": "Zone 2 aerobic training"
+    },
+    {
+      "label": "Own genome",
+      "value": "Mitochondrial DNA, inherited maternally"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why mitochondria sit under everything",
+      "id": "why-mitochondria-sit-under-everything"
+    },
+    {
+      "t": "p",
+      "text": "Fatigue, poor endurance, difficulty using fat as fuel and reduced metabolic flexibility all trace back to mitochondrial capacity. This is why the same interventions keep appearing across unrelated goals — they are working on the same substrate."
+    },
+    {
+      "t": "p",
+      "text": "Mitochondria also generate reactive oxygen species as a byproduct. In moderation these act as signalling molecules that drive adaptation; in excess, when quality control fails, they contribute to damage."
+    },
+    {
+      "t": "h2",
+      "text": "Quality control matters as much as quantity",
+      "id": "quality-control-matters-as-much-as-quantity"
+    },
+    {
+      "t": "p",
+      "text": "Mitochondria constantly fuse, divide and are recycled through mitophagy. A healthy system removes damaged units and replaces them. With age this turnover becomes less efficient, and damaged mitochondria accumulate."
+    },
+    {
+      "t": "p",
+      "text": "That is why exercise, which stimulates both biogenesis and mitophagy, does more for mitochondrial health than any supplement marketed for it."
+    },
+    {
+      "t": "h2",
+      "text": "What actually improves them",
+      "id": "what-actually-improves-them"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Zone 2 training — the strongest and best-documented stimulus for mitochondrial biogenesis.",
+        "High-intensity intervals — complementary, improving mitochondrial function as well as density.",
+        "Energy restriction and time-restricted eating, via AMPK signalling.",
+        "Heat and cold stress, through hormetic pathways.",
+        "Adequate NAD+ availability, which is required for oxidative metabolism to run at all."
+      ]
+    }
+  ]
+}

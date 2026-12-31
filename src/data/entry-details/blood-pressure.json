@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Cardiovascular vital sign"
+    },
+    {
+      "label": "Normal",
+      "value": "Below 120/80 mmHg"
+    },
+    {
+      "label": "High (US guidelines)",
+      "value": "130/80 mmHg or above on repeated readings"
+    },
+    {
+      "label": "Measured by",
+      "value": "A validated upper-arm cuff, seated, after five minutes of rest"
+    },
+    {
+      "label": "Biggest levers",
+      "value": "Weight, salt and potassium, exercise, alcohol and sleep"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why it matters",
+      "id": "why-it-matters"
+    },
+    {
+      "t": "p",
+      "text": "Pressure that stays high slowly damages the lining of arteries and makes the heart work harder. Over years this raises the risk of heart attack, stroke, heart failure, kidney disease and dementia. Risk climbs steadily from readings as low as 115/75, which is why prevention-minded clinicians care about the number long before it reaches a treatment threshold."
+    },
+    {
+      "t": "p",
+      "text": "US guidelines class 120–129 systolic with a diastolic under 80 as elevated, 130–139 or 80–89 as stage 1 hypertension, and 140/90 or above as stage 2."
+    },
+    {
+      "t": "h2",
+      "text": "Measuring it properly",
+      "id": "measuring-it-properly"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Use a validated upper-arm cuff in the right size; wrist and finger devices are less reliable.",
+        "Sit with your back supported, feet flat and arm resting at heart level for five minutes first.",
+        "Avoid caffeine, exercise and nicotine for 30 minutes beforehand.",
+        "Take two readings a minute apart, morning and evening, for a week, and average them.",
+        "Home averages are a better guide than a single reading in a clinic."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Lowering it without medication",
+      "id": "lowering-it-without-medication"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Losing weight lowers systolic pressure by roughly 1 mmHg per kilogram lost.",
+        "Eat less salt and more potassium-rich foods such as vegetables, beans and fruit.",
+        "Regular aerobic exercise and isometric holds such as wall sits each lower it by several points.",
+        "Limit alcohol and treat snoring or sleep apnoea if present.",
+        "If readings stay high, medication is effective and well studied — lifestyle and treatment work together."
+      ]
+    }
+  ]
+}

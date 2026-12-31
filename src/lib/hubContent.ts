@@ -9,11 +9,12 @@ export type RootData = {
 }
 
 /** Root loader: on the server, a fresh-enough full load; in the browser, what is already on screen. */
-export async function loadRootData(): Promise<RootData> {
+export async function loadRootData(full = false): Promise<RootData> {
   const seed = Math.floor(Math.random() * 0x7fffffff)
   if (typeof window !== 'undefined') return { content: currentContent(), seed }
-  const data = { content: await loadServerContent(), seed }
-  applyRootData(data)
+  // Pages start from the light copy; Admin edits whole items and gets everything.
+  const data = { content: await loadServerContent(undefined, full), seed }
+  if (!full) applyRootData(data)
   return data
 }
 

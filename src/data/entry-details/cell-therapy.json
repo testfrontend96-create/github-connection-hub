@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Treatment using living cells"
+    },
+    {
+      "label": "Established uses",
+      "value": "Bone marrow transplant; CAR-T for some blood cancers"
+    },
+    {
+      "label": "Cell sources",
+      "value": "The patient (autologous) or a donor (allogeneic)"
+    },
+    {
+      "label": "Common cell types",
+      "value": "Blood stem cells, T cells, mesenchymal stromal cells"
+    },
+    {
+      "label": "Caution",
+      "value": "Most clinic stem cell treatments are not approved by regulators"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "In a bone marrow transplant, healthy blood-forming stem cells rebuild a patient's blood and immune system. In CAR-T therapy, a patient's T cells are removed, engineered to recognise cancer cells, multiplied and returned."
+    },
+    {
+      "t": "p",
+      "text": "Mesenchymal stromal cells from bone marrow or fat are widely studied for joints and inflammation, but trials have given mixed results, and there is little evidence that they turn into new tissue."
+    },
+    {
+      "t": "h2",
+      "text": "Questions to ask a clinic",
+      "id": "questions-to-ask-a-clinic"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Is this specific product approved for my condition?",
+        "Is it part of a registered clinical trial?",
+        "What published human results support it?",
+        "What are the known risks and who provides follow-up care?"
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Known risks of unregulated treatments",
+      "id": "known-risks-of-unregulated-treatments"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Serious infections from contaminated products.",
+        "Blindness after injections into the eye.",
+        "Tumour growth and blood clots.",
+        "High costs with no proven benefit."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Environmental exposure"
+    },
+    {
+      "label": "Main pollutant",
+      "value": "PM2.5 — particles smaller than 2.5 micrometres"
+    },
+    {
+      "label": "WHO guideline",
+      "value": "An annual average of 5 µg/m³ for PM2.5"
+    },
+    {
+      "label": "Good outdoor reading",
+      "value": "An Air Quality Index (AQI) of 0 to 50"
+    },
+    {
+      "label": "Indoor ventilation check",
+      "value": "Carbon dioxide below about 1,000 ppm"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why it matters",
+      "id": "why-it-matters"
+    },
+    {
+      "t": "p",
+      "text": "Air pollution is one of the largest environmental causes of early death worldwide. Fine particles from traffic, wildfire smoke, wood burning and cooking trigger inflammation and are linked with heart attack, stroke, asthma, lung cancer and faster cognitive decline."
+    },
+    {
+      "t": "p",
+      "text": "Indoors, the main sources are cooking — especially frying and gas hobs — candles and incense, wood stoves, tobacco, and gases released by new furniture, paint and cleaning products. In stuffy rooms, rising carbon dioxide is a sign of poor ventilation and is associated with poorer concentration and sleep."
+    },
+    {
+      "t": "h2",
+      "text": "How to measure it",
+      "id": "how-to-measure-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Check the outdoor AQI in a weather or air-quality app before exercising outside.",
+        "An indoor monitor that shows PM2.5 and carbon dioxide reveals what cooking and closed windows do to your air.",
+        "Low-cost monitors are good for spotting trends, less so for exact numbers.",
+        "Test for radon if you live in an affected area; it is a leading cause of lung cancer in non-smokers.",
+        "Fit a carbon monoxide alarm wherever fuel is burned."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How to improve it",
+      "id": "how-to-improve-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Use an extractor fan that vents outdoors whenever you cook.",
+        "Open windows when outdoor air is clean; keep them shut during smoke or heavy traffic.",
+        "Run a HEPA air purifier sized for the room, especially in the bedroom.",
+        "Fit the highest-rated filter your heating and cooling system can take, and change it on time.",
+        "Cut the sources: no indoor smoking, fewer candles, low-emission paints and furnishings.",
+        "On bad outdoor days, move exercise indoors or wear a well-fitted N95 or FFP2 mask."
+      ]
+    }
+  ]
+}

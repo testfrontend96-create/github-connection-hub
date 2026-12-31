@@ -1,0 +1,65 @@
+{
+  "keyFacts": [
+    {
+      "label": "RDA (minimum)",
+      "value": "0.8 g per kg bodyweight per day"
+    },
+    {
+      "label": "Active / aging target",
+      "value": "1.6–2.2 g per kg per day"
+    },
+    {
+      "label": "Per-meal threshold",
+      "value": "Roughly 30–40 g to maximise muscle protein synthesis"
+    },
+    {
+      "label": "Key amino acid",
+      "value": "Leucine (about 2.5–3 g per meal)"
+    },
+    {
+      "label": "Linked marker",
+      "value": "Lean mass, grip strength, VO2 max"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "The RDA is a floor, not a target",
+      "id": "the-rda-is-a-floor-not-a-target"
+    },
+    {
+      "t": "p",
+      "text": "0.8 g per kg is the amount that prevents deficiency in a sedentary adult. It is not the amount that optimises muscle retention, recovery from training, or satiety. Intervention studies in resistance-trained and older populations consistently support 1.6 g per kg or more."
+    },
+    {
+      "t": "p",
+      "text": "For a 70 kg person, that is the difference between 56 g and around 115 g per day — a gap most people do not close by accident."
+    },
+    {
+      "t": "h2",
+      "text": "Distribution matters",
+      "id": "distribution-matters"
+    },
+    {
+      "t": "p",
+      "text": "Muscle protein synthesis responds to a threshold of leucine in a meal rather than to daily totals alone. Three or four meals each containing 30 to 40 g of quality protein stimulate synthesis more effectively than the same total eaten mostly at dinner."
+    },
+    {
+      "t": "p",
+      "text": "This becomes more important with age, because older muscle is less sensitive to the anabolic signal — a phenomenon known as anabolic resistance."
+    },
+    {
+      "t": "h2",
+      "text": "The longevity objection",
+      "id": "the-longevity-objection"
+    },
+    {
+      "t": "p",
+      "text": "Some longevity arguments favour protein restriction, based on mTOR signalling and on animal studies. The counterweight is that sarcopenia — age-related muscle loss — is one of the strongest predictors of frailty, falls and mortality in older adults."
+    },
+    {
+      "t": "p",
+      "text": "The prevailing synthesis is that adequate protein plus resistance training wins for most people over 50, and that periodic energy restriction, rather than chronic protein restriction, is the better lever for autophagy."
+    }
+  ]
+}

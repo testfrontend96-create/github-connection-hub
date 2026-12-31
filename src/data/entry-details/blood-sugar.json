@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Blood marker"
+    },
+    {
+      "label": "Normal fasting glucose",
+      "value": "Under 100 mg/dL (5.6 mmol/L)"
+    },
+    {
+      "label": "Prediabetes",
+      "value": "Fasting 100–125 mg/dL, or HbA1c 5.7–6.4%"
+    },
+    {
+      "label": "Diabetes",
+      "value": "Fasting 126 mg/dL or higher, or HbA1c 6.5% or higher"
+    },
+    {
+      "label": "HbA1c reflects",
+      "value": "Average glucose over about three months"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it is measured",
+      "id": "how-it-is-measured"
+    },
+    {
+      "t": "p",
+      "text": "A fasting glucose test shows the level after at least eight hours without food. HbA1c measures the share of hemoglobin with glucose attached, giving a three-month average that does not require fasting."
+    },
+    {
+      "t": "p",
+      "text": "A continuous glucose monitor shows the pattern through the day, including rises after meals. Rises after eating are normal; the concern is levels that stay high or a fasting level that creeps up over the years."
+    },
+    {
+      "t": "h2",
+      "text": "What steadies it",
+      "id": "what-steadies-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Fiber, protein and fat with carbohydrate-rich meals.",
+        "A 10 to 15 minute walk after eating.",
+        "Regular resistance and aerobic exercise.",
+        "Enough sleep, since short nights reduce insulin sensitivity.",
+        "Losing excess weight around the middle."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "When to act",
+      "id": "when-to-act"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Ask for fasting glucose and HbA1c at routine check-ups.",
+        "Prediabetes is reversible with lifestyle change in many people.",
+        "Great thirst, frequent urination and unexplained weight loss need prompt testing.",
+        "People on glucose-lowering medicine should discuss targets with their doctor."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Micronutrient status marker"
+    },
+    {
+      "label": "Why not serum",
+      "value": "Under 1 percent of body magnesium is in serum"
+    },
+    {
+      "label": "Commonly targeted range",
+      "value": "Upper half of the laboratory reference range"
+    },
+    {
+      "label": "Availability",
+      "value": "Widely available, inexpensive, rarely ordered by default"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Why the standard test misleads",
+      "id": "why-the-standard-test-misleads"
+    },
+    {
+      "t": "p",
+      "text": "The body defends serum magnesium concentration tightly, pulling from bone and tissue when intake falls. A normal serum magnesium result is therefore compatible with meaningful depletion, which is why it is a poor screening test."
+    },
+    {
+      "t": "p",
+      "text": "RBC magnesium reflects intracellular status over the lifespan of a red blood cell — roughly 120 days — making it a better indicator of longer-term intake."
+    }
+  ]
+}

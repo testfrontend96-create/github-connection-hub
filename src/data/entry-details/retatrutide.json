@@ -1,0 +1,68 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Investigational triple hormone receptor agonist"
+    },
+    {
+      "label": "Targets",
+      "value": "GIP, GLP-1 and glucagon receptors"
+    },
+    {
+      "label": "Status",
+      "value": "In Phase 3 trials; not approved anywhere"
+    },
+    {
+      "label": "Reported weight loss",
+      "value": "About 24 percent at the highest dose after 48 weeks in the Phase 2 trial"
+    },
+    {
+      "label": "Availability",
+      "value": "Only through clinical trials"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "Retatrutide builds on the approach of semaglutide, which acts on one receptor, and tirzepatide, which acts on two. The third target, the glucagon receptor, is thought to increase the energy the body burns and to reduce fat in the liver, on top of the appetite-lowering effects of the other two."
+    },
+    {
+      "t": "p",
+      "text": "In the Phase 2 trial published in 2023, adults with obesity lost an average of about 24 percent of body weight at the highest dose over 48 weeks. Phase 3 results announced since then have been in a similar range. It is also being studied for type 2 diabetes, fatty liver disease, sleep apnoea and knee osteoarthritis."
+    },
+    {
+      "t": "h2",
+      "text": "What is known about safety",
+      "id": "what-is-known-about-safety"
+    },
+    {
+      "t": "p",
+      "text": "Side effects in trials resemble those of related medicines: nausea, diarrhoea, vomiting and constipation, mainly as the dose increases. A rise in heart rate was also seen. Rarer and longer-term risks cannot be known until the large trials are complete and regulators have reviewed the data."
+    },
+    {
+      "t": "p",
+      "text": "Because loss is rapid and large, loss of muscle and nutritional adequacy are real considerations that the ongoing trials are assessing."
+    },
+    {
+      "t": "h2",
+      "text": "Why you should not buy it online",
+      "id": "why-you-should-not-buy-it-online"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "It has not been approved, so no legitimate pharmacy can supply it.",
+        "Products sold as retatrutide or 'reta' peptide for research use are unregulated.",
+        "Such products may contain the wrong dose, the wrong substance or contaminants.",
+        "There is no medical monitoring for side effects.",
+        "Approved alternatives exist and can be prescribed by a doctor.",
+        "The safe ways to access it are to join a clinical trial or wait for a regulatory decision."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Extreme cold exposure"
+    },
+    {
+      "label": "Chamber temperature",
+      "value": "About −110 °C to −140 °C"
+    },
+    {
+      "label": "Session length",
+      "value": "2 to 3 minutes"
+    },
+    {
+      "label": "Best-supported effect",
+      "value": "Less perceived muscle soreness"
+    },
+    {
+      "label": "Regulatory status",
+      "value": "No whole-body device is FDA-cleared to treat a medical condition"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What it does",
+      "id": "what-it-does"
+    },
+    {
+      "t": "p",
+      "text": "The intense cold narrows blood vessels in the skin, lowers skin temperature within seconds and triggers a surge of noradrenaline and endorphins, which is why people report feeling alert and elated afterwards."
+    },
+    {
+      "t": "p",
+      "text": "Reviews find small, inconsistent reductions in soreness after training and little evidence for faster objective recovery. Because air cools the body less efficiently than water, tissue temperature drops less than in an ice bath. Local cryotherapy, as used by dermatologists to freeze skin lesions, is a separate, established treatment."
+    },
+    {
+      "t": "h2",
+      "text": "Safety rules",
+      "id": "safety-rules"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Skin and clothing must be completely dry.",
+        "Wear gloves, socks, footwear and ear and face protection.",
+        "Never exceed the set time, and never use a chamber unsupervised.",
+        "Nitrogen-cooled units can lower oxygen levels in the room."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Who should avoid it",
+      "id": "who-should-avoid-it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "People with uncontrolled high blood pressure or heart disease.",
+        "Raynaud's disease or cold allergy.",
+        "Pregnancy.",
+        "Nerve conditions that reduce sensation in the skin."
+      ]
+    }
+  ]
+}

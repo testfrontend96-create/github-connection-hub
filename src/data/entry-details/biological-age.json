@@ -1,0 +1,65 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Composite aging estimate"
+    },
+    {
+      "label": "Main method",
+      "value": "DNA methylation (epigenetic clocks)"
+    },
+    {
+      "label": "Notable clocks",
+      "value": "PhenoAge, GrimAge, DunedinPACE"
+    },
+    {
+      "label": "Test-retest variability",
+      "value": "Can be meaningful — repeat before acting"
+    },
+    {
+      "label": "Cheaper proxies",
+      "value": "VO2 max, grip strength, ApoB, hs-CRP, HbA1c"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Not all clocks measure the same thing",
+      "id": "not-all-clocks-measure-the-same-thing"
+    },
+    {
+      "t": "p",
+      "text": "First-generation clocks were trained to predict chronological age from methylation, which means an accurate clock tells you what you already know. Second-generation clocks such as PhenoAge and GrimAge were trained against mortality and clinical markers, and DunedinPACE estimates the rate at which you are aging right now."
+    },
+    {
+      "t": "p",
+      "text": "For anyone testing, the pace-of-aging style output is the more actionable one, because it can respond to changes within a year."
+    },
+    {
+      "t": "h2",
+      "text": "How seriously to take the number",
+      "id": "how-seriously-to-take-the-number"
+    },
+    {
+      "t": "p",
+      "text": "Test-retest variability in consumer epigenetic testing can be several years between samples taken close together. A single result that says you are five years younger than your birth certificate should not be treated as a measurement in the way a blood pressure reading is."
+    },
+    {
+      "t": "p",
+      "text": "Use it as one data point in a panel, repeated annually under consistent conditions, and give more weight to functional markers you can verify — cardiorespiratory fitness, strength, metabolic panels."
+    },
+    {
+      "t": "h2",
+      "text": "A practical alternative",
+      "id": "a-practical-alternative"
+    },
+    {
+      "t": "p",
+      "text": "A composite of VO2 max percentile, grip strength, ApoB, fasting insulin, hs-CRP and sleep consistency gives a picture of biological aging that is cheaper, more reproducible, and directly actionable — each component has a known intervention."
+    },
+    {
+      "t": "p",
+      "text": "Epigenetic testing is a legitimate research tool and an interesting personal experiment. It is not yet a dashboard to steer by."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "keyFacts": [
+    {
+      "label": "Type",
+      "value": "Prescription hormone treatment"
+    },
+    {
+      "label": "Main uses",
+      "value": "Menopause symptoms; confirmed low testosterone in men"
+    },
+    {
+      "label": "Forms",
+      "value": "Tablets, skin patches, gels, sprays, vaginal products and injections"
+    },
+    {
+      "label": "Best-supported benefits",
+      "value": "Relief of hot flashes and night sweats; protection against bone loss"
+    },
+    {
+      "label": "Main risks",
+      "value": "Blood clots and stroke with oral estrogen; a small rise in breast cancer risk with long-term combined therapy"
+    }
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How it works",
+      "id": "how-it-works"
+    },
+    {
+      "t": "p",
+      "text": "Around menopause the ovaries make much less estrogen and progesterone, which causes hot flashes, night sweats, poor sleep, vaginal dryness and faster bone loss. Replacing estrogen is the most effective treatment for those symptoms. Women with a uterus also take a progestogen to protect its lining."
+    },
+    {
+      "t": "p",
+      "text": "In men, testosterone therapy is used when symptoms and repeated morning blood tests both point to low testosterone. It is a medical treatment for a diagnosed deficiency, not a general anti-ageing therapy."
+    },
+    {
+      "t": "h2",
+      "text": "Benefits and risks",
+      "id": "benefits-and-risks"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "For most healthy women under 60, or within ten years of menopause, the benefits of treating troublesome symptoms outweigh the risks.",
+        "Estrogen through the skin (patch or gel) carries a lower risk of blood clots than tablets.",
+        "Combined estrogen and progestogen therapy slightly raises breast cancer risk with longer use.",
+        "It is not recommended for preventing heart disease or dementia.",
+        "Testosterone therapy reduces sperm production and can thicken the blood, so fertility plans and red blood cell count need checking."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Starting and monitoring",
+      "id": "starting-and-monitoring"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Start with a clinician who reviews your symptoms, medical history and personal risk factors.",
+        "Use the lowest dose that controls symptoms and review it at least once a year.",
+        "Keep up with routine screening, such as mammograms, while on treatment.",
+        "A history of breast cancer, blood clots, stroke or unexplained bleeding usually rules out standard HRT.",
+        "Compounded or pellet hormones are not tested and regulated like licensed products."
+      ]
+    }
+  ]
+}
