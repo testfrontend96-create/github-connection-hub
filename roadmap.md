@@ -357,3 +357,9 @@
 - [x] Read the new report: LCP 5.3 s, TBT 194 ms, CLS 0; server delay flagged as the largest issue.
 - [x] Turn metrics into columns and keep each dated benchmark as a row, with older-results loading.
 - [x] Verify repeated dated rows in tests; real browser benchmark, saved reload, failure/retry and desktop/phone layout pass.
+
+# Shorter wait before the page appears
+- [x] One database answer per page instead of six, light copy slimmed in the database (238 KB → 90 KB), no Apple lookup on the server; detail pages read only their own item.
+- [x] Trackers (Google Analytics, GTM, Hyros, Yespo) start after the page has loaded; nothing switched off.
+- [ ] Re-measure the live page after the owner publishes.
+- [ ] Owner's decision: the TikTok, Facebook and Google Ads tags load from inside GTM container GTM-5K9JMLH5, which only the owner can edit in Google Tag Manager.

@@ -80,12 +80,26 @@ export function startInstalledTracking() {
       }
     }
   }
-  void refresh()
-  const timer = window.setInterval(() => { void refresh() }, 60_000)
-  const focus = () => { if (document.visibilityState === 'visible') void refresh() }
+  // Trackers wait until the page has finished loading and the browser is idle, so their
+  // downloads never compete with the first screen's pictures and page code.
+  let started = false
+  const begin = () => {
+    if (disposed || started) return
+    started = true
+    void refresh()
+  }
+  const settle = () => {
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(begin, { timeout: 2000 })
+    else window.setTimeout(begin, 0)
+  }
+  if (document.readyState === 'complete') settle()
+  else window.addEventListener('load', settle, { once: true })
+  const timer = window.setInterval(() => { if (started) void refresh() }, 60_000)
+  const focus = () => { if (started && document.visibilityState === 'visible') void refresh() }
   document.addEventListener('visibilitychange', focus)
   return () => {
     disposed = true
+    window.removeEventListener('load', settle)
     clearInterval(timer)
     document.removeEventListener('visibilitychange', focus)
     running.forEach(active => active.stop())

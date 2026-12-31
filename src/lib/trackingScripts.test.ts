@@ -56,6 +56,15 @@ describe('website-wide tracking switches', () => {
     state.error = {}; await vi.advanceTimersByTimeAsync(60_000)
     state.stops.forEach(fn => expect(fn).not.toHaveBeenCalled())
   })
+  it('waits for the page to finish loading before installing anything', async () => {
+    const ready = vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading')
+    stop = startInstalledTracking(); await vi.advanceTimersByTimeAsync(5000)
+    state.starts.forEach(fn => expect(fn).not.toHaveBeenCalled())
+    ready.mockReturnValue('complete')
+    window.dispatchEvent(new Event('load')); await vi.advanceTimersByTimeAsync(2000)
+    state.starts.forEach(fn => expect(fn).toHaveBeenCalledTimes(1))
+    ready.mockRestore()
+  })
   it('does not install in previews', async () => {
     vi.stubGlobal('location', { hostname: 'www.biohackers.world', search: '?preview=1' })
     stop = startInstalledTracking(); await vi.advanceTimersByTimeAsync(0)

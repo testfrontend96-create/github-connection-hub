@@ -744,6 +744,7 @@ export type Database = {
           views: number
         }[]
       }
+      hub_page_content: { Args: { _light?: boolean }; Returns: Json }
       hub_ranking_views: { Args: Record<PropertyKey, never>; Returns: Json }
       hub_traffic_stats: {
         Args: { _days?: number; _source?: string }

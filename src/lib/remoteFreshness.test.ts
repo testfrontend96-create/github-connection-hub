@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const state = vi.hoisted(() => ({ title: 'First published title', image: '/first.webp', reads: 0 }))
 vi.mock('../integrations/supabase/client', () => ({ supabase: {
-  from: (table: string) => ({ select: () => {
-    if (table === 'content_items') return { range: async () => {
-      state.reads += 1
-      return { data: [{ kind: 'article', slug: 'story', visible: true, deleted: false, sort: null, data: { title: state.title, image: state.image } }] }
+  rpc: async (name: string) => {
+    if (name !== 'hub_page_content') return { data: [] }
+    state.reads += 1
+    return { data: {
+      rows: [{ kind: 'article', slug: 'story', visible: true, deleted: false, sort: null, data: { title: state.title, image: state.image } }],
+      features: [], settings: {}, popular: { article: ['story'], episode: [], social: [] },
     } }
-    return Promise.resolve({ data: [] })
-  } }),
-  rpc: async () => ({ data: [] }),
+  },
   functions: { invoke: async (name: string) => ({ data: name === 'podcast-feed' ? { episodes: [{ title: 'Episode' }] } : { links: {} } }) },
 } }))
 import { currentContent, loadRemote, loadServerContent } from './remote'
@@ -28,6 +28,13 @@ describe('fresh content on reload', () => {
     expect(after.rows[0]?.data['title']).toBe('Latest published title')
     expect(after.rows[0]?.data['image']).toBe('/latest.webp')
     expect(state.reads).toBe(2)
+  })
+  it('draws a page from one database answer and leaves the Apple lookup to the browser', async () => {
+    vi.stubGlobal('window', undefined)
+    const content = await loadServerContent()
+    expect(state.reads).toBe(1)
+    expect(content.popular['article']).toEqual(['story'])
+    expect(fetch).not.toHaveBeenCalled()
   })
   it('removes old browser snapshots and starts from the published content instead', async () => {
     localStorage.setItem(REMOTE_CACHE_KEY, JSON.stringify({ at: Date.now(), content: { rows: [{ data: { title: 'Outdated saved title' } }] } }))

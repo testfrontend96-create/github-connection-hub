@@ -55,50 +55,37 @@ const withTimeout = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
  * One full load. A part that does not answer in time keeps its previous value,
  * so a slow service never erases content the visitor already has.
  */
-async function fetchRemote(previous: Loaded | null, functionsMs: number): Promise<{ loaded: Loaded; complete: boolean }> {
-  const all: ContentRow[] = []
-  const page = async (from: number) => supabase.from('content_items').select('kind,slug,data,visible,deleted,sort,updated_at').range(from, from + 999)
-  const [first, feats, sets, popA, popE, feed, platform, apple, popSocial] = await Promise.all([
-    withTimeout(page(0), 3000),
-    withTimeout(supabase.from('home_features').select('slot,mode,item_kind,item_slug'), 3000),
-    withTimeout(supabase.from('site_settings').select('key,value'), 3000),
-    withTimeout(supabase.rpc('popular_items', { _kind: 'article', _limit: 10 }), 3000),
-    withTimeout(supabase.rpc('popular_items', { _kind: 'episode', _limit: 10 }), 3000),
+async function fetchRemote(previous: Loaded | null, functionsMs: number, light = false): Promise<{ loaded: Loaded; complete: boolean }> {
+  const onServer = typeof window === 'undefined'
+  const [saved, feed, platform, apple] = await Promise.all([
+    // Saved items, story selections, settings and the popular lists arrive in one database answer.
+    withTimeout(supabase.rpc('hub_page_content', { _light: light }), 3000),
     withTimeout(supabase.functions.invoke('podcast-feed', { method: 'GET' }), functionsMs),
     withTimeout(supabase.functions.invoke('platform-links', { method: 'GET' }), functionsMs),
     // Apple sometimes refuses server requests, so the browser asks Apple directly too.
-    withTimeout(fetch(APPLE_LOOKUP_URL).then((r) => (r.ok ? r.text() : '{}')).then(parseAppleLinkCatalog).catch(() => ({})), Math.min(functionsMs, 4500)),
-    withTimeout(supabase.rpc('popular_instagram_posts'), 3000),
+    // The server skips it: the links service above already asked from a server.
+    onServer ? null : withTimeout(fetch(APPLE_LOOKUP_URL).then((r) => (r.ok ? r.text() : '{}')).then(parseAppleLinkCatalog).catch(() => ({})), Math.min(functionsMs, 4500)),
   ])
-  let rowsComplete = !!first?.data
-  if (first?.data) {
-    all.push(...(first.data as ContentRow[]))
-    let from = 1000
-    while (all.length === from) {
-      const next = await withTimeout(page(from), 3000)
-      if (!next?.data) { rowsComplete = false; break }
-      if (!next.data.length) break
-      all.push(...(next.data as ContentRow[]))
-      from += 1000
-    }
-  }
+  const db = saved?.data && typeof saved.data === 'object' && !Array.isArray(saved.data) ? (saved.data as Partial<Remote>) : null
+  const rows = Array.isArray(db?.rows) ? (db.rows as ContentRow[]) : null
+  const lists = db?.popular
   const episodes = (feed?.data as any)?.episodes
   const serverLinks = (platform?.data as any)?.links
   const loaded: Loaded = {
-    rows: rowsComplete ? all : previous?.rows ?? all,
-    features: (feats?.data as HomeFeature[]) ?? previous?.features ?? [],
-    settings: sets?.data ? Object.fromEntries((sets.data as any[]).map((s) => [s.key, s.value])) : previous?.settings ?? {},
+    rows: rows ?? previous?.rows ?? [],
+    features: (Array.isArray(db?.features) ? db.features : null) ?? previous?.features ?? [],
+    settings: db?.settings ?? previous?.settings ?? {},
     popular: {
-      article: popA?.data ? (popA.data as any[]).map((r) => r.slug) : previous?.popular['article'] ?? [],
-      episode: popE?.data ? (popE.data as any[]).map((r) => r.slug) : previous?.popular['episode'] ?? [],
-      social: popSocial?.data ? popSocial.data.map(r => r.post_id) : previous?.popular['social'] ?? [],
+      article: lists?.['article'] ?? previous?.popular['article'] ?? [],
+      episode: lists?.['episode'] ?? previous?.popular['episode'] ?? [],
+      social: lists?.['social'] ?? previous?.popular['social'] ?? [],
     },
     feedEpisodes: Array.isArray(episodes) && episodes.length ? episodes : previous?.feedEpisodes ?? [],
     links: serverLinks ? withBrowserAppleLinks(serverLinks, apple ?? {}) : withBrowserAppleLinks(previous?.links ?? {}, apple ?? {}),
   }
-  const complete = rowsComplete && !!feats?.data && !!sets?.data && Array.isArray(episodes) && !!serverLinks
+  const complete = !!rows && Array.isArray(episodes) && !!serverLinks
   // A part that kept the light copy's value is still light.
-  if (previous?.slim && !(rowsComplete && Array.isArray(episodes) && episodes.length)) loaded.slim = true
+  if (light || (previous?.slim && !(rows && Array.isArray(episodes) && episodes.length))) loaded.slim = true
   return { loaded, complete }
 }
 
@@ -221,16 +208,30 @@ export type HubContent = Loaded
  */
 export async function loadServerContent(_now = Date.now(), full = false): Promise<Loaded> {
   try {
-    const { loaded } = await fetchRemote(null, FIRST_VISIT_WAIT_MS)
+    const { loaded } = await fetchRemote(null, FIRST_VISIT_WAIT_MS, !full)
     return full ? loaded : slimContent(loaded)
   } catch {
     return { ...EMPTY, links: {} }
   }
 }
 
-/** On the server: what the light copy left out for one item. */
-export const serverDetail = async (kind: DetailKind, key: string): Promise<ContentDetail> =>
-  contentDetail(await loadServerContent(undefined, true), kind, key)
+/**
+ * On the server: what the light copy left out for one item. Reads only that
+ * item, so a detail page does not wait for the whole content a second time.
+ */
+export async function serverDetail(kind: DetailKind, key: string): Promise<ContentDetail> {
+  try {
+    if (kind === 'episode') {
+      const feed = await withTimeout(supabase.functions.invoke('podcast-feed', { method: 'GET' }), FIRST_VISIT_WAIT_MS)
+      const episodes = (feed?.data as any)?.episodes
+      return contentDetail({ rows: [], feedEpisodes: Array.isArray(episodes) ? episodes : [] }, kind, key)
+    }
+    const found = await withTimeout(supabase.from('content_items').select('kind,slug,data').eq('kind', kind).eq('slug', key).limit(1), 3000)
+    return contentDetail({ rows: (found?.data as ContentRow[] | null) ?? [], feedEpisodes: [] }, kind, key)
+  } catch {
+    return null
+  }
+}
 
 /** What the pages are currently drawn from (the built-in content before any load). */
 export const currentContent = (): Loaded => rendered ?? { ...EMPTY, links: {} }
