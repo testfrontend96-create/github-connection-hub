@@ -11,6 +11,42 @@ const PUBLIC_ORIGIN = 'https://biohacking-hub.lovable.app'
  * links stay direct. The optimizer only receives public, unsigned image URLs.
  */
 export function webpUrl(source?: string, maxWidth?: number): string {
+  return optimized(source, maxWidth, false)
+}
+
+// Pictures uploaded in Admin sit in private storage behind signed links, which
+// the optimizer must never receive. Set this once that storage is public: their
+// unsigned public address can then be resized like any other public picture.
+export const UPLOADS_PUBLIC = false
+const UPLOAD_PATH = /^\/storage\/v1\/object\/sign\/(hub-media\/.+)$/
+
+/** The unsigned public address of an Admin upload, or null when `source` is not one. */
+export function publicUploadUrl(source: string): string | null {
+  try {
+    const url = new URL(source)
+    const path = url.pathname.match(UPLOAD_PATH)?.[1]
+    return path ? `${url.origin}/storage/v1/object/public/${path}` : null
+  } catch {
+    return null
+  }
+}
+
+const SIZE_STEPS = [320, 480, 640, 960, 1280]
+
+/**
+ * Size variants for a picture whose shown width varies by screen (`srcset`),
+ * capped at `maxWidth`. Unlike `webpUrl` this also scales pictures that are
+ * already WebP. Undefined when the optimizer cannot serve the picture, so the
+ * plain address is used as before.
+ */
+export function sizeVariants(source: string | undefined, maxWidth: number, uploadsPublic = UPLOADS_PUBLIC): string | undefined {
+  const from = (uploadsPublic && source && publicUploadUrl(source)) || source
+  const widths = [...SIZE_STEPS.filter(w => w < maxWidth), Math.round(maxWidth)]
+  const variants = widths.map(w => `${optimized(from, w, true)} ${w}w`)
+  return variants.every(v => v.startsWith(OPTIMIZER)) ? variants.join(', ') : undefined
+}
+
+function optimized(source: string | undefined, maxWidth: number | undefined, scaleWebp: boolean): string {
   if (!source || /^(?:data|blob):/i.test(source)) return source || ''
   if (/^https:\/\/images\.weserv\.nl\//i.test(source)) return source
 
@@ -23,7 +59,8 @@ export function webpUrl(source?: string, maxWidth?: number): string {
   }
   if (!/^https?:$/.test(url.protocol)) return source
   if (url.protocol === 'http:') url.protocol = 'https:'
-  if (/\.(?:svg|webp|avif)$/i.test(url.pathname)) return source
+  if (/\.(?:svg|avif)$/i.test(url.pathname)) return source
+  if (/\.webp$/i.test(url.pathname) && !(scaleWebp && maxWidth)) return source
   // Never send signed upload credentials to a third-party image service.
   if (url.searchParams.has('token') || [...url.searchParams.keys()].some(k => /signature|credential/i.test(k))) return source
 

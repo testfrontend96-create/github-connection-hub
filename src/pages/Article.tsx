@@ -10,7 +10,7 @@ import { sentenceCase } from '../lib/sentenceCase'
 import { events } from '../lib/data'
 import { submitEntry, trackView } from '../lib/remote'
 import { useEffect } from 'react'
-import { builtInDetail } from '../lib/articleDetails'
+import { getRouteApi } from '@tanstack/react-router'
 import NotFound from './NotFound'
 import { Img } from '../components/Img'
 import { imageSrc } from '../lib/images'
@@ -24,8 +24,8 @@ import { SIGNUP_TRAP_FIELD, signupSpamReason } from '../lib/newsletterSpam'
 // Full article bodies pulled from biohackers.world, keyed by slug. Articles
 // without one fall back to the short body in articles.json. Admin edits store
 // a `detail` object on the article that overrides the built-in body.
-const detailFor = (slug: string) => {
-  const base = builtInDetail(slug)
+const articleRoute = getRouteApi('/_public/articles/$slug')
+const detailFor = (slug: string, base: any) => {
   const edit = A[slug]?.['detail']
   return edit ? { ...(base || {}), ...edit } : base
 }
@@ -266,6 +266,7 @@ import { useHydrated } from '../lib/hydration'
 
 export default function Article() {
   const { slug } = useParams()
+  const { detail: builtIn } = articleRoute.useLoaderData()
   const [search] = useSearchParams()
   const previewId = search.get('preview')
   // The preview is saved in this browser tab only, so it is read once the page has taken over from the server copy.
@@ -305,7 +306,7 @@ export default function Article() {
   }, [previewId, preview?.article['title']])
   const a = previewId ? preview?.article : slug ? A[slug] : undefined
   if (!a) return <NotFound />
-  const d = previewId ? { ...(builtInDetail(a['slug']) || {}), ...(a['detail'] || {}) } : detailFor(a['slug'])
+  const d = previewId ? { ...(builtIn || {}), ...(a['detail'] || {}) } : detailFor(a['slug'], builtIn || undefined)
   const ents = rankArticleTags(a, d, E)
   const toc = d ? (d.blocks || []).filter((b: any) => b.t === 'h2') : []
   const author = d?.author || { name: 'Biohackers World', role: 'Editorial team' }

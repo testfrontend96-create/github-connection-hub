@@ -1,3 +1,9 @@
+# Startup weight and picture sizes
+- [x] Article pages load only their own article text (was every article's text, 3.2 MB); Admin keeps all bodies in its own file.
+- [x] Homepage and card pictures offer smaller versions for small screens; picture hosts are connected early; the background content refresh waits until the page has loaded.
+- [ ] Shrink uploaded pictures (the 294 KB homepage lead) on phones: owner approved public picture storage, but the workspace blocks public storage. Waits on enabling public storage in workspace Settings → Data; then make `hub-media` public and set `UPLOADS_PUBLIC` in `src/lib/images.ts`.
+- [ ] Offered, not started: stop bundling the full content library into the startup file and repeating all episodes in every page (needs pages to receive only their own content).
+
 # Homepage performance fixes
 - [x] Serve the last good server content immediately when its short cache expires, refreshing it behind the request without duplicate refreshes.
 - [x] Load the homepage lead image immediately at high priority with explicit dimensions; keep Admin styling on the Admin route only.

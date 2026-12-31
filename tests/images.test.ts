@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { editorPictureAttrs, editorPictureSaved, imageSrc, webpUrl } from '../src/lib/images'
+import { editorPictureAttrs, editorPictureSaved, imageSrc, publicUploadUrl, sizeVariants, webpUrl } from '../src/lib/images'
 
 describe('WebP artwork', () => {
   it('converts public remote raster pictures to WebP', () => {
@@ -87,5 +87,28 @@ describe('first image request under a mount (BHW-1170)', () => {
     const el = (attrs: Record<string, string>) => ({ getAttribute: (n: string) => attrs[n] ?? null })
     expect(editorPictureSaved(el(editorPictureAttrs(cover, '/hub/admin')))).toBe(cover)
     expect(editorPictureSaved(el({ src: 'https://example.com/a.jpg' }))).toBe('https://example.com/a.jpg')
+  })
+})
+
+describe('size variants for small screens', () => {
+  it('offers smaller widths up to the cap, including for pictures that are already WebP', () => {
+    const set = sizeVariants('/__l5e/assets-v1/abc/cover.webp', 800)
+    expect(set?.split(', ').map(v => v.split(' ')[1])).toEqual(['320w', '480w', '640w', '800w'])
+    expect(set).toContain('biohacking-hub.lovable.app%2F__l5e%2Fassets-v1%2Fabc%2Fcover.webp&output=webp&w=320&we 320w')
+  })
+
+  it('offers none for bundled or vector pictures', () => {
+    expect(sizeVariants('/assets/cover.webp', 800)).toBeUndefined()
+    expect(sizeVariants('https://example.com/logo.svg', 800)).toBeUndefined()
+  })
+
+  it('never forwards a signed upload link, and uses the unsigned address only once uploads are public', () => {
+    const signed = 'https://cloud.example/storage/v1/object/sign/hub-media/article/photo.webp?token=private'
+    expect(sizeVariants(signed, 800, false)).toBeUndefined()
+    expect(publicUploadUrl(signed)).toBe('https://cloud.example/storage/v1/object/public/hub-media/article/photo.webp')
+    const open = sizeVariants(signed, 800, true)
+    expect(open).toContain('cloud.example%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fhub-media%2Farticle%2Fphoto.webp&output=webp&w=320&we 320w')
+    expect(open).not.toContain('token')
+    expect(publicUploadUrl('https://example.com/photo.jpg')).toBeNull()
   })
 })

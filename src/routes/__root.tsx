@@ -12,6 +12,9 @@ import { reportLovableError } from '../lib/lovable-error-reporting'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '../lib/seo'
 import { CONSENT_DEFAULTS_SCRIPT, HUB_ASSET_SCRIPT, LEGACY_HOST_REDIRECT_SCRIPT, SITE_JSON_LD } from '../lib/headScripts'
 
+// Where pictures uploaded in Admin are served from (the homepage's main picture is often one).
+const UPLOAD_ORIGIN: string = import.meta.env['VITE_SUPABASE_URL'] || ''
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Admin edits and the live podcast feed are in place before any page checks or draws its content.
   beforeLoad: async () => {
@@ -34,7 +37,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap' },
-        { rel: 'preconnect', href: 'https://images.weserv.nl', crossOrigin: 'anonymous' },
+        // Picture hosts: plain connections, since pictures are fetched without credentials mode.
+        { rel: 'preconnect', href: 'https://images.weserv.nl' },
+        ...(UPLOAD_ORIGIN ? [{ rel: 'preconnect', href: UPLOAD_ORIGIN }] : []),
         { rel: 'stylesheet', href: hubPath(hubCss) },
         { rel: 'stylesheet', href: hubPath(overridesCss) },
       ],

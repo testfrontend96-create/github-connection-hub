@@ -229,7 +229,14 @@ export function startLiveContent() {
     if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_MS) void refreshInBackground()
   })
   // The server copy can be up to a minute old and lacks the browser's own Apple lookup.
-  void refreshInBackground()
+  // It is refreshed only once the page has finished loading and the browser is idle,
+  // so the download never competes with the first screen's pictures and page code.
+  const begin = () => {
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => { void refreshInBackground() }, { timeout: 4000 })
+    else window.setTimeout(() => { void refreshInBackground() }, 1500)
+  }
+  if (document.readyState === 'complete') begin()
+  else window.addEventListener('load', begin, { once: true })
 }
 
 /** Forgets the saved copy, so the next load or page switch fetches everything fresh (after publishing edits). */

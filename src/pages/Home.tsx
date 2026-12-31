@@ -50,8 +50,8 @@ function Tile({ item, cls }: { item: any; cls: string }) {
           run image-over-copy, so the wide art is shown whole across the top */}
       {photo && (
         <span className="tile-photo">
-          <Img className="tile-photo-desk" src={item.img} maxW={1200} alt="" loading="lazy" decoding="async" />
-          {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} maxW={1000} alt="" loading="lazy" decoding="async" />}
+          <Img className="tile-photo-desk" src={item.img} maxW={1200} sizes="(max-width: 640px) 128px, (max-width: 1199px) 48vw, 32vw" alt="" loading="lazy" decoding="async" />
+          {item.imgMobile && <Img className="tile-photo-mob" src={item.imgMobile} maxW={1000} sizes="(max-width: 640px) 128px, (max-width: 1199px) 48vw, 32vw" alt="" loading="lazy" decoding="async" />}
         </span>
       )}
       {/* Podcast titles use the full row; other formats retain their label. */}
@@ -175,7 +175,7 @@ export default function Home() {
         </div>
         <div className="bento bento--social">
           <Link className={'tile tile--lead' + (lead.img ? ' tile--photo' : '')} data-k={lead.k} to={lead.u}>
-            {lead.img && <span className="tile-photo"><Img src={lead.img} maxW={1600} alt="" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" /></span>}
+            {lead.img && <span className="tile-photo"><Img src={lead.img} maxW={1600} sizes="(max-width: 900px) 92vw, 60vw" alt="" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" /></span>}
             <span className="kick" data-k={lead.k}>{lead.kick}</span>
             {/* no read time here: the headline gets the tile's full width */}
             <div className="lead-head"><h2>{lead.t}</h2></div>
