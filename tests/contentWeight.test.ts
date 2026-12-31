@@ -20,6 +20,13 @@ describe('light startup content', () => {
     expect(EPISODE_PREVIEW_CHARS).toBeGreaterThan(400)
     expect(slim.feedEpisodes[1]).toBe(full.feedEpisodes[1])
   })
+  it('never cuts an emoji in half at the end of a preview', () => {
+    const text = 'a'.repeat(EPISODE_PREVIEW_CHARS - 1) + '👉 and more text after it'
+    const cut = slimContent({ rows: [], feedEpisodes: [{ guid: 'g', description: text }] }).feedEpisodes[0]!['description']
+    expect(cut).toBe('a'.repeat(EPISODE_PREVIEW_CHARS - 1))
+    expect(JSON.parse(JSON.stringify(cut))).toBe(cut)
+    expect(fullDescription(cut, { description: text })).toBe(text)
+  })
   it('keeps an article byline, intro and cover picture but not its body', () => {
     expect(slim.rows[0]!.data['detail']).toEqual({ author: { name: 'Irene' }, intro: 'Intro', blocks: [picture] })
   })

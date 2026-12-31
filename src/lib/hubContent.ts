@@ -18,7 +18,14 @@ export async function loadRootData(full = false): Promise<RootData> {
   return data
 }
 
+let lastApplied: HubContent | null = null
+
 /** Idempotent: call before anything reads the content lists (head data and the first draw). */
 export function applyRootData(data: RootData | undefined) {
-  if (data && adoptContent(data.content)) rebuildContent()
+  // The root loader's data never changes in the browser, yet this runs on every
+  // navigation. Each copy is adopted once, so it never replaces newer content
+  // (a background refresh, or the full content Admin waited for).
+  if (!data || data.content === lastApplied) return
+  lastApplied = data.content
+  if (adoptContent(data.content)) rebuildContent()
 }

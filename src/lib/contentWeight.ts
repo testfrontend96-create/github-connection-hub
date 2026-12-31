@@ -31,6 +31,13 @@ function slimRow<R extends Row>(row: R): R {
   return row
 }
 
+// Never cut an emoji in half: half a character does not survive being sent to the
+// browser, and the page would then look changed and redraw on its first refresh.
+const preview = (text: string) => {
+  const high = text.charCodeAt(EPISODE_PREVIEW_CHARS - 1)
+  return text.slice(0, high >= 0xd800 && high <= 0xdbff ? EPISODE_PREVIEW_CHARS - 1 : EPISODE_PREVIEW_CHARS)
+}
+
 /** The light copy. Idempotent: slimming a light copy returns the same content. */
 export function slimContent<T extends Weighted>(content: T): T {
   return {
@@ -38,7 +45,7 @@ export function slimContent<T extends Weighted>(content: T): T {
     rows: content.rows.map(slimRow),
     feedEpisodes: content.feedEpisodes.map((e) =>
       typeof e['description'] === 'string' && e['description'].length > EPISODE_PREVIEW_CHARS
-        ? { ...e, description: e['description'].slice(0, EPISODE_PREVIEW_CHARS) }
+        ? { ...e, description: preview(e['description']) }
         : e),
     slim: true,
   }
