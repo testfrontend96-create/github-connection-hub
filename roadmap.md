@@ -357,6 +357,7 @@
 - [x] Read the new report: LCP 5.3 s, TBT 194 ms, CLS 0; server delay flagged as the largest issue.
 - [x] Turn metrics into columns and keep each dated benchmark as a row, with older-results loading.
 - [x] Verify repeated dated rows in tests; real browser benchmark, saved reload, failure/retry and desktop/phone layout pass.
+- [x] Combine earlier lab tests and browser benchmarks in one table, with LCP percent change against the previous same-device test.
 
 # Shorter wait before the page appears
 - [x] One database answer per page instead of six, light copy slimmed in the database (238 KB → 90 KB), no Apple lookup on the server; detail pages read only their own item.

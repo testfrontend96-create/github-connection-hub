@@ -779,7 +779,8 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-performance .adm-perf-worse{color:#aa3a30}
 .adm-performance .adm-seg{flex-wrap:wrap;height:auto}
 
-.adm-perf-table{min-width:1500px}
+.adm-perf-table{min-width:1900px}
 .adm-perf-table th,.adm-perf-table td{white-space:nowrap}
 .adm-perf-table thead th{white-space:normal;min-width:110px}
 .adm-perf-table tbody th{text-align:left;font-weight:500}
+.adm-perf-table tbody th small{display:block;margin-top:3px;color:var(--a-faint);font-size:12px;font-weight:400}

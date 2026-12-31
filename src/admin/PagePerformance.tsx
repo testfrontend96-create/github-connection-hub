@@ -2,18 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../integrations/supabase/client'
 import { hubPath } from '../lib/hubAddress'
-import { HISTORICAL, METRICS, PERFORMANCE_URL, changePercent, metricValue, percentage, type Metrics, type PerformanceRun } from './performanceData'
+import { METRICS, PERFORMANCE_URL, combinePerformanceRuns, lcpChanges, metricValue, percentage, performanceDate, type PerformanceRun } from './performanceData'
 import { runBrowserBenchmark } from './performanceBenchmark'
 
 const queryKey = ['page-performance-runs']
-export function PerformanceComparison({ before, after }: { before: Metrics; after: Metrics }) {
-  return <div className="adm-an-scroll"><table className="adm-an-table adm-perf-table"><thead><tr><th scope="col">Test / change</th>{METRICS.map(([key, label]) => <th scope="col" className="num" key={key}>{label}</th>)}</tr></thead><tbody>
-    {(['Before', 'After', 'Change', 'Change %'] as const).map(row => <tr key={row}><th scope="row">{row}</th>{METRICS.map(([key, , unit]) => { const a = before[key], b = after[key], pct = changePercent(a, b); return <td key={key} className={`num${row === 'Change %' && pct !== null && pct !== 0 ? pct < 0 ? ' adm-perf-better' : ' adm-perf-worse' : ''}`}>{row === 'Before' ? metricValue(a, unit) : row === 'After' ? metricValue(b, unit) : row === 'Change %' ? percentage(pct) : a === null || b === null ? '—' : `${b > a ? '+' : ''}${metricValue(b - a, unit)}`}</td> })}</tr>)}
-  </tbody></table></div>
+function changeClass(value: number | null): string {
+  return value === null || value === 0 ? '' : value < 0 ? ' adm-perf-better' : ' adm-perf-worse'
 }
 export function PagePerformance() {
   const client = useQueryClient()
-  const [device, setDevice] = useState<'mobile' | 'desktop'>('mobile')
   const [screen, setScreen] = useState<'mobile' | 'desktop'>('mobile')
   const [status, setStatus] = useState('')
   const [result, setResult] = useState<PerformanceRun | null>(null)
@@ -45,7 +42,9 @@ export function PagePerformance() {
     }).catch((cause: unknown) => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : 'The check failed. Please retry.') })
       .finally(() => { if (active.current === controller) active.current = null; setRunning(false) })
   }
-  const rows = [...completed, ...(history.data ?? [])].filter((item, index, all) => all.findIndex(other => other.id === item.id) === index).sort((a, b) => b.created_at.localeCompare(a.created_at))
+  const saved = [...completed, ...(history.data ?? [])].filter((item, index, all) => all.findIndex(other => other.id === item.id) === index)
+  const rows = combinePerformanceRuns(saved)
+  const changes = lcpChanges(rows)
   return <section className="adm-card adm-analytics adm-performance" aria-label="Page Performance">
     <div className="adm-card-head"><div><p>Homepage speed, image weight and loading stability. Saved checks are visible only to Admins.</p></div></div>
     <section className="adm-an-block" aria-label="Run benchmarks"><h3>Run a fresh benchmark</h3>
@@ -55,17 +54,18 @@ export function PagePerformance() {
       {status && <p role="status" className="adm-hint">{status}</p>}{error && <p role="alert" className="adm-err">{error}</p>}
       {save.isPending && <p role="status" className="adm-hint">Saving benchmark…</p>}{save.isError && <p role="alert" className="adm-err">{save.error.message} <button className="adm-pill" disabled={save.isPending} onClick={() => result && save.mutate(result)}>Retry saving</button></p>}
     </section>
-    <section className="adm-an-block" aria-label="Recent browser benchmarks"><h3>Browser benchmark history</h3>
-      {history.isPending && !rows.length && <p className="adm-hint">Loading saved benchmarks…</p>}
+    <section className="adm-an-block" aria-label="Performance test history"><h3>Performance test history</h3>
+      <p className="adm-hint">Earlier lab tests and browser benchmarks are in one table, newest first. <b>LCP change vs previous</b> compares the largest paint with the immediately earlier test on the same device; negative means faster. Lab and browser methods differ.</p>
+      {history.isPending && <p className="adm-hint">Loading saved browser benchmarks…</p>}
       {history.isError && <p className="adm-err" role="alert">{history.error.message} <button className="adm-pill" onClick={() => { void history.refetch() }}>Retry history</button></p>}
-      {rows.length ? <><div className="adm-an-scroll" role="region" aria-label="Dated benchmark results" tabIndex={0}><table className="adm-an-table adm-perf-table"><thead><tr><th scope="col">Checked (Pacific Time)</th><th scope="col">Page</th><th scope="col" className="num">Width</th>{METRICS.map(([key, label]) => <th scope="col" key={key} className="num">{label}</th>)}</tr></thead><tbody>{rows.map(item => <tr key={item.id}><th scope="row">{new Date(item.created_at).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })}</th><td>{item.url}</td><td className="num">{item.width}px</td>{METRICS.map(([key, , unit]) => <td className="num" key={key}>{metricValue(item.metrics[key], unit)}</td>)}</tr>)}</tbody></table></div><p className="adm-hint">Each completed check adds a dated row, newest first. Scroll sideways to see all metrics. Keep browser, connection and cache conditions alike. Blocking time is an estimate, not Lighthouse TBT; unavailable timings read Not measured.</p></> : !history.isPending && <p className="adm-hint">No browser benchmarks saved yet. The earlier lab measurements are below.</p>}
-      {(history.data?.length ?? 0) >= historyLimit && <button type="button" className="adm-pill" disabled={history.isFetching} onClick={() => setHistoryLimit(value => value + 10)}>Load older benchmarks</button>}
-    </section>
-    <section className="adm-an-block" aria-label="Earlier lab comparisons"><h3>Earlier lab tests · December 30, 2026 (Pacific Time)</h3><p className="adm-hint">{PERFORMANCE_URL}. Two earlier single-run checks; these precede the latest startup-data changes. Mobile: 390 × 844, Slow 4G (~1.6 Mbps), 150 ms latency, 4× CPU slowdown. Desktop: 1280 × 800, unthrottled. Not a Lighthouse score or Google’s 28-day real-user assessment.</p>
-      <div className="adm-seg" aria-label="Earlier test device">{(['mobile', 'desktop'] as const).map(value => <button type="button" key={value} aria-pressed={device === value} className={device === value ? 'is-on' : ''} onClick={() => setDevice(value)}>{value === 'mobile' ? 'Mobile lab test' : 'Desktop lab test'}</button>)}</div>
-      <PerformanceComparison before={HISTORICAL[device].before} after={HISTORICAL[device].after} />
-      <p className="adm-hint">Negative percentages mean improvement; positive percentages mean an increase. Server response varied sharply between runs, so these changes are observations, not proof of a sustained improvement.</p>
+      <div className="adm-an-scroll" role="region" aria-label="Dated performance results" tabIndex={0}><table className="adm-an-table adm-perf-table"><thead><tr><th scope="col">Checked (Pacific Time)</th><th scope="col">Test</th><th scope="col">Device</th><th scope="col">Page</th><th scope="col" className="num">Width</th>{METRICS.map(([key, label]) => <th scope="col" key={key} className="num">{label}</th>)}<th scope="col" className="num">LCP change vs previous</th></tr></thead><tbody>{rows.map(item => {
+        const change = changes.get(item.id) ?? null
+        return <tr key={item.id}><th scope="row">{performanceDate(item)}{item.source === 'lab' && <small>Time not recorded</small>}</th><td>{item.source === 'lab' ? 'Lab test' : 'Browser benchmark'}{item.phase && <small>{item.phase}</small>}</td><td>{item.device === 'mobile' ? 'Mobile' : 'Desktop'}</td><td>{item.url}</td><td className="num">{item.width}px</td>{METRICS.map(([key, , unit]) => <td className="num" key={key}>{metricValue(item.metrics[key], unit)}</td>)}<td className={`num${changeClass(change)}`}>{percentage(change)}</td></tr>
+      })}</tbody></table></div>
+      <p className="adm-hint">Each completed browser check adds a dated row. The two earlier lab checks per device are included. Scroll sideways to see all metrics. Blocking time is an estimate, not Lighthouse TBT; unavailable timings read Not measured.</p>
+      <p className="adm-hint">Earlier lab tests: December 30, 2026. Mobile: 390 × 844, Slow 4G (~1.6 Mbps), 150 ms latency, 4× CPU slowdown. Desktop: 1280 × 800, unthrottled. These are not Lighthouse scores or Google’s 28-day real-user assessment.</p>
       <p className="adm-hint">Google’s good Core Web Vitals thresholds: LCP ≤ 2,500 ms, CLS ≤ 0.1, INP ≤ 200 ms, assessed at the 75th percentile of real visits. A single browser check cannot establish a Core Web Vitals pass.</p>
+      {(history.data?.length ?? 0) >= historyLimit && <button type="button" className="adm-pill" disabled={history.isFetching} onClick={() => setHistoryLimit(value => value + 10)}>Load older benchmarks</button>}
     </section>
   </section>
 }
