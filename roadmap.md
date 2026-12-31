@@ -352,3 +352,8 @@
 - [x] Add prior mobile/desktop comparisons with percentages.
 - [x] Add repeatable browser benchmarks, private saved history and Google PageSpeed link.
 - [x] Verify real benchmark saving/reload, failure/retry paths, Admin-only policies and desktop/phone layout; independent review is clean.
+
+# Dated Page Performance results
+- [x] Read the new report: LCP 5.3 s, TBT 194 ms, CLS 0; server delay flagged as the largest issue.
+- [x] Turn metrics into columns and keep each dated benchmark as a row, with older-results loading.
+- [x] Verify repeated dated rows in tests; real browser benchmark, saved reload, failure/retry and desktop/phone layout pass.

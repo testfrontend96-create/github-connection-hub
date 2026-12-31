@@ -7,8 +7,8 @@ import { runBrowserBenchmark } from './performanceBenchmark'
 
 const queryKey = ['page-performance-runs']
 export function PerformanceComparison({ before, after }: { before: Metrics; after: Metrics }) {
-  return <div className="adm-an-scroll"><table className="adm-an-table"><thead><tr><th>Metric</th><th className="num">Before</th><th className="num">After</th><th className="num">Change</th><th className="num">Change %</th></tr></thead><tbody>
-    {METRICS.map(([key, label, unit]) => { const a = before[key], b = after[key]; const pct = changePercent(a, b); return <tr key={key}><td>{label}</td><td className="num">{metricValue(a, unit)}</td><td className="num">{metricValue(b, unit)}</td><td className="num">{a === null || b === null ? '—' : `${b > a ? '+' : ''}${metricValue(b - a, unit)}`}</td><td className={`num${pct === null || pct === 0 ? '' : pct < 0 ? ' adm-perf-better' : ' adm-perf-worse'}`}>{percentage(pct)}</td></tr> })}
+  return <div className="adm-an-scroll"><table className="adm-an-table adm-perf-table"><thead><tr><th scope="col">Test / change</th>{METRICS.map(([key, label]) => <th scope="col" className="num" key={key}>{label}</th>)}</tr></thead><tbody>
+    {(['Before', 'After', 'Change', 'Change %'] as const).map(row => <tr key={row}><th scope="row">{row}</th>{METRICS.map(([key, , unit]) => { const a = before[key], b = after[key], pct = changePercent(a, b); return <td key={key} className={`num${row === 'Change %' && pct !== null && pct !== 0 ? pct < 0 ? ' adm-perf-better' : ' adm-perf-worse' : ''}`}>{row === 'Before' ? metricValue(a, unit) : row === 'After' ? metricValue(b, unit) : row === 'Change %' ? percentage(pct) : a === null || b === null ? '—' : `${b > a ? '+' : ''}${metricValue(b - a, unit)}`}</td> })}</tr>)}
   </tbody></table></div>
 }
 export function PagePerformance() {
@@ -17,12 +17,14 @@ export function PagePerformance() {
   const [screen, setScreen] = useState<'mobile' | 'desktop'>('mobile')
   const [status, setStatus] = useState('')
   const [result, setResult] = useState<PerformanceRun | null>(null)
+  const [completed, setCompleted] = useState<PerformanceRun[]>([])
+  const [historyLimit, setHistoryLimit] = useState(10)
   const [running, setRunning] = useState(false)
   const [error, setError] = useState('')
   const active = useRef<AbortController | null>(null)
   useEffect(() => () => active.current?.abort(), [])
-  const history = useQuery({ queryKey, queryFn: async () => {
-    const { data, error } = await supabase.from('page_performance_runs').select('*').order('created_at', { ascending: false }).order('id', { ascending: false }).limit(10)
+  const history = useQuery({ queryKey: [...queryKey, historyLimit], queryFn: async () => {
+    const { data, error } = await supabase.from('page_performance_runs').select('*').order('created_at', { ascending: false }).order('id', { ascending: false }).limit(historyLimit)
     if (error) throw new Error('Unable to load saved benchmarks. Please retry.')
     return (data ?? []) as unknown as PerformanceRun[]
   } })
@@ -39,13 +41,11 @@ export function PagePerformance() {
     const url = new URL(hubPath('/'), window.location.origin).href
     void runBrowserBenchmark(popup, url, controller.signal).then(data => {
       const next = { ...data, id: crypto.randomUUID(), created_at: new Date().toISOString() }
-      setResult(next); setStatus('Benchmark complete.'); save.mutate(next)
+      setResult(next); setCompleted(items => [next, ...items]); setStatus('Benchmark complete.'); save.mutate(next)
     }).catch((cause: unknown) => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : 'The check failed. Please retry.') })
       .finally(() => { if (active.current === controller) active.current = null; setRunning(false) })
   }
-  const shown = result ?? history.data?.[0]
-  const previous = shown ? history.data?.find(item => item.id !== shown.id && item.url === shown.url && item.width === shown.width) : undefined
-  const empty: Metrics = { ttfb: null, fcp: null, lcp: null, cls: null, tbt: null, longTasks: null, worstTask: null, interaction: null, oversized: null, jsKB: null }
+  const rows = [...completed, ...(history.data ?? [])].filter((item, index, all) => all.findIndex(other => other.id === item.id) === index).sort((a, b) => b.created_at.localeCompare(a.created_at))
   return <section className="adm-card adm-analytics adm-performance" aria-label="Page Performance">
     <div className="adm-card-head"><div><p>Homepage speed, image weight and loading stability. Saved checks are visible only to Admins.</p></div></div>
     <section className="adm-an-block" aria-label="Run benchmarks"><h3>Run a fresh benchmark</h3>
@@ -55,11 +55,11 @@ export function PagePerformance() {
       {status && <p role="status" className="adm-hint">{status}</p>}{error && <p role="alert" className="adm-err">{error}</p>}
       {save.isPending && <p role="status" className="adm-hint">Saving benchmark…</p>}{save.isError && <p role="alert" className="adm-err">{save.error.message} <button className="adm-pill" disabled={save.isPending} onClick={() => result && save.mutate(result)}>Retry saving</button></p>}
     </section>
-    <section className="adm-an-block" aria-label="Recent browser benchmarks"><h3>Latest browser benchmark</h3>
-      {history.isPending && !shown && <p className="adm-hint">Loading saved benchmarks…</p>}
+    <section className="adm-an-block" aria-label="Recent browser benchmarks"><h3>Browser benchmark history</h3>
+      {history.isPending && !rows.length && <p className="adm-hint">Loading saved benchmarks…</p>}
       {history.isError && <p className="adm-err" role="alert">{history.error.message} <button className="adm-pill" onClick={() => { void history.refetch() }}>Retry history</button></p>}
-      {shown ? <><p className="adm-hint">{shown.url} · actual width {shown.width}px · {new Date(shown.created_at).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })} Pacific Time</p><PerformanceComparison before={previous?.metrics ?? empty} after={shown.metrics} /><p className="adm-hint">Compared with the previous saved check at the same address and actual width. Keep browser, connection and cache conditions alike. Blocking time is an estimate over the sample window, not Lighthouse TBT. Missing browser timings are marked Not measured.</p></> : !history.isPending && <p className="adm-hint">No browser benchmarks saved yet. The earlier lab measurements are below.</p>}
-      {!!history.data?.length && <details><summary>Saved history (latest 10)</summary><div className="adm-an-scroll"><table className="adm-an-table"><thead><tr><th>Checked (Pacific Time)</th><th>Page</th><th className="num">Width</th><th className="num">LCP</th></tr></thead><tbody>{history.data.map(item => <tr key={item.id}><td>{new Date(item.created_at).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })}</td><td>{item.url}</td><td className="num">{item.width}px</td><td className="num">{metricValue(item.metrics.lcp, 'ms')}</td></tr>)}</tbody></table></div></details>}
+      {rows.length ? <><div className="adm-an-scroll" role="region" aria-label="Dated benchmark results" tabIndex={0}><table className="adm-an-table adm-perf-table"><thead><tr><th scope="col">Checked (Pacific Time)</th><th scope="col">Page</th><th scope="col" className="num">Width</th>{METRICS.map(([key, label]) => <th scope="col" key={key} className="num">{label}</th>)}</tr></thead><tbody>{rows.map(item => <tr key={item.id}><th scope="row">{new Date(item.created_at).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })}</th><td>{item.url}</td><td className="num">{item.width}px</td>{METRICS.map(([key, , unit]) => <td className="num" key={key}>{metricValue(item.metrics[key], unit)}</td>)}</tr>)}</tbody></table></div><p className="adm-hint">Each completed check adds a dated row, newest first. Scroll sideways to see all metrics. Keep browser, connection and cache conditions alike. Blocking time is an estimate, not Lighthouse TBT; unavailable timings read Not measured.</p></> : !history.isPending && <p className="adm-hint">No browser benchmarks saved yet. The earlier lab measurements are below.</p>}
+      {(history.data?.length ?? 0) >= historyLimit && <button type="button" className="adm-pill" disabled={history.isFetching} onClick={() => setHistoryLimit(value => value + 10)}>Load older benchmarks</button>}
     </section>
     <section className="adm-an-block" aria-label="Earlier lab comparisons"><h3>Earlier lab tests · December 30, 2026 (Pacific Time)</h3><p className="adm-hint">{PERFORMANCE_URL}. Two earlier single-run checks; these precede the latest startup-data changes. Mobile: 390 × 844, Slow 4G (~1.6 Mbps), 150 ms latency, 4× CPU slowdown. Desktop: 1280 × 800, unthrottled. Not a Lighthouse score or Google’s 28-day real-user assessment.</p>
       <div className="adm-seg" aria-label="Earlier test device">{(['mobile', 'desktop'] as const).map(value => <button type="button" key={value} aria-pressed={device === value} className={device === value ? 'is-on' : ''} onClick={() => setDevice(value)}>{value === 'mobile' ? 'Mobile lab test' : 'Desktop lab test'}</button>)}</div>

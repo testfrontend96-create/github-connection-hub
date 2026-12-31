@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HISTORICAL, changePercent, percentage } from './performanceData'
 const mocks = vi.hoisted(() => ({ run: vi.fn(), insert: vi.fn(), read: vi.fn() }))
@@ -32,13 +32,30 @@ describe('Page Performance', () => {
     mocks.read.mockResolvedValue({ data: [{ id: 'old', created_at: new Date().toISOString(), url: 'http://localhost/', width: 390, metrics: HISTORICAL.mobile.before }], error: null })
     let finish!: (data: unknown) => void
     mocks.run.mockImplementation(() => new Promise(resolve => { finish = resolve }))
-    show(); await screen.findByText('9,108 ms')
+    show(); await within(screen.getByRole('region', { name: 'Recent browser benchmarks' })).findByText('9,108 ms')
     fireEvent.click(screen.getByRole('button', { name: 'Run benchmarks' }))
     expect(screen.getByRole('button', { name: 'Running benchmarks…' })).toBeDisabled()
     finish({ url: 'http://localhost/', width: 390, metrics: HISTORICAL.mobile.after })
     await waitFor(() => expect(mocks.insert).toHaveBeenCalledTimes(1))
     expect(mocks.insert.mock.calls[0]?.[0]).toMatchObject({ url: 'http://localhost/', width: 390, metrics: HISTORICAL.mobile.after })
     expect(mocks.run).toHaveBeenCalledTimes(1)
+  })
+  it('adds each completed run as a dated row without replacing earlier runs', async () => {
+    mocks.read.mockResolvedValue({ data: [{ id: 'old', created_at: '2026-12-30T20:00:00Z', url: 'http://localhost/', width: 390, metrics: HISTORICAL.mobile.before }], error: null })
+    mocks.run.mockResolvedValue({ url: 'http://localhost/', width: 390, metrics: HISTORICAL.mobile.after })
+    show()
+    const history = within(screen.getByRole('region', { name: 'Recent browser benchmarks' }))
+    await history.findByText('9,108 ms')
+    expect(history.getByRole('columnheader', { name: 'Largest paint (LCP)' })).toBeInTheDocument()
+    for (let i = 0; i < 2; i++) {
+      fireEvent.click(screen.getByRole('button', { name: 'Run benchmarks' }))
+      await waitFor(() => expect(mocks.insert).toHaveBeenCalledTimes(i + 1))
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Run benchmarks' })).toBeEnabled())
+    }
+    expect(history.getAllByRole('row')).toHaveLength(4)
+    expect(history.getByText('12/30/2026, 12:00:00 PM')).toBeInTheDocument()
+    expect(history.getAllByText('9,180 ms')).toHaveLength(2)
+    expect(history.getByText('9,108 ms')).toBeInTheDocument()
   })
   it('shows blocked-pop-up and benchmark failures without deleting old results', async () => {
     show(); await screen.findByText('No browser benchmarks saved yet. The earlier lab measurements are below.')
