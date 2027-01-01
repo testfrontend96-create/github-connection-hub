@@ -15,6 +15,7 @@ export const I = {
   mail: s(<><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="m3 6 9 7 9-7" /></>),
   card: s(<><rect x="2" y="4" width="20" height="16" rx="2" /><rect x="5" y="8" width="6" height="8" /><path d="M14 9h5M14 12h5M14 15h3" /></>),
   table: s(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" /></>),
+  document: s(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></>),
   more: s(<><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>),
   video: s(<><rect x="2" y="5" width="20" height="14" rx="3" /><path d="m10 9 5 3-5 3Z" /></>),
   academy: s(<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v8" />),

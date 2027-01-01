@@ -1,4 +1,5 @@
 # Admin navigation and mobile Analytics
+- [x] Refine mobile visible-tab widths, align Analytics panel edges, use a document count icon and separate the chart axis label; signed-in 390px, 440px and desktop layout checks passed.
 - [x] Move Team into the account dropdown, hide the Reports tab, and use icons for By section statistics.
 - [x] Compact the phone Admin tabs, Analytics controls and source explanations; expand the chart, align Pages search and hide Blog/Podcast paths.
 - [x] Verify signed-in desktop and 390px phone layouts, including account navigation, all tab rows, refresh, chart overlap and folded explanations.

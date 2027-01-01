@@ -792,6 +792,8 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-an-section-metrics{display:flex;align-items:center;gap:10px}
 .adm-an-sections button .adm-an-section-metric{display:inline-flex;align-items:center;gap:4px}
 .adm-an-section-metric svg{width:13px;height:13px}
+.adm-an-pages-icon-desktop{display:inline-flex}
+.adm-an-pages-icon-mobile{display:none}
 .adm-an-source-icon{display:none}
 .adm-an-source-notes{display:contents}
 .adm-an-referrer-notes{display:none}
@@ -802,9 +804,12 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-live-site-full,.adm-account-email-full{display:none}
   .adm-live-site-short,.adm-account-email-short{display:inline}
   .adm-tabs{flex-wrap:nowrap;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
-  .adm-tabs>.adm-pill{height:34px;padding:7px 9px;font-size:12px;flex:0 0 auto}
-  .adm-page .adm-analytics-tabs{width:calc(100% + 14px);max-width:none;margin-left:-7px;margin-right:-7px;gap:2px}
-  .adm-analytics-tabs button{padding:8px 7px;font-size:12px}
+  .adm-tabs>.adm-pill{height:34px;padding:7px 9px;font-size:12px;flex:1 0 auto;justify-content:center}
+  .adm-page .adm-analytics-panel{width:calc(100% + 14px);margin-left:-7px;margin-right:-7px}
+  .adm-page .adm-analytics-tabs{width:100%;max-width:none;margin-left:0;margin-right:0;gap:2px}
+  .adm-analytics-tabs button{padding:8px 7px;font-size:12px;flex:1 0 auto}
+  .adm-an-pages-icon-desktop{display:none}
+  .adm-an-pages-icon-mobile{display:inline-flex}
   .adm-analytics>.adm-card-head{flex-wrap:nowrap;gap:8px;margin-bottom:12px}
   .adm-analytics>.adm-card-head>.adm-seg{flex:1;min-width:0;justify-content:space-between;gap:0;height:38px;min-height:38px;padding:3px;margin-top:0}
   .adm-analytics>.adm-card-head>.adm-seg button{flex:1;height:30px;min-height:30px;padding:5px 7px;font-size:11px;line-height:1.5;white-space:nowrap;justify-content:center}
@@ -817,7 +822,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-an-source-icon{display:inline-flex}
   .adm-an-source-word{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .adm-an-chart-frame{position:relative;grid-template-columns:minmax(0,1fr);column-gap:0}
-  .adm-an-y-label{grid-column:1;grid-row:1;z-index:2;align-self:start;justify-self:start;margin:4px 0 0 4px;padding:2px 1px;background:rgba(255,255,255,.86)}
+  .adm-an-y-label{grid-column:1;grid-row:1;z-index:2;align-self:start;justify-self:start;margin:4px 0 0 0;position:relative;left:calc(var(--adm-an-scale-width, 32px) + 10px);padding:2px 1px;background:rgba(255,255,255,.86)}
   .adm-an-y-scale{grid-column:1;grid-row:1;z-index:2;align-self:stretch;justify-self:start;text-align:left;margin:0;padding:2px 4px;background:rgba(255,255,255,.82);border-radius:0 6px 6px 0}
   .adm-an-chart{grid-column:1;grid-row:1;width:100%}
   .adm-an-axis,.adm-an-x-label{grid-column:1}
