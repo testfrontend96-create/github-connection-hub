@@ -196,16 +196,16 @@ function ViewSwitcher({ view, setView, swapped, setSwapped, tab, setTab, user }:
         {items.map(([k, l, ic]) => <button key={k} type="button" className={view === k ? 'is-on' : ''} onClick={() => setView(k)}>{ic}<span>{l}</span></button>)}
       </div>
       {view === 'split' && <button type="button" className="adm-pill" onClick={() => setSwapped(!swapped)}>{I.swap} Swap sides</button>}
-      <a className="adm-pill" href={hubPath('/')} target="_blank" rel="noreferrer">{I.ext} Live site in a new window</a>
+      <a className="adm-pill adm-live-site-link" href={hubPath('/')} target="_blank" rel="noreferrer" aria-label="Live site in a new window">{I.ext}<span className="adm-live-site-full">Live site in a new window</span><span className="adm-live-site-short">Live site</span></a>
       <div className="adm-account-tools">
-        {canManageTeam() && <button type="button" className={tab === 'admins' ? 'adm-pill is-on' : 'adm-pill'} onClick={() => { setTab('admins'); if (view === 'live') setView('panel') }}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>}
         <div className="adm-account-menu" ref={accountRef}>
           <button type="button" className="adm-pill adm-user-button" ref={accountButtonRef} aria-expanded={accountOpen} aria-controls="adm-account-options" onClick={() => setAccountOpen(!accountOpen)}>
             {avatar ? <Img className="adm-account-avatar" src={avatar} alt="" referrerPolicy="no-referrer" /> : <span className="adm-account-avatar" aria-hidden="true">{name[0]?.toUpperCase()}</span>}
-            <span className="adm-account-email">{user.email}</span>
+            <span className="adm-account-email adm-account-email-full">{user.email}</span><span className="adm-account-email adm-account-email-short">{user.email?.split('@')[0] || user.email}</span>
             <span aria-hidden="true">▾</span>
           </button>
           {accountOpen && <div className="adm-account-options" id="adm-account-options">
+            {canManageTeam() && <button type="button" className={tab === 'admins' ? 'is-on' : ''} onClick={() => { setTab('admins'); if (view === 'live') setView('panel'); setAccountOpen(false) }}>{I.shield} Team{requests ? <b className="adm-count">{requests}</b> : null}</button>}
             <button type="button" onClick={signOut}>{I.logout} Sign out</button>
           </div>}
         </div>
@@ -270,7 +270,7 @@ function Dashboard({ session }: { session: Session }) {
 const KB_TABS: [Tab, string][] = [['topic', 'Topics'], ['entity', 'Entries'], ['howto', 'How To'], ['faq', 'FAQ']]
 const TABS: [Tab, string][] = [
   ['home', 'Hub'], ['article', 'Blog'], ['episode', 'Podcast'], ['entity', 'Insights'],
-  ['biohacker', 'Biohackers'], ['report', 'Reports'],
+  ['biohacker', 'Biohackers'],
 ]
 
 function PanelBody({ session, tab, setTab }: { session: Session; tab: Tab; setTab: (t: Tab) => void }) {

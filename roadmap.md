@@ -1,3 +1,8 @@
+# Admin navigation and mobile Analytics
+- [x] Move Team into the account dropdown, hide the Reports tab, and use icons for By section statistics.
+- [x] Compact the phone Admin tabs, Analytics controls and source explanations; expand the chart, align Pages search and hide Blog/Podcast paths.
+- [x] Verify signed-in desktop and 390px phone layouts, including account navigation, all tab rows, refresh, chart overlap and folded explanations.
+
 # Short-lived public content copy
 - [x] Add anonymous-only, location-local published-content caching with the owner's 15-second maximum age; Admin and browser refreshes bypass it.
 - [x] Verify expiry, cache failures, Admin bypass and preview reloads; 209 tests pass and the independent review is clean.

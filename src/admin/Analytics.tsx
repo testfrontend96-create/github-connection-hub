@@ -8,6 +8,7 @@ import { hubPath } from '../lib/hubAddress'
 import { formatDuration } from '../lib/activeTime'
 import { SOURCE_LABEL } from '../lib/trafficSource'
 import { AdminSearch } from './AdminSearch'
+import { I } from './icons'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
@@ -17,6 +18,16 @@ const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, en
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
 
 let botSweep: Promise<void> | null = null
+
+function SourceExplanations({ source, data }: { source: AnalyticsSourceFilter; data: AnalyticsData }) {
+  return <>
+    <div className="adm-an-source-note">
+      <p className="adm-hint" style={{ visibility: source === 'people' ? 'visible' : 'hidden' }}>Known bots are hidden by default.</p>
+      {Object.entries(SOURCE_LABEL).map(([key, label]) => <p key={key} className="adm-hint" style={{ visibility: source === key ? 'visible' : 'hidden' }}>Showing {label} in the totals, chart and page list.</p>)}
+    </div>
+    <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} older anonymous page views have no recorded source or visitor identity and remain Unknown. New anonymous views are checked for named crawlers and automated browsers, which appear under Bots; only aggregate counts and time are saved. Historical anonymous views cannot be reliably reclassified. Reading time is recorded when the page is left; older views may have no saved time or hourly breakdown.</p>
+  </>
+}
 
 export function Analytics() {
   const [params, setParams] = useSearchParams()
@@ -94,7 +105,7 @@ export function Analytics() {
   return <section className="adm-card adm-analytics" aria-label="Traffic Stats">
     <div className="adm-card-head">
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
-      <button type="button" className="adm-pill adm-an-refresh" disabled={refreshing} onClick={() => setRefreshVersion(version => version + 1)}><RefreshCw size={15} aria-hidden="true" />{refreshing ? 'Refreshing…' : 'Refresh data'}</button>
+      <button type="button" className="adm-pill adm-an-refresh adm-an-refresh--stats" aria-label={refreshing ? 'Refreshing…' : 'Refresh data'} disabled={refreshing} onClick={() => setRefreshVersion(version => version + 1)}><RefreshCw size={15} aria-hidden="true" /><span className="adm-an-refresh-label">{refreshing ? 'Refreshing…' : 'Refresh data'}</span></button>
     </div>
     {error && <p className="adm-err">{error}</p>}
     {activityError && <p className="adm-err">{activityError}</p>}
@@ -102,29 +113,25 @@ export function Analytics() {
     {data && t && stats && <>
       <div className="adm-an-block">
         <h3>Traffic sources</h3>
-        <p className="adm-hint">Source of each page arrival, including navigation from another Hub or main-site page. Direct can include bookmarks, email or apps that do not share a referrer.</p>
+        <p className="adm-hint adm-an-source-intro">Source of each page arrival, including navigation from another Hub or main-site page. Direct can include bookmarks, email or apps that do not share a referrer.</p>
         <div className="adm-an-sections adm-an-sources" role="group" aria-label="Traffic source">
-          <button type="button" className={source === 'people' ? 'is-on' : ''} aria-pressed={source === 'people'} onClick={() => { resetPages(); setSource('people') }}><b>All except Bots</b><span>{(data.sources || []).filter(s => s.source !== 'bot').reduce((n, s) => n + s.views, 0)} views</span></button>
-          <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => { resetPages(); setSource('') }}><b>All sources</b><span>{(data.sources || []).reduce((n, s) => n + s.views, 0)} views</span></button>
+          <button type="button" className={source === 'people' ? 'is-on' : ''} aria-pressed={source === 'people'} onClick={() => { resetPages(); setSource('people') }}><b>All except Bots</b><span className="adm-an-source-stat"><span className="adm-an-source-icon">{I.eye}</span>{(data.sources || []).filter(s => s.source !== 'bot').reduce((n, s) => n + s.views, 0)}<span className="adm-an-source-word"> views</span></span></button>
+          <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => { resetPages(); setSource('') }}><b>All sources</b><span className="adm-an-source-stat"><span className="adm-an-source-icon">{I.eye}</span>{(data.sources || []).reduce((n, s) => n + s.views, 0)}<span className="adm-an-source-word"> views</span></span></button>
           {sortAnalyticsSources(data.sources || []).map((s) => {
             const views = data.sources?.find(r => r.source === s)?.views || 0
             const total = (data.sources || []).reduce((n, r) => n + r.views, 0)
-            return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => { resetPages(); setSource(s) }}><b>{SOURCE_LABEL[s]}</b><span>{views} views · {total ? Math.round(views / total * 100) : 0}%</span></button>
+            return <button key={s} type="button" className={source === s ? 'is-on' : ''} aria-pressed={source === s} onClick={() => { resetPages(); setSource(s) }}><b>{SOURCE_LABEL[s]}</b><span className="adm-an-source-stat"><span className="adm-an-source-icon">{I.eye}</span>{views}<span className="adm-an-source-word"> views</span> · {total ? Math.round(views / total * 100) : 0}%</span></button>
           })}
         </div>
-        <div className="adm-an-referrers-slot"><details className="adm-an-block" style={{ visibility: referrers.total ? 'visible' : 'hidden' }}><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}</details></div>
-        <div className="adm-an-source-note">
-          <p className="adm-hint" style={{ visibility: source === 'people' ? 'visible' : 'hidden' }}>Known bots are hidden by default.</p>
-          {Object.entries(SOURCE_LABEL).map(([key, label]) => <p key={key} className="adm-hint" style={{ visibility: source === key ? 'visible' : 'hidden' }}>Showing {label} in the totals, chart and page list.</p>)}
-        </div>
-        <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} older anonymous page views have no recorded source or visitor identity and remain Unknown. New anonymous views are checked for named crawlers and automated browsers, which appear under Bots; only aggregate counts and time are saved. Historical anonymous views cannot be reliably reclassified. Reading time is recorded when the page is left; older views may have no saved time or hourly breakdown.</p>
+        <div className="adm-an-referrers-slot"><details className="adm-an-block" style={{ visibility: referrers.total ? 'visible' : 'hidden' }}><summary>Referring sites and pages</summary><ul>{referrers.items.map(r => <li key={`${r.source}:${r.referrer}`}>{r.referrer} · {SOURCE_LABEL[r.source]} · {r.views} views</li>)}</ul>{pagination(referrers, 'referrerPage', 'Referring sites')}<div className="adm-an-referrer-notes"><SourceExplanations source={source} data={data} /></div></details></div>
+        <div className="adm-an-source-notes"><SourceExplanations source={source} data={data} /></div>
       </div>
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>
         <div className="adm-an-sections">
-          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} onClick={() => { resetPages(); setSection('') }}><b>All</b><span>{formatViewStatistic(t.views)} views</span></button>
-          {sections.map((s) => <button key={s.kind} type="button" className={section === s.kind ? 'is-on' : ''} aria-pressed={section === s.kind} onClick={() => { resetPages(); setSection(section === s.kind ? '' : s.kind) }}>
-            <b>{s.label}</b><span>{formatViewStatistic(s.views)} views · {s.pages} {s.pages === 1 ? 'page' : 'pages'}</span>
+          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} aria-label={`All ${formatViewStatistic(t.views)} views`} onClick={() => { resetPages(); setSection('') }}><b>All</b><span className="adm-an-section-metrics"><span className="adm-an-section-metric">{I.eye}{formatViewStatistic(t.views)}<span className="adm-sr-only"> views</span></span></span></button>
+          {sections.map((s) => <button key={s.kind} type="button" className={section === s.kind ? 'is-on' : ''} aria-pressed={section === s.kind} aria-label={`${s.label} ${formatViewStatistic(s.views)} views, ${s.pages} ${s.pages === 1 ? 'page' : 'pages'}`} onClick={() => { resetPages(); setSection(section === s.kind ? '' : s.kind) }}>
+            <b>{s.label}</b><span className="adm-an-section-metrics"><span className="adm-an-section-metric">{I.eye}{formatViewStatistic(s.views)}<span className="adm-sr-only"> views</span></span><span className="adm-an-section-metric">{I.table}{s.pages}<span className="adm-sr-only"> {s.pages === 1 ? 'page' : 'pages'}</span></span></span>
           </button>)}
         </div>
       </div>}
@@ -153,9 +160,11 @@ export function Analytics() {
         </div>
       </div>
       <div className="adm-an-block">
-        <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
-        {section === 'hub' && <><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</>}
-        <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
+        <div className="adm-an-pages-head">
+          <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
+          {section === 'hub' && <div className="adm-an-pages-copy"><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</div>}
+          <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
+        </div>
         <div className="adm-an-scroll">
           <table className="adm-an-table">
             {section === 'hub' ? <>
@@ -171,7 +180,7 @@ export function Analytics() {
               </tr>)}</tbody>
             </> : <><thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{paged.items.map((p) => <tr key={`${p.kind}:${p.slug}`}>
-              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small>{p.path}</small>{p.publishDate && <small>Published <time dateTime={p.publishDate}>{p.publishDate}</time></small>}</td>
+              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small className={`adm-an-page-path${['article', 'episode'].includes(p.kind) ? ' adm-an-page-path--content' : ''}`}>{p.path}</small>{p.publishDate && <small>Published <time dateTime={p.publishDate}>{p.publishDate}</time></small>}</td>
               <td>{p.sectionLabel}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
               <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
