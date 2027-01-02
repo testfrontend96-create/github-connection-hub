@@ -72,6 +72,7 @@ describe('Traffic Stats refresh', () => {
       { day: '2026-12-17', views: 0, seconds: 0 },
       { day: '2026-12-18', views: 2, seconds: 0 },
       { day: '2026-12-29', views: 4, seconds: 0 },
+      { day: '2026-12-29', views: 5, seconds: 0 },
       { day: '2026-12-30', views: 8, seconds: 0 },
     ] }
     state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? data : name === 'hub_visitor_stats' ? { visitors: 3, sections: { hub: 1, article: 2 } } : { activity: [] }, error: null }))
@@ -81,7 +82,7 @@ describe('Traffic Stats refresh', () => {
     expect(screen.getAllByRole('term').map(term => term.querySelector('.adm-an-stat-label-full')?.textContent ?? term.textContent)).toEqual(['Median page views per day', 'Median time on page', 'Views', 'Total time spent', 'Visitors'])
     expect(screen.getByText('Median views / day', { selector: '.adm-an-stat-label-mobile' })).toBeInTheDocument()
     expect(statValue('Visitors', '3')).toBeInTheDocument()
-    expect(statValue('Median page views per day', '4')).toBeInTheDocument()
+    expect(statValue('Median page views per day', '5')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /^Hub / }))
     expect(statValue('Visitors', '1')).toBeInTheDocument()
   })

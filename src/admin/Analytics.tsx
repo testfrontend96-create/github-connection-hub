@@ -167,7 +167,7 @@ export function Analytics() {
       <div className="adm-an-block">
         <h3>Stats</h3>
         <dl className="adm-an-totals">
-          <div><dt><span className="adm-an-stat-label-full">Median page views per day</span><span className="adm-an-stat-label-mobile">Median views / day</span></dt><dd>{formatViewStatistic(medianPageViewsPerDay)}</dd></div>
+          <div><dt><span className="adm-an-stat-label-full">Median page views per day</span><span className="adm-an-stat-label-mobile">Median views / day</span></dt><dd>{formatViewStatistic(medianPageViewsPerDay === undefined ? undefined : Math.round(medianPageViewsPerDay))}</dd></div>
           <div><dt className="adm-an-median-label">Median time on page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
           <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
           <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
