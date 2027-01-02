@@ -67,7 +67,8 @@ describe('Traffic Stats refresh', () => {
   })
   it('shows median daily page views and the requested Stats order', async () => {
     const data = { ...stats(14, 30), daily: [
-      { day: '2026-12-28', views: 2, seconds: 0 },
+      { day: '2026-12-17', views: 0, seconds: 0 },
+      { day: '2026-12-18', views: 2, seconds: 0 },
       { day: '2026-12-29', views: 4, seconds: 0 },
       { day: '2026-12-30', views: 8, seconds: 0 },
     ] }

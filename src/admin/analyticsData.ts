@@ -170,7 +170,7 @@ export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>)
 export function analyticsMedianPageViewsPerDay(data: AnalyticsData, section = ''): number | undefined {
   const views = analyticsChartForSection(data, section).daily
     .map(day => day.views)
-    .filter(view => Number.isFinite(view))
+    .filter(view => Number.isFinite(view) && view > 0)
     .sort((a, b) => a - b)
   if (!views.length) return undefined
   const middle = Math.floor(views.length / 2)

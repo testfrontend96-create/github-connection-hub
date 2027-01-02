@@ -78,12 +78,14 @@ describe('analyticsChartForSection', () => {
     expect(chart.hourly.map(row => row.views)).toEqual([0, 0])
   })
 
-  it('calculates the median of daily page views for all pages and the selected section', () => {
+  it('calculates the median of daily page views while ignoring zero-view days', () => {
     expect(analyticsMedianPageViewsPerDay(data)).toBe(15)
-    expect(analyticsMedianPageViewsPerDay(data, 'article')).toBe(2)
+    expect(analyticsMedianPageViewsPerDay(data, 'article')).toBe(4)
+    expect(analyticsMedianPageViewsPerDay({ ...data, daily: [{ day: '2026-12-17', views: 0, seconds: 0 }, ...data.daily] })).toBe(15)
   })
 
-  it('returns no median when there are no daily totals', () => {
+  it('returns no median when there are no recorded daily views', () => {
     expect(analyticsMedianPageViewsPerDay({ ...data, daily: [] })).toBeUndefined()
+    expect(analyticsMedianPageViewsPerDay({ ...data, daily: [{ day: '2026-12-17', views: 0, seconds: 0 }] })).toBeUndefined()
   })
 })
