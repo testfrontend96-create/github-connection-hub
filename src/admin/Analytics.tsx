@@ -170,7 +170,7 @@ export function Analytics() {
       <div className="adm-an-block">
         <h3>Stats</h3>
         <dl className="adm-an-totals">
-          <div><dt title="Median visitors per day">Median visitors</dt><dd>{formatViewStatistic(medianVisitors == null ? undefined : Math.round(medianVisitors))}</dd></div>
+          <div><dt title="Median visitors per day">Median visitors per day</dt><dd>{formatViewStatistic(medianVisitors == null ? undefined : Math.round(medianVisitors))}</dd></div>
           <div><dt>Visitors</dt><dd>{visitors ? (section ? visitors.sections[section] ?? 0 : visitors.visitors).toLocaleString() : '—'}</dd></div>
           <div><dt><span className="adm-an-stat-label-full">Median page views per day</span><span className="adm-an-stat-label-mobile">Median views / day</span></dt><dd>{formatViewStatistic(medianPageViewsPerDay === undefined ? undefined : Math.round(medianPageViewsPerDay))}</dd></div>
           <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
