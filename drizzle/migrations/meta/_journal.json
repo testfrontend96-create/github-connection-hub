@@ -288,6 +288,20 @@
       "when": 1798697355048,
       "tag": "0040_median_content_usage",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1798872208112,
+      "tag": "0041_hub_home_link_opens",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798872434487,
+      "tag": "0042_hub_guide_open_destinations",
+      "breakpoints": true
     }
   ]
 }

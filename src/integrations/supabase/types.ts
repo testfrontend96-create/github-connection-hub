@@ -282,6 +282,31 @@ export type Database = {
         }
         Relationships: []
       }
+      hub_link_openings: {
+        Row: {
+          day: string
+          destination: string
+          last_open: string
+          opens: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          destination: string
+          last_open?: string
+          opens?: number
+          title: string
+        }
+        Update: {
+          day?: string
+          destination?: string
+          last_open?: string
+          opens?: number
+          title?: string
+        }
+        Relationships: []
+      }
       hub_rankable_pages: {
         Row: {
           kind: string
@@ -827,6 +852,15 @@ export type Database = {
           _page: string
           _question: string
           _visit: string
+        }
+        Returns: undefined
+      }
+      record_hub_link_open: {
+        Args: {
+          _agent: string
+          _automated: boolean
+          _destination: string
+          _title: string
         }
         Returns: undefined
       }

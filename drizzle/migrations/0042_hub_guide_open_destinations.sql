@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION public.record_hub_link_open(_destination text,_title text,_agent text,_automated boolean) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO public AS $$
+BEGIN
+ IF _destination IS NULL OR length(_destination)>500 OR _destination !~ '^(/[a-zA-Z0-9/_-]*(#[a-z0-9-]{1,200})?|https://[a-zA-Z0-9.-]+(:[0-9]+)?(/[a-zA-Z0-9/_.%~-]*)?)$' OR _destination LIKE '/admin%' OR _title IS NULL OR length(trim(_title)) NOT BETWEEN 1 AND 250 OR _automated IS DISTINCT FROM false OR coalesce(_agent,'')='' OR _agent ~* 'bot|crawl|spider|slurp|headless|playwright|puppeteer|selenium|phantomjs|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|scanner|bingpreview|facebookexternalhit|whatsapp|embedly|python|curl|wget|httpclient|axios|go-http|java/|okhttp|node-fetch|scrapy' THEN RETURN; END IF;
+ INSERT INTO public.hub_link_openings(day,destination,title) VALUES ((now() AT TIME ZONE 'America/Los_Angeles')::date,_destination,trim(_title)) ON CONFLICT(day,destination) DO UPDATE SET opens=hub_link_openings.opens+1,title=excluded.title,last_open=now();
+END $$;

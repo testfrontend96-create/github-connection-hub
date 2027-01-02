@@ -11,6 +11,7 @@ import { beginTrafficArrival } from '../lib/trafficSource'
 import { recordPageView, recordRankingView, refreshTopicRanking } from '../lib/topicRanking'
 import { recordBasicPageView } from '../lib/basicPageViews'
 import { readPageScroll, savePageScroll } from '../lib/pageScroll'
+import { startHubLinkTracking } from '../lib/hubLinkTracking'
 
 export const Route = createFileRoute('/_public')({
   component: PublicLayout,
@@ -50,6 +51,7 @@ function PublicLayout() {
   // Pages show what is already loaded at once; each switch also checks for newer
   // content in the background, and the page redraws in place when it arrives.
   useEffect(() => startInstalledTracking(), [])
+  useEffect(() => pathname === '/' ? startHubLinkTracking() : undefined, [pathname])
   const contentVersion = useContentVersion()
   useEffect(() => { applyWaitingContent(); checkForNewContent() }, [key])
   useEffect(() => {

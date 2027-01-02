@@ -176,7 +176,7 @@ export function Analytics() {
       <div className="adm-an-block adm-an-pages-block">
         <div className="adm-an-pages-head">
           <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
-          {section === 'hub' && <div className="adm-an-pages-copy"><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</div>}
+          {section === 'hub' && <div className="adm-an-pages-copy"><p className="adm-hint">Opens counts links activated on the Hub homepage, including articles, podcasts, Biohackers and other destinations. FAQ expansions count in both Views and Opens. Opening counts require analytics permission and exclude known bots; new homepage link counts start with this update.</p>{sourceAttributed && <p className="adm-hint">FAQ views and link opens have no traffic-source attribution.</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</div>}
           <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         </div>
         <div className="adm-an-scroll">

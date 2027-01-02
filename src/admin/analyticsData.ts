@@ -13,7 +13,7 @@ export function analyticsSourceMatches(source: TrafficSource, filter: AnalyticsS
 export type AnalyticsPage = { kind: string; slug: string; views: number; visits: number; median_seconds: number | null; total_seconds: number; last_view: string | null }
 export type AnalyticsDay = { day: string; views: number; seconds: number }
 export type AnalyticsHour = { hour: string; views: number; seconds: number }
-export type HubActivity = { kind: 'instagram' | 'social' | 'faq'; slug: string; path?: string; opens: number; last_open: string | null }
+export type HubActivity = { kind: 'instagram' | 'social' | 'faq' | 'link'; slug: string; path?: string; title?: string; opens: number; last_open: string | null }
 export type HubActivityData = { days: number; activity: HubActivity[] }
 
 export type AnalyticsTotals = { views: number; pages: number; visits: number; total_seconds: number; median_seconds: number | null }

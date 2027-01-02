@@ -1,3 +1,6 @@
+# Homepage link Opens
+- [x] Add homepage destination counts to Hub activity, preserving permission, bot exclusions and separate page views; article, podcast and Biohacker browser checks passed with recording intercepted, and 223 tests pass.
+
 # Admin navigation and mobile Analytics
 - [x] Keep Traffic Log hour labels on one line without vertical clipping; on phones, show Refresh data as an icon beside the hours selector while desktop retains its text. Signed-in phone/desktop checks and 214 tests pass.
 - [x] Shorten Page Performance to “Page Perf” on phones; retain rounded tab corners, square both top corners of every mobile Analytics grey content box, extend the unselected Tracking Scripts bottom line to the right edge, and keep the selected tab seamlessly open to the grey box.
