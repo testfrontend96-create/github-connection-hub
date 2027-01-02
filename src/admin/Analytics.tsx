@@ -159,7 +159,7 @@ export function Analytics() {
           <span className="adm-an-x-label">{hourly ? 'Hour' : 'Date'} (Pacific Time)</span>
         </div>
       </div>
-      <div className="adm-an-block">
+      <div className="adm-an-block adm-an-pages-block">
         <div className="adm-an-pages-head">
           <h3>{section === 'hub' ? 'Hub activity' : 'Pages'}</h3>
           {section === 'hub' && <div className="adm-an-pages-copy"><p className="adm-hint">FAQ expansions count in both Views and Opens. Instagram and social platform opens are listed separately from views and page time.</p>{sourceAttributed && <p className="adm-hint">FAQ views and outbound opens have no traffic-source attribution.</p>}{!activity && !activityError && <p className="adm-hint">Loading activity…</p>}</div>}
