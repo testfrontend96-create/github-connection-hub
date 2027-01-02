@@ -71,7 +71,7 @@ export function Analytics() {
       .finally(() => { if (live) setActivityLoading(false) })
     return () => { live = false }
   }, [days, refreshVersion])
-  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), publishDate: analyticsPublishDate(p.kind, KNOWN[p.kind]?.[p.slug]?.date), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
+  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), publishDate: analyticsPublishDate(KNOWN[p.kind]?.[p.slug]?.date), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
   const paged = analyticsPage(shown, Number(params.get('analyticsPage') || 1))
@@ -178,13 +178,14 @@ export function Analytics() {
                 <td className="num">{(row.total_seconds ?? 0) > 0 ? longTime(row.total_seconds ?? 0) : '—'}</td>
                 <td className="num">{row.last ? analyticsDate(row.last) : '—'}</td>
               </tr>)}</tbody>
-            </> : <><thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last viewed</th></tr></thead>
+            </> : <><thead><tr><th>Page</th><th>Section</th><th className="num">Views</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Publish date</th><th className="num">Last viewed</th></tr></thead>
             <tbody>{paged.items.map((p) => <tr key={`${p.kind}:${p.slug}`}>
-              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small className={`adm-an-page-path${['article', 'episode'].includes(p.kind) ? ' adm-an-page-path--content' : ''}`}>{p.path}</small>{p.publishDate && <small>Published <time dateTime={p.publishDate}>{p.publishDate}</time></small>}</td>
+              <td><a href={hubPath(p.path)} target="_blank" rel="noreferrer">{p.title}</a><small className={`adm-an-page-path${['article', 'episode'].includes(p.kind) ? ' adm-an-page-path--content' : ''}`}>{p.path}</small></td>
               <td>{p.sectionLabel}</td>
               <td className="num">{formatViewStatistic(p.views)}</td>
               <td className="num">{formatTimeStatistic(p.median_seconds ?? undefined)}</td>
               <td className="num">{p.total_seconds > 0 ? longTime(p.total_seconds) : '—'}</td>
+              <td className="num">{p.publishDate ? <time dateTime={p.publishDate}>{p.publishDate}</time> : '—'}</td>
               <td className="num">{p.last_view ? analyticsDate(p.last_view) : '—'}</td>
             </tr>)}</tbody></>}
           </table>

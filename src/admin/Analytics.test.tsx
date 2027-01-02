@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { AnalyticsData } from './analyticsData'
 
 const state = vi.hoisted(() => ({ rpc: vi.fn(), setParams: vi.fn() }))
 vi.mock('../integrations/supabase/client', () => ({ supabase: { rpc: state.rpc } }))
 vi.mock('@/lib/hubRouter', () => ({ useSearchParams: () => [new URLSearchParams(), state.setParams] }))
-vi.mock('../lib/data', () => ({ A: {}, E: {}, EP: {}, H: {}, KIND_LABEL: {}, PR: {}, T: {}, faqs: [], instagram: { posts: [], account: { handle: 'test' } }, social: [] }))
+vi.mock('../lib/data', () => ({ A: { story: { title: 'Test article', date: '2026-12-15' } }, E: {}, EP: { show: { title: 'Test episode', date: '2026-12-20' } }, H: {}, KIND_LABEL: {}, PR: {}, T: {}, faqs: [], instagram: { posts: [], account: { handle: 'test' } }, social: [] }))
 import { Analytics } from './Analytics'
 
-function stats(views: number, days = 30): AnalyticsData {
-  return { days, totals: { views, pages: 1, visits: views, total_seconds: 10, median_seconds: 10 }, pages: [{ kind: 'page', slug: 'home', views, visits: views, total_seconds: 10, median_seconds: 10, last_view: null }], daily: [], hourly: [], sources: [{ source: 'direct', views }], referrers: [] }
+function stats(views: number, days = 30, pages?: AnalyticsData['pages']): AnalyticsData {
+  return { days, totals: { views, pages: 1, visits: views, total_seconds: 10, median_seconds: 10 }, pages: pages ?? [{ kind: 'page', slug: 'home', views, visits: views, total_seconds: 10, median_seconds: 10, last_view: null }], daily: [], hourly: [], sources: [{ source: 'direct', views }], referrers: [] }
 }
 describe('Traffic Stats refresh', () => {
   beforeEach(() => {
@@ -38,6 +38,24 @@ describe('Traffic Stats refresh', () => {
       const next = call[0](new URLSearchParams('tab=analytics&analyticsPage=2&referrerPage=3'))
       expect(next.toString()).toBe('tab=analytics')
     }
+  })
+
+  it('shows publication dates in a column before Last viewed without repeating them below page addresses', async () => {
+    const page = (kind: string, slug: string): AnalyticsData['pages'][number] => ({ kind, slug, views: 2, visits: 2, total_seconds: 10, median_seconds: 10, last_view: '2027-01-01T12:00:00Z' })
+    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(6, 30, [page('page', 'home'), page('article', 'story'), page('episode', 'show')]) : { activity: [] }, error: null }))
+    render(<Analytics />)
+
+    expect((await screen.findAllByRole('columnheader')).map(header => header.textContent)).toEqual(['Page', 'Section', 'Views', 'Median time', 'Total time', 'Publish date', 'Last viewed'])
+    const articleRow = screen.getByRole('link', { name: 'Test article' }).closest('tr')
+    const episodeRow = screen.getByRole('link', { name: 'Test episode' }).closest('tr')
+    const homeRow = screen.getByRole('link', { name: 'Hub' }).closest('tr')
+    expect(articleRow).not.toBeNull()
+    expect(episodeRow).not.toBeNull()
+    expect(homeRow).not.toBeNull()
+    expect(within(articleRow!).getByText('2026-12-15')).toBeInTheDocument()
+    expect(within(episodeRow!).getByText('2026-12-20')).toBeInTheDocument()
+    expect(within(homeRow!).getAllByText('—')).toHaveLength(1)
+    expect(screen.queryByText(/Published/)).not.toBeInTheDocument()
   })
   it('refreshes both datasets, retains filters and visible figures, and prevents duplicate refreshes', async () => {
     render(<Analytics />)

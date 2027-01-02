@@ -95,8 +95,8 @@ export function analyticsHour(timestamp: string): string {
 }
 
 /** Publication calendar dates are already dates; only timestamps need Pacific conversion. */
-export function analyticsPublishDate(kind: string, date?: string): string | undefined {
-  if (!['article', 'episode'].includes(kind) || !date) return undefined
+export function analyticsPublishDate(date?: string): string | undefined {
+  if (!date) return undefined
   const formatted = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : analyticsDate(date)
   return formatted === '—' ? undefined : formatted
 }
