@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { AnalyticsData } from './analyticsData'
 
-const state = vi.hoisted(() => ({ rpc: vi.fn(), setParams: vi.fn() }))
-vi.mock('../integrations/supabase/client', () => ({ supabase: { rpc: state.rpc } }))
+const state = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), setParams: vi.fn() }))
+vi.mock('../integrations/supabase/client', () => ({ supabase: { rpc: state.rpc, from: state.from } }))
 vi.mock('@/lib/hubRouter', () => ({ useSearchParams: () => [new URLSearchParams(), state.setParams] }))
 vi.mock('../lib/data', () => ({ A: { story: { title: 'Test article', date: '2026-12-15' } }, E: {}, EP: { show: { title: 'Test episode', date: '2026-12-20' } }, H: {}, KIND_LABEL: {}, PR: {}, T: {}, faqs: [], instagram: { posts: [], account: { handle: 'test' } }, social: [] }))
 import { Analytics } from './Analytics'
@@ -14,6 +14,8 @@ function stats(views: number, days = 30, pages?: AnalyticsData['pages']): Analyt
 describe('Traffic Stats refresh', () => {
   beforeEach(() => {
     state.rpc.mockReset()
+    state.from.mockReset()
+    state.from.mockImplementation(() => ({ select: () => ({ eq: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }) }))
     state.setParams.mockReset()
     state.rpc.mockImplementation(async (name: string, args?: { _days: number }) => ({ data: name === 'hub_traffic_stats' ? stats(12, args?._days) : { activity: [] }, error: null }))
   })
@@ -54,7 +56,8 @@ describe('Traffic Stats refresh', () => {
     expect(homeRow).not.toBeNull()
     expect(within(articleRow!).getByText('2026-12-15')).toBeInTheDocument()
     expect(within(episodeRow!).getByText('2026-12-20')).toBeInTheDocument()
-    expect(within(homeRow!).getAllByText('—')).toHaveLength(1)
+    expect(within(homeRow!).getByText('2026-10-19')).toBeInTheDocument()
+    expect(within(homeRow!).queryByText('—')).not.toBeInTheDocument()
     expect(screen.queryByText(/Published/)).not.toBeInTheDocument()
   })
   it('refreshes both datasets, retains filters and visible figures, and prevents duplicate refreshes', async () => {

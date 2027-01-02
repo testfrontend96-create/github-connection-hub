@@ -12,7 +12,8 @@ import { I } from './icons'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
-import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsPublishDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsCreationDates, analyticsPageDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsCreationRow, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { BUILT_IN_CREATION_DATES } from './creationDates'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
@@ -35,6 +36,7 @@ export function Analytics() {
   const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true, preventScrollReset: true })
   const [days, setDays] = useState(30)
   const [data, setData] = useState<AnalyticsData | null>(null)
+  const [createdDates, setCreatedDates] = useState<Record<string, string>>({})
   const [activity, setActivity] = useState<HubActivity[] | null>(null)
   const [activityError, setActivityError] = useState('')
   const [error, setError] = useState('')
@@ -45,6 +47,13 @@ export function Analytics() {
   const [statsLoading, setStatsLoading] = useState(true)
   const [activityLoading, setActivityLoading] = useState(true)
   const refreshing = statsLoading || activityLoading
+  useEffect(() => {
+    let live = true
+    Promise.resolve(supabase.from('activity_log').select('kind,slug,created_at').eq('action', 'create').order('created_at', { ascending: true }).limit(1000)).then(({ data }) => {
+      if (live) setCreatedDates(analyticsCreationDates((data || []) as AnalyticsCreationRow[]))
+    }).catch(() => {})
+    return () => { live = false }
+  }, [])
   useEffect(() => {
     let live = true
     setError('')
@@ -71,7 +80,11 @@ export function Analytics() {
       .finally(() => { if (live) setActivityLoading(false) })
     return () => { live = false }
   }, [days, refreshVersion])
-  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => ({ ...p, title: analyticsTitle(p.kind, p.slug, KNOWN[p.kind]?.[p.slug]), publishDate: analyticsPublishDate(KNOWN[p.kind]?.[p.slug]?.date), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[KNOWN[p.kind]?.[p.slug]?.type]) })), [data])
+  const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => {
+    const known = KNOWN[p.kind]?.[p.slug]
+    const key = `${p.kind}:${p.slug}`
+    return { ...p, title: analyticsTitle(p.kind, p.slug, known), publishDate: analyticsPageDate(known, BUILT_IN_CREATION_DATES[key] ?? createdDates[key]), path: analyticsPath(p.kind, p.slug), sectionLabel: analyticsSectionLabel(p, KIND_LABEL[known?.type]) }
+  }), [data, createdDates])
   const sections = useMemo(() => analyticsSections(data?.pages || []), [data])
   const shown = pages.filter((p) => (!section || analyticsSectionKind(p) === section) && `${p.title} ${p.path} ${p.sectionLabel}`.toLowerCase().includes(q.trim().toLowerCase()))
   const paged = analyticsPage(shown, Number(params.get('analyticsPage') || 1))

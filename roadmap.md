@@ -3,7 +3,7 @@
 - [x] Shorten Page Performance to “Page Perf” on phones; retain rounded tab corners, square both top corners of every mobile Analytics grey content box, extend the unselected Tracking Scripts bottom line to the right edge, and keep the selected tab seamlessly open to the grey box.
 - [x] Fit Live site and the username on one mobile row; widen the Pages area to 361px at a 393px viewport and balance Page/Section so Views is visible; desktop checks and 214 tests pass.
 - [x] Keep Inbox, Analytics and History on one mobile row; use a one-line mobile “Median time on page” label, vertically center the chart’s Views label, and widen the Pages title column; 393px browser checks and 214 tests pass.
-- [x] Add a Pages Publish date column immediately before Last viewed, show dates or an em dash for every row, and remove the duplicate Published line; signed-in desktop and phone checks plus 214 tests pass.
+- [x] Add a Pages Publish date column immediately before Last viewed, use publication dates first and creation dates for entries without one, and remove the duplicate Published line; all 276 rows verified across desktop and phone plus 214 tests pass.
 - [x] Put the Pages search on the Pages heading row at every screen size, narrow (200px) and right aligned; signed-in desktop and phone checks passed.
 - [x] Refine mobile visible-tab widths, align Analytics panel edges, use a document count icon and separate the chart axis label; signed-in 390px, 440px and desktop layout checks passed.
 - [x] Move Team into the account dropdown, hide the Reports tab, and use icons for By section statistics.

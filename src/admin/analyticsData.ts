@@ -101,6 +101,27 @@ export function analyticsPublishDate(date?: string): string | undefined {
   return formatted === '—' ? undefined : formatted
 }
 
+export type AnalyticsCreationRow = { kind: string; slug: string; created_at: string }
+
+/** Keep the earliest Admin creation record for each entry. */
+export function analyticsCreationDates(rows: AnalyticsCreationRow[]): Record<string, string> {
+  const dates: Record<string, string> = {}
+  for (const row of rows) {
+    if (!row.kind || !row.slug) continue
+    const date = analyticsPublishDate(row.created_at)
+    if (!date) continue
+    const key = `${row.kind}:${row.slug}`
+    const previous = dates[key]
+    if (!previous || date < previous) dates[key] = date
+  }
+  return dates
+}
+
+/** Use an explicit publication date first, then the entry's recorded creation date. */
+export function analyticsPageDate(entry: { date?: string; created?: string; createdAt?: string } | undefined, created?: string): string | undefined {
+  return analyticsPublishDate(entry?.date) ?? analyticsPublishDate(entry?.created) ?? analyticsPublishDate(entry?.createdAt) ?? analyticsPublishDate(created)
+}
+
 /** Four equal, whole-view intervals with a readable ceiling above the busiest day. */
 export function analyticsViewScale(daily: Pick<AnalyticsDay, 'views'>[]): number[] {
   const target = Math.max(1, ...daily.map(d => d.views)) / 4
