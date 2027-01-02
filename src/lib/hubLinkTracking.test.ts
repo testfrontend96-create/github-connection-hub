@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-const mocks = vi.hoisted(() => ({ rpc: vi.fn().mockResolvedValue({}), choice: 'granted' as string | null }))
-vi.mock('./consent', () => ({ readChoice: () => mocks.choice }))
+const mocks = vi.hoisted(() => ({ rpc: vi.fn().mockResolvedValue({}) }))
 import { hubLinkDestination, startHubLinkTracking } from './hubLinkTracking'
 vi.stubGlobal('fetch', mocks.rpc)
 
-afterEach(() => { mocks.rpc.mockClear(); mocks.choice = 'granted'; document.body.innerHTML = ''; vi.restoreAllMocks() })
+afterEach(() => { mocks.rpc.mockClear(); document.body.innerHTML = ''; vi.restoreAllMocks() })
 describe('Hub homepage link tracking', () => {
   it('normalizes mounted destinations and removes query and fragment data', () => {
     expect(hubLinkDestination('/hub/articles/story?email=private#part', 'https://www.biohackers.world/hub')).toBe('/articles/story')
@@ -32,17 +31,19 @@ describe('Hub homepage link tracking', () => {
     anchors[0]!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(mocks.rpc).toHaveBeenCalledTimes(2)
   })
-  it('suppresses opens without permission and for bots', () => {
+  it('counts opens without a saved privacy answer, but never for bots', () => {
     document.body.innerHTML = '<a href="/blog">Blog</a>'
     const stop = startHubLinkTracking()
+    vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 Chrome/130')
     document.addEventListener('click', event => event.preventDefault(), { once: true })
-    mocks.choice = null
     document.querySelector('a')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    mocks.choice = 'granted'
+    expect(mocks.rpc).toHaveBeenCalledTimes(1)
+    const sent = JSON.parse(mocks.rpc.mock.calls[0]?.[1].body)
+    expect(Object.keys(sent).sort()).toEqual(['_agent', '_automated', '_destination', '_title'])
     vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('Googlebot')
     document.addEventListener('click', event => event.preventDefault(), { once: true })
     document.querySelector('a')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    expect(mocks.rpc).not.toHaveBeenCalled()
+    expect(mocks.rpc).toHaveBeenCalledTimes(1)
     stop()
   })
 })

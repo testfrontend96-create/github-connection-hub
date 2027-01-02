@@ -1,4 +1,3 @@
-import { readChoice } from './consent'
 import { hubBase } from './hubAddress'
 import { isLikelyBot } from './viewTarget'
 
@@ -22,7 +21,8 @@ export function hubLinkDestination(href: string, current: string): string | null
 export function startHubLinkTracking() {
   const record = (event: MouseEvent) => {
     if (event.type === 'auxclick' && event.button !== 1) return
-    if (readChoice('analytics') !== 'granted' || isLikelyBot(navigator.userAgent, navigator.webdriver)) return
+    // Aggregate per-day totals only, like anonymous page views: no visit or visitor is saved, so no acceptance is needed.
+    if (isLikelyBot(navigator.userAgent, navigator.webdriver)) return
     if (new URLSearchParams(location.search).has('preview')) return
     try { if (window.parent !== window && /\/admin\/?$/.test(window.parent.location.pathname)) return } catch { /* Cross-origin parent. */ }
     const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
