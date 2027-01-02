@@ -1,4 +1,5 @@
 # Admin navigation and mobile Analytics
+- [x] Put the Pages search on the Pages heading row at every screen size, narrow (200px) and right aligned; signed-in desktop and phone checks passed.
 - [x] Refine mobile visible-tab widths, align Analytics panel edges, use a document count icon and separate the chart axis label; signed-in 390px, 440px and desktop layout checks passed.
 - [x] Move Team into the account dropdown, hide the Reports tab, and use icons for By section statistics.
 - [x] Compact the phone Admin tabs, Analytics controls and source explanations; expand the chart, align Pages search and hide Blog/Podcast paths.
