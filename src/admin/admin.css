@@ -2,7 +2,7 @@
    translucent ink borders, pill tabs, white modals. Scoped to .adm so the site is untouched. */
 .adm{
   --a-bg:#fff;--a-panel:#fff;--a-line:rgba(16,18,32,.10);--a-line2:rgba(16,18,32,.16);
-  --a-fill:rgba(16,18,32,.03);--a-text:#101220;--a-muted:rgba(16,18,32,.64);--a-faint:rgba(16,18,32,.46);
+  --a-fill:rgba(16,18,32,.03);--a-text:#101220;--a-muted:rgba(16,18,32,.64);--a-faint:rgba(16,18,32,.46);--a-icon:rgba(16,18,32,.34);
   --a-accent:#0A84FF;--a-violet:#6B5CE7;--a-danger:#D92D3A;color-scheme:light;
   min-height:100vh;background:var(--a-bg);color:var(--a-text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;
@@ -793,7 +793,9 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-an-section-metrics{display:flex;align-items:center;gap:10px}
 .adm-an-sections button .adm-an-section-metric{display:inline-flex;align-items:center;gap:4px}
 .adm-an-section-metric svg{width:13px;height:13px}
-.adm-an-source-icon{display:none}
+.adm-an-source-icon{display:inline-flex}
+.adm-an-sources button .adm-an-source-stat{display:inline-flex;align-items:center;gap:4px}
+.adm-an-section-metric svg,.adm-an-source-icon svg{color:var(--a-icon)}
 .adm-an-source-notes{display:contents}
 .adm-an-referrer-notes{display:none}
 .adm-an-pages-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
@@ -836,9 +838,6 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-an-sources button{padding-left:8px;padding-right:8px}
   .adm-an-source-notes{display:none}
   .adm-an-referrer-notes{display:block}
-  .adm-an-sources button .adm-an-source-stat{display:inline-flex;align-items:center;gap:4px}
-  .adm-an-source-icon{display:inline-flex}
-  .adm-an-source-word{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .adm-head-tools{flex:1 1 100%;flex-wrap:nowrap;gap:6px}
   .adm-head-tools>.adm-pill{flex:1 1 0;min-width:0;justify-content:center;padding:7px 8px;font-size:12px}
   .adm-an-totals .adm-an-stat-label-full{display:none}
