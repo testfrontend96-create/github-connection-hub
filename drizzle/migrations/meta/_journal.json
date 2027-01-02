@@ -316,6 +316,20 @@
       "when": 1798873205431,
       "tag": "0044_operator_analytics_functions_explicit",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1798876989922,
+      "tag": "0045_anonymous_browser_visitors",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1798877057093,
+      "tag": "0046_visitor_membership_private",
+      "breakpoints": true
     }
   ]
 }

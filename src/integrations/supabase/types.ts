@@ -323,6 +323,28 @@ export type Database = {
         }
         Relationships: []
       }
+      hub_visitor_days: {
+        Row: {
+          day: string
+          section: string
+          source: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          section: string
+          source: string
+          token: string
+        }
+        Update: {
+          day?: string
+          section?: string
+          source?: string
+          token?: string
+        }
+        Relationships: []
+      }
       instagram_openings: {
         Row: {
           opened_at: string
@@ -784,6 +806,10 @@ export type Database = {
         Args: { _days?: number; _source?: string }
         Returns: Json
       }
+      hub_visitor_stats: {
+        Args: { _days?: number; _source?: string }
+        Returns: Json
+      }
       instagram_open_stats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -867,6 +893,10 @@ export type Database = {
       }
       record_hub_view: {
         Args: { _kind: string; _slug: string }
+        Returns: undefined
+      }
+      record_hub_visitor: {
+        Args: { _section: string; _source: string; _token: string }
         Returns: undefined
       }
       record_instagram_open: {

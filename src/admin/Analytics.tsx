@@ -26,7 +26,7 @@ function SourceExplanations({ source, data }: { source: AnalyticsSourceFilter; d
       <p className="adm-hint" style={{ visibility: source === 'people' ? 'visible' : 'hidden' }}>Known bots are hidden by default.</p>
       {Object.entries(SOURCE_LABEL).map(([key, label]) => <p key={key} className="adm-hint" style={{ visibility: source === key ? 'visible' : 'hidden' }}>Showing {label} in the totals, chart and page list.</p>)}
     </div>
-    <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} older anonymous page views have no recorded source or visitor identity and remain Unknown. New anonymous views are checked for named crawlers and automated browsers, which appear under Bots; only aggregate counts and time are saved. Historical anonymous views cannot be reliably reclassified. Reading time is recorded when the page is left; older views may have no saved time or hourly breakdown.</p>
+    <p className="adm-hint adm-an-anonymous-note" style={{ visibility: data.anonymous_views ? 'visible' : 'hidden' }}>{(data.anonymous_views || 0).toLocaleString()} older anonymous page views have no recorded source or visitor identity and remain Unknown. New anonymous views are checked for named crawlers and automated browsers, which appear under Bots; aggregate counts and time are saved; new visitor counts use anonymous browser tokens without names or emails. Historical anonymous views cannot be reliably reclassified. Reading time is recorded when the page is left; older views may have no saved time or hourly breakdown.</p>
   </>
 }
 
@@ -36,6 +36,9 @@ export function Analytics() {
   const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true, preventScrollReset: true })
   const [days, setDays] = useState(30)
   const [data, setData] = useState<AnalyticsData | null>(null)
+  const [visitors, setVisitors] = useState<{ visitors: number; sections: Record<string, number> } | null>(null)
+  const [visitorLoading, setVisitorLoading] = useState(true)
+  const [visitorError, setVisitorError] = useState('')
   const [createdDates, setCreatedDates] = useState<Record<string, string>>({})
   const [activity, setActivity] = useState<HubActivity[] | null>(null)
   const [activityError, setActivityError] = useState('')
@@ -46,7 +49,7 @@ export function Analytics() {
   const [refreshVersion, setRefreshVersion] = useState(0)
   const [statsLoading, setStatsLoading] = useState(true)
   const [activityLoading, setActivityLoading] = useState(true)
-  const refreshing = statsLoading || activityLoading
+  const refreshing = statsLoading || activityLoading || visitorLoading
   useEffect(() => {
     let live = true
     Promise.resolve(supabase.from('activity_log').select('kind,slug,created_at').eq('action', 'create').order('created_at', { ascending: true }).limit(1000)).then(({ data }) => {
@@ -80,6 +83,17 @@ export function Analytics() {
       .finally(() => { if (live) setActivityLoading(false) })
     return () => { live = false }
   }, [days, refreshVersion])
+  useEffect(() => {
+    let live = true
+    setVisitorError('')
+    setVisitorLoading(true)
+    Promise.resolve(supabase.rpc('hub_visitor_stats', { _days: days, ...(source ? { _source: source } : {}) })).then(({ data, error }) => {
+      if (!live) return
+      if (error || !data) { setVisitors(null); setVisitorError('Unable to load visitor counts. Please refresh data.') }
+      else setVisitors(data as unknown as { visitors: number; sections: Record<string, number> })
+    }).catch(() => { if (live) { setVisitors(null); setVisitorError('Unable to load visitor counts. Please refresh data.') } }).finally(() => { if (live) setVisitorLoading(false) })
+    return () => { live = false }
+  }, [days, source, refreshVersion])
   const pages = useMemo(() => sortAnalyticsPages(data?.pages || []).map((p) => {
     const known = KNOWN[p.kind]?.[p.slug]
     const key = `${p.kind}:${p.slug}`
@@ -122,6 +136,7 @@ export function Analytics() {
       <button type="button" className="adm-pill adm-an-refresh adm-an-refresh--stats" aria-label={refreshing ? 'Refreshing…' : 'Refresh data'} disabled={refreshing} onClick={() => setRefreshVersion(version => version + 1)}><RefreshCw size={15} aria-hidden="true" /><span className="adm-an-refresh-label">{refreshing ? 'Refreshing…' : 'Refresh data'}</span></button>
     </div>
     {error && <p className="adm-err">{error}</p>}
+    {visitorError && <p className="adm-err">{visitorError}</p>}
     {activityError && <p className="adm-err">{activityError}</p>}
     {!data && !error && <p className="adm-hint">Loading…</p>}
     {data && t && stats && <>
@@ -156,7 +171,9 @@ export function Analytics() {
           <div><dt className="adm-an-median-label">Median time on page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
           <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
           <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
+          <div><dt>Visitors</dt><dd>{visitors ? (section ? visitors.sections[section] ?? 0 : visitors.visitors).toLocaleString() : '—'}</dd></div>
         </dl>
+        <p className="adm-hint">Visitors counts distinct browsers across pages in the selected period, source and section. Counting starts with new visits; older page totals cannot reveal visitors. Different browsers/devices, cleared storage or token expiry after 90 days can count separately. Browser opt-outs and saved analytics refusal are excluded.</p>
       </div>
       <div className="adm-an-block adm-an-chart-block">
         <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>

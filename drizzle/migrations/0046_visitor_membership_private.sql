@@ -1,0 +1,1 @@
+REVOKE ALL ON public.hub_visitor_days FROM anon, authenticated;

@@ -7,6 +7,8 @@ const input = z.object({
   _source: z.enum(VIEW_SOURCES),
   _seconds: z.number().int().min(5).max(1800).optional(),
   automated: z.boolean(),
+  visitor: z.string().uuid().optional(),
+  visitorOnly: z.literal(true).optional(),
   /** The page was opened through an old-site filter link; the address itself is never sent. */
   legacy: z.literal(true).optional(),
   detail: z.object({
@@ -76,7 +78,7 @@ function responseHeaders(origin: string | null, allowed: boolean): Record<string
 }
 
 /** Only the resulting source category reaches the counters. Address, agent and browser details go to `log` alone, which saves them only while an Admin has the Traffic Log on. */
-export async function recordAnonymousTraffic(request: Request, count: Counter, log?: TrafficLogger): Promise<Response> {
+export async function recordAnonymousTraffic(request: Request, count: Counter, log?: TrafficLogger, visitorCount?: (token: string, section: string, source: string) => PromiseLike<{ error: unknown }>): Promise<Response> {
   // Refuse cross-site browser submissions. Proxy hostnames may differ from the public Origin.
   const origin = request.headers.get('origin')
   let allowedOrigin = true
@@ -98,9 +100,17 @@ export async function recordAnonymousTraffic(request: Request, count: Counter, l
   try { body = JSON.parse(text) } catch { return new Response(null, { status: 400, headers }) }
   const parsed = input.safeParse(body)
   if (!parsed.success || (parsed.data._kind === 'page' && !pages.has(parsed.data._slug))) return new Response(null, { status: 400, headers })
-  const { automated, legacy, detail, ...args } = parsed.data
+  const { automated, legacy, detail, visitor, visitorOnly, ...args } = parsed.data
   const bot = agentBotReason(request.headers.get('user-agent'), automated, request.headers.get('accept-language')) ?? (legacy ? 'legacy_link' as const : null)
   const source = bot ? 'bot' : args._source
+  if (visitorOnly) {
+    if (!visitor || detail || args._seconds !== undefined) return new Response(null, { status: 400, headers })
+    const section = args._kind === 'topic' ? 'entity' : args._kind === 'problem' || (args._kind === 'page' && ['home', 'social', 'search'].includes(args._slug)) ? 'hub' : args._kind
+    try {
+      const result = await visitorCount?.(visitor, section, source)
+      return new Response(null, { status: result && !result.error ? 204 : 503, headers })
+    } catch { return new Response(null, { status: 503, headers }) }
+  }
   // A details report follows a view that is already counted, so it only reaches the log.
   if (detail && args._seconds === undefined) {
     try { await log?.view(logRow(request, detail, args._kind, args._slug, args._source, source, bot, automated)) } catch { /* The log never fails a visit. */ }

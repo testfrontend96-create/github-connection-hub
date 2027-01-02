@@ -24,7 +24,7 @@ describe('Traffic Stats refresh', () => {
     state.from.mockReset()
     state.from.mockImplementation(() => ({ select: () => ({ eq: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }) }))
     state.setParams.mockReset()
-    state.rpc.mockImplementation(async (name: string, args?: { _days: number }) => ({ data: name === 'hub_traffic_stats' ? stats(12, args?._days) : { activity: [] }, error: null }))
+    state.rpc.mockImplementation(async (name: string, args?: { _days: number }) => ({ data: name === 'hub_traffic_stats' ? stats(12, args?._days) : name === 'hub_visitor_stats' ? { visitors: 3, sections: { hub: 1, article: 2 } } : { activity: [] }, error: null }))
   })
   afterEach(cleanup)
   it('keeps content mounted during filter loading and avoids scroll resets for filter and search changes', async () => {
@@ -51,7 +51,7 @@ describe('Traffic Stats refresh', () => {
 
   it('shows publication dates in a column before Last viewed without repeating them below page addresses', async () => {
     const page = (kind: string, slug: string): AnalyticsData['pages'][number] => ({ kind, slug, views: 2, visits: 2, total_seconds: 10, median_seconds: 10, last_view: '2027-01-01T12:00:00Z' })
-    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(6, 30, [page('page', 'home'), page('article', 'story'), page('episode', 'show')]) : { activity: [] }, error: null }))
+    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(6, 30, [page('page', 'home'), page('article', 'story'), page('episode', 'show')]) : name === 'hub_visitor_stats' ? { visitors: 3, sections: { hub: 1, article: 2 } } : { activity: [] }, error: null }))
     render(<Analytics />)
 
     expect((await screen.findAllByRole('columnheader')).map(header => header.textContent)).toEqual(['Page', 'Section', 'Views', 'Median time', 'Total time', 'Publish date', 'Last viewed'])
@@ -74,13 +74,16 @@ describe('Traffic Stats refresh', () => {
       { day: '2026-12-29', views: 4, seconds: 0 },
       { day: '2026-12-30', views: 8, seconds: 0 },
     ] }
-    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? data : { activity: [] }, error: null }))
+    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? data : name === 'hub_visitor_stats' ? { visitors: 3, sections: { hub: 1, article: 2 } } : { activity: [] }, error: null }))
     render(<Analytics />)
     expect(await screen.findByText('Median page views per day')).toBeInTheDocument()
     expect(screen.queryByText('Pages visited')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('term').map(term => term.querySelector('.adm-an-stat-label-full')?.textContent ?? term.textContent)).toEqual(['Median page views per day', 'Median time on page', 'Views', 'Total time spent'])
+    expect(screen.getAllByRole('term').map(term => term.querySelector('.adm-an-stat-label-full')?.textContent ?? term.textContent)).toEqual(['Median page views per day', 'Median time on page', 'Views', 'Total time spent', 'Visitors'])
     expect(screen.getByText('Median views / day', { selector: '.adm-an-stat-label-mobile' })).toBeInTheDocument()
+    expect(statValue('Visitors', '3')).toBeInTheDocument()
     expect(statValue('Median page views per day', '4')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /^Hub / }))
+    expect(statValue('Visitors', '1')).toBeInTheDocument()
   })
 
   it('refreshes both datasets, retains filters and visible figures, and prevents duplicate refreshes', async () => {
@@ -92,13 +95,14 @@ describe('Traffic Stats refresh', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh data' })).toBeEnabled())
     const resolvers: (() => void)[] = []
     state.rpc.mockClear()
-    state.rpc.mockImplementation((name: string) => new Promise(resolve => resolvers.push(() => resolve({ data: name === 'hub_traffic_stats' ? stats(29, 7) : { activity: [] }, error: null }))))
+    state.rpc.mockImplementation((name: string) => new Promise(resolve => resolvers.push(() => resolve({ data: name === 'hub_traffic_stats' ? stats(29, 7) : name === 'hub_visitor_stats' ? { visitors: 3, sections: { hub: 1, article: 2 } } : { activity: [] }, error: null }))))
     fireEvent.click(screen.getByRole('button', { name: 'Refresh data' }))
     expect(screen.getByRole('button', { name: 'Refreshing…' })).toBeDisabled()
     expect(statValue('Views', '12')).toBeInTheDocument()
-    await waitFor(() => expect(state.rpc).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(state.rpc).toHaveBeenCalledTimes(3))
     expect(state.rpc).toHaveBeenCalledWith('hub_traffic_stats', { _days: 7, _source: 'direct' })
     expect(state.rpc).toHaveBeenCalledWith('hub_activity_analytics', { _days: 7 })
+    expect(state.rpc).toHaveBeenCalledWith('hub_visitor_stats', { _days: 7, _source: 'direct' })
     resolvers.forEach(resolve => resolve())
     await waitFor(() => expect(statValue('Views', '29')).toBeInTheDocument())
     expect(screen.getByRole('button', { name: '7 days' })).toHaveAttribute('aria-pressed', 'true')
@@ -112,7 +116,7 @@ describe('Traffic Stats refresh', () => {
     expect(await screen.findByText('Unable to refresh traffic stats. Please try again.')).toBeInTheDocument()
     expect(statValue('Views', '12')).toBeInTheDocument()
     await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh data' })).toBeEnabled())
-    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(29) : { activity: [] }, error: null }))
+    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(29) : name === 'hub_visitor_stats' ? { visitors: 3, sections: { hub: 1, article: 2 } } : { activity: [] }, error: null }))
     fireEvent.click(screen.getByRole('button', { name: 'Refresh data' }))
     await waitFor(() => expect(statValue('Views', '29')).toBeInTheDocument())
     expect(screen.queryByText('Unable to refresh traffic stats. Please try again.')).not.toBeInTheDocument()

@@ -136,3 +136,30 @@ describe('Temporary Traffic Log', () => {
     expect(log.view).not.toHaveBeenCalled()
   })
 })
+
+describe('Visitor-only reports', () => {
+  const visitor = '12345678-1234-4234-8234-123456789012'
+  it('records membership without incrementing page views or logging a page history', async () => {
+    const count = vi.fn()
+    const visitors = vi.fn().mockResolvedValue({ error: null })
+    const res = await recordAnonymousTraffic(request({ ...payload, visitorOnly: true, visitor, _kind: 'article', _slug: 'first' }), count, undefined, visitors)
+    expect(res.status).toBe(204)
+    expect(visitors).toHaveBeenCalledWith(visitor, 'article', 'direct')
+    expect(count).not.toHaveBeenCalled()
+  })
+  it.each([['page', 'home', 'hub'], ['topic', 'sleep', 'entity'], ['problem', 'sleep-better', 'hub'], ['page', 'biohackers', 'page']])('groups %s/%s as %s', async (kind, slug, section) => {
+    const visitors = vi.fn().mockResolvedValue({ error: null })
+    await recordAnonymousTraffic(request({ ...payload, visitorOnly: true, visitor, _kind: kind, _slug: slug }), vi.fn(), undefined, visitors)
+    expect(visitors).toHaveBeenCalledWith(visitor, section, 'direct')
+  })
+  it('keeps known crawler membership in Bots', async () => {
+    const visitors = vi.fn().mockResolvedValue({ error: null })
+    await recordAnonymousTraffic(request({ ...payload, visitorOnly: true, visitor }, 'Googlebot/2.1'), vi.fn(), undefined, visitors)
+    expect(visitors).toHaveBeenCalledWith(visitor, 'page', 'bot')
+  })
+  it('rejects visitor-only reports missing a valid token', async () => {
+    const visitors = vi.fn()
+    expect((await recordAnonymousTraffic(request({ ...payload, visitorOnly: true }), vi.fn(), undefined, visitors)).status).toBe(400)
+    expect(visitors).not.toHaveBeenCalled()
+  })
+})

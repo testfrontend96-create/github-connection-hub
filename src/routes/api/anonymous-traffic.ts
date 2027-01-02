@@ -29,6 +29,9 @@ export const Route = createFileRoute('/api/anonymous-traffic')({
           const { supabaseAdmin } = await import('../../integrations/supabase/client.server')
           return supabaseAdmin.rpc('log_traffic_detail_time', { _view: view, _seconds: seconds })
         },
+      }, async (token, section, source) => {
+        const { supabaseAdmin } = await import('../../integrations/supabase/client.server')
+        return supabaseAdmin.rpc('record_hub_visitor', { _token: token, _section: section, _source: source })
       }),
     },
   },

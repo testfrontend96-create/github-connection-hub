@@ -4,6 +4,7 @@ vi.mock('./consent', () => ({ readChoice: () => state.choice, onConsentChange: (
   state.listeners.add(listener); return () => { state.listeners.delete(listener) }
 } }))
 vi.mock('../integrations/supabase/client', () => ({ supabase: { rpc: state.rpc, from: () => ({ insert: state.insert }) } }))
+vi.mock('./visitorCounting', () => ({ recordAnonymousVisitor: vi.fn() }))
 vi.mock('./data', () => ({ A: {}, E: {}, EP: {}, H: {}, PR: {}, T: {} }))
 vi.mock('./topicPopularity', () => ({ popularityPath: (path: string) => path }))
 import { trackFaqOpen } from './faqTracking'

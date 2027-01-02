@@ -1,3 +1,7 @@
+# Anonymous Visitors statistic
+- [x] Add anonymous browser deduplication, protected aggregate counts and Visitors in Stats.
+- [x] Verify period/source/section counts, opt-outs, 240 tests and actual recording plus desktop/phone Analytics; synthetic visitor records removed and independent review clean.
+
 # Homepage link Opens
 - [x] Add homepage destination counts to Hub activity, preserving permission, bot exclusions and separate page views; article, podcast and Biohacker browser checks passed with recording intercepted, and 223 tests pass.
 
