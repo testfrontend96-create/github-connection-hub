@@ -1,4 +1,5 @@
 # Admin navigation and mobile Analytics
+- [x] Keep Inbox, Analytics and History on one mobile row; use a one-line mobile “Median time on page” label, vertically center the chart’s Views label, and widen the Pages title column; 393px browser checks and 214 tests pass.
 - [x] Add a Pages Publish date column immediately before Last viewed, show dates or an em dash for every row, and remove the duplicate Published line; signed-in desktop and phone checks plus 214 tests pass.
 - [x] Put the Pages search on the Pages heading row at every screen size, narrow (200px) and right aligned; signed-in desktop and phone checks passed.
 - [x] Refine mobile visible-tab widths, align Analytics panel edges, use a document count icon and separate the chart axis label; signed-in 390px, 440px and desktop layout checks passed.

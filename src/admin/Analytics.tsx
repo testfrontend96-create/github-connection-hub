@@ -140,7 +140,7 @@ export function Analytics() {
         <dl className="adm-an-totals">
           <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
           <div><dt>Pages visited</dt><dd>{formatViewStatistic(stats.pages)}</dd></div>
-          <div><dt>Median time on a page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
+          <div><dt className="adm-an-median-label"><span className="adm-an-median-label-full">Median time on a page</span><span className="adm-an-median-label-mobile">Median time on page</span></dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
           <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
         </dl>
       </div>
@@ -166,7 +166,7 @@ export function Analytics() {
           <AdminSearch value={q} onChange={value => { resetPages(); setQ(value) }} />
         </div>
         <div className="adm-an-scroll">
-          <table className="adm-an-table">
+          <table className={`adm-an-table ${section === 'hub' ? 'adm-an-hub-table' : 'adm-an-pages-table'}`}>
             {section === 'hub' ? <>
               <thead><tr><th>Item</th><th>Type</th><th className="num">Views</th><th className="num">Opens</th><th className="num">Median time</th><th className="num">Total time</th><th className="num">Last activity</th></tr></thead>
               <tbody>{hubPaged.items.map(row => <tr key={row.key}>
