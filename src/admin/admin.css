@@ -832,6 +832,8 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-log>.adm-card-head>.adm-an-refresh{grid-column:2;grid-row:2;margin:0}
   .adm-an-refresh-label{display:none}
   .adm-an-source-intro{display:none}
+  .adm-an-sources{margin-left:-20px;margin-right:-20px;gap:4px}
+  .adm-an-sources button{padding-left:8px;padding-right:8px}
   .adm-an-source-notes{display:none}
   .adm-an-referrer-notes{display:block}
   .adm-an-sources button .adm-an-source-stat{display:inline-flex;align-items:center;gap:4px}
