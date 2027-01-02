@@ -1,6 +1,6 @@
 # Admin navigation and mobile Analytics
 - [x] Keep Traffic Log hour labels on one line without vertical clipping; on phones, show Refresh data as an icon beside the hours selector while desktop retains its text. Signed-in phone/desktop checks and 214 tests pass.
-- [x] Shorten Page Performance to “Page Perf” on phones; stop the unselected Tracking Scripts underline before its right corner, retain the tab’s rounded top-right corner, and square the selected content box’s right corner. Signed-in phone and desktop checks plus 214 tests pass.
+- [x] Shorten Page Performance to “Page Perf” on phones; stop the unselected Tracking Scripts underline before its right corner, retain rounded tab corners, and square both top corners of every mobile Analytics grey content box. Signed-in phone and desktop checks plus 214 tests pass.
 - [x] Fit Live site and the username on one mobile row; widen the Pages area to 361px at a 393px viewport and balance Page/Section so Views is visible; desktop checks and 214 tests pass.
 - [x] Keep Inbox, Analytics and History on one mobile row; use a one-line mobile “Median time on page” label, vertically center the chart’s Views label, and widen the Pages title column; 393px browser checks and 214 tests pass.
 - [x] Add a Pages Publish date column immediately before Last viewed, show dates or an em dash for every row, and remove the duplicate Published line; signed-in desktop and phone checks plus 214 tests pass.

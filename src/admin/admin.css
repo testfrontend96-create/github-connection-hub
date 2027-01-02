@@ -820,7 +820,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-analytics-tabs .adm-an-tab-label-mobile{display:inline}
   .adm-analytics-tabs button:last-child:not(.is-on){position:relative;border-bottom-color:transparent}
   .adm-analytics-tabs button:last-child:not(.is-on)::after{content:"";position:absolute;left:0;right:14px;bottom:-1px;height:1px;background:var(--a-line)}
-  .adm-analytics-panel:has(.adm-analytics-tabs button:last-child.is-on)>div>.adm-card{border-top-right-radius:0}
+  .adm-analytics-panel>div>.adm-card,.adm-analytics-panel>.adm-card{border-top-left-radius:0;border-top-right-radius:0}
   .adm-analytics>.adm-card-head{flex-wrap:nowrap;gap:8px;margin-bottom:12px}
   .adm-analytics>.adm-card-head>.adm-seg{flex:1;min-width:0;justify-content:space-between;gap:0;height:38px;min-height:38px;padding:3px;margin-top:0}
   .adm-analytics>.adm-card-head>.adm-seg button{flex:1;height:30px;min-height:30px;padding:5px 7px;font-size:11px;line-height:1.5;white-space:nowrap;justify-content:center}
