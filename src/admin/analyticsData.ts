@@ -166,6 +166,20 @@ export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>)
   return page.kind
 }
 
+/** Median of each recorded page's views, respecting the selected section. */
+export function analyticsMedianPageViews(pages: AnalyticsPage[], section = ''): number | undefined {
+  const views = pages
+    .filter(page => !section || analyticsSectionKind(page) === section)
+    .map(page => page.views)
+    .filter(view => Number.isFinite(view))
+    .sort((a, b) => a - b)
+  if (!views.length) return undefined
+  const middle = Math.floor(views.length / 2)
+  const upper = views[middle] ?? 0
+  if (views.length % 2) return upper
+  return ((views[middle - 1] ?? 0) + upper) / 2
+}
+
 /** Detail labels identify Insights entry types without splitting the section filter. */
 export function analyticsSectionLabel(page: Pick<AnalyticsPage, 'kind' | 'slug'>, entryTypeLabel?: string): string {
   if (page.kind === 'topic') return 'Insights - Topic'

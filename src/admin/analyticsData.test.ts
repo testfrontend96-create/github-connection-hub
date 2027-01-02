@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsSources, type AnalyticsData } from './analyticsData'
+import { analyticsChartForSection, analyticsMedianPageViews, analyticsTotalsForSection, sortAnalyticsSources, type AnalyticsData } from './analyticsData'
 
 describe('sortAnalyticsSources', () => {
   it('ranks regular sources by views and keeps Unknown and Bots last', () => {
@@ -43,6 +43,20 @@ describe('analyticsTotalsForSection', () => {
 
   it('shows zeroed totals for a section with no recorded visits', () => {
     expect(analyticsTotalsForSection(data, 'biohacker')).toEqual({ views: 0, pages: 0, visits: 0, total_seconds: 0, median_seconds: null })
+  })
+})
+
+describe('analyticsMedianPageViews', () => {
+  const page = (kind: string, slug: string, views: number): AnalyticsData['pages'][number] => ({ kind, slug, views, visits: 0, median_seconds: null, total_seconds: 0, last_view: null })
+
+  it('uses the median of page views for all pages and the selected section', () => {
+    const pages = [page('article', 'a', 2), page('article', 'b', 4), page('article', 'c', 8), page('episode', 'd', 100)]
+    expect(analyticsMedianPageViews(pages)).toBe(6)
+    expect(analyticsMedianPageViews(pages, 'article')).toBe(4)
+  })
+
+  it('returns no median when the selected section has no recorded pages', () => {
+    expect(analyticsMedianPageViews([page('article', 'a', 2)], 'episode')).toBeUndefined()
   })
 })
 

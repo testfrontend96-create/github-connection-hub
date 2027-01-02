@@ -11,6 +11,11 @@ import { Analytics } from './Analytics'
 function stats(views: number, days = 30, pages?: AnalyticsData['pages']): AnalyticsData {
   return { days, totals: { views, pages: 1, visits: views, total_seconds: 10, median_seconds: 10 }, pages: pages ?? [{ kind: 'page', slug: 'home', views, visits: views, total_seconds: 10, median_seconds: 10, last_view: null }], daily: [], hourly: [], sources: [{ source: 'direct', views }], referrers: [] }
 }
+
+function statValue(label: string, value: string) {
+  const term = screen.getByText(label, { selector: 'dt', exact: true })
+  return within(term.closest('div')!).getByText(value, { selector: 'dd' })
+}
 describe('Traffic Stats refresh', () => {
   beforeEach(() => {
     state.rpc.mockReset()
@@ -28,7 +33,7 @@ describe('Traffic Stats refresh', () => {
     state.rpc.mockImplementation(() => new Promise(() => {}))
     fireEvent.click(sourceButton)
     expect(screen.getByRole('button', { name: /^Direct / })).toBe(sourceButton)
-    expect(screen.getByText('12', { selector: 'dd' })).toBeInTheDocument()
+    expect(statValue('Views', '12')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^Hub / })).toBe(sectionButton)
     fireEvent.click(sectionButton)
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search' }), { target: { value: 'Hub' } })
@@ -60,6 +65,16 @@ describe('Traffic Stats refresh', () => {
     expect(within(homeRow!).queryByText('—')).not.toBeInTheDocument()
     expect(screen.queryByText(/Published/)).not.toBeInTheDocument()
   })
+  it('shows median page views and the shorter median-time label', async () => {
+    const page = (kind: string, slug: string, views: number): AnalyticsData['pages'][number] => ({ kind, slug, views, visits: views, total_seconds: 10, median_seconds: 10, last_view: null })
+    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(14, 30, [page('article', 'a', 2), page('article', 'b', 4), page('article', 'c', 8)]) : { activity: [] }, error: null }))
+    render(<Analytics />)
+    expect(await screen.findByText('Median page views')).toBeInTheDocument()
+    expect(screen.queryByText('Pages visited')).not.toBeInTheDocument()
+    expect(screen.getByText('Median time on page')).toBeInTheDocument()
+    expect(statValue('Median page views', '4')).toBeInTheDocument()
+  })
+
   it('refreshes both datasets, retains filters and visible figures, and prevents duplicate refreshes', async () => {
     render(<Analytics />)
     await screen.findByRole('button', { name: 'Refresh data' })
@@ -72,12 +87,12 @@ describe('Traffic Stats refresh', () => {
     state.rpc.mockImplementation((name: string) => new Promise(resolve => resolvers.push(() => resolve({ data: name === 'hub_traffic_stats' ? stats(29, 7) : { activity: [] }, error: null }))))
     fireEvent.click(screen.getByRole('button', { name: 'Refresh data' }))
     expect(screen.getByRole('button', { name: 'Refreshing…' })).toBeDisabled()
-    expect(screen.getByText('12', { selector: 'dd' })).toBeInTheDocument()
+    expect(statValue('Views', '12')).toBeInTheDocument()
     await waitFor(() => expect(state.rpc).toHaveBeenCalledTimes(2))
     expect(state.rpc).toHaveBeenCalledWith('hub_traffic_stats', { _days: 7, _source: 'direct' })
     expect(state.rpc).toHaveBeenCalledWith('hub_activity_analytics', { _days: 7 })
     resolvers.forEach(resolve => resolve())
-    await waitFor(() => expect(screen.getByText('29', { selector: 'dd' })).toBeInTheDocument())
+    await waitFor(() => expect(statValue('Views', '29')).toBeInTheDocument())
     expect(screen.getByRole('button', { name: '7 days' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Refresh data' })).toBeEnabled()
   })
@@ -87,11 +102,11 @@ describe('Traffic Stats refresh', () => {
     state.rpc.mockRejectedValue(new Error('offline'))
     fireEvent.click(screen.getByRole('button', { name: 'Refresh data' }))
     expect(await screen.findByText('Unable to refresh traffic stats. Please try again.')).toBeInTheDocument()
-    expect(screen.getByText('12', { selector: 'dd' })).toBeInTheDocument()
+    expect(statValue('Views', '12')).toBeInTheDocument()
     await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh data' })).toBeEnabled())
     state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(29) : { activity: [] }, error: null }))
     fireEvent.click(screen.getByRole('button', { name: 'Refresh data' }))
-    await waitFor(() => expect(screen.getByText('29', { selector: 'dd' })).toBeInTheDocument())
+    await waitFor(() => expect(statValue('Views', '29')).toBeInTheDocument())
     expect(screen.queryByText('Unable to refresh traffic stats. Please try again.')).not.toBeInTheDocument()
   })
 })

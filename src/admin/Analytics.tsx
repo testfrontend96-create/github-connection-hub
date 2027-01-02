@@ -12,7 +12,7 @@ import { I } from './icons'
 import { formatTimeStatistic, formatViewStatistic } from './usageStats'
 import { socialPlatformId } from '../lib/socialTracking'
 import { combinedHubRows, type HubRow } from './hubAnalytics'
-import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsCreationDates, analyticsPageDate, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsCreationRow, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
+import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsCreationDates, analyticsPageDate, analyticsMedianPageViews, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsCreationRow, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 import { BUILT_IN_CREATION_DATES } from './creationDates'
 
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
@@ -115,6 +115,7 @@ export function Analytics() {
   const hubPaged = analyticsPage(hubRows, Number(params.get('analyticsPage') || 1))
   const t = data?.totals
   const stats = data && t ? analyticsTotalsForSection(data, section) : null
+  const medianPageViews = data ? analyticsMedianPageViews(data.pages, section) : undefined
   return <section className="adm-card adm-analytics" aria-label="Traffic Stats">
     <div className="adm-card-head">
       <div className="adm-seg" role="group" aria-label="Period">{ANALYTICS_PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'is-on' : ''} aria-pressed={days === n} onClick={() => { resetPages(); setDays(n) }}>{l}</button>)}</div>
@@ -152,8 +153,8 @@ export function Analytics() {
         <h3>Stats</h3>
         <dl className="adm-an-totals">
           <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
-          <div><dt>Pages visited</dt><dd>{formatViewStatistic(stats.pages)}</dd></div>
-          <div><dt className="adm-an-median-label"><span className="adm-an-median-label-full">Median time on a page</span><span className="adm-an-median-label-mobile">Median time on page</span></dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
+          <div><dt>Median page views</dt><dd>{formatViewStatistic(medianPageViews)}</dd></div>
+          <div><dt className="adm-an-median-label">Median time on page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
           <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
         </dl>
       </div>

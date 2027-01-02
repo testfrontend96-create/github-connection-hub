@@ -89,7 +89,7 @@
 - [x] Verify hourly and daily chart totals, empty sections and signed-in desktop/phone layout; 73 tests passed and independent review found no issues.
 
 # Analytics filtered totals
-- [x] Move Views, Pages visited, Median time on a page and Total time spent above Pages.
+- [x] Replace Pages visited with Median page views, calculated from per-page views within the selected filters; use Median time on page on every screen size.
 - [x] Make those boxes use the selected period, traffic source and By section totals; five focused tests and signed-in browser checks passed for All, Blog, and Blog plus Search engines.
 - [x] Give the boxes their own "Stats" title with vertical spacing above, below and between rows; signed-in desktop and phone checks passed.
 
