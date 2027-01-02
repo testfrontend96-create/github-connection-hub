@@ -309,6 +309,13 @@
       "when": 1798872963546,
       "tag": "0043_operator_team_role",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1798873205431,
+      "tag": "0044_operator_analytics_functions_explicit",
+      "breakpoints": true
     }
   ]
 }
