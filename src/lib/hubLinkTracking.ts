@@ -40,7 +40,9 @@ export function startHubLinkTracking() {
       body: JSON.stringify({ _destination: destination, _title: title || destination, _agent: navigator.userAgent, _automated: navigator.webdriver === true }),
     }).catch(() => {})
   }
-  document.addEventListener('click', record)
-  document.addEventListener('auxclick', record)
-  return () => { document.removeEventListener('click', record); document.removeEventListener('auxclick', record) }
+  // Capture phase: an in-app link changes the page while its click is still bubbling,
+  // which stops this tracker before a bubble-phase listener on the document would run.
+  document.addEventListener('click', record, true)
+  document.addEventListener('auxclick', record, true)
+  return () => { document.removeEventListener('click', record, true); document.removeEventListener('auxclick', record, true) }
 }

@@ -46,4 +46,13 @@ describe('Hub homepage link tracking', () => {
     expect(mocks.rpc).toHaveBeenCalledTimes(1)
     stop()
   })
+  it('counts an in-app link whose click leaves the homepage before it finishes bubbling', () => {
+    vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 Chrome/130')
+    document.body.innerHTML = '<div id="app"><a href="/articles/story"><h3>Story</h3></a></div>'
+    const stop = startHubLinkTracking()
+    // The app's own link handler navigates away, which stops homepage tracking mid-click.
+    document.getElementById('app')!.addEventListener('click', event => { event.preventDefault(); stop() })
+    document.querySelector('a')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(mocks.rpc).toHaveBeenCalledTimes(1)
+  })
 })
