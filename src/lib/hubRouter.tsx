@@ -80,6 +80,10 @@ export function trackNavigationType(router: AnyRouter) {
 
 export function useNavigationType(): NavigationType {
   useRouterLocation({ select: (l) => l.href })
+  return getNavigationType()
+}
+
+export function getNavigationType(): NavigationType {
   return lastNavigation
 }
 
