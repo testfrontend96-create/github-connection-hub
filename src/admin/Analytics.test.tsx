@@ -65,14 +65,18 @@ describe('Traffic Stats refresh', () => {
     expect(within(homeRow!).queryByText('—')).not.toBeInTheDocument()
     expect(screen.queryByText(/Published/)).not.toBeInTheDocument()
   })
-  it('shows median page views and the shorter median-time label', async () => {
-    const page = (kind: string, slug: string, views: number): AnalyticsData['pages'][number] => ({ kind, slug, views, visits: views, total_seconds: 10, median_seconds: 10, last_view: null })
-    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? stats(14, 30, [page('article', 'a', 2), page('article', 'b', 4), page('article', 'c', 8)]) : { activity: [] }, error: null }))
+  it('shows median daily page views and the requested Stats order', async () => {
+    const data = { ...stats(14, 30), daily: [
+      { day: '2026-12-28', views: 2, seconds: 0 },
+      { day: '2026-12-29', views: 4, seconds: 0 },
+      { day: '2026-12-30', views: 8, seconds: 0 },
+    ] }
+    state.rpc.mockImplementation(async (name: string) => ({ data: name === 'hub_traffic_stats' ? data : { activity: [] }, error: null }))
     render(<Analytics />)
-    expect(await screen.findByText('Median page views')).toBeInTheDocument()
+    expect(await screen.findByText('Median page views per day')).toBeInTheDocument()
     expect(screen.queryByText('Pages visited')).not.toBeInTheDocument()
-    expect(screen.getByText('Median time on page')).toBeInTheDocument()
-    expect(statValue('Median page views', '4')).toBeInTheDocument()
+    expect(screen.getAllByRole('term').map(term => term.textContent)).toEqual(['Median page views per day', 'Median time on page', 'Views', 'Total time spent'])
+    expect(statValue('Median page views per day', '4')).toBeInTheDocument()
   })
 
   it('refreshes both datasets, retains filters and visible figures, and prevents duplicate refreshes', async () => {

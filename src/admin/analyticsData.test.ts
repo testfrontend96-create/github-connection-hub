@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyticsChartForSection, analyticsMedianPageViews, analyticsTotalsForSection, sortAnalyticsSources, type AnalyticsData } from './analyticsData'
+import { analyticsChartForSection, analyticsMedianPageViewsPerDay, analyticsTotalsForSection, sortAnalyticsSources, type AnalyticsData } from './analyticsData'
 
 describe('sortAnalyticsSources', () => {
   it('ranks regular sources by views and keeps Unknown and Bots last', () => {
@@ -46,20 +46,6 @@ describe('analyticsTotalsForSection', () => {
   })
 })
 
-describe('analyticsMedianPageViews', () => {
-  const page = (kind: string, slug: string, views: number): AnalyticsData['pages'][number] => ({ kind, slug, views, visits: 0, median_seconds: null, total_seconds: 0, last_view: null })
-
-  it('uses the median of page views for all pages and the selected section', () => {
-    const pages = [page('article', 'a', 2), page('article', 'b', 4), page('article', 'c', 8), page('episode', 'd', 100)]
-    expect(analyticsMedianPageViews(pages)).toBe(6)
-    expect(analyticsMedianPageViews(pages, 'article')).toBe(4)
-  })
-
-  it('returns no median when the selected section has no recorded pages', () => {
-    expect(analyticsMedianPageViews([page('article', 'a', 2)], 'episode')).toBeUndefined()
-  })
-})
-
 describe('analyticsChartForSection', () => {
   const data: AnalyticsData = {
     days: 3,
@@ -90,5 +76,14 @@ describe('analyticsChartForSection', () => {
     const chart = analyticsChartForSection(data, 'biohacker')
     expect(chart.daily.map(row => row.views)).toEqual([0, 0])
     expect(chart.hourly.map(row => row.views)).toEqual([0, 0])
+  })
+
+  it('calculates the median of daily page views for all pages and the selected section', () => {
+    expect(analyticsMedianPageViewsPerDay(data)).toBe(15)
+    expect(analyticsMedianPageViewsPerDay(data, 'article')).toBe(2)
+  })
+
+  it('returns no median when there are no daily totals', () => {
+    expect(analyticsMedianPageViewsPerDay({ ...data, daily: [] })).toBeUndefined()
   })
 })

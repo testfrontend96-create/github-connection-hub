@@ -166,11 +166,10 @@ export function analyticsSectionKind(page: Pick<AnalyticsPage, 'kind' | 'slug'>)
   return page.kind
 }
 
-/** Median of each recorded page's views, respecting the selected section. */
-export function analyticsMedianPageViews(pages: AnalyticsPage[], section = ''): number | undefined {
-  const views = pages
-    .filter(page => !section || analyticsSectionKind(page) === section)
-    .map(page => page.views)
+/** Median of daily page-view totals, respecting the selected section. */
+export function analyticsMedianPageViewsPerDay(data: AnalyticsData, section = ''): number | undefined {
+  const views = analyticsChartForSection(data, section).daily
+    .map(day => day.views)
     .filter(view => Number.isFinite(view))
     .sort((a, b) => a - b)
   if (!views.length) return undefined
