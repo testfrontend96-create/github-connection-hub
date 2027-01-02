@@ -816,6 +816,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-page .adm-analytics-panel{width:calc(100% + 14px);margin-left:-7px;margin-right:-7px}
   .adm-page .adm-analytics-tabs{width:100%;max-width:none;margin-left:0;margin-right:0;gap:2px}
   .adm-analytics-tabs button{padding:8px 7px;font-size:12px;flex:1 0 auto}
+  .adm-analytics-tabs button.is-on{border-bottom-color:var(--a-line)}
   .adm-analytics-tabs .adm-an-tab-label-full{display:none}
   .adm-analytics-tabs .adm-an-tab-label-mobile{display:inline}
   .adm-analytics-tabs button:last-child:not(.is-on){position:relative;border-bottom-color:transparent}
