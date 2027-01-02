@@ -15,6 +15,8 @@ import { combinedHubRows, type HubRow } from './hubAnalytics'
 import { ANALYTICS_PERIODS, DEFAULT_ANALYTICS_SOURCE, analyticsSourceMatches, type AnalyticsSourceFilter, analyticsDate, analyticsHour, analyticsPage, analyticsPath, analyticsCreationDates, analyticsPageDate, analyticsMedianPageViewsPerDay, analyticsSectionKind, analyticsSectionLabel, analyticsSections, analyticsTitle, analyticsViewScale, analyticsChartForSection, analyticsTotalsForSection, sortAnalyticsPages, sortAnalyticsSources, type AnalyticsCreationRow, type AnalyticsData, type HubActivity, type HubActivityData } from './analyticsData'
 import { BUILT_IN_CREATION_DATES } from './creationDates'
 
+type VisitorStats = { visitors: number; sections: Record<string, number>; median_daily_visitors: number | null; section_median_daily_visitors: Record<string, number> }
+
 const KNOWN: Record<string, Record<string, any>> = { article: A, episode: EP, entity: E, biohacker: H, topic: T, problem: PR }
 const longTime = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.round((s % 3600) / 60)}m` : formatDuration(s)
 
@@ -36,7 +38,7 @@ export function Analytics() {
   const resetPages = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete('analyticsPage'); next.delete('referrerPage'); return next }, { replace: true, preventScrollReset: true })
   const [days, setDays] = useState(30)
   const [data, setData] = useState<AnalyticsData | null>(null)
-  const [visitors, setVisitors] = useState<{ visitors: number; sections: Record<string, number> } | null>(null)
+  const [visitors, setVisitors] = useState<VisitorStats | null>(null)
   const [visitorLoading, setVisitorLoading] = useState(true)
   const [visitorError, setVisitorError] = useState('')
   const [createdDates, setCreatedDates] = useState<Record<string, string>>({})
@@ -90,7 +92,7 @@ export function Analytics() {
     Promise.resolve(supabase.rpc('hub_visitor_stats', { _days: days, ...(source ? { _source: source } : {}) })).then(({ data, error }) => {
       if (!live) return
       if (error || !data) { setVisitors(null); setVisitorError('Unable to load visitor counts. Please refresh data.') }
-      else setVisitors(data as unknown as { visitors: number; sections: Record<string, number> })
+      else setVisitors(data as unknown as VisitorStats)
     }).catch(() => { if (live) { setVisitors(null); setVisitorError('Unable to load visitor counts. Please refresh data.') } }).finally(() => { if (live) setVisitorLoading(false) })
     return () => { live = false }
   }, [days, source, refreshVersion])
@@ -129,6 +131,7 @@ export function Analytics() {
   const hubPaged = analyticsPage(hubRows, Number(params.get('analyticsPage') || 1))
   const t = data?.totals
   const stats = data && t ? analyticsTotalsForSection(data, section) : null
+  const medianVisitors = section ? visitors?.section_median_daily_visitors?.[section] : visitors?.median_daily_visitors
   const medianPageViewsPerDay = data ? analyticsMedianPageViewsPerDay(data, section) : undefined
   return <section className="adm-card adm-analytics" aria-label="Traffic Stats">
     <div className="adm-card-head">
@@ -167,13 +170,14 @@ export function Analytics() {
       <div className="adm-an-block">
         <h3>Stats</h3>
         <dl className="adm-an-totals">
-          <div><dt><span className="adm-an-stat-label-full">Median page views per day</span><span className="adm-an-stat-label-mobile">Median views / day</span></dt><dd>{formatViewStatistic(medianPageViewsPerDay === undefined ? undefined : Math.round(medianPageViewsPerDay))}</dd></div>
-          <div><dt className="adm-an-median-label">Median time on page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
-          <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
-          <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
+          <div><dt title="Median visitors per day">Median visitors</dt><dd>{formatViewStatistic(medianVisitors == null ? undefined : Math.round(medianVisitors))}</dd></div>
           <div><dt>Visitors</dt><dd>{visitors ? (section ? visitors.sections[section] ?? 0 : visitors.visitors).toLocaleString() : '—'}</dd></div>
+          <div><dt><span className="adm-an-stat-label-full">Median page views per day</span><span className="adm-an-stat-label-mobile">Median views / day</span></dt><dd>{formatViewStatistic(medianPageViewsPerDay === undefined ? undefined : Math.round(medianPageViewsPerDay))}</dd></div>
+          <div><dt>Views</dt><dd>{formatViewStatistic(stats.views)}</dd></div>
+          <div><dt className="adm-an-median-label">Median time on page</dt><dd>{formatTimeStatistic(stats.median_seconds ?? undefined)}</dd></div>
+          <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
         </dl>
-        <p className="adm-hint">Visitors counts distinct browsers across pages in the selected period, source and section. Counting starts with new visits; older page totals cannot reveal visitors. Different browsers/devices, cleared storage or token expiry after 90 days can count separately. Browser opt-outs and saved analytics refusal are excluded.</p>
+        <p className="adm-hint">Median visitors is the median number of distinct browsers per day, using only days with recorded visitors. Visitors counts distinct browsers across pages in the selected period, source and section. Counting starts with new visits; older page totals cannot reveal visitors. Different browsers/devices, cleared storage or token expiry after 90 days can count separately. Browser opt-outs and saved analytics refusal are excluded.</p>
       </div>
       <div className="adm-an-block adm-an-chart-block">
         <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>

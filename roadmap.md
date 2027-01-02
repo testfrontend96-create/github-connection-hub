@@ -1,3 +1,7 @@
+# Median daily visitors
+- [x] Add daily distinct visitor medians with period/source/section filtering and no unrecorded days; SQL regression checks pass.
+- [x] Order the six statistics as requested and verify calculations and desktop/phone display; 241 tests pass and independent review is clean.
+
 # Anonymous Visitors statistic
 - [x] Add anonymous browser deduplication, protected aggregate counts and Visitors in Stats.
 - [x] Verify period/source/section counts, opt-outs, 240 tests and actual recording plus desktop/phone Analytics; synthetic visitor records removed and independent review clean.

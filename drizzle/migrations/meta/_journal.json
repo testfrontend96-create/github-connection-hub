@@ -330,6 +330,13 @@
       "when": 1798877057093,
       "tag": "0046_visitor_membership_private",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798877518198,
+      "tag": "0047_median_daily_visitors",
+      "breakpoints": true
     }
   ]
 }
