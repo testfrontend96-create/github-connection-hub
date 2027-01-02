@@ -790,6 +790,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-live-site-short,.adm-account-email-short{display:none}
 .adm-account-options>button.is-on{background:var(--a-fill);font-weight:600}
 .adm-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.adm-an-tab-label-mobile{display:none}
 .adm-an-section-metrics{display:flex;align-items:center;gap:10px}
 .adm-an-sections button .adm-an-section-metric{display:inline-flex;align-items:center;gap:4px}
 .adm-an-section-metric svg{width:13px;height:13px}
@@ -815,6 +816,12 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-page .adm-analytics-panel{width:calc(100% + 14px);margin-left:-7px;margin-right:-7px}
   .adm-page .adm-analytics-tabs{width:100%;max-width:none;margin-left:0;margin-right:0;gap:2px}
   .adm-analytics-tabs button{padding:8px 7px;font-size:12px;flex:1 0 auto}
+  .adm-analytics-tabs .adm-an-tab-label-full{display:none}
+  .adm-analytics-tabs .adm-an-tab-label-mobile{display:inline}
+  .adm-analytics-tabs button:last-child:not(.is-on){position:relative;border-bottom-color:transparent}
+  .adm-analytics-tabs button:last-child:not(.is-on)::after{content:"";position:absolute;left:0;right:14px;bottom:-1px;height:1px;background:var(--a-line)}
+  .adm-analytics-tabs button:last-child.is-on{border-top-right-radius:0}
+  .adm-analytics-panel:has(.adm-analytics-tabs button:last-child.is-on)>div>.adm-card{border-top-right-radius:0}
   .adm-analytics>.adm-card-head{flex-wrap:nowrap;gap:8px;margin-bottom:12px}
   .adm-analytics>.adm-card-head>.adm-seg{flex:1;min-width:0;justify-content:space-between;gap:0;height:38px;min-height:38px;padding:3px;margin-top:0}
   .adm-analytics>.adm-card-head>.adm-seg button{flex:1;height:30px;min-height:30px;padding:5px 7px;font-size:11px;line-height:1.5;white-space:nowrap;justify-content:center}

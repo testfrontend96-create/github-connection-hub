@@ -314,7 +314,7 @@ function AnalyticsPanel() {
         if (key === 'traffic') next.delete('analyticsTab')
         else next.set('analyticsTab', key)
         return next
-      }, { preventScrollReset: true })}>{label}</button>)}
+      }, { preventScrollReset: true })}>{key === 'performance' ? <><span className="adm-an-tab-label-full">Page Performance</span><span className="adm-an-tab-label-mobile">Page Perf</span></> : label}</button>)}
     </nav>
     <div hidden={selected !== 'traffic'}><Analytics /></div>
     {selected === 'log' && <TrafficLog />}
