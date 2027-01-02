@@ -158,7 +158,7 @@ export function Analytics() {
           <div><dt>Total time spent</dt><dd>{stats.total_seconds > 0 ? longTime(stats.total_seconds) : '—'}</dd></div>
         </dl>
       </div>
-      <div className="adm-an-block">
+      <div className="adm-an-block adm-an-chart-block">
         <h3>{hourly ? 'Views per hour' : 'Views per day'}</h3>
         <div className="adm-an-chart-frame" style={{ '--adm-an-scale-width': `${peak.toLocaleString().length}ch` } as CSSProperties} role="img" aria-label={hourly
           ? `Views per hour for 1 day in Pacific Time. Hour on the x axis; Views on the y axis, from 0 to ${peak}.`

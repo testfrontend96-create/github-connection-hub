@@ -850,7 +850,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-an-chart{grid-column:1;grid-row:1;width:100%}
   .adm-an-axis,.adm-an-x-label{grid-column:1}
   .adm-an-table td .adm-an-page-path--content{display:none}
-  .adm-an-pages-block{margin-left:-16px;margin-right:-16px}
+  .adm-an-chart-block,.adm-an-pages-block{margin-left:-16px;margin-right:-16px}
   .adm-an-pages-table{width:700px;min-width:700px;table-layout:fixed}
   .adm-an-pages-table th:first-child,.adm-an-pages-table td:first-child{width:190px;min-width:0}
   .adm-an-pages-table th:nth-child(2),.adm-an-pages-table td:nth-child(2){width:80px;padding-left:8px;padding-right:8px}
