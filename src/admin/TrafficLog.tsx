@@ -122,7 +122,7 @@ export function TrafficLog() {
             <button type="button" className="adm-btn" disabled={busy} onClick={() => change(() => supabase.rpc('set_traffic_detail', { _hours: hours }))}>Start logging</button>
           </>}
       </div>
-      <button type="button" className="adm-pill adm-an-refresh" disabled={loading} onClick={() => setVersion(v => v + 1)}><RefreshCw size={15} aria-hidden="true" />{loading ? 'Refreshing…' : 'Refresh data'}</button>
+      <button type="button" className="adm-pill adm-an-refresh adm-an-refresh--stats" aria-label={loading ? 'Refreshing…' : 'Refresh data'} disabled={loading} onClick={() => setVersion(v => v + 1)}><RefreshCw size={15} aria-hidden="true" /><span className="adm-an-refresh-label">{loading ? 'Refreshing…' : 'Refresh data'}</span></button>
     </div>
     <p className="adm-hint">While logging is on, every page view on the live site is saved here with its address, location, network and browser details. It stops by itself when the time runs out, and Traffic Stats keeps counting as usual. Entries stay until you delete them.</p>
     {error && <p className="adm-err" role="alert">{error}</p>}
