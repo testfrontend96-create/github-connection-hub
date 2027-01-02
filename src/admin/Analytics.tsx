@@ -129,7 +129,7 @@ export function Analytics() {
         <h3>Traffic sources</h3>
         <p className="adm-hint adm-an-source-intro">Source of each page arrival, including navigation from another Hub or main-site page. Direct can include bookmarks, email or apps that do not share a referrer.</p>
         <div className="adm-an-sections adm-an-sources" role="group" aria-label="Traffic source">
-          <button type="button" className={source === 'people' ? 'is-on' : ''} aria-pressed={source === 'people'} onClick={() => { resetPages(); setSource('people') }}><b>All except Bots</b><span className="adm-an-source-stat"><span className="adm-an-source-icon">{I.eye}</span>{(data.sources || []).filter(s => s.source !== 'bot').reduce((n, s) => n + s.views, 0)}<span className="adm-an-source-word"> views</span></span></button>
+          <button type="button" className={source === 'people' ? 'is-on' : ''} aria-pressed={source === 'people'} onClick={() => { resetPages(); setSource('people') }}><b>All (no Bots)</b><span className="adm-an-source-stat"><span className="adm-an-source-icon">{I.eye}</span>{(data.sources || []).filter(s => s.source !== 'bot').reduce((n, s) => n + s.views, 0)}<span className="adm-an-source-word"> views</span></span></button>
           <button type="button" className={!source ? 'is-on' : ''} aria-pressed={!source} onClick={() => { resetPages(); setSource('') }}><b>All sources</b><span className="adm-an-source-stat"><span className="adm-an-source-icon">{I.eye}</span>{(data.sources || []).reduce((n, s) => n + s.views, 0)}<span className="adm-an-source-word"> views</span></span></button>
           {sortAnalyticsSources(data.sources || []).map((s) => {
             const views = data.sources?.find(r => r.source === s)?.views || 0
