@@ -112,6 +112,7 @@
 .adm-analytics-tabs button.is-on{background:#f9f9fa;color:var(--a-text);border-bottom-color:#f9f9fa}
 .adm-analytics-tabs button:focus-visible{outline:2px solid var(--a-accent);outline-offset:-4px}
 .adm-analytics-panel>div>.adm-card{border-top-left-radius:0;background:#f9f9fa}
+.adm-analytics-panel>.adm-log{border-top-left-radius:0}
 .adm-content-embedded{margin-top:24px;padding-top:20px;border-top:1px solid var(--a-line)}
 .adm-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
 .adm-card-head h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
