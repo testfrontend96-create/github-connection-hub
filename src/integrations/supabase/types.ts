@@ -715,6 +715,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_view_analytics: { Args: Record<PropertyKey, never>; Returns: boolean }
       classify_bot_views: { Args: Record<PropertyKey, never>; Returns: number }
       classify_bot_views_internal: {
         Args: Record<PropertyKey, never>

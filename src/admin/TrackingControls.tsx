@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { canChangeTracking } from './role'
 import { readTrackingScripts, saveTrackingContainer, saveTrackingScript, TRACKING_CONTAINERS, TRACKING_SCRIPTS } from '../lib/trackingScripts'
 
 type TrackingOptionProps = {
@@ -42,18 +43,20 @@ export function TrackingControls() {
   const saved = () => queryClient.invalidateQueries({ queryKey })
   const save = useMutation({ mutationFn: saveTrackingScript, onSuccess: saved })
   const containerSave = useMutation({ mutationFn: saveTrackingContainer, onSuccess: saved })
+  const readOnly = !canChangeTracking()
   return <section className="adm-card adm-tracking" aria-label="Tracking Scripts">
-    <div className="adm-card-head"><div><p>Website-wide controls. Turning a script on or off requires your confirmation. Visitor privacy choices still apply.</p></div></div>
+    <div className="adm-card-head"><div><p>{readOnly ? 'Website-wide controls, shown for reference. Only an Admin can change these settings.' : 'Website-wide controls. Turning a script on or off requires your confirmation. Visitor privacy choices still apply.'}</p></div></div>
     <div className="adm-tracking-list">
       <TrackingOption label="Hub Analytics" description="Anonymous page views and time on page. Additional visit details require permission. Always on." checked disabled locked muted />
       <TrackingOption label="Lovable Analytics" description="Published-site visitor analytics. Managed in Project settings, not in this panel." checked disabled locked muted />
       {settings.data && TRACKING_SCRIPTS.map(([provider, label, description]) => {
         const row = settings.data.find(item => item.provider === provider)
         const container = TRACKING_CONTAINERS[provider]
-        return <TrackingOption key={provider} label={label} description={description} checked={row?.enabled ?? false} disabled={!row || save.isPending || containerSave.isPending || settings.isFetching} container={{ ...container, value: row?.container ?? '' }} savingContainer={containerSave.isPending && containerSave.variables?.provider === provider} onChange={enabled => {
+        return <TrackingOption key={provider} label={label} description={description} checked={row?.enabled ?? false} disabled={readOnly || !row || save.isPending || containerSave.isPending || settings.isFetching} container={{ ...container, value: row?.container ?? '' }} savingContainer={containerSave.isPending && containerSave.variables?.provider === provider} onChange={enabled => {
+          if (readOnly) return
           if (!window.confirm(`Turn ${enabled ? 'on' : 'off'} ${label} website-wide? ${enabled ? 'Visitor privacy choices, regional permission requirements and browser opt-outs will still apply.' : 'This stops the Hub-installed script but does not delete its existing data or control copies on the main website or inside GTM.'}`)) return
           save.mutate({ provider, enabled })
-        }} onSaveContainer={value => containerSave.mutate({ provider, container: value })} />
+        }} onSaveContainer={value => !readOnly && containerSave.mutate({ provider, container: value })} />
       })}
     </div>
     {settings.isPending && <p className="adm-hint">Loading tracking settings…</p>}

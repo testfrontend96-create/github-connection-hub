@@ -1,4 +1,5 @@
 // Admin-only, temporary per-view log: switched on for a set number of hours, then inspected here.
+import { canChangeTracking } from './role'
 import { Fragment, useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { supabase } from '../integrations/supabase/client'
@@ -103,6 +104,7 @@ export function TrafficLog() {
     } catch { setError('That did not go through. Please try again.') }
     finally { setBusy(false) }
   }
+  const canControl = canChangeTracking()
   const pages = Math.max(1, Math.ceil(total / LOG_PAGE_SIZE))
   const facts = (row: Row): [string, string | number | null][] => [
     ['Full address', [row.host, row.path].filter(Boolean).join('')], ['Came from', row.referrer], ['Source the browser reported', row.claimed_source],
@@ -115,7 +117,7 @@ export function TrafficLog() {
     <div className="adm-card-head">
       <div className="adm-log-switch">
         <p role="status"><b>{active ? 'Detailed logging is on' : 'Detailed logging is off'}</b>{active && until ? ` until ${when(until)} Pacific Time${startedBy ? `, started by ${startedBy}` : ''}.` : '.'}</p>
-        {active
+        {!canControl ? null : active
           ? <button type="button" className="adm-pill" disabled={busy} onClick={() => change(() => supabase.rpc('set_traffic_detail', { _hours: 0 }))}>Stop logging</button>
           : <>
             <div className="adm-seg" role="group" aria-label="Log for">{HOURS.map(n => <button key={n} type="button" className={hours === n ? 'is-on' : ''} aria-pressed={hours === n} onClick={() => setHours(n)}>{n} hours</button>)}</div>
@@ -124,14 +126,14 @@ export function TrafficLog() {
       </div>
       <button type="button" className="adm-pill adm-an-refresh adm-an-refresh--stats" aria-label={loading ? 'Refreshing…' : 'Refresh data'} disabled={loading} onClick={() => setVersion(v => v + 1)}><RefreshCw size={15} aria-hidden="true" /><span className="adm-an-refresh-label">{loading ? 'Refreshing…' : 'Refresh data'}</span></button>
     </div>
-    <p className="adm-hint">While logging is on, every page view on the live site is saved here with its address, location, network and browser details. It stops by itself when the time runs out, and Traffic Stats keeps counting as usual. Entries stay until you delete them.</p>
+    <p className="adm-hint">While logging is on, every page view on the live site is saved here with its address, location, network and browser details. It stops by itself when the time runs out, and Traffic Stats keeps counting as usual. Entries stay until {canControl ? 'you delete them' : 'an Admin deletes them'}.{canControl ? '' : ' Only an Admin can start, stop or delete the log.'}</p>
     {error && <p className="adm-err" role="alert">{error}</p>}
     <div className="adm-an-block">
       <div className="adm-log-bar">
         <h3>{total.toLocaleString()} {total === 1 ? 'entry' : 'entries'}</h3>
-        <button type="button" className="adm-pill" disabled={busy || !rows?.length} onClick={async () => {
+        {canControl && <button type="button" className="adm-pill" disabled={busy || !rows?.length} onClick={async () => {
           if (await askDelete('the traffic log', 'Every saved entry is removed for good. Traffic Stats is not affected.')) await change(() => supabase.rpc('clear_traffic_detail'))
-        }}>Delete log</button>
+        }}>Delete log</button>}
       </div>
       <AdminSearch value={q} onChange={value => { setPage(1); setQ(value) }} />
       <div className="adm-an-scroll">
@@ -164,7 +166,7 @@ export function TrafficLog() {
         <span>{(page - 1) * LOG_PAGE_SIZE + 1}–{Math.min(page * LOG_PAGE_SIZE, total)} of {total}</span>
         {pages > 1 && <><button type="button" className="adm-pill" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page} of {pages}</span><button type="button" className="adm-pill" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button></>}
       </nav>}
-      {rows && !rows.length && <p className="adm-hint">{term ? 'No entries match.' : active ? 'No views logged yet. New visits to the live site appear here after Refresh data.' : 'Nothing logged yet. Choose how long to log and press Start logging.'}</p>}
+      {rows && !rows.length && <p className="adm-hint">{term ? 'No entries match.' : active ? 'No views logged yet. New visits to the live site appear here after Refresh data.' : canControl ? 'Nothing logged yet. Choose how long to log and press Start logging.' : 'Nothing logged yet.'}</p>}
       {!rows && !error && <p className="adm-hint">Loading…</p>}
     </div>
   </section>

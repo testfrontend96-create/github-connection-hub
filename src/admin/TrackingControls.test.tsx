@@ -24,6 +24,8 @@ vi.mock('../lib/trackingScripts', () => ({
   saveTrackingScript: state.save,
   saveTrackingContainer: state.containerSave,
 }))
+const access = vi.hoisted(() => ({ admin: true }))
+vi.mock('./role', () => ({ canChangeTracking: () => access.admin }))
 import { TrackingControls } from './TrackingControls'
 
 const providers = ['google_analytics', 'gtm', 'hyros', 'yespo']
@@ -48,6 +50,20 @@ describe('Tracking Scripts panel', () => {
     render(<QueryClientProvider client={client}><TrackingControls /></QueryClientProvider>)
     return client
   }
+  it('lets an Operator see the scripts but not change them', async () => {
+    access.admin = false
+    try {
+      mount()
+      const toggle = await screen.findByRole('switch', { name: 'Google Analytics' })
+      expect(toggle).toBeChecked()
+      expect(toggle).toBeDisabled()
+      expect(screen.getByRole('textbox', { name: 'Google Analytics Measurement ID' })).toBeDisabled()
+      expect(screen.getByRole('button', { name: 'Save Google Analytics Measurement ID' })).toBeDisabled()
+      fireEvent.click(toggle)
+      expect(state.save).not.toHaveBeenCalled()
+      expect(screen.getByText(/Only an Admin can change these settings/)).toBeInTheDocument()
+    } finally { access.admin = true }
+  })
   it('shows Hub and Lovable analytics as read-only before the installed scripts', async () => {
     mount()
     expect(screen.getByRole('region', { name: 'Tracking Scripts' })).toBeInTheDocument()

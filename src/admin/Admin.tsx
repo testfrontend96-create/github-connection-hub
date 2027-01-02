@@ -1094,6 +1094,7 @@ function Inbox({ setPendingCount }: { setPendingCount: React.Dispatch<React.SetS
 
 const ROLE_INFO: Record<string, [string, string]> = {
   admin: ['Admin', 'Edits, publishes and manages the team'],
+  operator: ['Operator', 'Edits, publishes and views Analytics; cannot change tracking scripts or manage the team'],
   editor: ['Editor', 'Edits and publishes, cannot manage the team'],
   viewer: ['Viewer', 'Can look around, cannot change anything'],
 }
@@ -1102,7 +1103,7 @@ function AdminsManager({ email }: { email: string }) {
   const [team, setTeam] = useState<any[] | null>(null)
   const [requests, setRequests] = useState<any[]>([])
   const [add, setAdd] = useState('')
-  const [addRole, setAddRole] = useState<'admin' | 'editor' | 'viewer'>('viewer')
+  const [addRole, setAddRole] = useState<'admin' | 'operator' | 'editor' | 'viewer'>('viewer')
   const [err, setErr] = useState('')
   const reload = useCallback(async () => {
     const [a, r] = await Promise.all([
@@ -1134,6 +1135,7 @@ function AdminsManager({ email }: { email: string }) {
                 <span className="adm-row-tools">
                   <button type="button" className="adm-pill" onClick={() => setRole(r.email, 'viewer')}>Approve as viewer</button>
                   <button type="button" className="adm-pill" onClick={() => setRole(r.email, 'editor')}>Approve as editor</button>
+                  <button type="button" className="adm-pill" onClick={() => setRole(r.email, 'operator')}>Approve as operator</button>
                   <button type="button" className="adm-btn" onClick={() => setRole(r.email, 'admin')}>Approve as admin</button>
                   <button type="button" className="adm-pill" onClick={async () => { await supabase.rpc('decline_admin_request', { target_user: r.user_id }); reload() }}>Decline</button>
                 </span>
@@ -1143,15 +1145,16 @@ function AdminsManager({ email }: { email: string }) {
         </section>
       )}
       <section className="adm-card">
-        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Only the people listed here can open this page; invite someone by email and pick their level. Admins edit, publish and manage the team, editors edit and publish, viewers are read-only. Anyone else who signs in can only send an access request. To bring a removed person back, invite them by email again.</p></div></div>
+        <div className="adm-card-head"><div><h2>Team and permissions</h2><p>Only the people listed here can open this page; invite someone by email and pick their level. Admins edit, publish, see Analytics and manage the team; operators edit, publish and see Analytics; editors edit and publish; viewers are read-only. Only admins can give access. Anyone else who signs in can only send an access request. To bring a removed person back, invite them by email again.</p></div></div>
         <div className="adm-role-legend">
-          {(['admin', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k]?.[0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k]?.[1]}</p></div>)}
+          {(['admin', 'operator', 'editor', 'viewer'] as const).map((k) => <div key={k}><b>{ROLE_INFO[k]?.[0]} <span>{counts[k] || 0}</span></b><p>{ROLE_INFO[k]?.[1]}</p></div>)}
         </div>
         <form className="adm-toolbar" onSubmit={(e) => { e.preventDefault(); if (add.trim()) { setRole(add.trim(), addRole); setAdd('') } }}>
           <input className="adm-field adm-search" type="email" placeholder="Invite by email: name@example.com" value={add} onChange={(e) => setAdd(e.target.value)} maxLength={255} />
           <div className="adm-seg adm-seg--sm">
             <button type="button" className={addRole === 'viewer' ? 'is-on' : ''} onClick={() => setAddRole('viewer')}>Viewer</button>
             <button type="button" className={addRole === 'editor' ? 'is-on' : ''} onClick={() => setAddRole('editor')}>Editor</button>
+            <button type="button" className={addRole === 'operator' ? 'is-on' : ''} onClick={() => setAddRole('operator')}>Operator</button>
             <button type="button" className={addRole === 'admin' ? 'is-on' : ''} onClick={() => setAddRole('admin')}>Admin</button>
           </div>
           <button type="submit" className="adm-btn">{I.plus} Give access</button>
@@ -1171,9 +1174,9 @@ function AdminsManager({ email }: { email: string }) {
                     {(
                       <>
                         <div className="adm-seg adm-seg--sm" role="group" aria-label={`Role for ${a.email}`}>
-                          {(['viewer', 'editor', 'admin'] as const).map((k) => (
+                          {(['viewer', 'editor', 'operator', 'admin'] as const).map((k) => (
                             <button key={k} type="button" className={a.role === k ? 'is-on' : ''} data-tip={ROLE_INFO[k]?.[1]}
-                              onClick={() => a.role !== k && (k === 'admin' || sure(a, k === 'editor' ? 'you will no longer be able to manage the team' : 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k]?.[0]}</button>
+                              onClick={() => a.role !== k && (k === 'admin' || sure(a, k === 'operator' ? 'you will no longer be able to manage the team or change tracking scripts' : k === 'editor' ? 'you will no longer be able to manage the team or see Analytics' : 'you will no longer be able to edit or manage the team')) && setRole(a.email, k)}>{ROLE_INFO[k]?.[0]}</button>
                           ))}
                         </div>
                         <button type="button" className="adm-pill adm-danger adm-remove" aria-label={`Remove ${a.email}`}
