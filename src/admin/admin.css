@@ -789,7 +789,7 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
 .adm-live-site-short,.adm-account-email-short{display:none}
 .adm-account-options>button.is-on{background:var(--a-fill);font-weight:600}
 .adm-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.adm-an-tab-label-mobile{display:none}
+.adm-an-tab-label-mobile,.adm-an-stat-label-mobile{display:none}
 .adm-an-section-metrics{display:flex;align-items:center;gap:10px}
 .adm-an-sections button .adm-an-section-metric{display:inline-flex;align-items:center;gap:4px}
 .adm-an-section-metric svg{width:13px;height:13px}
@@ -839,6 +839,8 @@ html:has(.adm-modal-wrap),body:has(.adm-modal-wrap){overflow:hidden;overscroll-b
   .adm-an-source-word{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .adm-head-tools{flex:1 1 100%;flex-wrap:nowrap;gap:6px}
   .adm-head-tools>.adm-pill{flex:1 1 0;min-width:0;justify-content:center;padding:7px 8px;font-size:12px}
+  .adm-an-totals .adm-an-stat-label-full{display:none}
+  .adm-an-totals .adm-an-stat-label-mobile{display:inline}
   .adm-an-median-label{white-space:nowrap;font-size:12px}
   .adm-an-chart-frame{position:relative;grid-template-columns:minmax(0,1fr);column-gap:0}
   .adm-an-y-label{grid-column:1;grid-row:1;z-index:2;align-self:center;justify-self:start;margin:0;position:relative;left:calc(var(--adm-an-scale-width, 32px) + 10px);padding:2px 1px;background:rgba(255,255,255,.86)}

@@ -13,8 +13,10 @@ function stats(views: number, days = 30, pages?: AnalyticsData['pages']): Analyt
 }
 
 function statValue(label: string, value: string) {
-  const term = screen.getByText(label, { selector: 'dt', exact: true })
-  return within(term.closest('div')!).getByText(value, { selector: 'dd' })
+  const labelElement = screen.getByText(label, { selector: 'dt, dt > span', exact: true })
+  const term = labelElement.closest('dt')
+  expect(term).not.toBeNull()
+  return within(term!.closest('div')!).getByText(value, { selector: 'dd' })
 }
 describe('Traffic Stats refresh', () => {
   beforeEach(() => {
@@ -76,7 +78,8 @@ describe('Traffic Stats refresh', () => {
     render(<Analytics />)
     expect(await screen.findByText('Median page views per day')).toBeInTheDocument()
     expect(screen.queryByText('Pages visited')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('term').map(term => term.textContent)).toEqual(['Median page views per day', 'Median time on page', 'Views', 'Total time spent'])
+    expect(screen.getAllByRole('term').map(term => term.querySelector('.adm-an-stat-label-full')?.textContent ?? term.textContent)).toEqual(['Median page views per day', 'Median time on page', 'Views', 'Total time spent'])
+    expect(screen.getByText('Median views / day', { selector: '.adm-an-stat-label-mobile' })).toBeInTheDocument()
     expect(statValue('Median page views per day', '4')).toBeInTheDocument()
   })
 
