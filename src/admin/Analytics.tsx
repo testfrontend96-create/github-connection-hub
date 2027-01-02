@@ -143,9 +143,9 @@ export function Analytics() {
       {sections.length > 0 && <div className="adm-an-block">
         <h3>By section</h3>
         <div className="adm-an-sections">
-          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} aria-label={`All ${formatViewStatistic(t.views)} views`} onClick={() => { resetPages(); setSection('') }}><b>All</b><span className="adm-an-section-metrics"><span className="adm-an-section-metric">{I.eye}{formatViewStatistic(t.views)}<span className="adm-sr-only"> views</span></span></span></button>
+          <button type="button" className={!section ? 'is-on' : ''} aria-pressed={!section} aria-label={`All ${formatViewStatistic(t.views)} views`} onClick={() => { resetPages(); setSection('') }}><b>All</b><span className="adm-an-section-metrics"><span className="adm-an-section-metric">{I.eyeFill}{formatViewStatistic(t.views)}<span className="adm-sr-only"> views</span></span></span></button>
           {sections.map((s) => <button key={s.kind} type="button" className={section === s.kind ? 'is-on' : ''} aria-pressed={section === s.kind} aria-label={`${s.label} ${formatViewStatistic(s.views)} views, ${s.pages} ${s.pages === 1 ? 'page' : 'pages'}`} onClick={() => { resetPages(); setSection(section === s.kind ? '' : s.kind) }}>
-            <b>{s.label}</b><span className="adm-an-section-metrics"><span className="adm-an-section-metric">{I.eye}{formatViewStatistic(s.views)}<span className="adm-sr-only"> views</span></span><span className="adm-an-section-metric">{I.document}{s.pages}<span className="adm-sr-only"> {s.pages === 1 ? 'page' : 'pages'}</span></span></span>
+            <b>{s.label}</b><span className="adm-an-section-metrics"><span className="adm-an-section-metric">{I.eyeFill}{formatViewStatistic(s.views)}<span className="adm-sr-only"> views</span></span><span className="adm-an-section-metric">{I.pageFill}{s.pages}<span className="adm-sr-only"> {s.pages === 1 ? 'page' : 'pages'}</span></span></span>
           </button>)}
         </div>
       </div>}

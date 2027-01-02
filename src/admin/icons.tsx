@@ -2,6 +2,11 @@
 const s = (d: React.ReactNode, fill = 'none') => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 )
+// Solid (filled) variants for compact stat buttons.
+const f = (d: React.ReactNode) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">{d}</svg>
+)
+
 export const I = {
   text: s(<path d="M4 5h16M12 5v14M8 19h8" />),
   heading: s(<path d="M4 4v16M14 4v16M4 12h10M18 13l2-1v8" />),
@@ -16,6 +21,8 @@ export const I = {
   card: s(<><rect x="2" y="4" width="20" height="16" rx="2" /><rect x="5" y="8" width="6" height="8" /><path d="M14 9h5M14 12h5M14 15h3" /></>),
   table: s(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" /></>),
   document: s(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></>),
+  eyeFill: f(<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />),
+  pageFill: f(<path d="M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />),
   more: s(<><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>),
   video: s(<><rect x="2" y="5" width="20" height="14" rx="3" /><path d="m10 9 5 3-5 3Z" /></>),
   academy: s(<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v8" />),
